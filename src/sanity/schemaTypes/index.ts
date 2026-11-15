@@ -9,6 +9,7 @@ import {
   seo,
   socialLink,
 } from './shareTypes';
+import { siteSettingType } from './singleton/siteSettingType';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
@@ -21,5 +22,8 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     navLink,
     navDropdown,
     footerColumn,
+
+    // singletons
+    siteSettingType,
   ],
 };
