@@ -167,221 +167,224 @@ importers:
   .:
     dependencies:
       '@ai-sdk/openai':
-        specifier: ^4.0.118
+        specifier: 4.0.118
         version: 4.0.118(zod@4.6.7)
       '@ai-sdk/otel':
-        specifier: ^1.0.173
+        specifier: 1.0.173
         version: 1.0.173(zod@4.6.7)
       '@ai-sdk/react':
-        specifier: ^4.0.177
+        specifier: 4.0.177
         version: 4.0.177(react@19.3.0)(zod@4.6.7)
       '@base-ui/react':
-        specifier: ^1.9.0
+        specifier: 1.9.0
         version: 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.0)(date-fns@4.4.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@gsap/react':
-        specifier: ^2.1.2
+        specifier: 2.1.2
         version: 2.1.2(gsap@3.15.1)(react@19.3.0)
       '@hookform/resolvers':
-        specifier: ^7.0.6
+        specifier: 7.0.6
         version: 7.0.6(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.92.0(@types/react@19.3.0)(react@19.3.0))(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7)
       '@neondatabase/serverless':
-        specifier: ^1.2.1
+        specifier: 1.2.1
         version: 1.2.1
       '@radix-ui/react-use-controllable-state':
-        specifier: ^1.3.0
+        specifier: 1.3.0
         version: 1.3.0(@types/react@19.3.0)(react@19.3.0)
       '@rive-app/react-webgl2':
-        specifier: ^4.39.0
+        specifier: 4.39.0
         version: 4.39.0(react@19.3.0)
       '@sanity/image-url':
-        specifier: ^2.1.1
+        specifier: 2.1.1
         version: 2.1.1
       '@sanity/vision':
-        specifier: ^5.31.2
+        specifier: 5.31.2
         version: 5.31.2(@babel/runtime@7.29.14)(@codemirror/lint@6.9.8)(@codemirror/theme-one-dark@6.1.3)(codemirror@6.0.2)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(sanity@5.31.2(@emotion/is-prop-valid@1.4.0)(@noble/hashes@2.4.0)(@oclif/core@4.14.0)(@sanity/cli-core@1.3.4(@noble/hashes@2.4.0)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(lightningcss@1.32.0)(supports-color@8.1.1)(yaml@2.9.1))(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(babel-plugin-react-compiler@1.0.0)(bare-buffer@3.7.2)(immer@11.2.10)(jiti@2.7.0)(lightningcss@1.32.0)(prismjs@1.30.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@5.9.3)(vitest@4.1.12))(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
       '@shadcn/react':
-        specifier: ^0.3.1
+        specifier: 0.3.1
         version: 0.3.1(@types/react@19.3.0)(react@19.3.0)
       '@streamdown/cjk':
-        specifier: ^1.0.4
+        specifier: 1.0.4
         version: 1.0.4(@types/mdast@4.0.4)(micromark-util-types@2.0.3)(micromark@4.0.3(supports-color@8.1.1))(react@19.3.0)(supports-color@8.1.1)(unified@11.0.5)
       '@streamdown/code':
-        specifier: ^2.0.0
+        specifier: 2.0.0
         version: 2.0.0(react@19.3.0)
       '@streamdown/math':
-        specifier: ^1.0.3
+        specifier: 1.0.3
         version: 1.0.3(react@19.3.0)(supports-color@8.1.1)
       '@streamdown/mermaid':
-        specifier: ^1.0.3
+        specifier: 1.0.3
         version: 1.0.3(react@19.3.0)
+      '@t3-oss/env-nextjs':
+        specifier: 0.13.11
+        version: 0.13.11(typescript@5.9.3)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7)
       '@tailwindcss/vite':
-        specifier: ^4.3.5
+        specifier: 4.3.5
         version: 4.3.5(vite@8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@tanstack/react-query':
-        specifier: ^5.107.1
+        specifier: 5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.3.0)
       '@xyflow/react':
-        specifier: ^12.12.1
+        specifier: 12.12.1
         version: 12.12.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(immer@11.2.10)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       ai:
-        specifier: ^7.0.173
+        specifier: 7.0.173
         version: 7.0.173(zod@4.6.7)
       ansi-to-react:
-        specifier: ^6.2.6
+        specifier: 6.2.6
         version: 6.2.6(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       better-auth:
-        specifier: ^1.7.25
+        specifier: 1.7.25
         version: 1.7.25(@opentelemetry/api@1.9.1)(drizzle-kit@1.0.0-rc.5(drizzle-orm@1.0.0-rc.5(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.9.1)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7)))(drizzle-orm@1.0.0-rc.5(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.9.1)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7))(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(vitest@4.1.12)
       class-variance-authority:
-        specifier: ^0.7.1
+        specifier: 0.7.1
         version: 0.7.1
       cmdk:
-        specifier: ^1.1.1
+        specifier: 1.1.1
         version: 1.1.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       cn:
-        specifier: ^0.5.2
+        specifier: 0.5.2
         version: 0.5.2
       date-fns:
-        specifier: ^4.4.0
+        specifier: 4.4.0
         version: 4.4.0
       dotenv:
-        specifier: ^18.0.10
+        specifier: 18.0.10
         version: 18.0.10
       drizzle-orm:
         specifier: 1.0.0-rc.5
         version: 1.0.0-rc.5(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.9.1)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7)
       embla-carousel-react:
-        specifier: ^8.6.0
+        specifier: 8.6.0
         version: 8.6.0(react@19.3.0)
       gsap:
-        specifier: ^3.15.1
+        specifier: 3.15.1
         version: 3.15.1
       input-otp:
-        specifier: ^1.5.0
+        specifier: 1.5.0
         version: 1.5.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       lucide-react:
-        specifier: ^1.73.0
+        specifier: 1.73.0
         version: 1.73.0(@types/react@19.3.0)(react@19.3.0)
       media-chrome:
-        specifier: ^4.19.5
+        specifier: 4.19.5
         version: 4.19.5(react@19.3.0)
       motion:
-        specifier: ^14.14.0
+        specifier: 14.14.0
         version: 14.14.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       nanoid:
-        specifier: ^6.0.2
+        specifier: 6.0.2
         version: 6.0.2
       next:
         specifier: 16.4.6
         version: 16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       next-sanity:
-        specifier: ^13.4.0
+        specifier: 13.4.0
         version: 13.4.0(1d9f8f76fcdc650e0a1017544a8af923)
       next-themes:
-        specifier: ^0.4.6
+        specifier: 0.4.6
         version: 0.4.6(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       radix-ui:
-        specifier: ^1.8.1
+        specifier: 1.8.1
         version: 1.8.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react:
         specifier: 19.3.0
         version: 19.3.0
       react-day-picker:
-        specifier: ^10.0.2
+        specifier: 10.0.2
         version: 10.0.2(@types/react@19.3.0)(react@19.3.0)
       react-dom:
         specifier: 19.3.0
         version: 19.3.0(react@19.3.0)
       react-email:
-        specifier: ^6.11.13
+        specifier: 6.11.13
         version: 6.11.13(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@8.1.1)
       react-hook-form:
-        specifier: ^7.92.0
+        specifier: 7.92.0
         version: 7.92.0(@types/react@19.3.0)(react@19.3.0)
       react-jsx-parser:
-        specifier: ^2.4.1
+        specifier: 2.4.1
         version: 2.4.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       react-resizable-panels:
-        specifier: ^4.23.0
+        specifier: 4.23.0
         version: 4.23.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       recharts:
         specifier: 3.8.0
         version: 3.8.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react-is@19.3.1)(react@19.3.0)(redux@5.0.1)
       sanity:
-        specifier: ^5.31.2
+        specifier: 5.31.2
         version: 5.31.2(@emotion/is-prop-valid@1.4.0)(@noble/hashes@2.4.0)(@oclif/core@4.14.0)(@sanity/cli-core@1.3.4(@noble/hashes@2.4.0)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(lightningcss@1.32.0)(supports-color@8.1.1)(yaml@2.9.1))(@types/node@20.19.43)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(babel-plugin-react-compiler@1.0.0)(bare-buffer@3.7.2)(immer@11.2.10)(jiti@2.7.0)(lightningcss@1.32.0)(prismjs@1.30.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(styled-components@6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(supports-color@8.1.1)(typescript@5.9.3)(vitest@4.1.12)
       shadcn:
-        specifier: ^4.23.0
+        specifier: 4.23.0
         version: 4.23.0(supports-color@8.1.1)
       shiki:
-        specifier: ^4.6.0
+        specifier: 4.6.0
         version: 4.6.0
       sonner:
-        specifier: ^2.0.8
+        specifier: 2.0.8
         version: 2.0.8(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       streamdown:
-        specifier: ^2.7.1
+        specifier: 2.7.1
         version: 2.7.1(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(supports-color@8.1.1)
       styled-components:
-        specifier: ^6.6.0
+        specifier: 6.6.0
         version: 6.6.0(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       tokenlens:
-        specifier: ^1.3.1
+        specifier: 1.3.1
         version: 1.3.1
       tw-animate-css:
-        specifier: ^1.4.0
+        specifier: 1.4.0
         version: 1.4.0
       use-stick-to-bottom:
-        specifier: ^1.1.6
+        specifier: 1.1.6
         version: 1.1.6(react@19.3.0)
       vaul:
-        specifier: ^1.1.2
+        specifier: 1.1.2
         version: 1.1.2(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       zod:
-        specifier: ^4.6.7
+        specifier: 4.6.7
         version: 4.6.7
     devDependencies:
       '@biomejs/biome':
         specifier: 2.4.2
         version: 2.4.2
       '@chromatic-com/storybook':
-        specifier: latest
+        specifier: 5.6.0
         version: 5.6.0(storybook@10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0))
       '@react-email/ui':
         specifier: 6.11.13
         version: 6.11.13(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@storybook/addon-a11y':
-        specifier: ^10.6.7
+        specifier: 10.6.7
         version: 10.6.7(storybook@10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0))
       '@storybook/addon-docs':
-        specifier: ^10.6.7
+        specifier: 10.6.7
         version: 10.6.7(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(storybook@10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0))
       '@storybook/addon-mcp':
-        specifier: ^10.6.7
+        specifier: 10.6.7
         version: 10.6.7(@storybook/addon-vitest@10.6.7(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(react@19.3.0)(storybook@10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0))(vitest@4.1.12))(storybook@10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0))(typescript@5.9.3)
       '@storybook/addon-vitest':
-        specifier: ^10.6.7
+        specifier: 10.6.7
         version: 10.6.7(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(react@19.3.0)(storybook@10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0))(vitest@4.1.12)
       '@storybook/nextjs-vite':
-        specifier: ^10.6.7
+        specifier: 10.6.7
         version: 10.6.7(@babel/core@7.29.13(supports-color@8.1.1))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next@16.4.6(@babel/core@7.29.13(supports-color@8.1.1))(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(rollup@4.68.3)(storybook@10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0))(supports-color@8.1.1)(typescript@5.9.3)(vite@8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
       '@tailwindcss/turbopack':
         specifier: 4.3.3
         version: 4.3.3
       '@types/node':
-        specifier: ^20
+        specifier: 20.19.43
         version: 20.19.43
       '@types/react':
-        specifier: ^19
+        specifier: 19.3.0
         version: 19.3.0
       '@types/react-dom':
-        specifier: ^19
+        specifier: 19.3.0
         version: 19.3.0(@types/react@19.3.0)
       '@vitest/browser-playwright':
-        specifier: ^4
+        specifier: 4.1.12
         version: 4.1.12(playwright@1.65.1)(vite@8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))(vitest@4.1.12)
       '@vitest/coverage-v8':
-        specifier: ^4
+        specifier: 4.1.12
         version: 4.1.12(@vitest/browser@4.1.12)(vitest@4.1.12)
       babel-plugin-react-compiler:
         specifier: 1.0.0
@@ -390,31 +393,31 @@ importers:
         specifier: 1.0.0-rc.5
         version: 1.0.0-rc.5(drizzle-orm@1.0.0-rc.5(@neondatabase/serverless@1.2.1)(@opentelemetry/api@1.9.1)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7))
       playwright:
-        specifier: latest
+        specifier: 1.65.1
         version: 1.65.1
       prettier:
-        specifier: ^3.10.1
+        specifier: 3.10.1
         version: 3.10.1
       prettier-plugin-tailwindcss:
-        specifier: ^0.8.1
+        specifier: 0.8.1
         version: 0.8.1(prettier@3.10.1)
       storybook:
-        specifier: ^10.6.7
+        specifier: 10.6.7
         version: 10.6.7(@types/react@19.3.0)(prettier@3.10.1)(react@19.3.0)
       tailwindcss:
         specifier: 4.3.3
         version: 4.3.3
       tsx:
-        specifier: ^4.23.15
+        specifier: 4.23.15
         version: 4.23.15
       typescript:
         specifier: ^5
         version: 5.9.3
       vite:
-        specifier: latest
+        specifier: 8.3.8
         version: 8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)
       vitest:
-        specifier: ^4
+        specifier: '4'
         version: 4.1.12(@opentelemetry/api@1.9.1)(@types/node@20.19.43)(@vitest/browser-playwright@4.1.12)(@vitest/coverage-v8@4.1.12)(jsdom@29.1.1(@noble/hashes@2.4.0))(vite@8.3.8(@types/node@20.19.43)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1))
 
 packages:
@@ -4354,6 +4357,40 @@ packages:
 
   '@swc/helpers@0.5.23':
     resolution: {integrity: sha512-5lSsMOTXURePglDfvuAQUqkGek9Hg2kksOYay2m0+XR++b2NWYL/4sWyuvVBIs8oKnJaxkdi9whaL/sqN13afw==}
+
+  '@t3-oss/env-core@0.13.11':
+    resolution: {integrity: sha512-sM7GYY+KL7H/Hl0BE0inWfk3nRHZOLhmVn7sHGxaZt9FAR6KqREXAE+6TqKfiavfXmpRxO/OZ2QgKRd+oiBYRQ==}
+    peerDependencies:
+      arktype: ^2.1.0
+      typescript: '>=5.0.0'
+      valibot: ^1.0.0-beta.7 || ^1.0.0
+      zod: ^3.24.0 || ^4.0.0
+    peerDependenciesMeta:
+      arktype:
+        optional: true
+      typescript:
+        optional: true
+      valibot:
+        optional: true
+      zod:
+        optional: true
+
+  '@t3-oss/env-nextjs@0.13.11':
+    resolution: {integrity: sha512-NC+3j7YWgpzdFu1t5y/8wqibTK0lm5RS4bjXA1n8uwik3wIR4iZM4Fa+U2BaMa5k3Qk8RZiYhoAIX0WogmGkzg==}
+    peerDependencies:
+      arktype: ^2.1.0
+      typescript: '>=5.0.0'
+      valibot: ^1.0.0-beta.7 || ^1.0.0
+      zod: ^3.24.0 || ^4.0.0
+    peerDependenciesMeta:
+      arktype:
+        optional: true
+      typescript:
+        optional: true
+      valibot:
+        optional: true
+      zod:
+        optional: true
 
   '@tailwindcss/node@4.3.3':
     resolution: {integrity: sha512-/T8IKEsf9VTU6tLjgC7+sv2mOPtQxzE2jMw7u4Tt40Tx+QSZxpzh95/H6cMKoja9XuW7iMdLJYBB0o9G1CaAgg==}
@@ -13959,6 +13996,20 @@ snapshots:
   '@swc/helpers@0.5.23':
     dependencies:
       tslib: 2.9.1
+
+  '@t3-oss/env-core@0.13.11(typescript@5.9.3)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7)':
+    optionalDependencies:
+      typescript: 5.9.3
+      valibot: 1.5.0(typescript@5.9.3)
+      zod: 4.6.7
+
+  '@t3-oss/env-nextjs@0.13.11(typescript@5.9.3)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7)':
+    dependencies:
+      '@t3-oss/env-core': 0.13.11(typescript@5.9.3)(valibot@1.5.0(typescript@5.9.3))(zod@4.6.7)
+    optionalDependencies:
+      typescript: 5.9.3
+      valibot: 1.5.0(typescript@5.9.3)
+      zod: 4.6.7
 
   '@tailwindcss/node@4.3.3':
     dependencies:
