@@ -9,7 +9,9 @@
     "lint": "biome check",
     "format": "biome format --write",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "sanity:schema": "sanity schema extract --path=./src/sanity/lib/extract.json",
+    "sanity:typegen": "sanity typegen generate"
   },
   "dependencies": {
     "@ai-sdk/openai": "4.0.118",
@@ -57,10 +59,12 @@
     "react-dom": "19.3.0",
     "react-email": "6.11.13",
     "react-hook-form": "7.92.0",
+    "react-icons": "5.7.0",
     "react-jsx-parser": "2.4.1",
     "react-resizable-panels": "4.23.0",
     "recharts": "3.8.0",
     "sanity": "5.31.2",
+    "sanity-plugin-media": "6.6.3",
     "shadcn": "4.23.0",
     "shiki": "4.6.0",
     "sonner": "2.0.8",
