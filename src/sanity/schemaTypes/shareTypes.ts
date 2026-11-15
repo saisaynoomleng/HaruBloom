@@ -23,7 +23,6 @@ export const blockContent = defineType({
   type: 'array',
   of: [
     defineArrayMember({
-      name: 'image',
       type: 'imageWithAlt',
     }),
     defineArrayMember({
@@ -130,13 +129,13 @@ export const navDropdown = defineType({
 
 export const footerColumn = defineType({
   name: 'footerColumn',
-  type: 'array',
-  of: [
-    defineArrayMember({
+  type: 'object',
+  fields: [
+    defineField({
       name: 'title',
       type: 'string',
     }),
-    defineArrayMember({
+    defineField({
       name: 'links',
       type: 'array',
       of: [
