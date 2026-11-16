@@ -1,3 +1,11 @@
+import { toTitleCase } from '@/lib/formatter';
+import {
+  CiCircleQuestion,
+  CiFacebook,
+  CiImageOn,
+  CiLink,
+  CiTextAlignJustify,
+} from 'react-icons/ci';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const imageWithAlt = defineType({
@@ -24,9 +32,35 @@ export const blockContent = defineType({
   of: [
     defineArrayMember({
       type: 'imageWithAlt',
+      icon: CiImageOn,
     }),
     defineArrayMember({
       type: 'block',
+      lists: [
+        { title: 'Numbered', value: 'number' },
+        { title: 'Bullet', value: 'bullet' },
+      ],
+      marks: {
+        decorators: [
+          { title: 'B', value: 'strong' },
+          { title: 'I', value: 'em' },
+        ],
+        annotations: [
+          {
+            name: 'link',
+            title: 'External Link',
+            icon: CiLink,
+            type: 'object',
+            fields: [
+              defineField({
+                name: 'href',
+                title: 'URL',
+                type: 'url',
+              }),
+            ],
+          },
+        ],
+      },
     }),
   ],
 });
@@ -69,6 +103,17 @@ export const socialLink = defineType({
       type: 'url',
     }),
   ],
+  preview: {
+    select: {
+      title: 'platform',
+    },
+    prepare({ title }) {
+      return {
+        title: title ? toTitleCase(title) : 'Platform not provided',
+        media: CiFacebook,
+      };
+    },
+  },
 });
 
 export const faq = defineType({
@@ -84,6 +129,17 @@ export const faq = defineType({
       type: 'text',
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+    },
+    prepare({ title }) {
+      return {
+        title: title ? toTitleCase(title) : 'FAQ title not provided',
+        media: CiCircleQuestion,
+      };
+    },
+  },
 });
 
 export const navLink = defineType({
@@ -91,7 +147,7 @@ export const navLink = defineType({
   type: 'object',
   fields: [
     defineField({
-      name: 'lable',
+      name: 'label',
       type: 'string',
     }),
     defineField({
@@ -109,6 +165,17 @@ export const navLink = defineType({
       initialValue: false,
     }),
   ],
+  preview: {
+    select: {
+      title: 'label',
+    },
+    prepare({ title }) {
+      return {
+        title: title ? toTitleCase(title) : 'Link label not provided',
+        media: CiLink,
+      };
+    },
+  },
 });
 
 export const navDropdown = defineType({
@@ -125,6 +192,17 @@ export const navDropdown = defineType({
       of: [{ type: 'navLink' }],
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+    },
+    prepare({ title }) {
+      return {
+        title: title ? toTitleCase(title) : 'Link title not provided',
+        media: CiLink,
+      };
+    },
+  },
 });
 
 export const footerColumn = defineType({
@@ -155,4 +233,15 @@ export const footerColumn = defineType({
       ],
     }),
   ],
+  preview: {
+    select: {
+      title: 'title',
+    },
+    prepare({ title }) {
+      return {
+        title: title ? toTitleCase(title) : 'Footer title not provided',
+        media: CiTextAlignJustify,
+      };
+    },
+  },
 });
