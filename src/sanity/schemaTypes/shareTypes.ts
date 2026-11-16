@@ -245,3 +245,50 @@ export const footerColumn = defineType({
     },
   },
 });
+
+export const step = defineType({
+  name: 'step',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'title',
+      type: 'string',
+    }),
+    defineField({
+      name: 'step',
+      type: 'number',
+    }),
+    defineField({
+      name: 'body',
+      type: 'text',
+    }),
+    defineField({
+      name: 'hasButton',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'imageUrl',
+      type: 'imageWithAlt',
+      validation: (rule) => rule.required(),
+    }),
+  ],
+  preview: {
+    select: {
+      title: 'title',
+      step: 'step',
+      image: 'imageUrl',
+    },
+    prepare({ title, step, image }) {
+      const formatTitle = title
+        ? toTitleCase(title)
+        : 'Step title not provided';
+
+      return {
+        title: formatTitle,
+        subtitle: `Step: ${step}`,
+        media: image,
+      };
+    },
+  },
+});
