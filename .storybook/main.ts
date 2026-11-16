@@ -13,7 +13,6 @@ const config: StorybookConfig = {
     '@storybook/addon-mcp',
   ],
   framework: '@storybook/nextjs-vite',
-  staticDirs: ['../public'],
   viteFinal: (config) => {
     return mergeConfig(config, {
       plugins: [tailwindcss()],
