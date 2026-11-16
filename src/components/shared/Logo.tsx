@@ -1,0 +1,37 @@
+import { clsx, twMerge } from 'cn';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
+
+type Logo = {
+  className?: string;
+  secondary?: boolean;
+};
+
+export const Logo = ({
+  className,
+  secondary = false,
+}: Logo): React.JSX.Element => {
+  return (
+    <Link
+      href="/"
+      className={twMerge(clsx('relative block h-8 w-50', className))}
+    >
+      {secondary ? (
+        <Image
+          src={'/secondary-logo.svg'}
+          alt="haru bloom logo"
+          fill
+          sizes="(max-width: 200px) 10vw"
+        />
+      ) : (
+        <Image
+          src={'/primary-logo.svg'}
+          alt="haru bloom logo"
+          fill
+          sizes="(max-width: 200px) 10vw"
+        />
+      )}
+    </Link>
+  );
+};
