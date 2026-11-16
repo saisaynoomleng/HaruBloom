@@ -178,3 +178,15 @@
     @apply text-pretty;
   }
 }
+
+@utility primary-shadow {
+  box-shadow: 4px 4px 0px 0px var(--color-brand-primary);
+  -webkit-box-shadow: 4px 4px 0px 0px var(--color-brand-primary);
+  -moz-box-shadow: 4px 4px 0px 0px var(--color-brand-primary);
+}
+
+@utility secondary-shadow {
+  box-shadow: 4px 4px 0px 0px var(--color-brand-secondary);
+  -webkit-box-shadow: 4px 4px 0px 0px var(--color-brand-secondary);
+  -moz-box-shadow: 4px 4px 0px 0px var(--color-brand-secondary);
+}
