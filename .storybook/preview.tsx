@@ -1,6 +1,11 @@
 import type { Preview } from '@storybook/nextjs-vite';
 
 import '../src/app/globals.css';
+import '@fontsource/patrick-hand-sc';
+import '@fontsource/patrick-hand';
+import '@fontsource/archivo';
+
+import './font.css';
 
 const preview: Preview = {
   parameters: {
@@ -18,6 +23,13 @@ const preview: Preview = {
       test: 'todo',
     },
   },
+  decorators: [
+    (Story) => (
+      <>
+        <Story />
+      </>
+    ),
+  ],
 };
 
 export default preview;

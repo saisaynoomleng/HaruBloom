@@ -9,8 +9,8 @@ const meta: Meta<typeof Bounded> = {
   parameters: {
     layout: 'fullscreen',
     docs: {
-      component: {
-        description: 'Wrapper Element with predefined classes',
+      description: {
+        component: 'Wrapper Element with predefined classes',
       },
     },
   },
