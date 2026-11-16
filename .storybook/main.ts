@@ -1,7 +1,6 @@
 import type { StorybookConfig } from '@storybook/nextjs-vite';
 
 import tailwindcss from '@tailwindcss/vite';
-import { mergeConfig } from 'vite';
 
 const config: StorybookConfig = {
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
@@ -11,9 +10,12 @@ const config: StorybookConfig = {
     '@storybook/addon-a11y',
     '@storybook/addon-docs',
     '@storybook/addon-mcp',
+    '@storybook/addon-themes',
   ],
   framework: '@storybook/nextjs-vite',
-  viteFinal: (config) => {
+  async viteFinal(config) {
+    const { mergeConfig } = await import('vite');
+
     return mergeConfig(config, {
       plugins: [tailwindcss()],
     });
