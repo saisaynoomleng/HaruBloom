@@ -44,7 +44,7 @@ export const siteSettingType = defineType({
           type: 'navLink',
         }),
         defineArrayMember({
-          name: 'nav',
+          name: 'dropdown',
           type: 'navDropdown',
         }),
       ],
