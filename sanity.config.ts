@@ -13,6 +13,7 @@ import { apiVersion, dataset, projectId } from './src/sanity/env';
 import { schema } from './src/sanity/schemaTypes';
 import { structure } from './src/sanity/structure';
 import { media } from 'sanity-plugin-media';
+import { table } from '@sanity/table';
 
 export default defineConfig({
   basePath: '/studio',
@@ -24,5 +25,6 @@ export default defineConfig({
     structureTool({ structure }),
     visionTool({ defaultApiVersion: apiVersion }),
     media(),
+    table(),
   ],
 });
