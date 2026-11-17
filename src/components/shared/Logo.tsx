@@ -32,6 +32,7 @@ export const Logo = ({
           fill
           sizes="(max-width: 200px) 10vw"
           loading="lazy"
+          className="mx-auto object-contain"
         />
       ) : (
         <Image
@@ -40,6 +41,7 @@ export const Logo = ({
           fill
           sizes="(max-width: 200px) 10vw"
           loading="lazy"
+          className="mx-auto object-contain"
         />
       )}
     </Link>
