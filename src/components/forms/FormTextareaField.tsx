@@ -1,0 +1,84 @@
+'use client';
+
+import type React from 'react';
+import { useId, type ComponentPropsWithoutRef } from 'react';
+import {
+  type Path,
+  type Control,
+  type FieldValues,
+  Controller,
+} from 'react-hook-form';
+import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field';
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupTextarea,
+} from '../ui/input-group';
+
+type FormTextareaFieldProps<T extends FieldValues> = {
+  name: Path<T>;
+  control: Control<T>;
+  minLength?: number;
+  maxLength?: number;
+
+  className?: string;
+  label: string;
+  description?: string;
+} & Omit<
+  ComponentPropsWithoutRef<'textarea'>,
+  | 'name'
+  | 'minLength'
+  | 'maxLength'
+  | 'id'
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'onBlur'
+  | 'ref'
+  | 'aria-invalid'
+>;
+
+export const FormTextareaField = <T extends FieldValues>({
+  className,
+  label,
+  description,
+  minLength,
+  maxLength,
+  name,
+  control,
+  ...props
+}: FormTextareaFieldProps<T>): React.JSX.Element => {
+  const id = useId();
+
+  return (
+    <Controller
+      name={name}
+      control={control}
+      render={({ field, fieldState }) => (
+        <Field data-invalid={fieldState.invalid}>
+          <FieldLabel htmlFor={id}>{label}</FieldLabel>
+          {description && <FieldDescription>{description}</FieldDescription>}
+
+          <InputGroup>
+            <InputGroupTextarea
+              {...props}
+              {...field}
+              minLength={minLength}
+              id={id}
+              maxLength={maxLength}
+              aria-invalid={fieldState.invalid}
+            />
+
+            <InputGroupAddon>
+              <p className="tabular-nums">
+                {field.value.length} / {maxLength}
+              </p>
+            </InputGroupAddon>
+          </InputGroup>
+
+          {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+        </Field>
+      )}
+    />
+  );
+};
