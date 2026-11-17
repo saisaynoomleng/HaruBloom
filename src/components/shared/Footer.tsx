@@ -4,6 +4,8 @@ import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { Logo } from './Logo';
 import Link from 'next/link';
+import { Button } from '../ui/button';
+import { handleAdjustCookieConsent } from '@/actions/handleConsentCookie';
 
 type FooterProps = {
   className?: string;
@@ -37,6 +39,13 @@ export const Footer = async ({
             <Logo secondary />
 
             <p>{footerText}</p>
+
+            {socialLinks &&
+              socialLinks.map((link) => (
+                <Link href={link.url as string} target="_blank" rel="nofollow">
+                  {link.platform}
+                </Link>
+              ))}
           </div>
 
           <div className="flex-1">Newsletter</div>
@@ -64,6 +73,10 @@ export const Footer = async ({
             </div>
           ))}
         </div>
+
+        <form action={handleAdjustCookieConsent}>
+          <Button size={'xs'}>Cookie consent setting</Button>
+        </form>
 
         <div className="flex flex-col gap-y-2 md:flex-row md:items-center md:justify-between">
           <p>
