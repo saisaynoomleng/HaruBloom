@@ -113,3 +113,14 @@ export const BLOG_QUERY = defineQuery(` *[_type == 'blog'
                      }
   } 
 `);
+
+export const ALL_FAQS_QUERY = defineQuery(`*[_type == 'faqs'
+ && defined(slug.current)]{
+  _id,
+  name,
+  faqs[]{
+    _key,
+    "question": title,
+    "answer": body
+  }
+ }`);
