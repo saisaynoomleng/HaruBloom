@@ -577,6 +577,19 @@ export type BLOG_QUERY_RESULT = {
   }>;
 } | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: ALL_FAQS_QUERY
+// Query: *[_type == 'faqs' && defined(slug.current)]{  _id,  name,  faqs[]{    _key,    "question": title,    "answer": body  } }
+export type ALL_FAQS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  faqs: Array<{
+    _key: string;
+    question: string | null;
+    answer: string | null;
+  }> | null;
+}>;
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -588,5 +601,6 @@ declare module '@sanity/client' {
     '*[_type == \'correctionStyle\'\n && defined(slug.current)]\n  | order(_createdAt){\n    _id,\n    title,\n    name,\n    excerpt,\n    features[],\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    body\n  }': ALL_CORRECTION_STYLES_QUERY_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt){\n  _id,\n  name,\n  "slug": slug.current,\n  publishedAt,\n  "category": category->name,\n  minRead,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt,\n  excerpt\n }': ALL_BLOGS_QUERY_RESULT;
     ' *[_type == \'blog\'\n  && defined(slug.current)\n  && slug.current == $slug][0]{\n    name,\n    publishedAt,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    "category": category->name,\n    minRead,\n    body,\n    "relatedBlogs": *[_type == \'blog\'\n                     && references(^.category._ref)\n                     && _id != ^._id]\n                      | order(publishedAt){\n                      _id,\n                      name,\n                      "slug": slug.current,\n                      publishedAt,\n                      "category": category->name,\n                      minRead,\n                      "imageUrl": imageUrl.asset->url,\n                      "imageAlt": imageUrl.alt,\n                      excerpt\n                     }\n  } \n': BLOG_QUERY_RESULT;
+    '*[_type == \'faqs\'\n && defined(slug.current)]{\n  _id,\n  name,\n  faqs[]{\n    _key,\n    "question": title,\n    "answer": body\n  }\n }': ALL_FAQS_QUERY_RESULT;
   }
 }
