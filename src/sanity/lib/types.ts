@@ -510,6 +510,34 @@ export type ALL_PRICING_QUERY_RESULT = Array<{
   isFeatured: boolean | null;
 }>;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: ALL_LEARNING_MODES_QUERY
+// Query: *[_type == 'learningMode' && defined(slug.current)]  | order(_createdAt){    _id,    title,    name,    excerpt,    features[],    "imageUrl": imageUrl.asset->url,    "imageAlt": imageUrl.alt,    body  }
+export type ALL_LEARNING_MODES_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  name: string | null;
+  excerpt: string | null;
+  features: Array<string> | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+  body: string | null;
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: ALL_CORRECTION_STYLES_QUERY
+// Query: *[_type == 'correctionStyle' && defined(slug.current)]  | order(_createdAt){    _id,    title,    name,    excerpt,    features[],    "imageUrl": imageUrl.asset->url,    "imageAlt": imageUrl.alt,    body  }
+export type ALL_CORRECTION_STYLES_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  name: string | null;
+  excerpt: string | null;
+  features: Array<string> | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+  body: string | null;
+}>;
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -517,5 +545,7 @@ declare module '@sanity/client' {
     "*[_type == 'siteSetting'][0]{\n  navLinks[]{\n    _key,\n    _type,\n    label,\n    href,\n    isButton,\n    isExternal,\n    title,\n    links[]{\n      _key,\n      label,\n      href,\n    }\n  }\n}": HEADER_QUERY_RESULT;
     '*[_type == \'siteSetting\'][0]{\n   footerText,\n    "columns": footerColumns[]{\n      _key,\n      title,\n      links[]{\n        _key,\n        href,\n        label\n      }\n    },\n  socialLinks[]{\n    _key,\n    platform,\n    url\n  }\n}': FOOTER_QUERY_RESULT;
     '*[_type == \'pricing\'\n && defined(slug.current)]\n  | order(pricePerMonth){\n  _id,\n  name,\n  "features": includedFeatures[],\n  "price": pricePerMonth,\n  excerpt,\n  isFeatured\n}': ALL_PRICING_QUERY_RESULT;
+    '*[_type == \'learningMode\'\n && defined(slug.current)]\n  | order(_createdAt){\n    _id,\n    title,\n    name,\n    excerpt,\n    features[],\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    body\n  }': ALL_LEARNING_MODES_QUERY_RESULT;
+    '*[_type == \'correctionStyle\'\n && defined(slug.current)]\n  | order(_createdAt){\n    _id,\n    title,\n    name,\n    excerpt,\n    features[],\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    body\n  }': ALL_CORRECTION_STYLES_QUERY_RESULT;
   }
 }

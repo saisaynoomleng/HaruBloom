@@ -45,3 +45,30 @@ export const ALL_PRICING_QUERY = defineQuery(`*[_type == 'pricing'
   excerpt,
   isFeatured
 }`);
+
+export const ALL_LEARNING_MODES_QUERY = defineQuery(`*[_type == 'learningMode'
+ && defined(slug.current)]
+  | order(_createdAt){
+    _id,
+    title,
+    name,
+    excerpt,
+    features[],
+    "imageUrl": imageUrl.asset->url,
+    "imageAlt": imageUrl.alt,
+    body
+  }`);
+
+export const ALL_CORRECTION_STYLES_QUERY =
+  defineQuery(`*[_type == 'correctionStyle'
+ && defined(slug.current)]
+  | order(_createdAt){
+    _id,
+    title,
+    name,
+    excerpt,
+    features[],
+    "imageUrl": imageUrl.asset->url,
+    "imageAlt": imageUrl.alt,
+    body
+  }`);

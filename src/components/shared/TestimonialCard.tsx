@@ -41,7 +41,7 @@ export const TestimonialCard = ({
         />
       </div>
 
-      <p className="prose" data-testid="body">
+      <p className="prose min-w-full" data-testid="body">
         {body}
       </p>
 
@@ -58,7 +58,7 @@ export const TestimonialCard = ({
           />
         </div>
 
-        <div className="space-y-">
+        <div className="space-y-2">
           <p>{toTitleCase(userName)}</p>
           <p>{level}</p>
         </div>
