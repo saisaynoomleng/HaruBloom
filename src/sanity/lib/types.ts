@@ -98,6 +98,9 @@ export type BlockContent = Array<
   | ({
       _key: string;
     } & ImageWithAlt)
+  | ({
+      _key: string;
+    } & Table)
   | {
       children?: Array<{
         marks?: Array<string>;
@@ -286,6 +289,20 @@ export type SanityImageHotspot = {
   width?: number;
 };
 
+export type Table = {
+  _type: 'table';
+  rows?: Array<
+    {
+      _key: string;
+    } & TableRow
+  >;
+};
+
+export type TableRow = {
+  _type: 'tableRow';
+  cells?: Array<string>;
+};
+
 export type MediaFolderReference = {
   _ref: string;
   _type: 'reference';
@@ -433,6 +450,8 @@ export type AllSanitySchemaTypes =
   | SocialLink
   | SanityImageCrop
   | SanityImageHotspot
+  | Table
+  | TableRow
   | MediaFolderReference
   | MediaFolder
   | MediaTag
