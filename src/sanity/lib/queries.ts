@@ -16,3 +16,21 @@ export const HEADER_QUERY = defineQuery(`*[_type == 'siteSetting'][0]{
     }
   }
 }`);
+
+export const FOOTER_QUERY = defineQuery(`*[_type == 'siteSetting'][0]{
+   footerText,
+    "columns": footerColumns[]{
+      _key,
+      title,
+      links[]{
+        _key,
+        href,
+        label
+      }
+    },
+  socialLinks[]{
+    _key,
+    platform,
+    url
+  }
+}`);

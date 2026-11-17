@@ -31,6 +31,7 @@ export const Logo = ({
           alt="haru bloom logo"
           fill
           sizes="(max-width: 200px) 10vw"
+          priority
         />
       ) : (
         <Image
@@ -38,6 +39,7 @@ export const Logo = ({
           alt="haru bloom logo"
           fill
           sizes="(max-width: 200px) 10vw"
+          priority
         />
       )}
     </Link>

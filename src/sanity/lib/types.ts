@@ -476,10 +476,32 @@ export type HEADER_QUERY_RESULT = {
   > | null;
 } | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: FOOTER_QUERY
+// Query: *[_type == 'siteSetting'][0]{   footerText,    "columns": footerColumns[]{      _key,      title,      links[]{        _key,        href,        label      }    },  socialLinks[]{    _key,    platform,    url  }}
+export type FOOTER_QUERY_RESULT = {
+  footerText: string | null;
+  columns: Array<{
+    _key: string;
+    title: string | null;
+    links: Array<{
+      _key: string;
+      href: string | null;
+      label: string | null;
+    }> | null;
+  }> | null;
+  socialLinks: Array<{
+    _key: string;
+    platform: string | null;
+    url: string | null;
+  }> | null;
+} | null;
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
   interface SanityQueries {
     "*[_type == 'siteSetting'][0]{\n  navLinks[]{\n    _key,\n    _type,\n    label,\n    href,\n    isButton,\n    isExternal,\n    title,\n    links[]{\n      _key,\n      label,\n      href,\n    }\n  }\n}": HEADER_QUERY_RESULT;
+    '*[_type == \'siteSetting\'][0]{\n   footerText,\n    "columns": footerColumns[]{\n      _key,\n      title,\n      links[]{\n        _key,\n        href,\n        label\n      }\n    },\n  socialLinks[]{\n    _key,\n    platform,\n    url\n  }\n}': FOOTER_QUERY_RESULT;
   }
 }

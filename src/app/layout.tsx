@@ -44,10 +44,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       )}
     >
       <body>
-        <main>
-          <Header />
-          {children}
-        </main>
+        {children}
+
         <SanityLive />
         <Toaster richColors closeButton position="top-center" duration={3000} />
       </body>
