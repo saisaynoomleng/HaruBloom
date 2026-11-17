@@ -6,6 +6,7 @@ import {
   CiLink,
   CiTextAlignJustify,
 } from 'react-icons/ci';
+import { FaTable } from 'react-icons/fa';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const imageWithAlt = defineType({
@@ -33,6 +34,10 @@ export const blockContent = defineType({
     defineArrayMember({
       type: 'imageWithAlt',
       icon: CiImageOn,
+    }),
+    defineArrayMember({
+      type: 'table',
+      icon: FaTable,
     }),
     defineArrayMember({
       type: 'block',

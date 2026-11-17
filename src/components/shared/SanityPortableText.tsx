@@ -30,6 +30,7 @@ export const SanityPortableText: PortableTextComponents = {
       return (
         <Link
           href={value.href}
+          rel={rel}
           className="text-accent underline underline-offset-2"
         >
           {children}

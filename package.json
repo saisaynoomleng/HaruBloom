@@ -28,6 +28,7 @@
     "@rive-app/react-webgl2": "4.39.0",
     "@sanity/client": "8.16.0",
     "@sanity/image-url": "2.1.1",
+    "@sanity/table": "3.1.21",
     "@sanity/vision": "5.31.2",
     "@shadcn/react": "0.3.1",
     "@storybook/addon-themes": "10.6.7",

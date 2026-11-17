@@ -88,7 +88,7 @@ export const mockPricingCard = {
 };
 
 export const mockLearningModeCard = {
-  _id: 'b00d6193-5c08-482b-ac80-42e1172d46cf',
+  _id: 'asdfasdf-asdf-asdf-asdf-asdfasdfasdf',
   body: 'Haru keeps the conversation flowing and only steps in for the mistakes that matter most.',
   excerpt: 'Only the big mistakes. No interruptions.',
   features: [
@@ -104,7 +104,7 @@ export const mockLearningModeCard = {
 };
 
 export const mockCorrectionStyleCard = {
-  _id: '68cdef26-63aa-4e55-9221-dee9445021e1',
+  _id: 'asdfasdf-asdf-asdf-adsf-adsfasdfasdf',
   body: 'Talk about whatever you like, such as your day, your hobbies, or your plans. Haru chats naturally with you, just like a friend would.',
   excerpt: 'Chat about anything with Haru.',
   features: [
@@ -117,4 +117,19 @@ export const mockCorrectionStyleCard = {
     'https://cdn.sanity.io/images/7gsg8qpu/production/69eb74295e73d125672fa79b275fdb5829b51ef9-47x134.svg',
   name: 'free-conversation',
   title: 'Free Bloom',
+};
+
+export const mockBlogCard = {
+  _id: 'asdfasdf-asdf-asdf-asdf-adsfasdfasdf',
+  category: 'Study Tips',
+  excerpt:
+    'Learn practical ways to make online learning more effective through structured study plans, active learning, regular revision, and AI-powered learning tools.',
+  imageAlt:
+    'How To Study Effectively Using Online Learning Platforms Like Harubloom photo',
+  imageUrl:
+    'https://cdn.sanity.io/images/7gsg8qpu/production/4b41ee3157bded5803517e7b84172cdf2ef18245-1200x800.jpg',
+  minRead: 5,
+  name: 'How to Study Effectively Using Online Learning Platforms Like HaruBloom',
+  publishedAt: '2026-11-17',
+  slug: 'how-to-study-effectively-using-online-learning-platforms-like-harubloom',
 };

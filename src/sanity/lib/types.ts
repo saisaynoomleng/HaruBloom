@@ -538,6 +538,45 @@ export type ALL_CORRECTION_STYLES_QUERY_RESULT = Array<{
   body: string | null;
 }>;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: ALL_BLOGS_QUERY
+// Query: *[_type == 'blog' && defined(slug.current)]  | order(publishedAt){  _id,  name,  "slug": slug.current,  publishedAt,  "category": category->name,  minRead,  "imageUrl": imageUrl.asset->url,  "imageAlt": imageUrl.alt,  excerpt }
+export type ALL_BLOGS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  slug: string | null;
+  publishedAt: string | null;
+  category: string | null;
+  minRead: number | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+  excerpt: string | null;
+}>;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: BLOG_QUERY
+// Query: *[_type == 'blog'  && defined(slug.current)  && slug.current == $slug][0]{    name,    publishedAt,    "imageUrl": imageUrl.asset->url,    "imageAlt": imageUrl.alt,    "category": category->name,    minRead,    body,    "relatedBlogs": *[_type == 'blog'                     && references(^.category._ref)                     && _id != ^._id]                      | order(publishedAt){                      _id,                      name,                      "slug": slug.current,                      publishedAt,                      "category": category->name,                      minRead,                      "imageUrl": imageUrl.asset->url,                      "imageAlt": imageUrl.alt,                      excerpt                     }  }
+export type BLOG_QUERY_RESULT = {
+  name: string | null;
+  publishedAt: string | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+  category: string | null;
+  minRead: number | null;
+  body: BlockContent | null;
+  relatedBlogs: Array<{
+    _id: string;
+    name: string | null;
+    slug: string | null;
+    publishedAt: string | null;
+    category: string | null;
+    minRead: number | null;
+    imageUrl: string | null;
+    imageAlt: string | null;
+    excerpt: string | null;
+  }>;
+} | null;
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -547,5 +586,7 @@ declare module '@sanity/client' {
     '*[_type == \'pricing\'\n && defined(slug.current)]\n  | order(pricePerMonth){\n  _id,\n  name,\n  "features": includedFeatures[],\n  "price": pricePerMonth,\n  excerpt,\n  isFeatured\n}': ALL_PRICING_QUERY_RESULT;
     '*[_type == \'learningMode\'\n && defined(slug.current)]\n  | order(_createdAt){\n    _id,\n    title,\n    name,\n    excerpt,\n    features[],\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    body\n  }': ALL_LEARNING_MODES_QUERY_RESULT;
     '*[_type == \'correctionStyle\'\n && defined(slug.current)]\n  | order(_createdAt){\n    _id,\n    title,\n    name,\n    excerpt,\n    features[],\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    body\n  }': ALL_CORRECTION_STYLES_QUERY_RESULT;
+    '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt){\n  _id,\n  name,\n  "slug": slug.current,\n  publishedAt,\n  "category": category->name,\n  minRead,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt,\n  excerpt\n }': ALL_BLOGS_QUERY_RESULT;
+    ' *[_type == \'blog\'\n  && defined(slug.current)\n  && slug.current == $slug][0]{\n    name,\n    publishedAt,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    "category": category->name,\n    minRead,\n    body,\n    "relatedBlogs": *[_type == \'blog\'\n                     && references(^.category._ref)\n                     && _id != ^._id]\n                      | order(publishedAt){\n                      _id,\n                      name,\n                      "slug": slug.current,\n                      publishedAt,\n                      "category": category->name,\n                      minRead,\n                      "imageUrl": imageUrl.asset->url,\n                      "imageAlt": imageUrl.alt,\n                      excerpt\n                     }\n  } \n': BLOG_QUERY_RESULT;
   }
 }

@@ -72,3 +72,44 @@ export const ALL_CORRECTION_STYLES_QUERY =
     "imageAlt": imageUrl.alt,
     body
   }`);
+
+export const ALL_BLOGS_QUERY = defineQuery(`*[_type == 'blog'
+ && defined(slug.current)]
+  | order(publishedAt){
+  _id,
+  name,
+  "slug": slug.current,
+  publishedAt,
+  "category": category->name,
+  minRead,
+  "imageUrl": imageUrl.asset->url,
+  "imageAlt": imageUrl.alt,
+  excerpt
+ }`);
+
+export const BLOG_QUERY = defineQuery(` *[_type == 'blog'
+  && defined(slug.current)
+  && slug.current == $slug][0]{
+    name,
+    publishedAt,
+    "imageUrl": imageUrl.asset->url,
+    "imageAlt": imageUrl.alt,
+    "category": category->name,
+    minRead,
+    body,
+    "relatedBlogs": *[_type == 'blog'
+                     && references(^.category._ref)
+                     && _id != ^._id]
+                      | order(publishedAt){
+                      _id,
+                      name,
+                      "slug": slug.current,
+                      publishedAt,
+                      "category": category->name,
+                      minRead,
+                      "imageUrl": imageUrl.asset->url,
+                      "imageAlt": imageUrl.alt,
+                      excerpt
+                     }
+  } 
+`);
