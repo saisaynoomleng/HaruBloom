@@ -207,14 +207,15 @@ export type Page = {
   body?: BlockContent;
 };
 
-export type Subscription = {
+export type Pricing = {
   _id: string;
-  _type: 'subscription';
+  _type: 'pricing';
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
   name?: string;
   slug?: Slug;
+  excerpt?: string;
   pricePerMonth?: number;
   includedFeatures?: Array<string>;
   isFeatured?: boolean;
@@ -423,7 +424,7 @@ export type AllSanitySchemaTypes =
   | MarketingStep
   | Faqs
   | Page
-  | Subscription
+  | Pricing
   | Step
   | FooterColumn
   | NavDropdown
@@ -497,11 +498,24 @@ export type FOOTER_QUERY_RESULT = {
   }> | null;
 } | null;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: ALL_PRICING_QUERY
+// Query: *[_type == 'pricing' && defined(slug.current)]  | order(pricePerMonth){  _id,  name,  "features": includedFeatures[],  "price": pricePerMonth,  excerpt,  isFeatured}
+export type ALL_PRICING_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  features: Array<string> | null;
+  price: number | null;
+  excerpt: string | null;
+  isFeatured: boolean | null;
+}>;
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
   interface SanityQueries {
     "*[_type == 'siteSetting'][0]{\n  navLinks[]{\n    _key,\n    _type,\n    label,\n    href,\n    isButton,\n    isExternal,\n    title,\n    links[]{\n      _key,\n      label,\n      href,\n    }\n  }\n}": HEADER_QUERY_RESULT;
     '*[_type == \'siteSetting\'][0]{\n   footerText,\n    "columns": footerColumns[]{\n      _key,\n      title,\n      links[]{\n        _key,\n        href,\n        label\n      }\n    },\n  socialLinks[]{\n    _key,\n    platform,\n    url\n  }\n}': FOOTER_QUERY_RESULT;
+    '*[_type == \'pricing\'\n && defined(slug.current)]\n  | order(pricePerMonth){\n  _id,\n  name,\n  "features": includedFeatures[],\n  "price": pricePerMonth,\n  excerpt,\n  isFeatured\n}': ALL_PRICING_QUERY_RESULT;
   }
 }

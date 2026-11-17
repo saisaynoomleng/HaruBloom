@@ -2,9 +2,9 @@ import { formatPriceInUSD, toTitleCase } from '@/lib/formatter';
 import { CiMoneyBill } from 'react-icons/ci';
 import { defineField, defineType } from 'sanity';
 
-export const subscriptionType = defineType({
-  name: 'subscription',
-  title: 'Subscriptions',
+export const pricing = defineType({
+  name: 'pricing',
+  title: 'Pricing',
   icon: CiMoneyBill,
   type: 'document',
   fields: [
@@ -24,6 +24,13 @@ export const subscriptionType = defineType({
         rule
           .required()
           .error(`Slug is required to generate a page on the website`),
+    }),
+    defineField({
+      name: 'excerpt',
+      title: 'Summary',
+      description: 'Short summary to display on pricing card',
+      type: 'text',
+      validation: (rule) => rule.required(),
     }),
     defineField({
       name: 'pricePerMonth',

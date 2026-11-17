@@ -1121,7 +1121,7 @@
     }
   },
   {
-    "name": "subscription",
+    "name": "pricing",
     "type": "document",
     "attributes": {
       "_id": {
@@ -1134,7 +1134,7 @@
         "type": "objectAttribute",
         "value": {
           "type": "string",
-          "value": "subscription"
+          "value": "pricing"
         }
       },
       "_createdAt": {
@@ -1167,6 +1167,13 @@
         "value": {
           "type": "inline",
           "name": "slug"
+        },
+        "optional": true
+      },
+      "excerpt": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "string"
         },
         "optional": true
       },

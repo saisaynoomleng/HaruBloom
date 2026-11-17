@@ -11,7 +11,7 @@ import {
   step,
 } from './shareTypes';
 import { siteSettingType } from './singleton/siteSettingType';
-import { subscriptionType } from './documents/subscriptionType';
+import { pricing } from './documents/pricingType';
 import { pageType } from './documents/pageType';
 import { faqsType } from './documents/faqsType';
 import { marketingStepType } from './documents/marketingStepType';
@@ -34,7 +34,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     step,
 
     // documents
-    subscriptionType,
+    pricing,
     pageType,
     faqsType,
     marketingStepType,

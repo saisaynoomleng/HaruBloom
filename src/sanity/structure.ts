@@ -29,9 +29,7 @@ export const structure: StructureResolver = (S) =>
             .schemaType('siteSetting')
             .documentId('siteSetting'),
         ),
-      S.documentTypeListItem('subscription')
-        .title('Subscription Plans')
-        .icon(CiMoneyBill),
+      S.documentTypeListItem('pricing').title('Pricings').icon(CiMoneyBill),
 
       S.divider().title('Features'),
       S.documentTypeListItem('learningMode')
