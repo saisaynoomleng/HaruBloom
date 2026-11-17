@@ -191,3 +191,21 @@
   -webkit-box-shadow: 4px 4px 0px 0px var(--color-brand-secondary);
   -moz-box-shadow: 4px 4px 0px 0px var(--color-brand-secondary);
 }
+
+@utility accent-shadow {
+  box-shadow: 4px 4px 0px 0px var(--color-brand-accent);
+  -webkit-box-shadow: 4px 4px 0px 0px var(--color-brand-accent);
+  -moz-box-shadow: 4px 4px 0px 0px var(--color-brand-accent);
+}
+
+@utility generic-form {
+  @apply flex flex-col gap-y-2;
+}
+
+@utility form-title {
+  @apply font-header! font-bold;
+}
+
+@utility form-card {
+  @apply primary-shadow! rounded-lg border-2;
+}

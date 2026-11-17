@@ -6,6 +6,8 @@ import { Logo } from './Logo';
 import Link from 'next/link';
 import { Button } from '../ui/button';
 import { handleAdjustCookieConsent } from '@/actions/handleConsentCookie';
+import { NewsletterForm } from '../forms/NewsletterForm';
+import { handleNewsletterForm } from '@/actions/handleNewsletterForm';
 
 type FooterProps = {
   className?: string;
@@ -34,7 +36,7 @@ export const Footer = async ({
       )}
     >
       <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">
-        <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-y-4 md:flex-row md:justify-between">
           <div className="flex flex-1 flex-col gap-y-2 md:gap-y-4">
             <Logo secondary />
 
@@ -48,7 +50,7 @@ export const Footer = async ({
               ))}
           </div>
 
-          <div className="flex-1">Newsletter</div>
+          <NewsletterForm action={handleNewsletterForm} className="flex-1" />
         </div>
 
         <div className="grid gap-y-4 md:grid-cols-2 md:gap-x-6 lg:grid-cols-4">
