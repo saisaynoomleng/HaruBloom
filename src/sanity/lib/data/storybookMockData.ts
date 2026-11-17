@@ -1,0 +1,68 @@
+export const mockNavLinks = [
+  {
+    _key: 'e6b0627568a1',
+    _type: 'link',
+    href: '/',
+    isButton: false,
+    isExternal: false,
+    label: 'Home',
+    links: null,
+    title: null,
+  },
+  {
+    _key: '7aad18bc890c',
+    _type: 'link',
+    href: '/bloom',
+    isButton: false,
+    isExternal: false,
+    label: 'Bloom',
+    links: null,
+    title: null,
+  },
+  {
+    _key: '9dff524ecdaa',
+    _type: 'link',
+    href: '/pricing',
+    isButton: false,
+    isExternal: false,
+    label: 'Pricing',
+    links: null,
+    title: null,
+  },
+  {
+    _key: '906da8d5fcca',
+    _type: 'dropdown',
+    href: null,
+    isButton: null,
+    isExternal: null,
+    label: null,
+    links: [
+      {
+        _key: 'd3e5a0dbdf5f',
+        href: '/about-us',
+        label: 'About Us',
+      },
+      {
+        _key: 'c8c960b78c18',
+        href: '/blogs',
+        label: 'Blogs',
+      },
+      {
+        _key: '96f1fdc107d2',
+        href: '/contact-us',
+        label: 'Contact Us',
+      },
+      {
+        _key: '36d787bafa10',
+        href: '/faqs',
+        label: 'FAQs',
+      },
+      {
+        _key: '93f94a672fc8',
+        href: '/testimonials',
+        label: 'Testimonials',
+      },
+    ],
+    title: 'Pages',
+  },
+];

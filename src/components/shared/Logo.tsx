@@ -6,16 +6,24 @@ import React from 'react';
 type Logo = {
   className?: string;
   secondary?: boolean;
+  size?: Size;
 };
+
+type Size = 'sm' | 'md';
 
 export const Logo = ({
   className,
   secondary = false,
+  size = 'md',
 }: Logo): React.JSX.Element => {
   return (
     <Link
       href="/"
-      className={twMerge(clsx('relative block h-8 w-50', className))}
+      className={twMerge(clsx('relative block', className))}
+      style={{
+        height: size === 'sm' ? '15px' : '32px',
+        width: size === 'sm' ? '100px' : '200px',
+      }}
     >
       {secondary ? (
         <Image
