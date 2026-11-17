@@ -146,7 +146,7 @@ export const MobileNav = ({
                 return (
                   <DropdownMenuSub key={menuLink._key}>
                     <DropdownMenuSubTrigger>
-                      <span>{menuLink.title}</span>
+                      <span className="text-fs-500">{menuLink.title}</span>
                     </DropdownMenuSubTrigger>
 
                     <DropdownMenuSubContent>
@@ -155,7 +155,7 @@ export const MobileNav = ({
                           <Link
                             href={link.href as string}
                             className={clsx(
-                              'block w-full',
+                              'text-fs-500 block w-full',
                               pathname === menuLink.href && 'text-accent',
                             )}
                             onClick={() => setOpen(false)}
@@ -174,7 +174,7 @@ export const MobileNav = ({
                   <Link
                     href={menuLink.href as string}
                     className={clsx(
-                      'block w-full',
+                      'text-fs-500 block w-full',
                       pathname === menuLink.href && 'text-accent',
                     )}
                     onClick={() => setOpen(false)}

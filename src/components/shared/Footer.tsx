@@ -26,7 +26,7 @@ export const Footer = async ({
     <footer
       className={twMerge(
         clsx(
-          'bg-brand-neutral-800 text-background py-4 max-md:px-2 md:py-6',
+          'bg-brand-neutral-800 text-background px-2 py-4 md:py-6 lg:px-0',
           className,
         ),
       )}
@@ -34,8 +34,7 @@ export const Footer = async ({
       <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">
         <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-1 flex-col gap-y-2 md:gap-y-4">
-            <Logo secondary className="hidden md:block" />
-            <Logo secondary className="block md:hidden" size="sm" />
+            <Logo secondary />
 
             <p>{footerText}</p>
           </div>
@@ -53,7 +52,10 @@ export const Footer = async ({
               <ul className="flex flex-col gap-y-2">
                 {column.links?.map((link) => (
                   <li key={link._key}>
-                    <Link href={link.href as string} className="block w-full">
+                    <Link
+                      href={link.href as string}
+                      className="hover:text-primary block w-fit"
+                    >
                       {link.label}
                     </Link>
                   </li>
