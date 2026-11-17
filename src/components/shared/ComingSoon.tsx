@@ -1,0 +1,47 @@
+import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { Button } from '../ui/button';
+import Link from 'next/link';
+import Image from 'next/image';
+
+type ComingSoonProps = {
+  className?: string;
+};
+
+export const ComingSoon = ({
+  className,
+}: ComingSoonProps): React.JSX.Element => {
+  return (
+    <div
+      className={twMerge(
+        clsx(
+          'flex min-h-dvh flex-col items-center justify-center gap-y-4 text-center',
+          className,
+        ),
+      )}
+    >
+      <p className="text-fs-500 md:text-fs-600">
+        This page is currently in our canvas.
+      </p>
+
+      <Button asChild>
+        <Link href="/">Go to Home!</Link>
+      </Button>
+
+      <div className="space-y-2">
+        <p className="text-fs-500">Stay Tune!</p>
+        <p>Newsletter</p>
+      </div>
+
+      <div className="relative aspect-square h-100 w-100">
+        <Image
+          src={'/coming-soon.svg'}
+          alt="a lady picking up a flower pot"
+          fill
+          priority
+          sizes="(max-width: 400px) 64vw"
+        />
+      </div>
+    </div>
+  );
+};
