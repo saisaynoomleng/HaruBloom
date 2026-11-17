@@ -202,6 +202,9 @@ importers:
       '@rive-app/react-webgl2':
         specifier: 4.39.0
         version: 4.39.0(react@19.3.0)
+      '@sanity/client':
+        specifier: 8.16.0
+        version: 8.16.0(vitest@4.1.12)
       '@sanity/image-url':
         specifier: 2.1.1
         version: 2.1.1
