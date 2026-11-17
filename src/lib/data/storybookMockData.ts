@@ -66,3 +66,23 @@ export const mockNavLinks = [
     title: 'Pages',
   },
 ];
+
+export const mockPricingCard = {
+  _id: 'asdfasdf-asdf-asdf-asdf-asdfasdfasdf',
+  excerpt: 'A good starting point for everyday English practice.',
+  features: [
+    'Basic AI text conversations',
+    '30 AI messages per month',
+    'Select learning topics',
+    'Basic grammar corrections',
+    '10 minutes of voice practice per month',
+    'Basic vocabulary flashcards',
+    'Daily streak tracking',
+    'XP and leveling system',
+    'Saved conversation history (limited)',
+    'Basic session summaries (3/month)',
+  ],
+  isFeatured: false,
+  name: 'Free',
+  price: 0,
+};

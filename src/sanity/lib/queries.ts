@@ -34,3 +34,14 @@ export const FOOTER_QUERY = defineQuery(`*[_type == 'siteSetting'][0]{
     url
   }
 }`);
+
+export const ALL_PRICING_QUERY = defineQuery(`*[_type == 'pricing'
+ && defined(slug.current)]
+  | order(pricePerMonth){
+  _id,
+  name,
+  "features": includedFeatures[],
+  "price": pricePerMonth,
+  excerpt,
+  isFeatured
+}`);

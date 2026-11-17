@@ -1,5 +1,5 @@
 import { DesktopNav } from '@/components/shared/MainNav';
-import { mockNavLinks } from '@/sanity/lib/data/storybookMockData';
+import { mockNavLinks } from '@/lib/data/storybookMockData';
 import type { HEADER_QUERY_RESULT } from '@/sanity/lib/types';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 

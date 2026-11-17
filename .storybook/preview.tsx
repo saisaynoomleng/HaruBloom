@@ -3,7 +3,7 @@ import type { Preview } from '@storybook/nextjs-vite';
 import '../src/app/globals.css';
 import '@fontsource/patrick-hand-sc';
 import '@fontsource/patrick-hand';
-import '@fontsource/archivo';
+import '@fontsource-variable/archivo';
 
 import './font.css';
 

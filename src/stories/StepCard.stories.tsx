@@ -33,7 +33,7 @@ const meta: Meta<typeof StepCard> = {
     },
 
     media: {
-      control: false,
+      control: 'object',
       table: {
         type: {
           summary: 'Image to disaply on a card',

@@ -46,8 +46,8 @@ export const StepCard = ({
         </div>
 
         <div className="flex flex-col items-center justify-center gap-y-2 text-center">
-          <div className="flex gap-x-2">
-            <p>{`${String(step).padStart(2, '0')}`}</p>
+          <div className="flex items-center gap-x-2">
+            <p className="rounded-sm border p-1">{`${String(step).padStart(2, '0')}`}</p>
             <p>{stepTitle}</p>
           </div>
           <p>{body}</p>
