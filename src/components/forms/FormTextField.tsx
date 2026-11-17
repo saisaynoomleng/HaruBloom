@@ -21,6 +21,7 @@ type FormTextFieldProps<T extends FieldValues> = {
   className?: string;
   label: string;
   description?: string;
+  whiteBorder?: boolean;
 } & Omit<
   ComponentPropsWithoutRef<'input'>,
   | 'name'

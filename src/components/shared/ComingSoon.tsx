@@ -3,6 +3,8 @@ import type React from 'react';
 import { Button } from '../ui/button';
 import Link from 'next/link';
 import Image from 'next/image';
+import { NewsletterForm } from '../forms/NewsletterForm';
+import { handleNewsletterForm } from '@/actions/handleNewsletterForm';
 
 type ComingSoonProps = {
   className?: string;
@@ -28,10 +30,7 @@ export const ComingSoon = ({
         <Link href="/">Go to Home!</Link>
       </Button>
 
-      <div className="space-y-2">
-        <p className="text-fs-500">Stay Tune!</p>
-        <p>Newsletter</p>
-      </div>
+      <NewsletterForm action={handleNewsletterForm} className="md:w-100" />
 
       <div className="relative aspect-square h-100 w-100">
         <Image

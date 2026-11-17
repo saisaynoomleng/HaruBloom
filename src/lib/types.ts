@@ -7,3 +7,9 @@ export interface CallToAction {
   label: string;
   href: string;
 }
+
+export interface PasswordProps {}
+
+export type ActionResponse<T> =
+  | { success: true; message: string; data?: T }
+  | { success: false; errorMessage: string; field?: keyof T };
