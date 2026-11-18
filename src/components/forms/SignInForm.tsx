@@ -8,6 +8,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '../ui/card';
@@ -16,15 +17,19 @@ import { FormTextField } from './FormTextField';
 import Link from 'next/link';
 import { Field, FieldSeparator } from '../ui/field';
 import { SubmitButton } from '../shared/SubmitButton';
+import { SocialSignIn } from './SocialSignIn';
+import type { SocialProviders } from '@/lib/types';
 
 type SignInFormProps = {
   className?: string;
   action: (data: SignInFormInput) => Promise<void>;
+  socialSignInAction: (strategy: SocialProviders) => Promise<void>;
 };
 
 export const SignInForm = ({
   className,
   action,
+  socialSignInAction,
 }: SignInFormProps): React.JSX.Element => {
   const form = useForm<SignInFormInput>({
     resolver: zodResolver(SignInFormSchema),
@@ -44,7 +49,7 @@ export const SignInForm = ({
   return (
     <Card className={twMerge(clsx('form-card', className))}>
       <CardHeader>
-        <CardTitle>Sign In</CardTitle>
+        <CardTitle className="form-title">Sign In</CardTitle>
         <CardDescription>
           Welcome back! Your words missed you.🌸
         </CardDescription>
@@ -72,7 +77,7 @@ export const SignInForm = ({
 
           <Link
             href="/reset-password"
-            className="text-accent self-end underline"
+            className="hover:text-accent self-end underline"
           >
             Forget Password
           </Link>
@@ -82,8 +87,19 @@ export const SignInForm = ({
           </Field>
 
           <FieldSeparator className="my-2">Or Sign in with</FieldSeparator>
+
+          <SocialSignIn action={socialSignInAction} />
         </form>
       </CardContent>
+
+      <CardFooter>
+        <p>
+          New here?{' '}
+          <Link href="/sign-up" className="hover:text-accent underline">
+            Create an account
+          </Link>
+        </p>
+      </CardFooter>
     </Card>
   );
 };

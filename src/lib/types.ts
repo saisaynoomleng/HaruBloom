@@ -8,7 +8,11 @@ export interface CallToAction {
   href: string;
 }
 
-export interface PasswordProps {}
+export interface PasswordRules {
+  test: (value: string) => void;
+  id: string;
+  label: string;
+}
 
 export type ActionResponse<T> =
   | { success: true; message: string; data?: T }
