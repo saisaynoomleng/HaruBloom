@@ -1,0 +1,125 @@
+import { betterAuth } from 'better-auth';
+import { env } from './env/server';
+import { admin, emailOTP, username } from 'better-auth/plugins';
+import { nextCookies } from 'better-auth/next-js';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import db from '@/db';
+import { AccountTable, UserTable } from '@/db/schema';
+import { VerificationTable } from '@/db/schema/verification.schema';
+import { redisSecondaryStorage } from './redis';
+
+export const auth = betterAuth({
+  plugins: [
+    admin(),
+    username(),
+    emailOTP({
+      async sendVerificationOTP({ email, otp, type }) {
+        if (type === 'forget-password') {
+        }
+        if (type === 'change-email') {
+        }
+      },
+      expiresIn: env.BETTER_AUTH_EXPIRES_IN,
+    }),
+    nextCookies(),
+  ],
+
+  appName: 'HaruBloom',
+  baseURL: env.BETTER_AUTH_URL,
+  basePath: '/api/auth',
+  secret: env.BETTER_AUTH_SECRET,
+
+  emailAndPassword: {
+    enabled: true,
+    requireEmailVerification: true,
+    minPasswordLength: 8,
+    maxPasswordLength: 128,
+    autoSignIn: true,
+  },
+
+  emailVerification: {
+    sendVerificationEmail: async ({ user, url, token }) => {},
+    sendOnSignUp: true,
+    sendOnSignIn: false,
+    autoSignInAfterVerification: true,
+    expiresIn: env.BETTER_AUTH_EXPIRES_IN,
+  },
+
+  user: {
+    modelName: 'users',
+    fields: {
+      email: 'email',
+      name: 'name',
+      image: 'imageUrl',
+    },
+    deleteUser: {
+      enabled: true,
+      sendDeleteAccountVerification: async ({ user, url, token }) => {},
+    },
+  },
+
+  session: {
+    modelName: 'sessions',
+    fields: {
+      userId: 'userId',
+    },
+    expiresIn: env.BETTER_AUTH_SESSION_EXPIRES_IN,
+    updateAge: env.BETTER_AUTH_UPDATE_AGE,
+    storeSessionInDatabase: false,
+    cookieCache: {
+      enabled: true,
+      maxAge: 300,
+    },
+  },
+
+  account: {
+    modelName: 'accounts',
+    fields: {
+      userId: 'userId',
+    },
+    encryptOAuthTokens: true,
+    storeStateStrategy: 'database',
+    accountLinking: {
+      enabled: true,
+      trustedProviders: ['google', 'facebook', 'linkedin', 'email-password'],
+      allowDifferentEmails: false,
+    },
+  },
+
+  verification: {
+    modelName: 'verifications',
+    disableCleanup: false,
+    storeIdentifier: 'hashed',
+    storeInDatabase: true,
+  },
+
+  rateLimit: {
+    enabled: true,
+    window: 10,
+    max: 100,
+    storage: 'secondary-storage',
+    modelName: 'rateLimits',
+    customRules: {
+      '/get-session': false,
+    },
+  },
+
+  database: drizzleAdapter(db, {
+    provider: 'pg',
+    schema: {
+      users: UserTable,
+      accounts: AccountTable,
+      verifications: VerificationTable,
+    },
+  }),
+
+  secondaryStorage: redisSecondaryStorage,
+
+  advanced: {
+    cookiePrefix: 'harubloom',
+    database: {
+      generateId: 'uuid',
+    },
+    useSecureCookies: true,
+  },
+});
