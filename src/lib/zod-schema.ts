@@ -40,3 +40,9 @@ export const ContactUsFormSchema = z.object({
 });
 export type ContactUsFormInput = z.input<typeof ContactUsFormSchema>;
 export type ContactUsFormOutput = z.output<typeof ContactUsFormSchema>;
+
+export const SignInFormSchema = z.object({
+  email: EmailSchema,
+  password: z.string().min(1, { error: 'Password is required' }),
+});
+export type SignInFormInput = z.input<typeof SignInFormSchema>;
