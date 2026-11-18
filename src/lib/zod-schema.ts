@@ -20,3 +20,23 @@ export const NewsletterFormSchema = z.object({
   email: EmailSchema,
 });
 export type NewsletterFormInput = z.input<typeof NewsletterFormSchema>;
+
+export const ContactUsFormSchema = z.object({
+  name: z.string().min(1, { error: 'Name is required' }),
+  email: EmailSchema,
+  topic: z.enum([
+    'general_question',
+    'bug',
+    'billing',
+    'feature_request',
+    'partnership',
+    'other',
+  ]),
+  subject: z.string().min(1, { error: 'Subject is required' }),
+  message: z
+    .string()
+    .min(10, { error: 'Message must have at least 10 characters' })
+    .max(3000, { error: 'Message cannot exceeds 3000 characters' }),
+});
+export type ContactUsFormInput = z.input<typeof ContactUsFormSchema>;
+export type ContactUsFormOutput = z.output<typeof ContactUsFormSchema>;

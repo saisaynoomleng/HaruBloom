@@ -69,7 +69,7 @@ export const FormTextareaField = <T extends FieldValues>({
               aria-invalid={fieldState.invalid}
             />
 
-            <InputGroupAddon>
+            <InputGroupAddon align="block-end">
               <p className="tabular-nums">
                 {field.value.length} / {maxLength}
               </p>
