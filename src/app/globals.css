@@ -199,11 +199,11 @@
 }
 
 @utility generic-form {
-  @apply flex flex-col gap-y-2;
+  @apply flex flex-col gap-y-4;
 }
 
 @utility form-title {
-  @apply font-header! font-bold;
+  @apply font-header! md:text-fs-500! font-bold;
 }
 
 @utility form-card {

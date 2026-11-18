@@ -6,6 +6,7 @@ import type { Path, FieldValues, Control } from 'react-hook-form';
 import { Controller } from 'react-hook-form';
 import { Field, FieldError, FieldLabel } from '../ui/field';
 import { Checkbox } from '../ui/checkbox';
+import { clsx, twMerge } from 'cn';
 
 type FormCheckboxFieldProps<T extends FieldValues> = {
   name: Path<T>;
@@ -41,7 +42,7 @@ export const FormCheckboxField = <T extends FieldValues>({
         <Field
           orientation="horizontal"
           data-invalid={fieldState.invalid}
-          className="w-fit"
+          className={twMerge(clsx('max-w-fit', className))}
         >
           <Checkbox
             name={field.name}
@@ -50,7 +51,7 @@ export const FormCheckboxField = <T extends FieldValues>({
             onCheckedChange={field.onChange}
             aria-invalid={fieldState.invalid}
           />
-          <FieldLabel htmlFor={id} />
+          <FieldLabel htmlFor={id}>{label}</FieldLabel>
 
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
         </Field>

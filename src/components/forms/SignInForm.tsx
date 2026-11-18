@@ -19,6 +19,7 @@ import { Field, FieldSeparator } from '../ui/field';
 import { SubmitButton } from '../shared/SubmitButton';
 import { SocialSignIn } from './SocialSignIn';
 import type { SocialProviders } from '@/lib/types';
+import { FormCheckboxField } from './FormCheckboxField';
 
 type SignInFormProps = {
   className?: string;
@@ -36,6 +37,7 @@ export const SignInForm = ({
     defaultValues: {
       email: '',
       password: '',
+      remember: false,
     },
   });
 
@@ -75,12 +77,20 @@ export const SignInForm = ({
             control={form.control}
           />
 
-          <Link
-            href="/reset-password"
-            className="hover:text-accent self-end underline"
-          >
-            Forget Password
-          </Link>
+          <div className="flex items-center justify-between">
+            <FormCheckboxField
+              name="remember"
+              label="Remember Me"
+              control={form.control}
+            />
+
+            <Link
+              href="/reset-password"
+              className="hover:text-accent self-end underline"
+            >
+              Forget Password
+            </Link>
+          </div>
 
           <Field orientation={'horizontal'}>
             <SubmitButton isPending={isSubmitting}>Sign In</SubmitButton>

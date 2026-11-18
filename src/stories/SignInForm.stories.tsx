@@ -31,6 +31,11 @@ const meta: Meta<typeof SignInForm> = {
       control: false,
       description: 'Action to be rendered in server action.',
     },
+
+    socialSignInAction: {
+      control: false,
+      description: 'Sign in with Social Providers',
+    },
   },
 };
 
@@ -48,6 +53,7 @@ export const Default: Story = {
     const signUp = canvas.getByRole('link', {
       name: /create an account/i,
     });
+    const checkbox = canvas.getByLabelText(/remember me/i);
 
     await expect(email).toBeInTheDocument();
     await expect(password).toBeInTheDocument();
@@ -56,6 +62,7 @@ export const Default: Story = {
     await expect(link).toHaveAttribute('href', '/reset-password');
     await expect(signUp).toBeInTheDocument();
     await expect(signUp).toHaveAttribute('href', '/sign-up');
+    await expect(checkbox).toBeInTheDocument();
   },
 };
 
@@ -74,18 +81,22 @@ export const FilledForm: Story = {
     const email = canvas.getByLabelText(/email/i);
     const password = canvas.getByLabelText(/password/i);
     const signIn = canvas.getByRole('button', { name: /sign in/i });
+    const checkbox = canvas.getByLabelText(/remember me/i);
 
     await expect(email).toBeInTheDocument();
     await expect(password).toBeInTheDocument();
     await expect(signIn).toBeInTheDocument();
+    await expect(checkbox).toBeInTheDocument();
 
     await userEvent.type(email, 'johndoe@mail.com');
     await userEvent.type(password, 'secret12345');
+    await userEvent.click(checkbox);
     await userEvent.click(signIn);
 
     await expect(args.action).toHaveBeenCalledWith({
       email: 'johndoe@mail.com',
       password: 'secret12345',
+      remember: true,
     });
 
     await expect(email).toHaveValue('');
