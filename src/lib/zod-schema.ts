@@ -111,11 +111,11 @@ export const ResetPasswordFormSchema = z
     email: EmailSchema,
     otp: OtpSchema,
     password: PasswordSchema,
-    confirmPassowrd: z
+    confirmPassword: z
       .string()
       .min(1, { error: 'Confirm password is required' }),
   })
-  .refine((data) => data.password === data.confirmPassowrd, {
+  .refine((data) => data.password === data.confirmPassword, {
     error: 'Passwords must match',
     path: ['confirmPassword'],
   });
