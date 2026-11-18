@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn } from 'storybook/test';
-import { SignInForm } from '@/components/forms/SignInForm';
 import { SignUpForm } from '@/components/forms/SignUpForm';
 
 const meta: Meta<typeof SignUpForm> = {
@@ -8,16 +7,15 @@ const meta: Meta<typeof SignUpForm> = {
   component: SignUpForm,
   tags: ['autodocs'],
   parameters: {
-    layout: 'centered',
+    layout: 'fullscreen',
     docs: {
       description: {
-        component: 'User Sign in form',
+        component: 'User Sign up form',
       },
     },
   },
 
   args: {
-    className: 'w-100',
     action: fn(),
     socialSignInAction: fn(),
   },
@@ -96,16 +94,16 @@ export const FilledForm: Story = {
     await userEvent.type(name, 'john doe');
     await userEvent.type(username, 'superJohn');
     await userEvent.type(email, 'johndoe@mail.com');
-    await userEvent.type(password, 'secret12345');
-    await userEvent.type(confirmPassword, 'secret12345');
+    await userEvent.type(password, 'Secret12345$');
+    await userEvent.type(confirmPassword, 'Secret12345$');
     await userEvent.click(signUp);
 
     await expect(args.action).toHaveBeenCalledWith({
       name: 'john doe',
       username: 'superJohn',
       email: 'johndoe@mail.com',
-      password: 'secret12345',
-      confirmPassword: 'secret12345',
+      password: 'Secret12345$',
+      confirmPassword: 'Secret12345$',
     });
 
     await expect(name).toHaveValue('');
