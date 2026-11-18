@@ -44,5 +44,22 @@ export type ContactUsFormOutput = z.output<typeof ContactUsFormSchema>;
 export const SignInFormSchema = z.object({
   email: EmailSchema,
   password: z.string().min(1, { error: 'Password is required' }),
+  remember: z.boolean().default(false),
 });
 export type SignInFormInput = z.input<typeof SignInFormSchema>;
+
+export const SignUpFormSchema = z
+  .object({
+    name: z.string().min(1, { error: 'Full name is required' }),
+    username: z.string().min(1, { error: 'Username is required' }),
+    email: EmailSchema,
+    password: PasswordSchema,
+    confirmPassword: z
+      .string()
+      .min(1, { error: 'Confirm Password is required' }),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    error: 'Passwords must match',
+    path: ['confirmPassword'],
+  });
+export type SignUpFormInput = z.input<typeof SignUpFormSchema>;
