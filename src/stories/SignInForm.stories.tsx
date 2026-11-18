@@ -29,7 +29,7 @@ const meta: Meta<typeof SignInForm> = {
 
     action: {
       control: false,
-      description: 'Action to be rendered in server action.',
+      description: 'Action to be handled by Better Auth.',
     },
 
     socialSignInAction: {

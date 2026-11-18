@@ -53,7 +53,8 @@ export const SignInForm = ({
       <CardHeader>
         <CardTitle className="form-title">Sign In</CardTitle>
         <CardDescription>
-          Welcome back! Your words missed you.🌸
+          <p>Welcome back!🌸</p>
+          <p>Your words missed you.</p>
         </CardDescription>
       </CardHeader>
 
