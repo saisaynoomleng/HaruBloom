@@ -57,7 +57,10 @@ export const SignUpForm = ({
     <Card className={twMerge(clsx('form-card', className))}>
       <CardHeader>
         <CardTitle className="form-title">Sign Up</CardTitle>
-        <CardDescription>Let&apos;s plant your first word 🌱</CardDescription>
+        <CardDescription>
+          <p>Let&apos;s plant your first word 🌱</p>
+          <p>Make an account and start growing your English.</p>
+        </CardDescription>
       </CardHeader>
 
       <CardContent className="grid gap-y-4 md:grid-cols-2 md:justify-between md:gap-x-8">

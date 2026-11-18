@@ -31,6 +31,11 @@ const UsernameSchema = z
     error: 'Username requirement does not meet',
   });
 
+const OtpSchema = z
+  .string()
+  .min(1, { error: 'OTP is required' })
+  .max(6, { error: 'OTP has only 6 characters' });
+
 /* ============================ */
 /* ======== Share Forms ======= */
 /* ============================ */
@@ -81,3 +86,37 @@ export const SignUpFormSchema = z
     path: ['confirmPassword'],
   });
 export type SignUpFormInput = z.input<typeof SignUpFormSchema>;
+
+/* ============================ */
+/* ==== Reset Password Form === */
+/* ============================ */
+export const RequestPasswordResetFormSchema = z.object({
+  email: EmailSchema,
+});
+export type RequestPasswordResetFormInput = z.input<
+  typeof RequestPasswordResetFormSchema
+>;
+
+export const CheckVerificationFormSchema =
+  RequestPasswordResetFormSchema.extend({
+    type: z.literal('forget-password'),
+    otp: OtpSchema,
+  });
+export type CheckVerificationFormInput = z.input<
+  typeof CheckVerificationFormSchema
+>;
+
+export const ResetPasswordFormSchema = z
+  .object({
+    email: EmailSchema,
+    otp: OtpSchema,
+    password: PasswordSchema,
+    confirmPassowrd: z
+      .string()
+      .min(1, { error: 'Confirm password is required' }),
+  })
+  .refine((data) => data.password === data.confirmPassowrd, {
+    error: 'Passwords must match',
+    path: ['confirmPassword'],
+  });
+export type ResetPasswordFormInput = z.input<typeof ResetPasswordFormSchema>;
