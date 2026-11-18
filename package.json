@@ -11,7 +11,11 @@
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
     "sanity:schema": "sanity schema extract --path=./src/sanity/lib/extract.json",
-    "sanity:typegen": "sanity typegen generate"
+    "sanity:typegen": "sanity typegen generate",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:seed": "tsx ./src/db/seed.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "4.0.118",
