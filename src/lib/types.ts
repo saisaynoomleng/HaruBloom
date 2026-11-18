@@ -8,8 +8,14 @@ export interface CallToAction {
   href: string;
 }
 
+export interface UsernameRules {
+  id: string;
+  label: string;
+  test: (value: string) => boolean;
+}
+
 export interface PasswordRules {
-  test: (value: string) => void;
+  test: (value: string) => boolean;
   id: string;
   label: string;
 }
