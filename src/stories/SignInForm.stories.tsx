@@ -18,6 +18,7 @@ const meta: Meta<typeof SignInForm> = {
   args: {
     className: 'w-100',
     action: fn(),
+    socialSignInAction: fn(),
   },
 
   argTypes: {
@@ -41,13 +42,20 @@ export const Default: Story = {
     const email = canvas.getByLabelText(/email/i);
     const password = canvas.getByLabelText(/password/i);
     const signIn = canvas.getByRole('button', { name: /sign in/i });
-    const link = canvas.getByRole('link');
+    const link = canvas.getByRole('link', {
+      name: /forget password/i,
+    });
+    const signUp = canvas.getByRole('link', {
+      name: /create an account/i,
+    });
 
     await expect(email).toBeInTheDocument();
     await expect(password).toBeInTheDocument();
     await expect(signIn).toBeInTheDocument();
     await expect(link).toBeInTheDocument();
     await expect(link).toHaveAttribute('href', '/reset-password');
+    await expect(signUp).toBeInTheDocument();
+    await expect(signUp).toHaveAttribute('href', '/sign-up');
   },
 };
 
@@ -82,5 +90,15 @@ export const FilledForm: Story = {
 
     await expect(email).toHaveValue('');
     await expect(password).toHaveValue('');
+  },
+};
+
+export const SocialSignIn: Story = {
+  play: async ({ canvas, userEvent, args }) => {
+    const google = canvas.getByRole('button', { name: /google/i });
+
+    await userEvent.click(google);
+
+    await expect(args.socialSignInAction).toHaveBeenCalledWith('google');
   },
 };
