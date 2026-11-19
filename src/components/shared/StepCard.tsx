@@ -23,7 +23,7 @@ export const StepCard = ({
   step,
   hasCTA,
   callToAction,
-  hasShadow,
+  hasShadow = false,
   body,
   stepTitle,
 }: StepCardProps): React.JSX.Element => {

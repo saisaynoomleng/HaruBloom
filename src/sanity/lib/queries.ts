@@ -166,3 +166,39 @@ export const ABOUT_PAGE_QUERY = defineQuery(`{
     }
   }
 }`);
+
+export const HOME_PAGE_QUERY = defineQuery(`{
+  "step": *[_type == 'marketingStep'
+           && defined(slug.current)
+           && slug.current == 'account-setup'][0]{
+              steps[]{
+                _key,
+                body,
+                "imageUrl": imageUrl.asset->url,
+                "imageAlt": imageUrl.alt,
+                step,
+                title
+              }
+           },
+  "pricing": *[_type == 'pricing'
+              && defined(slug.current)]
+              | order(pricePerMonth asc){
+                _id,
+                name,
+                "features": includedFeatures[],
+                "price": pricePerMonth,
+                excerpt,
+                isFeatured
+              },
+  "faqs": *[_type == 'faqs'
+           && defined(slug.current)
+           && slug.current == 'getting-started-faqs'][0]{
+            _id,
+            name,
+            faqs[]{
+              _key,
+              "question": title,
+              "answer": body
+            }
+          }
+}`);

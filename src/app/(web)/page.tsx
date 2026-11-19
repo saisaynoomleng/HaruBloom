@@ -1,21 +1,40 @@
-import Image from 'next/image';
+import { handleContactUsForm } from '@/actions/handleContactUsForm';
+import { ContactUsForm } from '@/components/forms/ContactUsForm';
+import { HomeFAQs } from '@/components/home-sections/FAQs';
+import { HomeFeatures } from '@/components/home-sections/Features';
+import { HomeHero } from '@/components/home-sections/Hero';
+import { HomeLanguageBanner } from '@/components/home-sections/LanguageBanner';
+import { HomeMarketingText } from '@/components/home-sections/MarketingText';
+import { HomePricing } from '@/components/home-sections/Pricing';
+import { HomeSetupStep } from '@/components/home-sections/SetupStep';
+import { HomeUserFeatures } from '@/components/home-sections/UserFeatures';
+import { Bounded } from '@/components/shared/Bounded';
+import { sanityFetch } from '@/sanity/lib/live';
+import { HOME_PAGE_QUERY } from '@/sanity/lib/queries';
+import { notFound } from 'next/navigation';
 
-export default function Home() {
+export default async function Home() {
+  const { data } = await sanityFetch({
+    query: HOME_PAGE_QUERY,
+    stega: false,
+    perspective: 'published',
+  });
+
+  if (!data) return notFound();
+
+  const { pricing, step, faqs } = data;
+
   return (
-    <div>
-      <h1 className="font-header text-fs-600 text-secondary font-bold">
-        Hello world
-      </h1>
-      <p className="font-body text-brand-accent">
-        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Culpa magni
-        assumenda accusantium velit doloribus consequuntur eos quisquam itaque
-        vel ullam!
-      </p>
-      <p className="text-brand-error">
-        Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi
-        reprehenderit officia sequi qui veniam explicabo sed praesentium magni
-        vel esse?
-      </p>
-    </div>
+    <Bounded as="main" isCentered size="md" spacing="lg">
+      <HomeHero />
+      <HomeLanguageBanner />
+      <HomeMarketingText />
+      <HomeSetupStep step={step} />
+      <HomeFeatures />
+      <HomeUserFeatures />
+      <HomePricing pricing={pricing} />
+      <HomeFAQs faqs={faqs} />
+      <ContactUsForm action={handleContactUsForm} />
+    </Bounded>
   );
 }
