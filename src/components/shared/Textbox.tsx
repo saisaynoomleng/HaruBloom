@@ -3,30 +3,30 @@ import type React from 'react';
 
 type TextboxProps = {
   className?: string;
-  secondary?: boolean;
+  accent?: boolean;
   children: React.ReactNode;
 };
 
 export const Textbox = ({
   className,
-  secondary,
+  accent,
   children,
 }: TextboxProps): React.JSX.Element => {
-  return secondary ? (
-    <p
+  return accent ? (
+    <div
       className={twMerge(
-        clsx('secondary-shadow rounded-lg border-[3px] px-4 py-2', className),
+        clsx('accent-shadow rounded-lg border-[3px] px-4 py-2', className),
       )}
     >
       {children}
-    </p>
+    </div>
   ) : (
-    <p
+    <div
       className={twMerge(
         clsx('primary-shadow rounded-lg border-[3px] px-4 py-2', className),
       )}
     >
       {children}
-    </p>
+    </div>
   );
 };

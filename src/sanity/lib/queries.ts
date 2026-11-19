@@ -139,3 +139,30 @@ export const ALL_COMPANY_PAGES = defineQuery(`*[_type == 'page'
  && type == 'utility']{
    "slug": slug.current
  }`);
+
+export const ABOUT_PAGE_QUERY = defineQuery(`{
+  "seo": *[_type == 'page'
+          && defined(slug.current)
+          && slug.current == 'about'][0]{
+            "title": seo.metaTitle,
+            "description": seo.metaDescription
+          },
+  "page": {
+    "mode": {
+      "total": count(*[_type == "learningMode" && defined(slug.current)]),
+      "titles": *[_type == "learningMode" && defined(slug.current)].title
+    },
+    "levels":{
+      "total": 6,
+      "titles": ["a1", "a2", "b1", "b2", "c1", "c2"]
+    },
+    "languages": {
+      "total": 2,
+      "titles": ["english", "burmese"]
+    },
+    "styles": {
+      "total": count(*[_type == 'correctionStyle' && defined(slug.current)]),
+      "titles": *[_type == 'correctionStyle' && defined(slug.current)].title,
+    }
+  }
+}`);

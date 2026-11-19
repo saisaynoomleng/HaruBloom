@@ -5,6 +5,7 @@ import { sanityFetch } from '@/sanity/lib/live';
 import { ALL_COMPANY_PAGES, COMPANY_PAGE_QUERY } from '@/sanity/lib/queries';
 import type { Metadata } from 'next';
 import { PortableText } from 'next-sanity';
+import { notFound } from 'next/navigation';
 import React from 'react';
 
 const getPageData = async ({ params }: PageParamsProps) => {
@@ -43,13 +44,13 @@ export async function generateStaticParams() {
 
 const CompanyPage = async ({
   params,
-}: PageParamsProps): Promise<React.JSX.Element | null> => {
+}: PageParamsProps): Promise<React.JSX.Element> => {
   const data = await getPageData({ params });
 
-  if (!data) return null;
+  if (!data) return notFound();
 
   return (
-    <Bounded as="main">
+    <Bounded as="main" isCentered size="md">
       {data.body && (
         <div className="prose prose-sm min-w-full">
           <PortableText value={data.body} components={SanityPortableText} />

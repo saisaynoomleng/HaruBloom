@@ -24,9 +24,9 @@ const meta: Meta<typeof Textbox> = {
       description: 'Additional TailwindCSS classes',
     },
 
-    secondary: {
+    accent: {
       control: 'boolean',
-      description: 'Whether the component has the secondary box shadow',
+      description: 'Whether the component has the accent box shadow',
     },
 
     children: {
@@ -47,8 +47,8 @@ export const Default: Story = {
   },
 };
 
-export const Secondary: Story = {
+export const Accent: Story = {
   args: {
-    secondary: true,
+    accent: true,
   },
 };
