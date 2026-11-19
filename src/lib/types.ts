@@ -25,3 +25,7 @@ export type ActionResponse<T> =
   | { success: false; errorMessage: string; field?: keyof T };
 
 export type SocialProviders = 'google' | 'facebook' | 'linkedin';
+
+export interface PageParamsProps {
+  params: Promise<{ slug: string }>;
+}

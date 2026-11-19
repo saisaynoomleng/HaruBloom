@@ -124,3 +124,18 @@ export const ALL_FAQS_QUERY = defineQuery(`*[_type == 'faqs'
     "answer": body
   }
  }`);
+
+export const COMPANY_PAGE_QUERY = defineQuery(`*[_type == 'page'
+ && defined(slug.current)
+ && slug.current == $slug
+ && type == 'utility'][0]{
+  "seoTitle": seo.metaTitle,
+  "seoDescription": seo.metaDescription,
+  body
+ }`);
+
+export const ALL_COMPANY_PAGES = defineQuery(`*[_type == 'page'
+ && defined(slug.current)
+ && type == 'utility']{
+   "slug": slug.current
+ }`);

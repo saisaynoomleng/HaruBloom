@@ -12,7 +12,7 @@ type SectionTitle<T extends Heading> = {
 } & Omit<ComponentPropsWithoutRef<T>, 'as' | 'className'>;
 
 const sizeVariants: Record<Size, string> = {
-  sm: 'text-fs-500 md:text-fs-600 lg:text-fs-700',
+  sm: 'text-fs-500 md:text-fs-600',
   md: 'text-fs-600 md:text-fs-700 lg:text-fs-800',
   lg: 'text-fs-700 md:text-fs-800 lg:text-fs-900',
 };
@@ -29,7 +29,11 @@ export const SectionTitle = <T extends Heading>({
   return (
     <Comp
       className={twMerge(
-        clsx('font-header font-bold', sizeVariants[size], className),
+        clsx(
+          'font-header leading-none font-bold',
+          sizeVariants[size],
+          className,
+        ),
       )}
       {...props}
     >

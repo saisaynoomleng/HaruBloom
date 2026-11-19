@@ -1,80 +1,65 @@
 import type { MetadataRoute } from 'next';
+import { sanityFetch } from '@/sanity/lib/live';
+import { ALL_COMPANY_PAGES } from '@/sanity/lib/queries';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://harubloom.space';
+const BASE_URL = 'https://harubloom.space';
 
-  return [
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { data: pages } = await sanityFetch({
+    query: ALL_COMPANY_PAGES,
+    stega: false,
+    perspective: 'published',
+  });
+
+  const staticPages: MetadataRoute.Sitemap = [
     {
-      url: baseUrl,
+      url: BASE_URL,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: `${baseUrl}/about-us`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/about-us`,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/bloom`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/bloom`,
       changeFrequency: 'monthly',
       priority: 1,
     },
     {
-      url: `${baseUrl}/contact-us`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/contact-us`,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/blogs`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/blogs`,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/faqs`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/faqs`,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/testimonials`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/testimonials`,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/pricing`,
-      lastModified: new Date(),
+      url: `${BASE_URL}/pricing`,
       changeFrequency: 'monthly',
       priority: 1,
-    },
-    {
-      url: `${baseUrl}/sign-in`,
-      lastModified: new Date(),
-      changeFrequency: 'never',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/sign-up`,
-      lastModified: new Date(),
-      changeFrequency: 'never',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/reset-password`,
-      lastModified: new Date(),
-      changeFrequency: 'never',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/utility`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.5,
     },
   ];
+
+  const companyPages: MetadataRoute.Sitemap = pages.map((page) => ({
+    url: `${BASE_URL}/company/${page.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...companyPages];
 }

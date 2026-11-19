@@ -39,9 +39,9 @@ export const Bounded = <T extends React.ElementType>({
   as,
   className,
   padding = 'none',
-  size = 'full',
+  size = 'md',
   spacing = 'none',
-  isCentered = false,
+  isCentered = true,
   children,
   ...props
 }: BoundedProps<T>): React.JSX.Element => {
@@ -51,7 +51,7 @@ export const Bounded = <T extends React.ElementType>({
     <Comp
       className={twMerge(
         clsx(
-          'py-4',
+          'py-4 max-md:px-4',
           paddingVariant[padding],
           sizeVariant[size],
           spacingVariant[spacing],
