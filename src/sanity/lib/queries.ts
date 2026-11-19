@@ -230,3 +230,47 @@ export const CONTACT_US_PAGE_QUERY = defineQuery(`*[_type == 'page'
     "seoTitle": seo.metaTitle,
     "seoDescription": seo.metaDescription
   }`);
+
+export const BLOG_PAGE_QUERY = defineQuery(`{
+  "categories": *[_type == 'category'
+                 && defined(slug.current)]{
+                    _id,
+                    name,
+                    "slug": slug.current
+                 },
+  "seo": *[_type == 'page'
+          && defined(slug.current)
+          && type == 'main'
+          && slug.current == 'blogs'][0]{
+            "title": seo.metaTitle,
+            "description": seo.metaDescription
+          },
+  "blogsNewest": *[_type == 'blog'
+            && defined(slug.current)
+            && select(defined($category) => category->slug.current == $category, true)]
+            | order(publishedAt desc){
+                _id,
+                name,
+                "slug": slug.current,
+                publishedAt,
+                "category": category->name,
+                minRead,
+                "imageUrl": imageUrl.asset->url,
+                "imageAlt": imageUrl.alt,
+                excerpt
+             },
+  "blogsOldest": *[_type == 'blog'
+            && defined(slug.current)
+            && select(defined($category) => category->slug.current == $category, true)]
+            | order(publishedAt asc){
+                _id,
+                name,
+                "slug": slug.current,
+                publishedAt,
+                "category": category->name,
+                minRead,
+                "imageUrl": imageUrl.asset->url,
+                "imageAlt": imageUrl.alt,
+                excerpt
+             },
+}`);
