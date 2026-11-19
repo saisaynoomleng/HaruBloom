@@ -242,7 +242,7 @@ importers:
         specifier: 5.107.1
         version: 5.107.1(@types/react@19.3.0)(react@19.3.0)
       '@upstash/redis':
-        specifier: ^1.41.0
+        specifier: 1.41.0
         version: 1.41.0
       '@xyflow/react':
         specifier: 12.12.1
