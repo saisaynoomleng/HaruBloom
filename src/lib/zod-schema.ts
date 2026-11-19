@@ -120,3 +120,44 @@ export const ResetPasswordFormSchema = z
     path: ['confirmPassword'],
   });
 export type ResetPasswordFormInput = z.input<typeof ResetPasswordFormSchema>;
+
+/* ============================ */
+/* ===== Postgres Tables  ===== */
+/* ============================ */
+export const ImportantPointsSchema = z.object({
+  title: z.string(),
+  content: z.string(),
+  examples: z.array(z.string()).default([]),
+});
+
+export const VocabularySchema = z.object({
+  word: z.string(),
+  definition: z.string(),
+  example: z.string().nullable(),
+  partOfSpeech: z.string().nullable(),
+});
+
+export const GrammarSchema = z.object({
+  topic: z.string(),
+  explanation: z.string(),
+  examples: z.array(z.string()).default([]),
+});
+
+export const RecommendedReadingSchema = z.object({
+  title: z.string(),
+  description: z.string(),
+  type: z.enum(['article', 'video', 'exercise', 'lesson']),
+  url: z.url().nullable(),
+});
+
+export const SessionSummaryContentSchema = z.object({
+  title: z.string(),
+  overview: z.string(),
+  ImportantPoints: z.array(ImportantPointsSchema),
+  vocabulary: z.array(VocabularySchema),
+  grammar: z.array(GrammarSchema),
+  recommendedReadings: z.array(RecommendedReadingSchema),
+  nextSteps: z.array(z.string()),
+});
+
+export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;

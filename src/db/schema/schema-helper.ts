@@ -35,3 +35,15 @@ export const testimonialStatus = t.pgEnum('testimonial_status', [
   'spam',
   'verified',
 ]);
+
+export const learningGoalPriority = t.pgEnum('learning_goal_priority', [
+  'low',
+  'medium',
+  'high',
+]);
+
+export const learningGoalStatus = t.pgEnum('learning_goal_status', [
+  'complete',
+  'archive',
+  'new',
+]);
