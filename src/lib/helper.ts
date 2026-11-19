@@ -55,3 +55,7 @@ export const passwordRules: PasswordRules[] = [
     test: (v) => /[0-9]/.test(v),
   },
 ];
+
+export const sleep = async (): Promise<void> => {
+  return await new Promise((resolve) => setTimeout(resolve, 3000));
+};
