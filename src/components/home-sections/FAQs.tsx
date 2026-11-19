@@ -17,7 +17,7 @@ export const HomeFAQs = ({ faqs }: HomeFAQsProps): React.JSX.Element | null => {
         Frequently Asked Questions
       </SectionTitle>
 
-      <FAQAccordion faq={faqs} className="mx-auto max-w-150" hasTitle={false} />
+      <FAQAccordion faq={faqs} className="mx-auto max-w-150" />
     </Bounded>
   );
 };

@@ -279,3 +279,25 @@ export const BLOG_PAGE_QUERY = defineQuery(`{
                 excerpt
              },
 }`);
+
+export const FAQS_PAGE_QUERY = defineQuery(`{
+   "seo": *[_type == 'page'
+          && defined(slug.current)
+          && slug.current == 'faqs'][0]{
+            "title": seo.metaTitle,
+            "description": seo.metaDescription
+          },
+    "faqs": *[_type == 'faqs'
+             && defined(slug.current)]
+             | order(_createdAt){
+              _id,
+              name,
+              faqs[]{
+                _key,
+                "question": title,
+                "answer": body
+              }
+             },
+    "names": *[_type == 'faqs'
+             && defined(slug.current)].name
+}`);
