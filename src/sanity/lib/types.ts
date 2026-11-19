@@ -704,6 +704,14 @@ export type PRICING_PAGE_QUERY_RESULT = {
   }>;
 };
 
+// Source: src/sanity/lib/queries.ts
+// Variable: CONTACT_US_PAGE_QUERY
+// Query: *[_type == 'page'  && defined(slug.current)  && type == 'main'  && slug.current == 'contact-us'][0]{    "seoTitle": seo.metaTitle,    "seoDescription": seo.metaDescription  }
+export type CONTACT_US_PAGE_QUERY_RESULT = {
+  seoTitle: string | null;
+  seoDescription: string | null;
+} | null;
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -721,5 +729,6 @@ declare module '@sanity/client' {
     '{\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'about\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n  "page": {\n    "mode": {\n      "total": count(*[_type == "learningMode" && defined(slug.current)]),\n      "titles": *[_type == "learningMode" && defined(slug.current)].title\n    },\n    "levels":{\n      "total": 6,\n      "titles": ["a1", "a2", "b1", "b2", "c1", "c2"]\n    },\n    "languages": {\n      "total": 2,\n      "titles": ["english", "burmese"]\n    },\n    "styles": {\n      "total": count(*[_type == \'correctionStyle\' && defined(slug.current)]),\n      "titles": *[_type == \'correctionStyle\' && defined(slug.current)].title,\n    }\n  }\n}': ABOUT_PAGE_QUERY_RESULT;
     '{\n  "step": *[_type == \'marketingStep\'\n           && defined(slug.current)\n           && slug.current == \'account-setup\'][0]{\n              steps[]{\n                _key,\n                body,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n                step,\n                title\n              }\n           },\n  "pricing": *[_type == \'pricing\'\n              && defined(slug.current)]\n              | order(pricePerMonth asc){\n                _id,\n                name,\n                "features": includedFeatures[],\n                "price": pricePerMonth,\n                excerpt,\n                isFeatured\n              },\n  "faqs": *[_type == \'faqs\'\n           && defined(slug.current)\n           && slug.current == \'getting-started-faqs\'][0]{\n            _id,\n            name,\n            faqs[]{\n              _key,\n              "question": title,\n              "answer": body\n            }\n          }\n}': HOME_PAGE_QUERY_RESULT;
     '{\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && type == \'main\'\n          && slug.current == \'pricing\'][0]{\n            "seoTitle": seo.metaTitle,\n            "seoDescription": seo.metaDescription\n          },\n  "pricings": *[_type == \'pricing\'\n               && defined(slug.current)]\n                | order(pricePerMonth){\n                _id,\n                name,\n                "features": includedFeatures[],\n                "price": pricePerMonth,\n                excerpt,\n                isFeatured\n              }\n}': PRICING_PAGE_QUERY_RESULT;
+    "*[_type == 'page'\n  && defined(slug.current)\n  && type == 'main'\n  && slug.current == 'contact-us'][0]{\n    \"seoTitle\": seo.metaTitle,\n    \"seoDescription\": seo.metaDescription\n  }": CONTACT_US_PAGE_QUERY_RESULT;
   }
 }

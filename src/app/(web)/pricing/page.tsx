@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const PricingPage = async () => {
+const PricingPage = async (): Promise<React.JSX.Element> => {
   const data = await getData();
 
   if (!data) return notFound();

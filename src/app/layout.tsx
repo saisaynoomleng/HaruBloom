@@ -43,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         partick_hand_sc.variable,
         'antialiased',
       )}
+      data-scroll-behavior="smooth"
     >
       <body>
         {children}

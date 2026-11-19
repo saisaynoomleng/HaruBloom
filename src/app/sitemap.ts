@@ -31,7 +31,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/contact-us`,
-      changeFrequency: 'monthly',
+      lastModified: new Date('2026/11/19'),
+      changeFrequency: 'yearly',
       priority: 0.7,
     },
     {
