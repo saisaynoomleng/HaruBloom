@@ -49,10 +49,10 @@ export const SanityPortableText: PortableTextComponents = {
 
   listItem: {
     number: ({ children }) => (
-      <li className="market:text-accent">{children}</li>
+      <li className="marker:text-accent">{children}</li>
     ),
     bullet: ({ children }) => (
-      <li className="market:text-accent">{children}</li>
+      <li className="marker:text-accent">{children}</li>
     ),
   },
 

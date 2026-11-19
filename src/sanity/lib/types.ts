@@ -609,6 +609,22 @@ export type ALL_FAQS_QUERY_RESULT = Array<{
   }> | null;
 }>;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: COMPANY_PAGE_QUERY
+// Query: *[_type == 'page' && defined(slug.current) && slug.current == $slug && type == 'utility'][0]{  "seoTitle": seo.metaTitle,  "seoDescription": seo.metaDescription,  body }
+export type COMPANY_PAGE_QUERY_RESULT = {
+  seoTitle: string | null;
+  seoDescription: string | null;
+  body: BlockContent | null;
+} | null;
+
+// Source: src/sanity/lib/queries.ts
+// Variable: ALL_COMPANY_PAGES
+// Query: *[_type == 'page' && defined(slug.current) && type == 'utility']{   "slug": slug.current }
+export type ALL_COMPANY_PAGES_RESULT = Array<{
+  slug: string | null;
+}>;
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -621,5 +637,7 @@ declare module '@sanity/client' {
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt){\n  _id,\n  name,\n  "slug": slug.current,\n  publishedAt,\n  "category": category->name,\n  minRead,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt,\n  excerpt\n }': ALL_BLOGS_QUERY_RESULT;
     ' *[_type == \'blog\'\n  && defined(slug.current)\n  && slug.current == $slug][0]{\n    name,\n    publishedAt,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    "category": category->name,\n    minRead,\n    body,\n    "relatedBlogs": *[_type == \'blog\'\n                     && references(^.category._ref)\n                     && _id != ^._id]\n                      | order(publishedAt){\n                      _id,\n                      name,\n                      "slug": slug.current,\n                      publishedAt,\n                      "category": category->name,\n                      minRead,\n                      "imageUrl": imageUrl.asset->url,\n                      "imageAlt": imageUrl.alt,\n                      excerpt\n                     }\n  } \n': BLOG_QUERY_RESULT;
     '*[_type == \'faqs\'\n && defined(slug.current)]{\n  _id,\n  name,\n  faqs[]{\n    _key,\n    "question": title,\n    "answer": body\n  }\n }': ALL_FAQS_QUERY_RESULT;
+    '*[_type == \'page\'\n && defined(slug.current)\n && slug.current == $slug\n && type == \'utility\'][0]{\n  "seoTitle": seo.metaTitle,\n  "seoDescription": seo.metaDescription,\n  body\n }': COMPANY_PAGE_QUERY_RESULT;
+    "*[_type == 'page'\n && defined(slug.current)\n && type == 'utility']{\n   \"slug\": slug.current\n }": ALL_COMPANY_PAGES_RESULT;
   }
 }

@@ -78,10 +78,10 @@
   --font-body: var(--font-body);
   --font-body-cap: var(--font-body-cap);
 
-  --text-fs-900: 5.5rem;
-  --text-fs-800: 4.5rem;
-  --text-fs-700: 3.25rem;
-  --text-fs-600: 2.25rem;
+  --text-fs-900: 3.5rem;
+  --text-fs-800: 2.75rem;
+  --text-fs-700: 2.25rem;
+  --text-fs-600: 1.75rem;
   --text-fs-500: 1.25rem;
   --text-fs-400: 1rem;
   --text-fs-300: 0.875rem;
