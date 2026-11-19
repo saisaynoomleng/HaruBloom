@@ -202,3 +202,23 @@ export const HOME_PAGE_QUERY = defineQuery(`{
             }
           }
 }`);
+
+export const PRICING_PAGE_QUERY = defineQuery(`{
+  "seo": *[_type == 'page'
+          && defined(slug.current)
+          && type == 'main'
+          && slug.current == 'pricing'][0]{
+            "seoTitle": seo.metaTitle,
+            "seoDescription": seo.metaDescription
+          },
+  "pricings": *[_type == 'pricing'
+               && defined(slug.current)]
+                | order(pricePerMonth){
+                _id,
+                name,
+                "features": includedFeatures[],
+                "price": pricePerMonth,
+                excerpt,
+                isFeatured
+              }
+}`);

@@ -51,7 +51,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/pricing`,
-      changeFrequency: 'monthly',
+      lastModified: new Date('2026/11/19'),
+      changeFrequency: 'yearly',
       priority: 1,
     },
   ];
