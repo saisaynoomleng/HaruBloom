@@ -754,6 +754,26 @@ export type BLOG_PAGE_QUERY_RESULT = {
   }>;
 };
 
+// Source: src/sanity/lib/queries.ts
+// Variable: FAQS_PAGE_QUERY
+// Query: {   "seo": *[_type == 'page'          && defined(slug.current)          && slug.current == 'faqs'][0]{            "title": seo.metaTitle,            "description": seo.metaDescription          },    "faqs": *[_type == 'faqs'             && defined(slug.current)]             | order(_createdAt){              _id,              name,              faqs[]{                _key,                "question": title,                "answer": body              }             },    "names": *[_type == 'faqs'             && defined(slug.current)].name}
+export type FAQS_PAGE_QUERY_RESULT = {
+  seo: {
+    title: string | null;
+    description: string | null;
+  } | null;
+  faqs: Array<{
+    _id: string;
+    name: string | null;
+    faqs: Array<{
+      _key: string;
+      question: string | null;
+      answer: string | null;
+    }> | null;
+  }>;
+  names: Array<string | null>;
+};
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -773,5 +793,6 @@ declare module '@sanity/client' {
     '{\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && type == \'main\'\n          && slug.current == \'pricing\'][0]{\n            "seoTitle": seo.metaTitle,\n            "seoDescription": seo.metaDescription\n          },\n  "pricings": *[_type == \'pricing\'\n               && defined(slug.current)]\n                | order(pricePerMonth){\n                _id,\n                name,\n                "features": includedFeatures[],\n                "price": pricePerMonth,\n                excerpt,\n                isFeatured\n              }\n}': PRICING_PAGE_QUERY_RESULT;
     "*[_type == 'page'\n  && defined(slug.current)\n  && type == 'main'\n  && slug.current == 'contact-us'][0]{\n    \"seoTitle\": seo.metaTitle,\n    \"seoDescription\": seo.metaDescription\n  }": CONTACT_US_PAGE_QUERY_RESULT;
     '{\n  "categories": *[_type == \'category\'\n                 && defined(slug.current)]{\n                    _id,\n                    name,\n                    "slug": slug.current\n                 },\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && type == \'main\'\n          && slug.current == \'blogs\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n  "blogsNewest": *[_type == \'blog\'\n            && defined(slug.current)\n            && select(defined($category) => category->slug.current == $category, true)]\n            | order(publishedAt desc){\n                _id,\n                name,\n                "slug": slug.current,\n                publishedAt,\n                "category": category->name,\n                minRead,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n                excerpt\n             },\n  "blogsOldest": *[_type == \'blog\'\n            && defined(slug.current)\n            && select(defined($category) => category->slug.current == $category, true)]\n            | order(publishedAt asc){\n                _id,\n                name,\n                "slug": slug.current,\n                publishedAt,\n                "category": category->name,\n                minRead,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n                excerpt\n             },\n}': BLOG_PAGE_QUERY_RESULT;
+    '{\n   "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'faqs\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n    "faqs": *[_type == \'faqs\'\n             && defined(slug.current)]\n             | order(_createdAt){\n              _id,\n              name,\n              faqs[]{\n                _key,\n                "question": title,\n                "answer": body\n              }\n             },\n    "names": *[_type == \'faqs\'\n             && defined(slug.current)].name\n}': FAQS_PAGE_QUERY_RESULT;
   }
 }

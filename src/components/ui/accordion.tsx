@@ -25,7 +25,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn('rounded-lg px-2', className)}
+      className={cn('mb-2 rounded-lg border px-2', className)}
       {...props}
     />
   );
@@ -41,7 +41,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'group/accordion-trigger focus-visible:border-ring focus-visible:ring-ring/30 **:data-[slot=accordion-trigger-icon]:text-muted-foreground data-open:text-accent relative flex flex-1 items-start justify-between gap-6 rounded-none border border-transparent py-4 text-left text-sm transition-all outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-3.5',
+          'group/accordion-trigger focus-visible:border-ring focus-visible:ring-ring/30 **:data-[slot=accordion-trigger-icon]:text-muted-foreground data-open:text-accent text-fs-500! relative flex flex-1 items-start justify-between gap-6 rounded-none border border-transparent py-4 text-left text-sm transition-all outline-none focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:ml-auto **:data-[slot=accordion-trigger-icon]:size-3.5',
           className,
         )}
         {...props}
