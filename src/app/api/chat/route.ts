@@ -1,0 +1,42 @@
+import {
+  convertToModelMessages,
+  createUIMessageStreamResponse,
+  streamText,
+  toUIMessageStream,
+} from 'ai';
+import { NextResponse, type NextRequest } from 'next/server';
+import { openai } from '@ai-sdk/openai';
+import { ChatPrompt } from '@/lib/ai/system-prompts/chat-promt';
+
+export const maxDuration = 30;
+
+export async function POST(req: NextRequest) {
+  try {
+    const { messages, chatId } = await req.json();
+
+    const result = streamText({
+      model: openai('gpt-5.4-mini'),
+      messages: await convertToModelMessages(messages),
+      instructions: ChatPrompt,
+    });
+
+    console.log(chatId);
+
+    return createUIMessageStreamResponse({
+      stream: toUIMessageStream({ stream: result.stream }),
+    });
+  } catch (error) {
+    console.error('Chat API error', error);
+
+    return NextResponse.json(
+      {
+        error: 'Failed to process chat response',
+        detail: error instanceof Error ? error.message : 'Unkonw error',
+      },
+      {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      },
+    );
+  }
+}
