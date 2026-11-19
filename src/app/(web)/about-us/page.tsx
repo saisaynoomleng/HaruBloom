@@ -50,7 +50,7 @@ const AboutUsPage = async (): Promise<React.JSX.Element> => {
 
         <p>
           HaruBloom is named after Haru, a dentist who wanted to improve her
-          English. Watching her practise, the idea became clear: learners need a
+          English. Watching her practice, the idea became clear: learners need a
           patient tutor that&apos;s always there, explains things in a language
           they&apos;re comfortable with, and lets them make mistakes without
           feeling embarrassed. Then we asked, why stop at one person? Now
