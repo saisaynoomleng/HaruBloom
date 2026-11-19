@@ -135,6 +135,7 @@ export const MobileNav = ({
               alt="main menu icon"
               width={20}
               height={20}
+              loading="lazy"
             />
           </DropdownMenuTrigger>
 

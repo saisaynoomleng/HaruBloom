@@ -207,5 +207,5 @@
 }
 
 @utility form-card {
-  @apply primary-shadow! rounded-lg border-2;
+  @apply accent-shadow! rounded-lg border-2;
 }

@@ -222,3 +222,11 @@ export const PRICING_PAGE_QUERY = defineQuery(`{
                 isFeatured
               }
 }`);
+
+export const CONTACT_US_PAGE_QUERY = defineQuery(`*[_type == 'page'
+  && defined(slug.current)
+  && type == 'main'
+  && slug.current == 'contact-us'][0]{
+    "seoTitle": seo.metaTitle,
+    "seoDescription": seo.metaDescription
+  }`);
