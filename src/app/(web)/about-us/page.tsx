@@ -43,7 +43,7 @@ const AboutUsPage = async (): Promise<React.JSX.Element> => {
       <Features page={page} />
 
       <div
-        className="mx-auto flex max-w-[70%] flex-col items-center justify-center gap-y-4 text-center md:max-w-[50%] md:gap-y-6"
+        className="mx-auto flex max-w-[90%] flex-col items-center justify-center gap-y-4 text-center md:max-w-[50%] md:gap-y-6"
         id="story"
       >
         <SectionTitle as="h2">Why HaruBloom?</SectionTitle>
