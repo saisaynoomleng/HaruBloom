@@ -39,9 +39,9 @@ export const Bounded = <T extends React.ElementType>({
   as,
   className,
   padding = 'none',
-  size = 'md',
+  size = 'full',
   spacing = 'none',
-  isCentered = true,
+  isCentered = false,
   children,
   ...props
 }: BoundedProps<T>): React.JSX.Element => {
@@ -56,6 +56,7 @@ export const Bounded = <T extends React.ElementType>({
           sizeVariant[size],
           spacingVariant[spacing],
           isCentered && 'mx-auto',
+          className,
         ),
       )}
       {...props}

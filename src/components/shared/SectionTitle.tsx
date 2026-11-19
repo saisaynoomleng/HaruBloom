@@ -20,7 +20,7 @@ const sizeVariants: Record<Size, string> = {
 export const SectionTitle = <T extends Heading>({
   as,
   className,
-  size = 'md',
+  size = 'sm',
   children,
   ...props
 }: SectionTitle<T>): React.JSX.Element => {

@@ -625,6 +625,34 @@ export type ALL_COMPANY_PAGES_RESULT = Array<{
   slug: string | null;
 }>;
 
+// Source: src/sanity/lib/queries.ts
+// Variable: ABOUT_PAGE_QUERY
+// Query: {  "seo": *[_type == 'page'          && defined(slug.current)          && slug.current == 'about'][0]{            "title": seo.metaTitle,            "description": seo.metaDescription          },  "page": {    "mode": {      "total": count(*[_type == "learningMode" && defined(slug.current)]),      "titles": *[_type == "learningMode" && defined(slug.current)].title    },    "levels":{      "total": 6,      "titles": ["a1", "a2", "b1", "b2", "c1", "c2"]    },    "languages": {      "total": 2,      "titles": ["english", "burmese"]    },    "styles": {      "total": count(*[_type == 'correctionStyle' && defined(slug.current)]),      "titles": *[_type == 'correctionStyle' && defined(slug.current)].title,    }  }}
+export type ABOUT_PAGE_QUERY_RESULT = {
+  seo: {
+    title: string | null;
+    description: string | null;
+  } | null;
+  page: {
+    mode: {
+      total: number;
+      titles: Array<string | null>;
+    };
+    levels: {
+      total: 6;
+      titles: Array<'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2'>;
+    };
+    languages: {
+      total: 2;
+      titles: Array<'burmese' | 'english'>;
+    };
+    styles: {
+      total: number;
+      titles: Array<string | null>;
+    };
+  };
+};
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -639,5 +667,6 @@ declare module '@sanity/client' {
     '*[_type == \'faqs\'\n && defined(slug.current)]{\n  _id,\n  name,\n  faqs[]{\n    _key,\n    "question": title,\n    "answer": body\n  }\n }': ALL_FAQS_QUERY_RESULT;
     '*[_type == \'page\'\n && defined(slug.current)\n && slug.current == $slug\n && type == \'utility\'][0]{\n  "seoTitle": seo.metaTitle,\n  "seoDescription": seo.metaDescription,\n  body\n }': COMPANY_PAGE_QUERY_RESULT;
     "*[_type == 'page'\n && defined(slug.current)\n && type == 'utility']{\n   \"slug\": slug.current\n }": ALL_COMPANY_PAGES_RESULT;
+    '{\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'about\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n  "page": {\n    "mode": {\n      "total": count(*[_type == "learningMode" && defined(slug.current)]),\n      "titles": *[_type == "learningMode" && defined(slug.current)].title\n    },\n    "levels":{\n      "total": 6,\n      "titles": ["a1", "a2", "b1", "b2", "c1", "c2"]\n    },\n    "languages": {\n      "total": 2,\n      "titles": ["english", "burmese"]\n    },\n    "styles": {\n      "total": count(*[_type == \'correctionStyle\' && defined(slug.current)]),\n      "titles": *[_type == \'correctionStyle\' && defined(slug.current)].title,\n    }\n  }\n}': ABOUT_PAGE_QUERY_RESULT;
   }
 }
