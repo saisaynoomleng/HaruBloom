@@ -33,8 +33,8 @@ export const PricingCard = ({
     <Card
       className={twMerge(
         clsx(
-          'primary-shadow min-w-75 rounded-lg border-4 md:min-w-100',
-          isFeatured && 'border-secondary',
+          'accent-shadow min-w-75 rounded-lg border-4 md:min-w-100',
+          isFeatured && 'border-secondary primary-shadow',
           className,
         ),
       )}
@@ -63,7 +63,7 @@ export const PricingCard = ({
         </ul>
       </CardContent>
 
-      <CardFooter>
+      <CardFooter className="mt-auto">
         <Button asChild className="w-full">
           {name?.toLowerCase() === 'free' ? (
             <Link href="/sign-in">Get Started!</Link>

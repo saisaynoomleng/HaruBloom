@@ -11,11 +11,13 @@ import {
 type FAQAccordion = {
   className?: string;
   faq: NonNullable<ALL_FAQS_QUERY_RESULT>[number];
+  hasTitle?: boolean;
 };
 
 export const FAQAccordion = ({
   className,
   faq,
+  hasTitle = true,
 }: FAQAccordion): React.JSX.Element | null => {
   if (!faq) return null;
 
@@ -23,7 +25,7 @@ export const FAQAccordion = ({
 
   return (
     <div className={twMerge(clsx('space-y-4', className))}>
-      <p className="font-header text-center font-bold">{name}</p>
+      {hasTitle && <p className="font-header text-center font-bold">{name}</p>}
 
       <Accordion type="single" collapsible>
         {faqs?.map((faq) => (
