@@ -1,12 +1,18 @@
 import type { MetadataRoute } from 'next';
 import { sanityFetch } from '@/sanity/lib/live';
-import { ALL_COMPANY_PAGES } from '@/sanity/lib/queries';
+import { ALL_BLOGS_QUERY, ALL_COMPANY_PAGES } from '@/sanity/lib/queries';
 
 const BASE_URL = 'https://harubloom.space';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { data: pages } = await sanityFetch({
+  const { data: company } = await sanityFetch({
     query: ALL_COMPANY_PAGES,
+    stega: false,
+    perspective: 'published',
+  });
+
+  const { data: blogs } = await sanityFetch({
+    query: ALL_BLOGS_QUERY,
     stega: false,
     perspective: 'published',
   });
@@ -58,11 +64,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  const companyPages: MetadataRoute.Sitemap = pages.map((page) => ({
+  const companyPages: MetadataRoute.Sitemap = company.map((page) => ({
     url: `${BASE_URL}/company/${page.slug}`,
+    lastModified: new Date('2026/11/18'),
     changeFrequency: 'monthly',
     priority: 0.7,
   }));
 
-  return [...staticPages, ...companyPages];
+  const blogPages: MetadataRoute.Sitemap = blogs.map((page) => ({
+    url: `${BASE_URL}/blogs/${page.slug}`,
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    lastModified: new Date('2026/11/19'),
+  }));
+
+  return [...staticPages, ...companyPages, ...blogPages];
 }

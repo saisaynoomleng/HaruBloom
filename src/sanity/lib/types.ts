@@ -574,7 +574,7 @@ export type ALL_BLOGS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/queries.ts
 // Variable: BLOG_QUERY
-// Query: *[_type == 'blog'  && defined(slug.current)  && slug.current == $slug][0]{    name,    publishedAt,    "imageUrl": imageUrl.asset->url,    "imageAlt": imageUrl.alt,    "category": category->name,    minRead,    body,    "relatedBlogs": *[_type == 'blog'                     && references(^.category._ref)                     && _id != ^._id]                      | order(publishedAt){                      _id,                      name,                      "slug": slug.current,                      publishedAt,                      "category": category->name,                      minRead,                      "imageUrl": imageUrl.asset->url,                      "imageAlt": imageUrl.alt,                      excerpt                     }  }
+// Query: *[_type == 'blog'  && defined(slug.current)  && slug.current == $slug][0]{    name,    publishedAt,    "imageUrl": imageUrl.asset->url,    "imageAlt": imageUrl.alt,    "category": category->name,    minRead,    body,    "relatedBlogs": *[_type == 'blog'                     && references(^.category._ref)                     && _id != ^._id]                      | order(publishedAt){                      _id,                      name,                      "slug": slug.current,                      publishedAt,                      "category": category->name,                      minRead,                      "imageUrl": imageUrl.asset->url,                      "imageAlt": imageUrl.alt,                      excerpt                     },    "seo": seo{      "title": metaTitle,      "description": metaDescription,      "imageUrl": ogImage.asset->url    }  }
 export type BLOG_QUERY_RESULT = {
   name: string | null;
   publishedAt: string | null;
@@ -594,6 +594,11 @@ export type BLOG_QUERY_RESULT = {
     imageAlt: string | null;
     excerpt: string | null;
   }>;
+  seo: {
+    title: string | null;
+    description: string | null;
+    imageUrl: string | null;
+  } | null;
 } | null;
 
 // Source: src/sanity/lib/queries.ts
@@ -759,7 +764,7 @@ declare module '@sanity/client' {
     '*[_type == \'learningMode\'\n && defined(slug.current)]\n  | order(_createdAt){\n    _id,\n    title,\n    name,\n    excerpt,\n    features[],\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    body\n  }': ALL_LEARNING_MODES_QUERY_RESULT;
     '*[_type == \'correctionStyle\'\n && defined(slug.current)]\n  | order(_createdAt){\n    _id,\n    title,\n    name,\n    excerpt,\n    features[],\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    body\n  }': ALL_CORRECTION_STYLES_QUERY_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt){\n  _id,\n  name,\n  "slug": slug.current,\n  publishedAt,\n  "category": category->name,\n  minRead,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt,\n  excerpt\n }': ALL_BLOGS_QUERY_RESULT;
-    ' *[_type == \'blog\'\n  && defined(slug.current)\n  && slug.current == $slug][0]{\n    name,\n    publishedAt,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    "category": category->name,\n    minRead,\n    body,\n    "relatedBlogs": *[_type == \'blog\'\n                     && references(^.category._ref)\n                     && _id != ^._id]\n                      | order(publishedAt){\n                      _id,\n                      name,\n                      "slug": slug.current,\n                      publishedAt,\n                      "category": category->name,\n                      minRead,\n                      "imageUrl": imageUrl.asset->url,\n                      "imageAlt": imageUrl.alt,\n                      excerpt\n                     }\n  } \n': BLOG_QUERY_RESULT;
+    '*[_type == \'blog\'\n  && defined(slug.current)\n  && slug.current == $slug][0]{\n    name,\n    publishedAt,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt,\n    "category": category->name,\n    minRead,\n    body,\n    "relatedBlogs": *[_type == \'blog\'\n                     && references(^.category._ref)\n                     && _id != ^._id]\n                      | order(publishedAt){\n                      _id,\n                      name,\n                      "slug": slug.current,\n                      publishedAt,\n                      "category": category->name,\n                      minRead,\n                      "imageUrl": imageUrl.asset->url,\n                      "imageAlt": imageUrl.alt,\n                      excerpt\n                     },\n    "seo": seo{\n      "title": metaTitle,\n      "description": metaDescription,\n      "imageUrl": ogImage.asset->url\n    }\n  } \n': BLOG_QUERY_RESULT;
     '*[_type == \'faqs\'\n && defined(slug.current)]{\n  _id,\n  name,\n  faqs[]{\n    _key,\n    "question": title,\n    "answer": body\n  }\n }': ALL_FAQS_QUERY_RESULT;
     '*[_type == \'page\'\n && defined(slug.current)\n && slug.current == $slug\n && type == \'utility\'][0]{\n  "seoTitle": seo.metaTitle,\n  "seoDescription": seo.metaDescription,\n  body\n }': COMPANY_PAGE_QUERY_RESULT;
     "*[_type == 'page'\n && defined(slug.current)\n && type == 'utility']{\n   \"slug\": slug.current\n }": ALL_COMPANY_PAGES_RESULT;

@@ -87,7 +87,7 @@ export const ALL_BLOGS_QUERY = defineQuery(`*[_type == 'blog'
   excerpt
  }`);
 
-export const BLOG_QUERY = defineQuery(` *[_type == 'blog'
+export const BLOG_QUERY = defineQuery(`*[_type == 'blog'
   && defined(slug.current)
   && slug.current == $slug][0]{
     name,
@@ -110,7 +110,12 @@ export const BLOG_QUERY = defineQuery(` *[_type == 'blog'
                       "imageUrl": imageUrl.asset->url,
                       "imageAlt": imageUrl.alt,
                       excerpt
-                     }
+                     },
+    "seo": seo{
+      "title": metaTitle,
+      "description": metaDescription,
+      "imageUrl": ogImage.asset->url
+    }
   } 
 `);
 
