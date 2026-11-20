@@ -28,7 +28,7 @@ export const BloomModeExplanation = ({
         <p className="text-fs-500 md:text-fs-600">Upcoming Features</p>
         <div className="overflow-hidden">
           <Image
-            src={'/upcoming-features.svg'}
+            src={'/update-features.svg'}
             alt=""
             width={1200}
             height={600}
