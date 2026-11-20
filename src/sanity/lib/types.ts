@@ -823,6 +823,16 @@ export type BLOOM_PAGE_QUERY_RESULT = {
   }>;
 };
 
+// Source: src/sanity/lib/queries.ts
+// Variable: TESTIMONIAL_PAGE_QUERY
+// Query: {  "seo": *[_type == 'page'          && defined(slug.current)          && slug.current == 'testimonials'][0]{            "title": seo.metaTitle,            "description": seo.metaDescription          },}
+export type TESTIMONIAL_PAGE_QUERY_RESULT = {
+  seo: {
+    title: string | null;
+    description: string | null;
+  } | null;
+};
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -844,5 +854,6 @@ declare module '@sanity/client' {
     '{\n  "categories": *[_type == \'category\'\n                 && defined(slug.current)]{\n                    _id,\n                    name,\n                    "slug": slug.current\n                 },\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && type == \'main\'\n          && slug.current == \'blogs\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n  "blogsNewest": *[_type == \'blog\'\n            && defined(slug.current)\n            && select(defined($category) => category->slug.current == $category, true)]\n            | order(publishedAt desc){\n                _id,\n                name,\n                "slug": slug.current,\n                publishedAt,\n                "category": category->name,\n                minRead,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n                excerpt\n             },\n  "blogsOldest": *[_type == \'blog\'\n            && defined(slug.current)\n            && select(defined($category) => category->slug.current == $category, true)]\n            | order(publishedAt asc){\n                _id,\n                name,\n                "slug": slug.current,\n                publishedAt,\n                "category": category->name,\n                minRead,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n                excerpt\n             },\n}': BLOG_PAGE_QUERY_RESULT;
     '{\n   "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'faqs\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n    "faqs": *[_type == \'faqs\'\n             && defined(slug.current)]\n             | order(_createdAt){\n              _id,\n              name,\n              faqs[]{\n                _key,\n                "question": title,\n                "answer": body\n              }\n             },\n    "names": *[_type == \'faqs\'\n             && defined(slug.current)].name\n}': FAQS_PAGE_QUERY_RESULT;
     '{\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'bloom\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n  "steps": *[_type == \'marketingStep\'\n            && defined(slug.current)\n            && slug.current == \'chat-setup\'][0]{\n              steps[]{\n                _key,\n                body,\n                hasButton,\n                title,\n                cta,\n                step,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n              }\n            },\n  "learningModes": *[_type == \'learningMode\'\n                     && defined(slug.current)]\n                      | order(_createdAt){\n                        _id,\n                        title,\n                        name,\n                        excerpt,\n                        features[],\n                        "imageUrl": imageUrl.asset->url,\n                        "imageAlt": imageUrl.alt,\n                        body\n                      },\n  "correctionStyles": *[_type == \'correctionStyle\'\n                         && defined(slug.current)]\n                          | order(_createdAt){\n                            _id,\n                            title,\n                            name,\n                            excerpt,\n                            features[],\n                            "imageUrl": imageUrl.asset->url,\n                            "imageAlt": imageUrl.alt,\n                            body\n                          }\n}': BLOOM_PAGE_QUERY_RESULT;
+    '{\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'testimonials\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n}': TESTIMONIAL_PAGE_QUERY_RESULT;
   }
 }

@@ -348,3 +348,12 @@ export const BLOOM_PAGE_QUERY = defineQuery(`{
                             body
                           }
 }`);
+
+export const TESTIMONIAL_PAGE_QUERY = defineQuery(`{
+  "seo": *[_type == 'page'
+          && defined(slug.current)
+          && slug.current == 'testimonials'][0]{
+            "title": seo.metaTitle,
+            "description": seo.metaDescription
+          },
+}`);
