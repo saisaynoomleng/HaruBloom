@@ -1,7 +1,61 @@
-import React from 'react';
+'use client';
 
-const SignUpPage = () => {
-  return <div>SignUpPage</div>;
+import { SignUpForm } from '@/components/forms/SignUpForm';
+import { Bounded } from '@/components/shared/Bounded';
+import { authClient } from '@/lib/auth-client';
+import type { SocialProviders } from '@/lib/types';
+import type { SignUpFormInput } from '@/lib/zod-schema';
+import { useRouter } from 'next/navigation';
+import React from 'react';
+import { toast } from 'sonner';
+
+const SignUpPage = (): React.JSX.Element => {
+  const router = useRouter();
+
+  const handleSignUp = async (data: SignUpFormInput) => {
+    await authClient.signUp.email(
+      {
+        name: data.name,
+        email: data.email,
+        password: data.password,
+        username: data.username,
+        displayUsername: data.username,
+      },
+      {
+        onSuccess: () => {
+          router.push('/user');
+        },
+        onError: (ctx) => {
+          toast.error(ctx.error.message);
+        },
+      },
+    );
+  };
+
+  const handleSocialSignIn = async (strategy: SocialProviders) => {
+    await authClient.signIn.social(
+      {
+        provider: strategy,
+      },
+      {
+        onSuccess: () => {
+          router.push('/user');
+        },
+        onError: (ctx) => {
+          toast.error(ctx.error.message);
+        },
+      },
+    );
+  };
+
+  return (
+    <Bounded as={'main'} spacing="md" size="md" isCentered>
+      <SignUpForm
+        action={handleSignUp}
+        socialSignInAction={handleSocialSignIn}
+      />
+    </Bounded>
+  );
 };
 
 export default SignUpPage;

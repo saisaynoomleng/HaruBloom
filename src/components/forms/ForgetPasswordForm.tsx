@@ -130,7 +130,7 @@ export const ForgetPasswordForm = ({
 
   if (!isRequestSent && !isVerified) {
     return (
-      <Card className="form-card">
+      <Card className="form-card md:min-w-100">
         <CardHeader>
           <CardTitle className="form-title">Reset Passowrd</CardTitle>
           <CardDescription>
@@ -169,7 +169,7 @@ export const ForgetPasswordForm = ({
 
   if (isRequestSent && !isVerified) {
     return (
-      <Card className="form-card">
+      <Card className="form-card md:min-w-100">
         <CardHeader>
           <CardTitle className="form-title">Input OTP</CardTitle>
           <CardDescription>
@@ -231,7 +231,7 @@ export const ForgetPasswordForm = ({
 
   if (isRequestSent && isVerified) {
     return (
-      <Card className="form-card">
+      <Card className="form-card min-w-100">
         <CardHeader>
           <CardTitle className="form-title">Reset Your Password</CardTitle>
         </CardHeader>

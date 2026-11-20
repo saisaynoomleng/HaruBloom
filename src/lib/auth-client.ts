@@ -1,7 +1,10 @@
 import { createAuthClient } from 'better-auth/react';
-import { emailOTPClient, adminClient } from 'better-auth/client/plugins';
-import { username } from 'better-auth/plugins';
+import {
+  emailOTPClient,
+  adminClient,
+  usernameClient,
+} from 'better-auth/client/plugins';
 
 export const authClient = createAuthClient({
-  plugins: [emailOTPClient(), adminClient(), username()],
+  plugins: [emailOTPClient(), adminClient(), usernameClient()],
 });
