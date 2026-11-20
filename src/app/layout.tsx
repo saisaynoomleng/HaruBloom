@@ -4,7 +4,6 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { SanityLive } from '@/sanity/lib/live';
 import { Toaster } from 'sonner';
-import { Header } from '@/components/shared/Header';
 
 const archivo = Archivo({
   subsets: ['latin'],
