@@ -19,7 +19,6 @@ import { Bounded } from '@/components/shared/Bounded';
 import { Loading } from '@/components/shared/Loading';
 import { useChat } from '@ai-sdk/react';
 import { DefaultChatTransport } from 'ai';
-import { randomUUID } from 'crypto';
 import { useState } from 'react';
 
 const ChatPage = () => {
@@ -37,7 +36,7 @@ const ChatPage = () => {
       size="md"
       spacing="lg"
       isCentered
-      className="min-h-dvh"
+      className="rounded-lg border-2 p-4"
     >
       <Conversation className="font-header">
         <ConversationContent>

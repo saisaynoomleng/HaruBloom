@@ -273,6 +273,21 @@ export const step = defineType({
       initialValue: false,
     }),
     defineField({
+      name: 'cta',
+      type: 'object',
+      fields: [
+        defineField({
+          name: 'label',
+          type: 'string',
+        }),
+        defineField({
+          name: 'href',
+          type: 'string',
+        }),
+      ],
+      hidden: ({ parent }) => !parent?.hasButton,
+    }),
+    defineField({
       name: 'imageUrl',
       type: 'imageWithAlt',
       validation: (rule) => rule.required(),

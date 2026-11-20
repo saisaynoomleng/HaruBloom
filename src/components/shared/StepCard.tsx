@@ -30,7 +30,7 @@ export const StepCard = ({
   return (
     <Card
       className={twMerge(
-        clsx('rounded-lg', hasShadow && 'primary-shadow border-2', className),
+        clsx('rounded-lg', hasShadow && 'accent-shadow border-2', className),
       )}
     >
       <CardContent>
@@ -55,7 +55,7 @@ export const StepCard = ({
       </CardContent>
 
       {hasCTA && callToAction && (
-        <CardFooter>
+        <CardFooter className="mt-auto">
           <Button asChild className="w-full" size={'sm'}>
             <Link href={callToAction.href}>{callToAction.label}</Link>
           </Button>
