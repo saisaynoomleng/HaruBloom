@@ -15,6 +15,11 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: src/sanity/lib/extract.json
+export type Cta = {
+  label?: string;
+  href?: string;
+};
+
 export type SiteSetting = {
   _id: string;
   _type: 'siteSetting';
@@ -230,6 +235,7 @@ export type Step = {
   step?: number;
   body?: string;
   hasButton?: boolean;
+  cta?: Cta;
   imageUrl?: ImageWithAlt;
 };
 
@@ -427,6 +433,7 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | Cta
   | SiteSetting
   | Seo
   | SanityImageAssetReference
@@ -774,6 +781,48 @@ export type FAQS_PAGE_QUERY_RESULT = {
   names: Array<string | null>;
 };
 
+// Source: src/sanity/lib/queries.ts
+// Variable: BLOOM_PAGE_QUERY
+// Query: {  "seo": *[_type == 'page'          && defined(slug.current)          && slug.current == 'bloom'][0]{            "title": seo.metaTitle,            "description": seo.metaDescription          },  "steps": *[_type == 'marketingStep'            && defined(slug.current)            && slug.current == 'chat-setup'][0]{              steps[]{                _key,                body,                hasButton,                title,                cta,                step,                "imageUrl": imageUrl.asset->url,                "imageAlt": imageUrl.alt,              }            },  "learningModes": *[_type == 'learningMode'                     && defined(slug.current)]                      | order(_createdAt){                        _id,                        title,                        name,                        excerpt,                        features[],                        "imageUrl": imageUrl.asset->url,                        "imageAlt": imageUrl.alt,                        body                      },  "correctionStyles": *[_type == 'correctionStyle'                         && defined(slug.current)]                          | order(_createdAt){                            _id,                            title,                            name,                            excerpt,                            features[],                            "imageUrl": imageUrl.asset->url,                            "imageAlt": imageUrl.alt,                            body                          }}
+export type BLOOM_PAGE_QUERY_RESULT = {
+  seo: {
+    title: string | null;
+    description: string | null;
+  } | null;
+  steps: {
+    steps: Array<{
+      _key: string;
+      body: string | null;
+      hasButton: boolean | null;
+      title: string | null;
+      cta: Cta | null;
+      step: number | null;
+      imageUrl: string | null;
+      imageAlt: string | null;
+    }> | null;
+  } | null;
+  learningModes: Array<{
+    _id: string;
+    title: string | null;
+    name: string | null;
+    excerpt: string | null;
+    features: Array<string> | null;
+    imageUrl: string | null;
+    imageAlt: string | null;
+    body: string | null;
+  }>;
+  correctionStyles: Array<{
+    _id: string;
+    title: string | null;
+    name: string | null;
+    excerpt: string | null;
+    features: Array<string> | null;
+    imageUrl: string | null;
+    imageAlt: string | null;
+    body: string | null;
+  }>;
+};
+
 // Query TypeMap
 import '@sanity/client';
 declare module '@sanity/client' {
@@ -794,5 +843,6 @@ declare module '@sanity/client' {
     "*[_type == 'page'\n  && defined(slug.current)\n  && type == 'main'\n  && slug.current == 'contact-us'][0]{\n    \"seoTitle\": seo.metaTitle,\n    \"seoDescription\": seo.metaDescription\n  }": CONTACT_US_PAGE_QUERY_RESULT;
     '{\n  "categories": *[_type == \'category\'\n                 && defined(slug.current)]{\n                    _id,\n                    name,\n                    "slug": slug.current\n                 },\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && type == \'main\'\n          && slug.current == \'blogs\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n  "blogsNewest": *[_type == \'blog\'\n            && defined(slug.current)\n            && select(defined($category) => category->slug.current == $category, true)]\n            | order(publishedAt desc){\n                _id,\n                name,\n                "slug": slug.current,\n                publishedAt,\n                "category": category->name,\n                minRead,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n                excerpt\n             },\n  "blogsOldest": *[_type == \'blog\'\n            && defined(slug.current)\n            && select(defined($category) => category->slug.current == $category, true)]\n            | order(publishedAt asc){\n                _id,\n                name,\n                "slug": slug.current,\n                publishedAt,\n                "category": category->name,\n                minRead,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n                excerpt\n             },\n}': BLOG_PAGE_QUERY_RESULT;
     '{\n   "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'faqs\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n    "faqs": *[_type == \'faqs\'\n             && defined(slug.current)]\n             | order(_createdAt){\n              _id,\n              name,\n              faqs[]{\n                _key,\n                "question": title,\n                "answer": body\n              }\n             },\n    "names": *[_type == \'faqs\'\n             && defined(slug.current)].name\n}': FAQS_PAGE_QUERY_RESULT;
+    '{\n  "seo": *[_type == \'page\'\n          && defined(slug.current)\n          && slug.current == \'bloom\'][0]{\n            "title": seo.metaTitle,\n            "description": seo.metaDescription\n          },\n  "steps": *[_type == \'marketingStep\'\n            && defined(slug.current)\n            && slug.current == \'chat-setup\'][0]{\n              steps[]{\n                _key,\n                body,\n                hasButton,\n                title,\n                cta,\n                step,\n                "imageUrl": imageUrl.asset->url,\n                "imageAlt": imageUrl.alt,\n              }\n            },\n  "learningModes": *[_type == \'learningMode\'\n                     && defined(slug.current)]\n                      | order(_createdAt){\n                        _id,\n                        title,\n                        name,\n                        excerpt,\n                        features[],\n                        "imageUrl": imageUrl.asset->url,\n                        "imageAlt": imageUrl.alt,\n                        body\n                      },\n  "correctionStyles": *[_type == \'correctionStyle\'\n                         && defined(slug.current)]\n                          | order(_createdAt){\n                            _id,\n                            title,\n                            name,\n                            excerpt,\n                            features[],\n                            "imageUrl": imageUrl.asset->url,\n                            "imageAlt": imageUrl.alt,\n                            body\n                          }\n}': BLOOM_PAGE_QUERY_RESULT;
   }
 }

@@ -301,3 +301,50 @@ export const FAQS_PAGE_QUERY = defineQuery(`{
     "names": *[_type == 'faqs'
              && defined(slug.current)].name
 }`);
+
+export const BLOOM_PAGE_QUERY = defineQuery(`{
+  "seo": *[_type == 'page'
+          && defined(slug.current)
+          && slug.current == 'bloom'][0]{
+            "title": seo.metaTitle,
+            "description": seo.metaDescription
+          },
+  "steps": *[_type == 'marketingStep'
+            && defined(slug.current)
+            && slug.current == 'chat-setup'][0]{
+              steps[]{
+                _key,
+                body,
+                hasButton,
+                title,
+                cta,
+                step,
+                "imageUrl": imageUrl.asset->url,
+                "imageAlt": imageUrl.alt,
+              }
+            },
+  "learningModes": *[_type == 'learningMode'
+                     && defined(slug.current)]
+                      | order(_createdAt){
+                        _id,
+                        title,
+                        name,
+                        excerpt,
+                        features[],
+                        "imageUrl": imageUrl.asset->url,
+                        "imageAlt": imageUrl.alt,
+                        body
+                      },
+  "correctionStyles": *[_type == 'correctionStyle'
+                         && defined(slug.current)]
+                          | order(_createdAt){
+                            _id,
+                            title,
+                            name,
+                            excerpt,
+                            features[],
+                            "imageUrl": imageUrl.asset->url,
+                            "imageAlt": imageUrl.alt,
+                            body
+                          }
+}`);

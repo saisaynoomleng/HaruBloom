@@ -1,0 +1,3 @@
+type ChatFormProps = {
+  className?: string;
+};
