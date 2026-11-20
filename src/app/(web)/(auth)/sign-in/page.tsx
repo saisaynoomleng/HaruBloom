@@ -13,9 +13,9 @@ const SignInPage = (): React.JSX.Element => {
   const router = useRouter();
 
   const handleSignInAction = async (data: SignInFormInput) => {
-    await authClient.signIn.email(
+    await authClient.signIn.username(
       {
-        email: data.email,
+        username: data.username,
         password: data.password,
         rememberMe: data.remember,
       },

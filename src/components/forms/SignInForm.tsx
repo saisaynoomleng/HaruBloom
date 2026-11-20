@@ -35,7 +35,7 @@ export const SignInForm = ({
   const form = useForm<SignInFormInput>({
     resolver: zodResolver(SignInFormSchema),
     defaultValues: {
-      email: '',
+      username: '',
       password: '',
       remember: false,
     },
@@ -65,9 +65,9 @@ export const SignInForm = ({
           onSubmit={form.handleSubmit(onSubmit)}
         >
           <FormTextField
-            name="email"
-            label="Email"
-            type="email"
+            name="username"
+            label="Username"
+            type="text"
             control={form.control}
           />
 

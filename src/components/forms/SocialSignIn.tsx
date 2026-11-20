@@ -24,6 +24,7 @@ export const SocialSignIn = ({
     <div className={twMerge(clsx('flex flex-col gap-y-4', className))}>
       {STRATEGIES.map((s) => (
         <Button
+          key={s.name}
           variant={'link'}
           type="button"
           onClick={() => action(s.value as SocialProviders)}
