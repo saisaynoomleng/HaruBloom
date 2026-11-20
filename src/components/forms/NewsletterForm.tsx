@@ -19,6 +19,7 @@ import {
 import { FormTextField } from './FormTextField';
 import { Field } from '../ui/field';
 import { SubmitButton } from '../shared/SubmitButton';
+import { toast } from 'sonner';
 
 type NewsletterFormProps = {
   className?: string;
@@ -41,7 +42,17 @@ export const NewsletterForm = ({
   const { isSubmitting } = form.formState;
 
   const onSubmit: SubmitHandler<NewsletterFormInput> = async (data) => {
-    await action(data);
+    const result = await action(data);
+
+    if (!result.success) {
+      toast.error(result.errorMessage);
+
+      return form.setError(result.field as keyof NewsletterFormInput, {
+        message: result.errorMessage,
+      });
+    }
+
+    toast.success(result.message);
     form.reset();
   };
 

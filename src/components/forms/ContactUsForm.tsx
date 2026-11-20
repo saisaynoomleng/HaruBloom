@@ -22,6 +22,7 @@ import { FormTextareaField } from './FormTextareaField';
 import { Field } from '../ui/field';
 import { SubmitButton } from '../shared/SubmitButton';
 import { FormSelectField } from './FormSelectField';
+import { toast } from 'sonner';
 
 type ContactUsFormProps = {
   className?: string;
@@ -57,7 +58,17 @@ export const ContactUsForm = ({
   const { isSubmitting } = form.formState;
 
   const onSubmit: SubmitHandler<ContactUsFormInput> = async (data) => {
-    await action(data);
+    const result = await action(data);
+
+    if (!result.success) {
+      toast.error(result.errorMessage);
+
+      return form.setError(result.field as keyof ContactUsFormInput, {
+        message: result.errorMessage,
+      });
+    }
+
+    toast.success(result.message);
     form.reset();
   };
 
