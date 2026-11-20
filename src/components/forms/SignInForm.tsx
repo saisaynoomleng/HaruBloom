@@ -76,6 +76,7 @@ export const SignInForm = ({
             label="Password"
             type="password"
             control={form.control}
+            autoComplete="current-password"
           />
 
           <div className="flex items-center justify-between">

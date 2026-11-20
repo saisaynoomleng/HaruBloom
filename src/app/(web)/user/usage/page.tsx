@@ -1,7 +1,7 @@
 import React from 'react';
 
-const UserBillingPage = () => {
+const UsagePage = () => {
   return <div>UserBillingPage</div>;
 };
 
-export default UserBillingPage;
+export default UsagePage;
