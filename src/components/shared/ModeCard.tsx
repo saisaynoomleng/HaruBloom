@@ -23,7 +23,7 @@ export const ModeCard = ({
     <div
       className={twMerge(
         clsx(
-          'primary-shadow flex items-center gap-x-2 rounded-lg border-2 p-4',
+          'accent-shadow flex items-center gap-x-2 rounded-lg border-2 p-4',
           className,
         ),
       )}
@@ -35,7 +35,7 @@ export const ModeCard = ({
             alt={imageAlt ?? ''}
             width={50}
             height={100}
-            className="mx-auto max-w-full"
+            className="mx-auto h-25 max-w-full"
           />
         )}
       </div>
