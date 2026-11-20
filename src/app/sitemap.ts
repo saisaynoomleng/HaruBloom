@@ -32,6 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${BASE_URL}/bloom`,
+      lastModified: new Date('2026/11/20'),
       changeFrequency: 'monthly',
       priority: 1,
     },

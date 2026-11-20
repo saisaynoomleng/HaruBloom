@@ -6,6 +6,7 @@ import { notFound } from 'next/navigation';
 import React from 'react';
 import { BloomHero } from './_sections/Hero';
 import { BloomChatForm } from './_sections/ChatForm';
+import { BloomModeExplanation } from './_sections/ModeExplanation';
 
 const getData = async () => {
   const { data } = await sanityFetch({
@@ -37,6 +38,7 @@ const BloomPage = async (): Promise<React.JSX.Element> => {
     <Bounded as={'main'} size="md" isCentered spacing="lg">
       <BloomHero steps={steps} />
       <BloomChatForm data={{ learningModes, correctionStyles }} />
+      <BloomModeExplanation data={{ learningModes, correctionStyles }} />
     </Bounded>
   );
 };
