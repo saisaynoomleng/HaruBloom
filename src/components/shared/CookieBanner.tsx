@@ -28,7 +28,7 @@ export const CookieBanner = ({
     <Card
       className={twMerge(
         clsx(
-          'secondary-shadow fixed bottom-10 left-10 w-75 rounded-lg border-2 md:w-100',
+          'secondary-shadow fixed bottom-10 left-10 z-20 w-75 rounded-lg border-2 md:w-100',
           className,
         ),
       )}

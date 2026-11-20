@@ -100,6 +100,7 @@ export const SignUpForm = ({
             type="password"
             control={form.control}
             data-testid="password"
+            autoComplete="new-password"
           />
 
           <FormTextField

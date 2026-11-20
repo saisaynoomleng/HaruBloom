@@ -20,6 +20,8 @@ import { Separator } from '../ui/separator';
 import { Button } from '../ui/button';
 import { usePathname } from 'next/navigation';
 import Image from 'next/image';
+import { authClient } from '@/lib/auth-client';
+import { UserProfileButton } from './UserProfileButton';
 
 type MainNavProps = {
   className?: string;
@@ -32,6 +34,7 @@ export const DesktopNav = ({
 }: MainNavProps): React.JSX.Element | null => {
   const [open, setOpen] = useState<boolean>(false);
   const pathname = usePathname();
+  const { data: session } = authClient.useSession();
 
   if (!menuLinks) return null;
 
@@ -100,7 +103,11 @@ export const DesktopNav = ({
       <Logo />
 
       <div className="flex items-center gap-x-4">
-        <Link href="/sign-in">Sign In</Link>
+        {session?.user ? (
+          <UserProfileButton />
+        ) : (
+          <Link href="/sign-in">Sign In</Link>
+        )}
         <Separator orientation="vertical" />
         <Button asChild>
           <Link href="/chat">Bloom Now!</Link>
@@ -116,6 +123,7 @@ export const MobileNav = ({
 }: MainNavProps): React.JSX.Element | null => {
   const pathname = usePathname();
   const [open, setOpen] = useState<boolean>(false);
+  const { data: session } = authClient.useSession();
 
   if (!menuLinks) return null;
 
@@ -192,7 +200,11 @@ export const MobileNav = ({
       </nav>
 
       <div className="flex items-center gap-x-1">
-        <Link href="/sign-in">Sign In</Link>
+        {session?.user ? (
+          <UserProfileButton />
+        ) : (
+          <Link href="/sign-in">Sign In</Link>
+        )}
         <Separator orientation="vertical" />
         <Button asChild size={'xs'}>
           <Link href="/chat">Bloom Now!</Link>

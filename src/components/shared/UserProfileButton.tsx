@@ -1,0 +1,33 @@
+'use client';
+
+import { authClient } from '@/lib/auth-client';
+import Link from 'next/link';
+import Image from 'next/image';
+
+export const UserProfileButton = () => {
+  const { data: session } = authClient.useSession();
+
+  if (!session) return null;
+
+  const { user } = session;
+
+  const userImageUrl = user.image
+    ? user.image
+    : `https://placehold.co/100?text=${user?.username?.charAt(0).toUpperCase()}`;
+
+  const isPlacehold = userImageUrl.includes('placehold.co');
+
+  return (
+    <Link href="/user">
+      <Image
+        src={userImageUrl}
+        alt="user profile image"
+        width={50}
+        height={50}
+        loading="lazy"
+        unoptimized={isPlacehold}
+        className="rounded-full"
+      />
+    </Link>
+  );
+};
