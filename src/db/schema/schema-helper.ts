@@ -36,14 +36,10 @@ export const testimonialStatus = t.pgEnum('testimonial_status', [
   'verified',
 ]);
 
-export const learningGoalPriority = t.pgEnum('learning_goal_priority', [
+export const taskPriority = t.pgEnum('task_priority', [
   'low',
   'medium',
   'high',
 ]);
 
-export const learningGoalStatus = t.pgEnum('learning_goal_status', [
-  'complete',
-  'archive',
-  'new',
-]);
+export const taskStatus = t.pgEnum('learning_goal_status', ['complete', 'new']);
