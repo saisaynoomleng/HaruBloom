@@ -4,27 +4,35 @@ import type React from 'react';
 import { Button } from '../ui/button';
 import { FaRegCalendarAlt, FaRegTrashAlt } from 'react-icons/fa';
 import { PiNotepad } from 'react-icons/pi';
+import { type TodoFormInput } from '@/lib/zod-schema';
+import type { ActionResponse } from '@/lib/types';
+import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog';
+import { TodoForm } from '../forms/user/TodoForm';
 
 type UserTodoCardProps = {
   className?: string;
   name: string;
   completeAction: (id: string) => Promise<void>;
+  editAction: (data: TodoFormInput) => Promise<ActionResponse<TodoFormInput>>;
   deleteAction: (id: string) => Promise<void>;
   dueDate?: Date | string;
   priority?: 'low' | 'medium' | 'height';
   note?: string;
   isCompleted: boolean;
+  listId: string;
 };
 
 export const UserTodoCard = ({
   className,
   name,
   completeAction,
+  editAction,
   deleteAction,
   dueDate,
   priority,
   note,
   isCompleted,
+  listId,
 }: UserTodoCardProps): React.JSX.Element => {
   return (
     <div
@@ -51,7 +59,25 @@ export const UserTodoCard = ({
             Mark Complete
           </Button>
 
-          <Button className="">Edit</Button>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button>Edit</Button>
+            </DialogTrigger>
+
+            <DialogContent>
+              <TodoForm
+                action={editAction}
+                listId={listId}
+                todo={{
+                  listId,
+                  name,
+                  priority: priority as 'low' | 'medium' | 'high',
+                  body: note ?? '',
+                  dueAt: dueDate ?? '',
+                }}
+              />
+            </DialogContent>
+          </Dialog>
 
           <Button
             className="border-input error-shadow border-2"

@@ -29,6 +29,7 @@ type FormSelectFieldProps<T extends FieldValues> = {
     label: string;
     value: string;
   }[];
+  placeholder?: string;
 };
 
 export const FormSelectField = <T extends FieldValues>({
@@ -38,6 +39,7 @@ export const FormSelectField = <T extends FieldValues>({
   label,
   description,
   selectList,
+  placeholder = 'Select a topic',
 }: FormSelectFieldProps<T>): React.JSX.Element => {
   const id = useId();
 
@@ -59,7 +61,7 @@ export const FormSelectField = <T extends FieldValues>({
             onValueChange={field.onChange}
           >
             <SelectTrigger id={id} aria-invalid={fieldState.invalid}>
-              <SelectValue placeholder="Select a topic" />
+              <SelectValue placeholder={placeholder} />
             </SelectTrigger>
 
             <SelectContent>

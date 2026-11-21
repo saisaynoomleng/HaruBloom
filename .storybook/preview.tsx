@@ -5,6 +5,8 @@ import '@fontsource/patrick-hand-sc';
 import '@fontsource/patrick-hand';
 import '@fontsource-variable/archivo';
 
+import { Toaster } from '../src/components/ui/sonner';
+
 import './font.css';
 
 const preview: Preview = {
@@ -31,6 +33,7 @@ const preview: Preview = {
     (Story) => (
       <>
         <Story />
+        <Toaster richColors duration={3000} />
       </>
     ),
   ],
