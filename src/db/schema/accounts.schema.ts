@@ -9,7 +9,7 @@ export const AccountTable = t.pgTable(
     accountId: t.text('account_id').notNull(),
     providerId: t.text('provider_id').notNull(),
     userId: t
-      .text('user_id')
+      .uuid('user_id')
       .notNull()
       .references(() => UserTable.id, { onDelete: 'cascade' }),
     accessToken: t.text('access_token'),
