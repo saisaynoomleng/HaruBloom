@@ -1,0 +1,120 @@
+'use client';
+
+import type { ActionResponse } from '@/lib/types';
+import { TodoFormSchema, type TodoFormInput } from '@/lib/zod-schema';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { useEffect } from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { toast } from 'sonner';
+import { FormTextField } from '../FormTextField';
+import { FormSelectField } from '../FormSelectField';
+import { FormTextareaField } from '../FormTextareaField';
+import { FormDateField } from '../FormDateField';
+import { Field } from '@/components/ui/field';
+import { SubmitButton } from '@/components/shared/SubmitButton';
+
+type TodoFormProps = {
+  className?: string;
+  action: (data: TodoFormInput) => Promise<ActionResponse<TodoFormInput>>;
+  todo?: TodoFormInput;
+  listId: string;
+};
+
+const PRIORIRIES = [
+  { label: 'Low', value: 'low' },
+  { label: 'Medium', value: 'medium' },
+  { label: 'High', value: 'high' },
+];
+
+export const TodoForm = ({
+  className,
+  action,
+  todo,
+  listId,
+}: TodoFormProps): React.JSX.Element => {
+  const FORM_VALUES = {
+    name: todo?.name ?? '',
+    listId: todo?.listId ?? listId,
+    priority: todo?.priority ?? 'low',
+    body: todo?.body ?? '',
+    dueAt: todo?.dueAt ?? new Date(),
+    status: todo?.status ?? 'new',
+  };
+
+  const form = useForm<TodoFormInput>({
+    resolver: zodResolver(TodoFormSchema),
+
+    defaultValues: {
+      ...FORM_VALUES,
+    },
+  });
+
+  const { isSubmitting } = form.formState;
+
+  const onSubmit: SubmitHandler<TodoFormInput> = async (data) => {
+    const result = await action(data);
+
+    if (!result.success) {
+      toast.error(result.errorMessage);
+
+      if (result.field) {
+        form.setError(result.field as keyof TodoFormInput, {
+          message: result.errorMessage,
+        });
+      }
+
+      return;
+    }
+
+    toast.success(result.message);
+  };
+
+  useEffect(() => {
+    form.reset({ ...FORM_VALUES });
+  }, [todo, form.reset]);
+
+  return (
+    <form
+      noValidate
+      className={twMerge(clsx('generic-form', className))}
+      onSubmit={form.handleSubmit(onSubmit)}
+    >
+      <FormTextField
+        name="name"
+        control={form.control}
+        type="text"
+        placeholder="review flashcard..."
+        label="title"
+      />
+
+      <FormSelectField
+        name="priority"
+        control={form.control}
+        label="Priority"
+        selectList={PRIORIRIES}
+        placeholder="Select priority"
+      />
+
+      <FormTextareaField
+        name="body"
+        control={form.control}
+        label="Note"
+        minLength={0}
+        maxLength={20000}
+      />
+
+      <FormDateField
+        name="dueAt"
+        control={form.control}
+        label="Add Due date"
+        description="If this is not so important, just don't add a due date."
+      />
+
+      <Field orientation={'horizontal'}>
+        <SubmitButton isPending={isSubmitting}>Submit</SubmitButton>
+      </Field>
+    </form>
+  );
+};

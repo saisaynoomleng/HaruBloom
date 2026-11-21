@@ -2,8 +2,8 @@ import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import { taskPriority, taskStatus, timestamps } from './schema-helper';
 
-export const UserTaskTable = t.pgTable(
-  'user_tasks',
+export const TodoTable = t.pgTable(
+  'todos',
   {
     id: t.uuid('id').primaryKey().defaultRandom(),
     listId: t

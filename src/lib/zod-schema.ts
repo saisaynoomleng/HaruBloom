@@ -165,18 +165,18 @@ export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;
 /* ============================ */
 /* ======== User Forms  ======= */
 /* ============================ */
-export const UserTodoListFormSchema = z.object({
+export const TodoListFormSchema = z.object({
   userId: z.uuid(),
   name: z.string().min(1, { error: 'Todo List name is required' }),
 });
-export type UserTodoListFormInput = z.input<typeof UserTodoListFormSchema>;
+export type TodoListFormInput = z.input<typeof TodoListFormSchema>;
 
-export const UserTaskFormSchema = z.object({
+export const TodoFormSchema = z.object({
   listId: z.uuid(),
   name: z.string().min(1, { error: 'Task name is required' }),
   priority: z.enum(['low', 'medium', 'high']),
   body: z.string().optional().nullable(),
-  dueAt: z.date().optional().nullable(),
+  dueAt: z.union([z.date(), z.string()]).optional().nullable(),
   status: z.enum(['completed', 'new']).default('new'),
 });
-export type UserTaskFormInput = z.input<typeof UserTaskFormSchema>;
+export type TodoFormInput = z.input<typeof TodoFormSchema>;
