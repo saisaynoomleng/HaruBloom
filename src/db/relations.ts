@@ -26,5 +26,10 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.TodoListTable.userId,
       to: r.UserTable.id,
     }),
+
+    tasks: r.many.UserTaskTable({
+      from: r.TodoListTable.id,
+      to: r.UserTaskTable.listId,
+    }),
   },
 }));
