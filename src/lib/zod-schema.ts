@@ -179,3 +179,4 @@ export const UserTaskFormSchema = z.object({
   dueAt: z.date().optional().nullable(),
   status: z.enum(['completed', 'new']).default('new'),
 });
+export type UserTaskFormInput = z.input<typeof UserTaskFormSchema>;
