@@ -30,7 +30,7 @@ const PERSONAL_LINKS: SidebarLinkProps[] = [
   { label: 'Flashcards', href: '/user/flashcards' },
   { label: 'Chat Histories', href: '/user/chat-histories' },
   { label: 'Badges', href: '/user/badges' },
-  { label: 'Learning Goals', href: '/user/learning-goals' },
+  { label: 'My Tasks', href: '/user/my-tasks' },
 ];
 
 const FINANCIAL_LINKS: SidebarLinkProps[] = [
@@ -68,7 +68,7 @@ export const UserSidebar = (): React.JSX.Element | null => {
     >
       <SidebarHeader>
         <SidebarMenu>
-          <SidebarMenuItem>
+          <SidebarMenuItem className="flex gap-x-4">
             <Image
               src={userImageUrl}
               alt="user profile photo"
@@ -78,13 +78,12 @@ export const UserSidebar = (): React.JSX.Element | null => {
               loading="lazy"
               unoptimized={isPlacehold}
             />
-            <SidebarMenuBadge className="overflow-hidde">24</SidebarMenuBadge>
-          </SidebarMenuItem>
 
-          <div className="flex flex-col gap-y-2">
-            <p>{user?.username}</p>
-            <p>{user.email}</p>
-          </div>
+            <div className="flex flex-col gap-y-2">
+              <p>{user?.username}</p>
+              <p>{user.email}</p>
+            </div>
+          </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
 

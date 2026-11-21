@@ -113,13 +113,13 @@
   --chart-4: var(--color-brand-green);
   --chart-5: var(--color-brand-purple);
   --radius: 0.625rem;
-  --sidebar: var(--color-brand-accent);
+  --sidebar: var(--color-brand-neutral-100);
   --sidebar-foreground: var(--color-brand-neutral-900);
   --sidebar-primary: oklch(0.214 0.009 43.1);
   --sidebar-primary-foreground: oklch(0.986 0.002 67.8);
   --sidebar-accent: var(--color-brand-accent);
-  --sidebar-accent-foreground: oklch(0.214 0.009 43.1);
-  --sidebar-border: oklch(0.922 0.005 34.3);
+  --sidebar-accent-foreground: var(--color-brand-neutral-900);
+  --sidebar-border: var(--color-brand-neutral-600);
   --sidebar-ring: var(--color-brand-secondary);
 }
 
