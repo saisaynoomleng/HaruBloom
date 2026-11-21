@@ -198,6 +198,18 @@
   -moz-box-shadow: 4px 4px 0px 0px var(--color-brand-accent);
 }
 
+@utility success-shadow {
+  box-shadow: 4px 4px 0px 0px var(--color-brand-success);
+  -webkit-box-shadow: 4px 4px 0px 0px var(--color-brand-success);
+  -moz-box-shadow: 4px 4px 0px 0px var(--color-brand-success);
+}
+
+@utility error-shadow {
+  box-shadow: 4px 4px 0px 0px var(--color-brand-error);
+  -webkit-box-shadow: 4px 4px 0px 0px var(--color-brand-error);
+  -moz-box-shadow: 4px 4px 0px 0px var(--color-brand-error);
+}
+
 @utility generic-form {
   @apply flex flex-col gap-y-4;
 }
