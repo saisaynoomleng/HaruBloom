@@ -5,7 +5,10 @@ import {
   toUIMessageStream,
 } from 'ai';
 import { NextResponse, type NextRequest } from 'next/server';
-import { openai } from '@ai-sdk/openai';
+import {
+  openai,
+  type OpenAILanguageModelResponsesOptions,
+} from '@ai-sdk/openai';
 import { ChatPrompt } from '@/lib/ai/system-prompts/chat-promt';
 
 export const maxDuration = 30;
@@ -18,9 +21,12 @@ export async function POST(req: NextRequest) {
       model: openai('gpt-5.4-mini'),
       messages: await convertToModelMessages(messages),
       instructions: ChatPrompt,
+      providerOptions: {
+        openai: {
+          reasoningEffort: 'high',
+        } satisfies OpenAILanguageModelResponsesOptions,
+      },
     });
-
-    console.log(chatId);
 
     return createUIMessageStreamResponse({
       stream: toUIMessageStream({ stream: result.stream }),
