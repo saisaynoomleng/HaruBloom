@@ -30,7 +30,7 @@ const PERSONAL_LINKS: SidebarLinkProps[] = [
   { label: 'Flashcards', href: '/user/flashcards' },
   { label: 'Chat Histories', href: '/user/chat-histories' },
   { label: 'Badges', href: '/user/badges' },
-  { label: 'My Tasks', href: '/user/my-tasks' },
+  { label: 'Bloomlist', href: '/user/bloomlist' },
 ];
 
 const FINANCIAL_LINKS: SidebarLinkProps[] = [
