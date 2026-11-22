@@ -11,8 +11,9 @@ export const TodoTable = t.pgTable(
       .references(() => UserTable.id, { onDelete: 'cascade' })
       .notNull(),
     name: t.varchar('name', { length: 255 }).notNull(),
-    body: t.text('body').notNull(),
     priority: taskPriority('priority').notNull().default('low'),
+    body: t.text('body').notNull(),
+    dueAt: t.timestamp('due_at', { withTimezone: true }),
     status: taskStatus('status').notNull().default('new'),
     ...timestamps,
   },
