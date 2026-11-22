@@ -170,6 +170,14 @@ export const TodoListFormSchema = z.object({
 });
 export type TodoListFormInput = z.input<typeof TodoListFormSchema>;
 
+export const EditTodoListFormSchema = TodoListFormSchema.extend({
+  id: z.uuid(),
+});
+export type EditTodoListFormInput = z.input<typeof EditTodoListFormSchema>;
+
+export const DeleteTodoListFormSchema = EditTodoListFormSchema;
+export type DeleteTodoListFormInput = z.input<typeof DeleteTodoListFormSchema>;
+
 export const TodoFormSchema = z.object({
   listId: z.uuid(),
   name: z.string().min(1, { error: 'Task name is required' }),

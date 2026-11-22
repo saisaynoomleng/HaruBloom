@@ -52,6 +52,7 @@ export const HomeFeatures = (): React.JSX.Element => {
             width={400}
             height={600}
             priority
+            className="mx-auto w-full"
           />
         </div>
       </div>
@@ -64,6 +65,7 @@ export const HomeFeatures = (): React.JSX.Element => {
             width={400}
             height={600}
             priority
+            className="mx-auto min-w-full"
           />
         </div>
 

@@ -21,7 +21,7 @@ export const HomeHero = (): React.JSX.Element => {
           width={600}
           height={600}
           className="mx-auto min-w-full"
-          loading="lazy"
+          priority
         />
       </div>
 
