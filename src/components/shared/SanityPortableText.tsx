@@ -3,6 +3,7 @@ import type { PortableTextComponents } from 'next-sanity';
 import Image from 'next/image';
 import Link from 'next/link';
 import { SectionTitle } from './SectionTitle';
+import { TbFlowerFilled } from 'react-icons/tb';
 
 export const SanityPortableText: PortableTextComponents = {
   types: {
@@ -52,7 +53,12 @@ export const SanityPortableText: PortableTextComponents = {
       <li className="marker:text-accent">{children}</li>
     ),
     bullet: ({ children }) => (
-      <li className="marker:text-accent">{children}</li>
+      <li className="marker:text-accent flex list-none items-center gap-x-1">
+        <span className="text-accent">
+          <TbFlowerFilled aria-hidden />
+        </span>
+        {children}
+      </li>
     ),
   },
 

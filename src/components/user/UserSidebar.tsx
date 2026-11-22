@@ -64,7 +64,7 @@ export const UserSidebar = (): React.JSX.Element | null => {
     <Sidebar
       variant="floating"
       collapsible={isMobile ? 'offcanvas' : 'none'}
-      className="accent-shadow rounded-lg border-2"
+      className="accent-shadow rounded-lg border-2 md:sticky md:top-1"
     >
       <SidebarHeader>
         <SidebarMenu>
