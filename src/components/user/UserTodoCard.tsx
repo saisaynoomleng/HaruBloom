@@ -5,7 +5,7 @@ import { Button } from '../ui/button';
 import { FaRegCalendarAlt, FaRegTrashAlt } from 'react-icons/fa';
 import { PiNotepad } from 'react-icons/pi';
 import { type TodoFormInput } from '@/lib/zod-schema';
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponseWithData } from '@/lib/types';
 import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog';
 import { TodoForm } from '../forms/user/TodoForm';
 
@@ -13,7 +13,9 @@ type UserTodoCardProps = {
   className?: string;
   name: string;
   completeAction: (id: string) => Promise<void>;
-  editAction: (data: TodoFormInput) => Promise<ActionResponse<TodoFormInput>>;
+  editAction: (
+    data: TodoFormInput,
+  ) => Promise<ActionResponseWithData<TodoFormInput>>;
   deleteAction: (id: string) => Promise<void>;
   dueDate?: Date | string;
   priority?: 'low' | 'medium' | 'height';

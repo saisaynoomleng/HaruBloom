@@ -2,7 +2,7 @@
 
 import db from '@/db';
 import { ContactTable } from '@/db/schema';
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponseWithData } from '@/lib/types';
 import {
   ContactUsFormSchema,
   type ContactUsFormInput,
@@ -11,7 +11,7 @@ import {
 
 export const handleContactUsForm = async (
   data: ContactUsFormInput,
-): Promise<ActionResponse<ContactUsFormOutput>> => {
+): Promise<ActionResponseWithData<ContactUsFormOutput>> => {
   try {
     const result = ContactUsFormSchema.safeParse(data);
 

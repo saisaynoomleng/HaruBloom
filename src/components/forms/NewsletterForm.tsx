@@ -1,6 +1,6 @@
 'use client';
 
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponseWithData } from '@/lib/types';
 import {
   NewsletterFormSchema,
   type NewsletterFormInput,
@@ -25,7 +25,7 @@ type NewsletterFormProps = {
   className?: string;
   action: (
     data: NewsletterFormInput,
-  ) => Promise<ActionResponse<NewsletterFormInput>>;
+  ) => Promise<ActionResponseWithData<NewsletterFormInput>>;
 };
 
 export const NewsletterForm = ({

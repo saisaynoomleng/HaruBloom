@@ -9,29 +9,15 @@ type AuthContext = {
   session: Session['session'];
 };
 
-type AuthFailure = {
-  success: false;
-  errorMessage: string;
-};
-
-type AuthenticatedAction<TArgs extends unknown[], TResult> = (
-  context: AuthContext,
-  ...args: TArgs
-) => Promise<TResult>;
-
-type AuthenticatedActionResult<TResult> = TResult | AuthFailure;
-
-export async function getAuthContext(): Promise<AuthContext | null> {
+export const getUserAuth = async (): Promise<AuthContext | null> => {
   const session = await auth.api.getSession({
     headers: await headers(),
   });
 
-  if (!session) {
-    return null;
-  }
+  if (!session) return null;
 
   return {
     user: session.user,
     session: session.session,
   };
-}
+};

@@ -2,31 +2,35 @@ import { toTitleCase } from '@/lib/formatter';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { IoListOutline } from 'react-icons/io5';
-import { Button } from '../ui/button';
 import { EditTodoListForm } from '../forms/user/todo/EditTodoListForm';
-import type {
-  DeleteTodoListFormInput,
-  EditTodoListFormInput,
-} from '@/lib/zod-schema';
-import type { ActionResponse } from '@/lib/types';
-import { DeleteTodoListForm } from '../forms/user/todo/DeleteTodoListForm';
+import type { EditTodoListFormInput } from '@/lib/zod-schema';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '../ui/alert-dialog';
+import { FaTrash } from 'react-icons/fa';
+import { Button } from '../ui/button';
 
 type UserTodoListCardProps = {
   className?: string;
-  name: string;
-  id: string;
+  list: EditTodoListFormInput;
   editAction: (
     data: EditTodoListFormInput,
-  ) => Promise<ActionResponse<EditTodoListFormInput>>;
-  deleteAction: (
-    data: DeleteTodoListFormInput,
-  ) => Promise<ActionResponse<DeleteTodoListFormInput>>;
+  ) => Promise<ActionResponseWithData<EditTodoListFormInput>>;
+  deleteAction: (id: string) => Promise<ActionResponse>;
 };
 
 export const UserTodoListCard = ({
   className,
-  name,
-  id,
+  list,
   editAction,
   deleteAction,
 }: UserTodoListCardProps): React.JSX.Element => {
@@ -44,12 +48,42 @@ export const UserTodoListCard = ({
           <div>
             <IoListOutline />
           </div>
-          <p>{toTitleCase(name)}</p>
+          <p>{toTitleCase(list.name)}</p>
         </div>
 
         <div className="flex justify-end gap-x-2">
-          <EditTodoListForm action={editAction} list={{ name, id }} />
-          <DeleteTodoListForm action={deleteAction} list={{ name, id }} />
+          <EditTodoListForm action={editAction} list={list} />
+
+          {/* Delete Alert Dialog */}
+          <AlertDialog>
+            <AlertDialogTrigger asChild>
+              <Button variant="destructive">
+                <span>
+                  <FaTrash />
+                </span>
+                <span className="sr-only">Delete this list</span>
+              </Button>
+            </AlertDialogTrigger>
+
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>
+                  Are you sure to delete this list?
+                </AlertDialogTitle>
+                <AlertDialogDescription>
+                  All the todos inside this list will be deleted.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+
+              <AlertDialogFooter>
+                <AlertDialogCancel>Cancel</AlertDialogCancel>
+
+                <AlertDialogAction onClick={() => deleteAction(list.id)}>
+                  Delete
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </div>
       </div>
     </div>

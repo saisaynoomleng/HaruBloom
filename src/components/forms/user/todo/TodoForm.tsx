@@ -1,6 +1,6 @@
 'use client';
 
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponseWithData } from '@/lib/types';
 import { TodoFormSchema, type TodoFormInput } from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { clsx, twMerge } from 'cn';
@@ -18,7 +18,9 @@ import { FormDateField } from '../../FormDateField';
 
 type TodoFormProps = {
   className?: string;
-  action: (data: TodoFormInput) => Promise<ActionResponse<TodoFormInput>>;
+  action: (
+    data: TodoFormInput,
+  ) => Promise<ActionResponseWithData<TodoFormInput>>;
   todo?: TodoFormInput;
   listId: string;
 };

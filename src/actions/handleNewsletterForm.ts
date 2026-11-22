@@ -2,7 +2,7 @@
 
 import db from '@/db';
 import { NewsletterTable } from '@/db/schema';
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponseWithData } from '@/lib/types';
 import {
   NewsletterFormSchema,
   type NewsletterFormInput,
@@ -10,7 +10,7 @@ import {
 
 export const handleNewsletterForm = async (
   data: NewsletterFormInput,
-): Promise<ActionResponse<NewsletterFormInput>> => {
+): Promise<ActionResponseWithData<NewsletterFormInput>> => {
   try {
     const result = NewsletterFormSchema.safeParse(data);
 
