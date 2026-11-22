@@ -39,10 +39,9 @@ export const UserTodoList = ({
         {lists.data?.map((list) => (
           <UserTodoListCard
             key={list.id}
-            name={list.name}
-            id={list.id}
+            list={list}
             editAction={async (data) => await updateAction.mutateAsync(data)}
-            deleteAction={async (data) => await deleteAction.mutateAsync(data)}
+            deleteAction={async () => await deleteAction.mutateAsync(list.id)}
           />
         ))}
       </div>

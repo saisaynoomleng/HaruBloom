@@ -8,7 +8,7 @@ import {
   DialogTrigger,
   DialogClose,
 } from '@/components/ui/dialog';
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponseWithData } from '@/lib/types';
 import {
   EditTodoListFormSchema,
   type EditTodoListFormInput,
@@ -26,7 +26,7 @@ type EditTodoListFormProps = {
   className?: string;
   action: (
     data: EditTodoListFormInput,
-  ) => Promise<ActionResponse<EditTodoListFormInput>>;
+  ) => Promise<ActionResponseWithData<EditTodoListFormInput>>;
   list: EditTodoListFormInput;
 };
 

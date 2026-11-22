@@ -20,9 +20,12 @@ export interface PasswordRules {
   label: string;
 }
 
-export type ActionResponse<T> =
+export type ActionResponseWithData<T> =
   | { success: true; message: string; data?: T }
   | { success: false; errorMessage: string; field?: keyof T };
+
+export type ActionResponse =
+  { success: true; message: string } | { success: false; errorMessage: string };
 
 export type SocialProviders = 'google' | 'facebook' | 'linkedin';
 

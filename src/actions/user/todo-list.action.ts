@@ -2,35 +2,30 @@
 
 import db from '@/db';
 import { TodoListTable } from '@/db/schema';
-import { auth } from '@/lib/auth';
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
-  DeleteTodoListFormSchema,
   EditTodoListFormSchema,
   TodoListFormSchema,
-  type DeleteTodoListFormInput,
   type EditTodoListFormInput,
   type TodoListFormInput,
 } from '@/lib/zod-schema';
 import { and, eq } from 'drizzle-orm';
-import { headers } from 'next/headers';
+import { getUserAuth } from '../auth.action';
 
 export const createTodoList = async (
   data: TodoListFormInput,
-): Promise<ActionResponse<TodoListFormInput>> => {
+): Promise<ActionResponseWithData<TodoListFormInput>> => {
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    const authData = await getUserAuth();
 
-    if (!session) {
+    if (!authData) {
       return {
         success: false,
         errorMessage: 'Unauthorized',
       };
     }
 
-    const { user } = session;
+    const { user } = authData;
 
     const result = TodoListFormSchema.safeParse(data);
 
@@ -73,18 +68,16 @@ export const createTodoList = async (
 
 export const getAllTodoList = async () => {
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    const authData = await getUserAuth();
 
-    if (!session) {
+    if (!authData) {
       return {
         success: false,
         errorMessage: 'Unauthorized',
       };
     }
 
-    const { user } = session;
+    const { user } = authData;
 
     const todos = await db.query.TodoListTable.findMany({
       columns: {
@@ -121,24 +114,21 @@ export const getAllTodoList = async () => {
     };
   }
 };
-export type getAllTodoList = Awaited<ReturnType<typeof getAllTodoList>>;
 
 export const editTodoList = async (
   data: EditTodoListFormInput,
-): Promise<ActionResponse<EditTodoListFormInput>> => {
+): Promise<ActionResponseWithData<EditTodoListFormInput>> => {
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    const authData = await getUserAuth();
 
-    if (!session) {
+    if (!authData) {
       return {
         success: false,
         errorMessage: 'Unauthorized',
       };
     }
 
-    const { user } = session;
+    const { user } = authData;
 
     const result = EditTodoListFormSchema.safeParse(data);
 
@@ -186,33 +176,18 @@ export const editTodoList = async (
   }
 };
 
-export const deleteTodoList = async (
-  data: DeleteTodoListFormInput,
-): Promise<ActionResponse<DeleteTodoListFormInput>> => {
+export const deleteTodoList = async (id: string): Promise<ActionResponse> => {
   try {
-    const session = await auth.api.getSession({
-      headers: await headers(),
-    });
+    const authData = await getUserAuth();
 
-    if (!session) {
+    if (!authData) {
       return {
         success: false,
         errorMessage: 'Unauthorized',
       };
     }
 
-    const { user } = session;
-
-    const result = DeleteTodoListFormSchema.safeParse(data);
-
-    if (!result.success) {
-      return {
-        success: false,
-        errorMessage: 'Invalid todo list',
-      };
-    }
-
-    const { name, id } = result.data;
+    const { user } = authData;
 
     const [deletedTodoList] = await db
       .delete(TodoListTable)
@@ -230,7 +205,7 @@ export const deleteTodoList = async (
 
     return {
       success: true,
-      message: `${name} has been deleted successfully!`,
+      message: `The list has been deleted successfully!`,
     };
   } catch (error) {
     console.error('deleteTodoList action error', error);

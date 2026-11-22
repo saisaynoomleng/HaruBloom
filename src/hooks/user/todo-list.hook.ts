@@ -5,11 +5,10 @@ import {
   deleteTodoList,
   editTodoList,
   getAllTodoList,
-} from '@/actions/user/todo.action';
+} from '@/actions/user/todo-list.action';
 import { queryKeys } from '@/lib/queryKeys';
 import type { TodoListFormInput } from '@/lib/zod-schema';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 
 export const useGetTodoList = () => {
@@ -21,7 +20,6 @@ export const useGetTodoList = () => {
 
 export const useCreateTodoList = () => {
   const queryClient = useQueryClient();
-  const router = useRouter();
 
   return useMutation({
     mutationFn: (data: TodoListFormInput) => createTodoList(data),
@@ -37,8 +35,6 @@ export const useCreateTodoList = () => {
       await queryClient.invalidateQueries({
         queryKey: queryKeys.user.todos.all,
       });
-
-      router.refresh();
     },
 
     onError: async () => {
@@ -49,7 +45,6 @@ export const useCreateTodoList = () => {
 
 export const useEditTodoList = () => {
   const queryClient = useQueryClient();
-  const router = useRouter();
 
   return useMutation({
     mutationFn: editTodoList,
@@ -64,8 +59,6 @@ export const useEditTodoList = () => {
       await queryClient.invalidateQueries({
         queryKey: queryKeys.user.todos.all,
       });
-
-      router.refresh();
     },
 
     onError: () => {
@@ -76,7 +69,6 @@ export const useEditTodoList = () => {
 
 export const useDeleteTodolist = () => {
   const queryClient = useQueryClient();
-  const router = useRouter();
 
   return useMutation({
     mutationFn: deleteTodoList,
@@ -91,8 +83,6 @@ export const useDeleteTodolist = () => {
       await queryClient.invalidateQueries({
         queryKey: queryKeys.user.todos.all,
       });
-
-      router.refresh();
     },
 
     onError: () => {

@@ -1,6 +1,6 @@
 'use client';
 
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponseWithData } from '@/lib/types';
 import {
   ContactUsFormSchema,
   type ContactUsFormInput,
@@ -28,7 +28,7 @@ type ContactUsFormProps = {
   className?: string;
   action: (
     data: ContactUsFormInput,
-  ) => Promise<ActionResponse<ContactUsFormOutput>>;
+  ) => Promise<ActionResponseWithData<ContactUsFormOutput>>;
 };
 
 const SELECT_LISTS = [
