@@ -57,7 +57,7 @@ export const UserTodoListCard = ({
           {/* Delete Alert Dialog */}
           <AlertDialog>
             <AlertDialogTrigger asChild>
-              <Button variant="destructive">
+              <Button variant="destructive" aria-label="delete list button">
                 <span>
                   <FaTrash />
                 </span>
