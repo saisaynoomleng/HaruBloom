@@ -11,7 +11,7 @@ const UserLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
         <div className="mx-auto max-w-7xl">
           <SidebarProvider>
             <UserSidebar />
-            <main>
+            <main className="w-full">
               <SidebarTrigger className="md:hidden" />
               {children}
             </main>

@@ -166,7 +166,6 @@ export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;
 /* ======== User Forms  ======= */
 /* ============================ */
 export const TodoListFormSchema = z.object({
-  userId: z.uuid(),
   name: z.string().min(1, { error: 'Todo List name is required' }),
 });
 export type TodoListFormInput = z.input<typeof TodoListFormSchema>;

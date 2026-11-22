@@ -68,21 +68,16 @@ export const UserSidebar = (): React.JSX.Element | null => {
     >
       <SidebarHeader>
         <SidebarMenu>
-          <SidebarMenuItem className="flex gap-x-4">
+          <SidebarMenuItem>
             <Image
               src={userImageUrl}
               alt="user profile photo"
               width={75}
               height={75}
-              className="rounded-full"
+              className="mx-auto rounded-full"
               loading="lazy"
               unoptimized={isPlacehold}
             />
-
-            <div className="flex flex-col gap-y-2">
-              <p>{user?.username}</p>
-              <p>{user.email}</p>
-            </div>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>

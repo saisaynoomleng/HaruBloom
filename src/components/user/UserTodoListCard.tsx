@@ -19,7 +19,7 @@ export const UserTodoListCard = ({
     <div
       className={twMerge(
         clsx(
-          'border-input flex flex-col items-center justify-between rounded-lg border p-2',
+          'border-input accent-shadow flex flex-col gap-y-4 rounded-lg border p-2',
           className,
         ),
       )}
