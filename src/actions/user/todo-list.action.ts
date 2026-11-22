@@ -84,19 +84,6 @@ export const getAllTodoList = async () => {
         name: true,
         id: true,
       },
-      with: {
-        todos: {
-          columns: {
-            id: true,
-            listId: true,
-            name: true,
-            body: true,
-            priority: true,
-            status: true,
-            dueAt: true,
-          },
-        },
-      },
       where: { userId: user.id },
     });
 
