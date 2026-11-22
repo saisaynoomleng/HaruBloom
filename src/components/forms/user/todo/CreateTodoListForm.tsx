@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/dialog';
 import type React from 'react';
 import { FaPlus } from 'react-icons/fa';
-import { FormTextField } from '../FormTextField';
+import { FormTextField } from '../../FormTextField';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { type TodoListFormInput, TodoListFormSchema } from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -48,7 +48,10 @@ export const CreateTodoListForm = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button type="button">
+        <Button
+          type="button"
+          className="bg-brand-success hover:bg-brand-success/80"
+        >
           <span>
             <FaPlus />
           </span>

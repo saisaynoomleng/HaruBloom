@@ -1,14 +1,14 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { DialogTrigger, Dialog } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { UserTodoListCard } from '@/components/user/UserTodoListCard';
-import { useGetTodoLists } from '@/hooks/user/todo.hook';
-import type { User } from 'better-auth';
+import {
+  useDeleteTodolist,
+  useEditTodoList,
+  useGetTodoList,
+} from '@/hooks/user/todo-list.hook';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
-import { FaPlus } from 'react-icons/fa';
 
 type UserTodoListProps = {
   className?: string;
@@ -17,11 +17,9 @@ type UserTodoListProps = {
 export const UserTodoList = ({
   className,
 }: UserTodoListProps): React.JSX.Element => {
-  const {
-    data: lists,
-    isPending,
-    isError,
-  } = useGetTodoLists('8d8fca40-90de-419a-8744-f02c4b0dffc9');
+  const { data: lists, isPending, isError } = useGetTodoList();
+  const updateAction = useEditTodoList();
+  const deleteAction = useDeleteTodolist();
 
   if (isError) {
     return <div>Erorr getting todo lists, try again later.</div>;
@@ -38,8 +36,14 @@ export const UserTodoList = ({
   return (
     <div className={twMerge(clsx('', className))}>
       <div className="flex flex-col gap-y-2 md:gap-y-4">
-        {lists?.map((list) => (
-          <UserTodoListCard key={list.id} {...list} total={list.todos.length} />
+        {lists.data?.map((list) => (
+          <UserTodoListCard
+            key={list.id}
+            name={list.name}
+            id={list.id}
+            editAction={async (data) => await updateAction.mutateAsync(data)}
+            deleteAction={async (data) => await deleteAction.mutateAsync(data)}
+          />
         ))}
       </div>
     </div>

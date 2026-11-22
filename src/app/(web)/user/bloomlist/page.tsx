@@ -3,8 +3,8 @@
 import { Bounded } from '@/components/shared/Bounded';
 import React from 'react';
 import { SectionTitle } from '@/components/shared/SectionTitle';
-import { CreateTodoListForm } from '@/components/forms/user/CreateTodoListForm';
-import { useCreateTodoList } from '@/hooks/user/todo.hook';
+import { CreateTodoListForm } from '@/components/forms/user/todo/CreateTodoListForm';
+import { useCreateTodoList } from '@/hooks/user/todo-list.hook';
 import { UserTodoList } from './_sections/List';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 
@@ -25,7 +25,7 @@ const UserMyTasksPage = (): React.JSX.Element | null => {
         body2="Keep your days organized and your goals within reach. Create lists, manage your tasks, set due dates, and celebrate the little things you accomplish along the way."
       />
 
-      <div className="flex flex-col gap-y-4 rounded-lg border p-4 md:gap-y-6 md:p-6">
+      <div className="accent-shadow flex flex-col gap-y-4 rounded-lg border p-4 md:gap-y-6 md:p-6">
         <div className="flex items-center justify-between gap-x-4 md:gap-x-6">
           <SectionTitle as="h2">Lists</SectionTitle>
           <CreateTodoListForm
