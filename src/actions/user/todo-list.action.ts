@@ -5,16 +5,16 @@ import { TodoListTable } from '@/db/schema';
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   EditTodoListFormSchema,
-  TodoListFormSchema,
+  CreateTodoListFormSchema,
   type EditTodoListFormInput,
-  type TodoListFormInput,
+  type CreateTodoListFormInput,
 } from '@/lib/zod-schema';
 import { and, eq } from 'drizzle-orm';
 import { getUserAuth } from '../auth.action';
 
 export const createTodoList = async (
-  data: TodoListFormInput,
-): Promise<ActionResponseWithData<TodoListFormInput>> => {
+  data: CreateTodoListFormInput,
+): Promise<ActionResponseWithData<CreateTodoListFormInput>> => {
   try {
     const authData = await getUserAuth();
 
@@ -27,7 +27,7 @@ export const createTodoList = async (
 
     const { user } = authData;
 
-    const result = TodoListFormSchema.safeParse(data);
+    const result = CreateTodoListFormSchema.safeParse(data);
 
     if (!result.success) {
       const error = result.error.issues[0];
@@ -36,7 +36,7 @@ export const createTodoList = async (
         success: false,
         errorMessage: 'Something went wrong',
         ...(error.path && {
-          field: error.path.join('.') as keyof TodoListFormInput,
+          field: error.path.join('.') as keyof CreateTodoListFormInput,
         }),
       };
     }
@@ -101,6 +101,7 @@ export const getAllTodoList = async () => {
     };
   }
 };
+export type getAllTodoList = Awaited<ReturnType<typeof getAllTodoList>>;
 
 export const editTodoList = async (
   data: EditTodoListFormInput,

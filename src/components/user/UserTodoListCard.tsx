@@ -26,6 +26,8 @@ type UserTodoListCardProps = {
     data: EditTodoListFormInput,
   ) => Promise<ActionResponseWithData<EditTodoListFormInput>>;
   deleteAction: (id: string) => Promise<ActionResponse>;
+  isActive: boolean;
+  selectCurrentList: (id: string) => void;
 };
 
 export const UserTodoListCard = ({
@@ -33,15 +35,19 @@ export const UserTodoListCard = ({
   list,
   editAction,
   deleteAction,
+  isActive,
+  selectCurrentList,
 }: UserTodoListCardProps): React.JSX.Element => {
   return (
     <div
       className={twMerge(
         clsx(
-          'border-input accent-shadow flex flex-col gap-y-4 rounded-lg border p-2',
+          'border-input accent-shadow hover:bg-accent/20 flex cursor-pointer flex-col gap-y-4 rounded-lg border p-2',
+          isActive && 'bg-accent/50',
           className,
         ),
       )}
+      onClick={() => selectCurrentList(list.id)}
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-x-2">
