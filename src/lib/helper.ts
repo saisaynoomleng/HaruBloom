@@ -59,3 +59,12 @@ export const passwordRules: PasswordRules[] = [
 export const sleep = async (): Promise<void> => {
   return await new Promise((resolve) => setTimeout(resolve, 3000));
 };
+
+export const ALLOW_IMAGE_TYPES = [
+  'image/jpg',
+  'image/jpeg',
+  'image/png',
+  'image/svg',
+  'image/webp',
+  'image/avif',
+];

@@ -165,6 +165,14 @@ export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;
 /* ============================ */
 /* ======== User Forms  ======= */
 /* ============================ */
+export const UpdateUserInfoFormSchema = z.object({
+  name: z.string(),
+  username: z.string(),
+  // imageUrl: z.url().optional().nullable(),
+  // image: z.instanceof(File).optional().nullable(),
+});
+export type UpdateUserInfoFormInput = z.input<typeof UpdateUserInfoFormSchema>;
+
 export const CreateTodoListFormSchema = z.object({
   name: z.string().min(1, { error: 'Todo List name is required' }),
 });

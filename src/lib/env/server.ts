@@ -35,6 +35,9 @@ export const env = createEnv({
       .string()
       .min(1, { error: 'AWS  access key ID is required' }),
     AWS_REGION: z.string().min(1, { error: 'AWS region is required' }),
+
+    S3_BUCKET: z.string().min(1, { error: 'S3 Bucket name is required' }),
+    S3_PUBLIC_URL: z.url({ error: 'S3 Public URL must be a public URL' }),
   },
   runtimeEnv: {
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
@@ -51,6 +54,9 @@ export const env = createEnv({
     AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
     AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
     AWS_REGION: process.env.AWS_REGION,
+
+    S3_BUCKET: process.env.S3_BUCKET,
+    S3_PUBLIC_URL: process.env.S3_PUBLIC_URL,
   },
   skipValidation: !!process.env.SKIP_VALIDATION,
 });
