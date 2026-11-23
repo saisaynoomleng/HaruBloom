@@ -7,7 +7,7 @@ import { PiNotepad } from 'react-icons/pi';
 import { type CreateTodoFormInput } from '@/lib/zod-schema';
 import type { ActionResponseWithData } from '@/lib/types';
 import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog';
-import { TodoForm } from '../forms/user/todo/CreateTodoForm';
+import { CreateTodoForm } from '../forms/user/todo/CreateTodoForm';
 
 type UserTodoCardProps = {
   className?: string;
@@ -67,7 +67,7 @@ export const UserTodoCard = ({
             </DialogTrigger>
 
             <DialogContent>
-              <TodoForm
+              <CreateTodoForm
                 action={editAction}
                 listId={listId}
                 todo={{

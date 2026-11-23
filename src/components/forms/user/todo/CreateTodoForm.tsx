@@ -17,6 +17,15 @@ import { FormTextField } from '../../FormTextField';
 import { FormSelectField } from '../../FormSelectField';
 import { FormTextareaField } from '../../FormTextareaField';
 import { FormDateField } from '../../FormDateField';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogFooter,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { FaPlus } from 'react-icons/fa';
 
 type TodoFormProps = {
   className?: string;
@@ -33,7 +42,7 @@ const PRIORIRIES = [
   { label: 'High', value: 'high' },
 ];
 
-export const TodoForm = ({
+export const CreateTodoForm = ({
   className,
   action,
   todo,
@@ -44,7 +53,7 @@ export const TodoForm = ({
     listId: todo?.listId ?? listId,
     priority: todo?.priority ?? 'low',
     body: todo?.body ?? '',
-    dueAt: todo?.dueAt ?? new Date(),
+    dueAt: todo?.dueAt ? new Date(todo.dueAt) : null,
     status: todo?.status ?? 'new',
   };
 
@@ -81,45 +90,59 @@ export const TodoForm = ({
   }, [todo, form.reset]);
 
   return (
-    <form
-      noValidate
-      className={twMerge(clsx('generic-form', className))}
-      onSubmit={form.handleSubmit(onSubmit)}
-    >
-      <FormTextField
-        name="name"
-        control={form.control}
-        type="text"
-        placeholder="review flashcard..."
-        label="title"
-      />
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button className="bg-brand-success hover:bg-brand-success/80">
+          <span>
+            <FaPlus aria-hidden />
+          </span>
+          <span>Add New Tasks</span>
+        </Button>
+      </DialogTrigger>
 
-      <FormSelectField
-        name="priority"
-        control={form.control}
-        label="Priority"
-        selectList={PRIORIRIES}
-        placeholder="Select priority"
-      />
+      <DialogContent>
+        <form
+          noValidate
+          className={twMerge(clsx('generic-form', className))}
+          onSubmit={form.handleSubmit(onSubmit)}
+        >
+          <FormTextField
+            name="name"
+            control={form.control}
+            type="text"
+            placeholder="review flashcard..."
+            label="title"
+          />
 
-      <FormTextareaField
-        name="body"
-        control={form.control}
-        label="Note"
-        minLength={0}
-        maxLength={20000}
-      />
+          <FormSelectField
+            name="priority"
+            control={form.control}
+            label="Priority"
+            selectList={PRIORIRIES}
+            placeholder="Select priority"
+          />
 
-      <FormDateField
-        name="dueAt"
-        control={form.control}
-        label="Add Due date"
-        description="If this is not so important, just don't add a due date."
-      />
+          <FormTextareaField
+            name="body"
+            control={form.control}
+            label="Note"
+            minLength={0}
+            maxLength={20000}
+          />
 
-      <Field orientation={'horizontal'}>
-        <SubmitButton isPending={isSubmitting}>Submit</SubmitButton>
-      </Field>
-    </form>
+          <FormDateField
+            name="dueAt"
+            control={form.control}
+            label="Add Due date"
+            description="If this is not so important, just don't add a due date."
+          />
+
+          <DialogFooter>
+            <DialogClose>Close</DialogClose>
+            <SubmitButton isPending={isSubmitting}>Submit</SubmitButton>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 };
