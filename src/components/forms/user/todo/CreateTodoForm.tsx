@@ -1,14 +1,16 @@
 'use client';
 
 import type { ActionResponseWithData } from '@/lib/types';
-import { TodoFormSchema, type TodoFormInput } from '@/lib/zod-schema';
+import {
+  CreateTodoFormSchema,
+  type CreateTodoFormInput,
+} from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { useEffect } from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { toast } from 'sonner';
-
 import { Field } from '@/components/ui/field';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { FormTextField } from '../../FormTextField';
@@ -19,9 +21,9 @@ import { FormDateField } from '../../FormDateField';
 type TodoFormProps = {
   className?: string;
   action: (
-    data: TodoFormInput,
-  ) => Promise<ActionResponseWithData<TodoFormInput>>;
-  todo?: TodoFormInput;
+    data: CreateTodoFormInput,
+  ) => Promise<ActionResponseWithData<CreateTodoFormInput>>;
+  todo?: CreateTodoFormInput;
   listId: string;
 };
 
@@ -46,8 +48,8 @@ export const TodoForm = ({
     status: todo?.status ?? 'new',
   };
 
-  const form = useForm<TodoFormInput>({
-    resolver: zodResolver(TodoFormSchema),
+  const form = useForm<CreateTodoFormInput>({
+    resolver: zodResolver(CreateTodoFormSchema),
 
     defaultValues: {
       ...FORM_VALUES,
@@ -56,14 +58,14 @@ export const TodoForm = ({
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit: SubmitHandler<TodoFormInput> = async (data) => {
+  const onSubmit: SubmitHandler<CreateTodoFormInput> = async (data) => {
     const result = await action(data);
 
     if (!result.success) {
       toast.error(result.errorMessage);
 
       if (result.field) {
-        form.setError(result.field as keyof TodoFormInput, {
+        form.setError(result.field as keyof CreateTodoFormInput, {
           message: result.errorMessage,
         });
       }

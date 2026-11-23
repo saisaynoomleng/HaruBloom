@@ -7,13 +7,13 @@ import {
   getAllTodoList,
 } from '@/actions/user/todo-list.action';
 import { queryKeys } from '@/lib/queryKeys';
-import type { TodoListFormInput } from '@/lib/zod-schema';
+import type { CreateTodoListFormInput } from '@/lib/zod-schema';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 export const useGetTodoList = () => {
   return useQuery({
-    queryKey: queryKeys.user.todos.all,
+    queryKey: queryKeys.user.todos_lists.all,
     queryFn: () => getAllTodoList(),
   });
 };
@@ -22,7 +22,7 @@ export const useCreateTodoList = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (data: TodoListFormInput) => createTodoList(data),
+    mutationFn: (data: CreateTodoListFormInput) => createTodoList(data),
 
     onSuccess: async (result) => {
       if (!result.success) {
@@ -33,7 +33,7 @@ export const useCreateTodoList = () => {
       toast.success(result.message);
 
       await queryClient.invalidateQueries({
-        queryKey: queryKeys.user.todos.all,
+        queryKey: queryKeys.user.todos_lists.all,
       });
     },
 
@@ -57,7 +57,7 @@ export const useEditTodoList = () => {
       toast.success(result.message);
 
       await queryClient.invalidateQueries({
-        queryKey: queryKeys.user.todos.all,
+        queryKey: queryKeys.user.todos_lists.all,
       });
     },
 
@@ -81,7 +81,7 @@ export const useDeleteTodolist = () => {
       toast.success(result.message);
 
       await queryClient.invalidateQueries({
-        queryKey: queryKeys.user.todos.all,
+        queryKey: queryKeys.user.todos_lists.all,
       });
     },
 

@@ -14,7 +14,10 @@ import type React from 'react';
 import { FaPlus } from 'react-icons/fa';
 import { FormTextField } from '../../FormTextField';
 import { useForm, type SubmitHandler } from 'react-hook-form';
-import { type TodoListFormInput, TodoListFormSchema } from '@/lib/zod-schema';
+import {
+  type CreateTodoListFormInput,
+  CreateTodoListFormSchema,
+} from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { clsx, twMerge } from 'cn';
@@ -22,7 +25,7 @@ import { useState } from 'react';
 
 type CreateTodoListFormProps = {
   className?: string;
-  action: (data: TodoListFormInput) => Promise<void>;
+  action: (data: CreateTodoListFormInput) => Promise<void>;
 };
 
 export const CreateTodoListForm = ({
@@ -31,8 +34,8 @@ export const CreateTodoListForm = ({
 }: CreateTodoListFormProps): React.JSX.Element => {
   const [open, setOpen] = useState<boolean>(false);
 
-  const form = useForm<TodoListFormInput>({
-    resolver: zodResolver(TodoListFormSchema),
+  const form = useForm<CreateTodoListFormInput>({
+    resolver: zodResolver(CreateTodoListFormSchema),
     defaultValues: {
       name: '',
     },
@@ -40,7 +43,7 @@ export const CreateTodoListForm = ({
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit: SubmitHandler<TodoListFormInput> = async (data) => {
+  const onSubmit: SubmitHandler<CreateTodoListFormInput> = async (data) => {
     await action(data);
     form.reset();
   };
@@ -50,10 +53,10 @@ export const CreateTodoListForm = ({
       <DialogTrigger asChild>
         <Button
           type="button"
-          className="bg-brand-success hover:bg-brand-success/80"
+          className="bg-brand-success hover:bg-brand-success/80 group"
         >
-          <span>
-            <FaPlus />
+          <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
+            <FaPlus aria-hidden />
           </span>
           <span>New list</span>
         </Button>

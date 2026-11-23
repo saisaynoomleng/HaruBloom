@@ -46,7 +46,7 @@ const SUPPORT_LINKS: SidebarLinkProps[] = [
 ];
 
 export const UserSidebar = (): React.JSX.Element | null => {
-  const { open, isMobile } = useSidebar();
+  const { setOpenMobile, isMobile } = useSidebar();
   const { session } = useUserSessionContext();
   const pathname = usePathname();
 
@@ -64,7 +64,7 @@ export const UserSidebar = (): React.JSX.Element | null => {
     <Sidebar
       variant="floating"
       collapsible={isMobile ? 'offcanvas' : 'none'}
-      className="accent-shadow rounded-lg border-2 md:sticky md:top-1"
+      className="accent-shadow rounded-lg border-2 md:mr-6"
     >
       <SidebarHeader>
         <SidebarMenu>
@@ -88,7 +88,11 @@ export const UserSidebar = (): React.JSX.Element | null => {
           <SidebarMenu>
             {PERSONAL_LINKS.map((link) => (
               <SidebarMenuItem key={link.label}>
-                <SidebarMenuButton asChild isActive={pathname === link.href}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === link.href}
+                  onClick={() => setOpenMobile(false)}
+                >
                   <Link href={link.href}>{link.label}</Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -102,7 +106,9 @@ export const UserSidebar = (): React.JSX.Element | null => {
             {FINANCIAL_LINKS.map((link) => (
               <SidebarMenuItem key={link.label}>
                 <SidebarMenuButton asChild isActive={pathname === link.href}>
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link href={link.href} onClick={() => setOpenMobile(false)}>
+                    {link.label}
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
@@ -114,7 +120,11 @@ export const UserSidebar = (): React.JSX.Element | null => {
           <SidebarMenu>
             {SUPPORT_LINKS.map((link) => (
               <SidebarMenuItem key={link.label}>
-                <SidebarMenuButton asChild isActive={pathname === link.href}>
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === link.href}
+                  onClick={() => setOpenMobile(false)}
+                >
                   <Link href={link.href}>{link.label}</Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

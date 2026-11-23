@@ -23,7 +23,7 @@ export const UserDashboardHero = ({
     <div
       className={twMerge(
         clsx(
-          'accent-shadow flex flex-col gap-y-2 rounded-lg border px-4 py-2 md:gap-y-4',
+          'dashboard-section flex flex-col gap-y-2 p-4 md:gap-y-4 md:p-6',
           className,
         ),
       )}
