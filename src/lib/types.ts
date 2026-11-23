@@ -32,3 +32,14 @@ export type SocialProviders = 'google' | 'facebook' | 'linkedin';
 export interface PageParamsProps {
   params: Promise<{ slug: string }>;
 }
+
+export type CreateImageUploadResult =
+  | {
+      success: true;
+      data: {
+        url: string;
+        fields: Record<string, string>;
+        publicUrl: string;
+      };
+    }
+  | { success: false; errorMessage: string };
