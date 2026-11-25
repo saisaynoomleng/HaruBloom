@@ -8,6 +8,9 @@ import { AccountTable, UserTable } from '@/db/schema';
 import { VerificationTable } from '@/db/schema/verification.schema';
 import { redisSecondaryStorage } from './redis';
 import { validateUserEmail } from '@/actions/user/validate-user-email.action';
+import { activationEmail } from '@/actions/user/activation-email.action';
+import { welcomeEmail } from '@/actions/user/welcome-email.action';
+import { eq } from 'drizzle-orm';
 
 export const auth = betterAuth({
   plugins: [
@@ -48,14 +51,13 @@ export const auth = betterAuth({
   },
 
   emailVerification: {
-    sendVerificationEmail: async ({ user, url, token }) => {},
+    sendVerificationEmail: async ({ user, url }) => {
+      void activationEmail({ name: user.name, email: user.email, url });
+    },
     sendOnSignUp: true,
     sendOnSignIn: false,
     autoSignInAfterVerification: true,
     expiresIn: env.BETTER_AUTH_EXPIRES_IN,
-    // afterEmailVerification(user, request) {
-
-    // },
   },
 
   user: {

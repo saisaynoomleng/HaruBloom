@@ -6,6 +6,7 @@ import type {
   ChangeEmailFormInput,
   RequestChangeEmailFormInput,
 } from '@/lib/zod-schema';
+import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { toast } from 'sonner';
 
@@ -14,6 +15,8 @@ export const UserProfileChangeEmail = ({
 }: {
   oldEmail: string;
 }): React.JSX.Element => {
+  const router = useRouter();
+
   const handleRequestEmailChange = async (
     data: RequestChangeEmailFormInput,
   ) => {
@@ -42,6 +45,7 @@ export const UserProfileChangeEmail = ({
       {
         onSuccess: () => {
           toast.success('Email changed succesfully!');
+          router.refresh();
         },
 
         onError: (ctx) => {

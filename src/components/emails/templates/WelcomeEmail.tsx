@@ -6,9 +6,8 @@ import {
   Tailwind,
   Preview,
   Section,
-  Row,
-  Column,
   Heading,
+  render,
 } from 'react-email';
 import tailwindConfig from '../tailwind.config';
 import { EmailHeader } from '../EmailHeader';
@@ -83,3 +82,7 @@ const WelcomeEmail = ({ name }: WelcomeEmailProps): React.JSX.Element => {
 };
 
 export default WelcomeEmail;
+
+export const renderWelcomeEmail = async ({ name }: { name: string }) => {
+  return await render(WelcomeEmail({ name }));
+};

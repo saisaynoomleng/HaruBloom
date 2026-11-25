@@ -3,6 +3,7 @@
 import { SignUpForm } from '@/components/forms/SignUpForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { authClient } from '@/lib/auth-client';
+import { env } from '@/lib/env/client';
 import type { SocialProviders } from '@/lib/types';
 import type { SignUpFormInput } from '@/lib/zod-schema';
 import { useRouter } from 'next/navigation';
@@ -20,6 +21,7 @@ const SignUpPage = (): React.JSX.Element => {
         password: data.password,
         username: data.username,
         displayUsername: data.username,
+        callbackURL: env.NEXT_PUBLIC_APP_URL,
       },
       {
         onSuccess: () => {
