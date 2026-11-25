@@ -13,13 +13,19 @@ export const auth = betterAuth({
     admin(),
     username(),
     emailOTP({
+      overrideDefaultEmailVerification: true,
       async sendVerificationOTP({ email, otp, type }) {
         if (type === 'forget-password') {
         }
         if (type === 'change-email') {
         }
+        if (type === 'email-verification') {
+        }
       },
       expiresIn: env.BETTER_AUTH_EXPIRES_IN,
+      changeEmail: {
+        enabled: true,
+      },
     }),
     nextCookies(),
   ],

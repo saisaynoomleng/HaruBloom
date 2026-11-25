@@ -173,6 +173,25 @@ export const UpdateUserInfoFormSchema = z.object({
 });
 export type UpdateUserInfoFormInput = z.input<typeof UpdateUserInfoFormSchema>;
 
+export const RequestEmailChangeFormSchema = z
+  .object({
+    oldEmail: EmailSchema,
+    newEmail: EmailSchema,
+  })
+  .refine((data) => data.oldEmail !== data.newEmail, {
+    error: 'New email cannot be the same as old email',
+    path: ['newEmail'],
+  });
+export type RequestChangeEmailFormInput = z.input<
+  typeof RequestEmailChangeFormSchema
+>;
+
+export const ChangeEmailFormSchema = z.object({
+  newEmail: EmailSchema,
+  otp: OtpSchema,
+});
+export type ChangeEmailFormInput = z.input<typeof ChangeEmailFormSchema>;
+
 export const CreateTodoListFormSchema = z.object({
   name: z.string().min(1, { error: 'Todo List name is required' }),
 });

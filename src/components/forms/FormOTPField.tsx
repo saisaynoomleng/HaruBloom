@@ -19,14 +19,14 @@ type FormOTPFieldProps<T extends FieldValues> = {
   control: Control<T>;
 
   className?: string;
-  label: string;
+  label?: string;
   description?: string;
 };
 
 export const FormOTPField = <T extends FieldValues>({
   name,
   control,
-  label,
+  label = 'Verification Code',
   description,
   className,
 }: FormOTPFieldProps<T>): React.JSX.Element => {

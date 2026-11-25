@@ -10,9 +10,13 @@ export const env = createEnv({
     NEXT_PUBLIC_SANITY_PROJECT_ID: z
       .string()
       .min(1, { error: 'Sanity Project ID is required' }),
+    NEXT_PUBLIC_LOGO_URL: z.url({ error: 'Must be a valid URL' }),
+    NEXT_PUBLIC_LOGO_DARK_URL: z.url({ error: 'Must be a valid URL' }),
   },
   runtimeEnv: {
     NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
     NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
+    NEXT_PUBLIC_LOGO_URL: process.env.NEXT_PUBLIC_LOGO_URL,
+    NEXT_PUBLIC_LOGO_DARK_URL: process.env.NEXT_PUBLIC_LOGO_DARK_URL,
   },
 });
