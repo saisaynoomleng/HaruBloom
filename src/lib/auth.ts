@@ -7,6 +7,7 @@ import db from '@/db';
 import { AccountTable, UserTable } from '@/db/schema';
 import { VerificationTable } from '@/db/schema/verification.schema';
 import { redisSecondaryStorage } from './redis';
+import { validateUserEmail } from '@/actions/user/validate-user-email.action';
 
 export const auth = betterAuth({
   plugins: [
@@ -16,10 +17,13 @@ export const auth = betterAuth({
       overrideDefaultEmailVerification: true,
       async sendVerificationOTP({ email, otp, type }) {
         if (type === 'forget-password') {
+          void validateUserEmail({ email, otp, purpose: type });
         }
         if (type === 'change-email') {
+          void validateUserEmail({ email, otp, purpose: type });
         }
         if (type === 'email-verification') {
+          void validateUserEmail({ email, otp, purpose: type });
         }
       },
       expiresIn: env.BETTER_AUTH_EXPIRES_IN,
@@ -49,6 +53,9 @@ export const auth = betterAuth({
     sendOnSignIn: false,
     autoSignInAfterVerification: true,
     expiresIn: env.BETTER_AUTH_EXPIRES_IN,
+    // afterEmailVerification(user, request) {
+
+    // },
   },
 
   user: {
