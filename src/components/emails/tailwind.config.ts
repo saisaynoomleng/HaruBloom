@@ -1,12 +1,13 @@
 import type { TailwindConfig } from 'react-email';
 
 export default {
+  darkMode: ['variant', '&:not(.light *)'],
   theme: {
     extend: {
       colors: {
         primary: '#f6bd60',
-        secondary: '#f6bd60',
-        accent: '#f6bd60',
+        secondary: '#6099f6',
+        accent: '#ff7664',
         white: '#ffffff',
         black: '#1a1a1a',
       },
