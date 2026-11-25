@@ -8,10 +8,13 @@ import {
   Section,
   Row,
   Column,
+  Heading,
 } from 'react-email';
 import tailwindConfig from '../tailwind.config';
 import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
+import { EmailFooter } from '../EmailFooter';
+import { EmailLinkButton } from '../EmailLinkButton';
 
 type WelcomeEmailProps = {
   name: string;
@@ -27,13 +30,20 @@ const WelcomeEmail = ({ name }: WelcomeEmailProps): React.JSX.Element => {
           <Preview>Your account is ready. Here's how to start.</Preview>
 
           <EmailBody>
+            <Section className="text-center leading-none">
+              <Text>Thanks for joining us</Text>
+              <Heading as="h1" className="text-center">
+                Welcome to HaruBloom
+              </Heading>
+            </Section>
+
             <Section>
               <Text>
                 Welcome to HaruBloom, {name}! Your account is ready, and Haru
                 can&apos;t wait to chat with you.
               </Text>
 
-              <ul className="flex flex-col gap-y-4">
+              <ul className="flex flex-col gap-y-4 text-sm">
                 <li className="marker:text-accent">
                   Say hello to Haru, and choose how you want to practice: free
                   conversation, grammar and vocab, role-play, or test prep.
@@ -55,9 +65,16 @@ const WelcomeEmail = ({ name }: WelcomeEmailProps): React.JSX.Element => {
               <Text>
                 Small steps every day make a big difference. Finish your daily
                 tasks, build your streak, and watch your English bloom, like a
-                seed growing into a flower. Button: Start chatting
+                seed growing into a flower.
               </Text>
+
+              <EmailLinkButton
+                href="https://harubloom.space/chat"
+                label="Start chatting with Haru"
+              />
             </Section>
+
+            <EmailFooter />
           </EmailBody>
         </Body>
       </Html>

@@ -1,6 +1,7 @@
 import type React from 'react';
 import {
   Body,
+  Heading,
   Html,
   Preview,
   render,
@@ -13,6 +14,7 @@ import { EmailHeader } from '../EmailHeader';
 import { EmailLinkButton } from '../EmailLinkButton';
 import { EmailBody } from '../EmailBody';
 import { UnsubscribeEmailLink } from '../UnsubscribeEmailLink';
+import { EmailFooter } from '../EmailFooter';
 
 const NewsletterEmail = ({ email }: { email: string }): React.JSX.Element => {
   return (
@@ -25,6 +27,8 @@ const NewsletterEmail = ({ email }: { email: string }): React.JSX.Element => {
 
           <EmailBody>
             <Section>
+              <Heading as="h1">Newsletter</Heading>
+
               <Text>
                 Hi there, thank you for subscribing to the HaruBloom newsletter!
                 We're happy to have you with us.
@@ -46,6 +50,7 @@ const NewsletterEmail = ({ email }: { email: string }): React.JSX.Element => {
                 label="Chat with Haru"
               />
             </Section>
+            <EmailFooter />
           </EmailBody>
 
           <UnsubscribeEmailLink email={email} />
