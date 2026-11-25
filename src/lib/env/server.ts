@@ -38,6 +38,9 @@ export const env = createEnv({
 
     S3_BUCKET: z.string().min(1, { error: 'S3 Bucket name is required' }),
     S3_PUBLIC_URL: z.url({ error: 'S3 Public URL must be a public URL' }),
+
+    CONTACT_EMAIL: z.email({ error: 'Must be a valid email address' }),
+    REPLY_TO_EMAIL: z.email({ error: 'Must be a valid email address' }),
   },
   runtimeEnv: {
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
@@ -57,6 +60,9 @@ export const env = createEnv({
 
     S3_BUCKET: process.env.S3_BUCKET,
     S3_PUBLIC_URL: process.env.S3_PUBLIC_URL,
+
+    CONTACT_EMAIL: process.env.CONTACT_EMAIL,
+    REPLY_TO_EMAIL: process.env.REPLY_TO_EMAIL,
   },
   skipValidation: !!process.env.SKIP_VALIDATION,
 });
