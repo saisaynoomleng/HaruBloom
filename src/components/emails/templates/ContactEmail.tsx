@@ -11,7 +11,6 @@ import {
 import tailwindConfig from '../tailwind.config';
 import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
-import { toTitleCase } from '@/lib/formatter';
 import { EmailLinkButton } from '../EmailLinkButton';
 
 type ContactEmailProps = {
@@ -20,8 +19,8 @@ type ContactEmailProps = {
 };
 
 const ContactEmail = ({
-  name = 'sai',
-  email = 'sai@mail.com',
+  name,
+  email,
 }: ContactEmailProps): React.JSX.Element => {
   return (
     <Tailwind config={tailwindConfig}>
@@ -30,14 +29,15 @@ const ContactEmail = ({
 
         <Body>
           <Preview>
-            Thanks for reaching out. We'll get back to you soon.
+            Thanks for reaching out. We&apos;ll get back to you soon.
           </Preview>
 
           <EmailBody>
             <Section>
               <Text>
-                Hello {toTitleCase(name)}, thanks for contacting HaruBloom! This
-                is a quick note to let you know your message reached us safely.
+                Hello <span className="capitalize">{name}</span>, thanks for
+                contacting HaruBloom! This is a quick note to let you know your
+                message reached us safely.
               </Text>
 
               <Text>
@@ -61,7 +61,7 @@ const ContactEmail = ({
 
 export default ContactEmail;
 
-export const RenderContactEmail = async ({
+export const renderContactEmail = async ({
   name,
   email,
 }: ContactEmailProps) => {

@@ -150,3 +150,15 @@ export const formatPriceInUSD = (input: number): string => {
     currency: 'usd',
   }).format(input);
 };
+
+/**
+ * Convert a number in cents into USD currency in cents
+ * @param input number
+ * @returns string
+ */
+export const formatPriceInUSDInCent = (input: number): string => {
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'usd',
+  }).format(input / 100);
+};
