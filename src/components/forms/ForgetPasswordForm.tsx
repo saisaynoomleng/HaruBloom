@@ -192,7 +192,7 @@ export const ForgetPasswordForm = ({
               label="Verification Code"
             />
 
-            <div className="flex items-center justify-between gap-y-2">
+            <div className="flex flex-col gap-y-2">
               <button
                 className={clsx(
                   'flex items-center gap-x-1 underline',

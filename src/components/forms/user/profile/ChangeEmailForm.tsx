@@ -16,6 +16,7 @@ import { FormTextField } from '../../FormTextField';
 import { Field } from '@/components/ui/field';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { FormOTPField } from '../../FormOTPField';
+import { SlRefresh } from 'react-icons/sl';
 
 type ChangeEmailFormProps = {
   className?: string;
@@ -44,7 +45,7 @@ export const ChangeEmailForm = ({
     }, 1000);
 
     return () => clearTimeout(timeout);
-  }, [hasCooldown]);
+  }, [cooldown]);
 
   const RequestEmailChangeForm = useForm<RequestChangeEmailFormInput>({
     resolver: zodResolver(RequestEmailChangeFormSchema),
@@ -82,6 +83,15 @@ export const ChangeEmailForm = ({
     setIsRequestSent(false);
   };
 
+  const handleResendRequest = async () => {
+    if (hasCooldown) return;
+
+    const email = RequestEmailChangeForm.getValues('newEmail');
+    await submitRequestEmailChange({ newEmail: email, oldEmail });
+
+    setCooldown(30);
+  };
+
   return (
     <Card className={twMerge(clsx('dashboard-section', className))}>
       <CardHeader>
@@ -117,6 +127,35 @@ export const ChangeEmailForm = ({
             onSubmit={ChangeEmailForm.handleSubmit(submitChangeEmail)}
           >
             <FormOTPField name="otp" control={ChangeEmailForm.control} />
+
+            <div className="flex flex-col gap-y-2">
+              <button
+                className={clsx(
+                  'flex items-center gap-x-1 underline',
+                  hasCooldown && 'text-muted',
+                )}
+                type="button"
+                onClick={handleResendRequest}
+                disabled={hasCooldown}
+                data-testid="resend-btn"
+              >
+                <span>
+                  <SlRefresh />
+                </span>
+                <span>Resend Code</span>
+              </button>
+
+              {hasCooldown && (
+                <p data-testid="resend-text">
+                  You can send the request again in
+                  <span className="text-accent"> {cooldown} </span> seconds.
+                </p>
+              )}
+            </div>
+
+            <Field orientation={'horizontal'}>
+              <SubmitButton isPending={ChangeSubmitting}>Verify</SubmitButton>
+            </Field>
           </form>
         )}
       </CardContent>

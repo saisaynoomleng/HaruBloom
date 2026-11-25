@@ -13,27 +13,21 @@ import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
 import { EmailFooter } from '../EmailFooter';
 
-type Purpose = 'sign-up' | 'change-email' | 'reset-password';
+type Purpose = 'email-verification' | 'change-email' | 'forget-password';
 
 type ValidationEmailProps = {
-  name: string;
   expiresAt?: number;
   purpose: Purpose;
-  otp: number;
+  otp: string;
 };
 
 const purposeText: Record<Purpose, string> = {
-  'sign-up': 'verify your email and finish creating your account',
-  'reset-password': 'reset your password',
+  'email-verification': 'verify your email and finish creating your account',
+  'forget-password': 'reset your password',
   'change-email': 'confirm your new email address',
 };
 
-const ValidationEmail = ({
-  name,
-  expiresAt,
-  purpose,
-  otp,
-}: ValidationEmailProps) => {
+const ValidationEmail = ({ expiresAt, purpose, otp }: ValidationEmailProps) => {
   return (
     <Tailwind config={tailwindConfig}>
       <Html>
@@ -49,11 +43,7 @@ const ValidationEmail = ({
               <Heading as="h1">Verification Request</Heading>
 
               <Text>
-                Hi{' '}
-                <span className="text-accent font-semibold capitalize">
-                  {name}
-                </span>
-                , you asked to {purposeText[purpose]}. Enter this code to
+                Hi, you asked to {purposeText[purpose]}. Enter this code to
                 continue:
               </Text>
 
@@ -87,10 +77,9 @@ const ValidationEmail = ({
 export default ValidationEmail;
 
 export const renderValidationEmail = async ({
-  name,
   expiresAt = 15,
   purpose,
   otp,
 }: ValidationEmailProps) => {
-  return await render(ValidationEmail({ name, expiresAt, purpose, otp }));
+  return await render(ValidationEmail({ expiresAt, purpose, otp }));
 };

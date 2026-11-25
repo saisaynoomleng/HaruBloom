@@ -42,6 +42,7 @@ export const env = createEnv({
     CONTACT_EMAIL: z.email({ error: 'Must be a valid email address' }),
     SUPPORT_EMAIL: z.email({ error: 'Must be a valid email address' }),
     REPLY_TO_EMAIL: z.email({ error: 'Must be a valid email address' }),
+    NOREPLY_EMAIL: z.email({ error: 'Must be a valid email address' }),
   },
   runtimeEnv: {
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
@@ -65,6 +66,7 @@ export const env = createEnv({
     CONTACT_EMAIL: process.env.CONTACT_EMAIL,
     SUPPORT_EMAIL: process.env.SUPPORT_EMAIL,
     REPLY_TO_EMAIL: process.env.REPLY_TO_EMAIL,
+    NOREPLY_EMAIL: process.env.NOREPLY_EMAIL,
   },
   skipValidation: !!process.env.SKIP_VALIDATION,
 });

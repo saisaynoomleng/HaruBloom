@@ -1,7 +1,19 @@
-import React from 'react';
+'use client';
+
+import { Bounded } from '@/components/shared/Bounded';
+import { UserProfileChangeEmail } from './_section/ChangeEmail';
+import { useUserSessionContext } from '@/components/UserSessionContextProvider';
 
 const UserProfilePage = () => {
-  return <div>UserProfilePage</div>;
+  const { session } = useUserSessionContext();
+
+  const { user } = session;
+
+  return (
+    <Bounded as={'main'} spacing="lg">
+      <UserProfileChangeEmail oldEmail={session.user.email} />
+    </Bounded>
+  );
 };
 
 export default UserProfilePage;
