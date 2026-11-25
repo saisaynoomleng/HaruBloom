@@ -4,6 +4,8 @@ import * as z from 'zod';
 export const env = createEnv({
   emptyStringAsUndefined: true,
   client: {
+    NEXT_PUBLIC_APP_URL: z.url({ error: 'Must be a valid URL' }),
+
     NEXT_PUBLIC_SANITY_DATASET: z
       .enum(['production', 'development'])
       .default('production'),
@@ -17,6 +19,8 @@ export const env = createEnv({
     NEXT_PUBLIC_FACEBOOK_LOGO_URL: z.url({ error: 'Must be a valid URL' }),
   },
   runtimeEnv: {
+    NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
+
     NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
     NEXT_PUBLIC_SANITY_PROJECT_ID: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID,
 
