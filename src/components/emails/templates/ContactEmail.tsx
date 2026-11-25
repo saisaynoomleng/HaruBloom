@@ -1,6 +1,7 @@
 import type React from 'react';
 import {
   Body,
+  Heading,
   Html,
   Preview,
   render,
@@ -12,6 +13,8 @@ import tailwindConfig from '../tailwind.config';
 import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
 import { EmailLinkButton } from '../EmailLinkButton';
+import { EmailFooter } from '../EmailFooter';
+import { UnsubscribeEmailLink } from '../UnsubscribeEmailLink';
 
 type ContactEmailProps = {
   name: string;
@@ -34,16 +37,25 @@ const ContactEmail = ({
 
           <EmailBody>
             <Section>
+              <Heading as="h1">You message&apos;ve reached us!</Heading>
+
               <Text>
-                Hello <span className="capitalize">{name}</span>, thanks for
-                contacting HaruBloom! This is a quick note to let you know your
-                message reached us safely.
+                Hello <span className="font-semibold capitalize">{name}</span>,
+                thanks for contacting HaruBloom! This is a quick note to let you
+                know your message reached us safely.
               </Text>
 
               <Text>
-                We read every message and usually reply within 5 business days.
+                We read every message and usually reply within{' '}
+                <span className="text-accent font-semibold">
+                  5 business days
+                </span>
+                .
+              </Text>
+
+              <Text>
                 Our reply will go to{' '}
-                <span className="font-semibold">{email}</span>.
+                <span className="text-accent font-semibold">{email}</span>.
               </Text>
 
               <Text>While you wait, our FAQ may already have your answer</Text>
@@ -52,6 +64,7 @@ const ContactEmail = ({
                 label="Visit the FAQ"
               />
             </Section>
+            <EmailFooter />
           </EmailBody>
         </Body>
       </Html>

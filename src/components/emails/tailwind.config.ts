@@ -1,7 +1,8 @@
-import type { TailwindConfig } from 'react-email';
+import { pixelBasedPreset, type TailwindConfig } from 'react-email';
 
 export default {
   darkMode: ['variant', '&:not(.light *)'],
+  presets: [pixelBasedPreset],
   theme: {
     extend: {
       colors: {
