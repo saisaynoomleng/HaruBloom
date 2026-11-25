@@ -14,7 +14,6 @@ import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
 import { EmailLinkButton } from '../EmailLinkButton';
 import { EmailFooter } from '../EmailFooter';
-import { UnsubscribeEmailLink } from '../UnsubscribeEmailLink';
 
 type ContactEmailProps = {
   name: string;

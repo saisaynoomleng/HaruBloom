@@ -14,7 +14,7 @@ export const EmailFooter = () => {
           src={PEOPLE_URL}
           alt="people"
           width={640}
-          height={100}
+          height={120}
           className="w-160"
         />
       </Section>

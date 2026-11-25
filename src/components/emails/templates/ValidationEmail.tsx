@@ -6,10 +6,12 @@ import {
   Preview,
   Section,
   Text,
+  Heading,
 } from 'react-email';
 import tailwindConfig from '../tailwind.config';
 import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
+import { EmailFooter } from '../EmailFooter';
 
 type Purpose = 'sign-up' | 'change-email' | 'reset-password';
 
@@ -28,7 +30,7 @@ const purposeText: Record<Purpose, string> = {
 
 const ValidationEmail = ({
   name,
-  expiresAt = 15,
+  expiresAt,
   purpose,
   otp,
 }: ValidationEmailProps) => {
@@ -44,14 +46,20 @@ const ValidationEmail = ({
 
           <EmailBody>
             <Section>
+              <Heading as="h1">Verification Request</Heading>
+
               <Text>
-                Hi {name}, you asked to {purposeText[purpose]}. Enter this code
-                to continue:
+                Hi{' '}
+                <span className="text-accent font-semibold capitalize">
+                  {name}
+                </span>
+                , you asked to {purposeText[purpose]}. Enter this code to
+                continue:
               </Text>
 
-              <Text className="text-accent text-2xl font-bold tracking-wide">
-                {otp}
-              </Text>
+              <Section className="bg-accent/10 rounded-lg text-center tracking-[12px]">
+                <Text className="text-accent text-2xl font-bold">{otp}</Text>
+              </Section>
 
               <Text>
                 This code expires in{' '}
@@ -67,6 +75,8 @@ const ValidationEmail = ({
                 code with anyone. HaruBloom will never ask you for it.
               </Text>
             </Section>
+
+            <EmailFooter />
           </EmailBody>
         </Body>
       </Html>

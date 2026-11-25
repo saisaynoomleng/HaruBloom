@@ -9,7 +9,6 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
-  SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
   useSidebar,
@@ -27,8 +26,10 @@ type SidebarLinkProps = {
 
 const PERSONAL_LINKS: SidebarLinkProps[] = [
   { label: 'Dashboard', href: '/user' },
+  { label: 'Profile', href: '/user/profile' },
   { label: 'Flashcards', href: '/user/flashcards' },
   { label: 'Chat Histories', href: '/user/chat-histories' },
+  { label: 'Summaries', href: '/user/session-summaries' },
   { label: 'Badges', href: '/user/badges' },
   { label: 'Bloomlist', href: '/user/bloomlist' },
 ];

@@ -9,6 +9,7 @@ import {
   Row,
   Column,
   render,
+  Heading,
 } from 'react-email';
 import tailwindConfig from '../tailwind.config';
 import { EmailHeader } from '../EmailHeader';
@@ -18,6 +19,7 @@ import {
   formatPriceInUSDInCent,
 } from '@/lib/formatter';
 import { EmailBody } from '../EmailBody';
+import { EmailFooter } from '../EmailFooter';
 
 type Plan = 'basic' | 'pro';
 
@@ -53,6 +55,7 @@ const InvoiceEmail = ({
 
         <EmailBody>
           <Section>
+            <Heading as="h1">Your inovice is here!</Heading>
             <Text>
               Hi {name}, thank you for your payment. Here's your invoice for
               HaruBloom.
@@ -105,6 +108,8 @@ const InvoiceEmail = ({
               <span className="text-accent">saileng9723@gmail.com</span>.
             </Text>
           </Section>
+
+          <EmailFooter />
         </EmailBody>
       </Body>
     </Tailwind>

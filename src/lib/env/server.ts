@@ -40,6 +40,7 @@ export const env = createEnv({
     S3_PUBLIC_URL: z.url({ error: 'S3 Public URL must be a public URL' }),
 
     CONTACT_EMAIL: z.email({ error: 'Must be a valid email address' }),
+    SUPPORT_EMAIL: z.email({ error: 'Must be a valid email address' }),
     REPLY_TO_EMAIL: z.email({ error: 'Must be a valid email address' }),
   },
   runtimeEnv: {
@@ -62,6 +63,7 @@ export const env = createEnv({
     S3_PUBLIC_URL: process.env.S3_PUBLIC_URL,
 
     CONTACT_EMAIL: process.env.CONTACT_EMAIL,
+    SUPPORT_EMAIL: process.env.SUPPORT_EMAIL,
     REPLY_TO_EMAIL: process.env.REPLY_TO_EMAIL,
   },
   skipValidation: !!process.env.SKIP_VALIDATION,
