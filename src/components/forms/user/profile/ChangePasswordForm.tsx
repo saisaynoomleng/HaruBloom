@@ -55,7 +55,7 @@ export const ChangePasswordForm = ({
         <CardDescription>
           <p className="flex items-center gap-x-2">
             <span className="text-accent">
-              <FaInfoCircle />
+              <FaInfoCircle aria-hidden />
             </span>
             <span>
               Changing your password will sign you out of all devices.
@@ -63,7 +63,7 @@ export const ChangePasswordForm = ({
           </p>
           <p className="flex items-center gap-x-2">
             <span className="text-accent">
-              <FaInfoCircle />
+              <FaInfoCircle aria-hidden />
             </span>
             If you signed in with Google or Facebook, you may not have a
             password yet. To set one, go to the sign-in page and select Forgot

@@ -9,6 +9,7 @@ import { VerificationTable } from '@/db/schema/verification.schema';
 import { redisSecondaryStorage } from './redis';
 import { validateUserEmail } from '@/actions/user/validate-user-email.action';
 import { activationEmail } from '@/actions/user/activation-email.action';
+import { deleteUserVerificationEmail } from '@/actions/user/delete-verification-email.action';
 
 export const auth = betterAuth({
   plugins: [
@@ -67,7 +68,7 @@ export const auth = betterAuth({
     },
     deleteUser: {
       enabled: true,
-      sendDeleteAccountVerification: async ({ user, url, token }) => {},
+      // sendDeleteAccountVerification: async ({ user, url }) => {},
     },
   },
 
