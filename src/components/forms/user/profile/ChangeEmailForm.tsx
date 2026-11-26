@@ -95,7 +95,7 @@ export const ChangeEmailForm = ({
   return (
     <Card className={twMerge(clsx('dashboard-section', className))}>
       <CardHeader>
-        <CardTitle>{isRequestSent ? 'Change Email' : 'Verify OTP'}</CardTitle>
+        <CardTitle>{isRequestSent ? 'Verify OTP' : 'Change Email'}</CardTitle>
       </CardHeader>
 
       <CardContent>

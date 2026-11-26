@@ -31,8 +31,8 @@ export const Logo = ({
           alt="haru bloom logo"
           fill
           sizes="(max-width: 200px) 10vw"
-          loading="lazy"
           className="mx-auto object-contain"
+          priority
         />
       ) : (
         <Image
@@ -40,8 +40,8 @@ export const Logo = ({
           alt="haru bloom logo"
           fill
           sizes="(max-width: 200px) 10vw"
-          loading="lazy"
           className="mx-auto object-contain"
+          priority
         />
       )}
     </Link>

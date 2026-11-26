@@ -9,8 +9,6 @@ import { VerificationTable } from '@/db/schema/verification.schema';
 import { redisSecondaryStorage } from './redis';
 import { validateUserEmail } from '@/actions/user/validate-user-email.action';
 import { activationEmail } from '@/actions/user/activation-email.action';
-import { welcomeEmail } from '@/actions/user/welcome-email.action';
-import { eq } from 'drizzle-orm';
 
 export const auth = betterAuth({
   plugins: [

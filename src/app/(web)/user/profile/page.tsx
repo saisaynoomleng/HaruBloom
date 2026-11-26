@@ -3,6 +3,7 @@
 import { Bounded } from '@/components/shared/Bounded';
 import { UserProfileChangeEmail } from './_section/ChangeEmail';
 import { useUserSessionContext } from '@/components/UserSessionContextProvider';
+import { UserProfileChangePassword } from './_section/ChangePassword';
 
 const UserProfilePage = () => {
   const { session } = useUserSessionContext();
@@ -12,6 +13,7 @@ const UserProfilePage = () => {
   return (
     <Bounded as={'main'} spacing="lg">
       <UserProfileChangeEmail oldEmail={session.user.email} />
+      <UserProfileChangePassword />
     </Bounded>
   );
 };
