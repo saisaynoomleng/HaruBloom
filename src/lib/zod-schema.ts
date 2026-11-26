@@ -162,9 +162,9 @@ export const SessionSummaryContentSchema = z.object({
 
 export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;
 
-/* ============================ */
-/* ======== User Forms  ======= */
-/* ============================ */
+/* ================================== */
+/* ======== User Info Forms  ======== */
+/* ================================== */
 export const UpdateUserInfoFormSchema = z.object({
   name: z.string(),
   username: z.string(),
@@ -192,6 +192,23 @@ export const ChangeEmailFormSchema = z.object({
 });
 export type ChangeEmailFormInput = z.input<typeof ChangeEmailFormSchema>;
 
+export const ChangePasswordFormSchema = z
+  .object({
+    newPassword: PasswordSchema,
+    currentPassword: z
+      .string()
+      .min(1, { error: 'Old password is required to verify' }),
+    revokeOtherSessions: z.boolean().default(true),
+  })
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    error: 'New password cannot be the same as old password',
+    path: ['newPassword'],
+  });
+export type ChangePasswordFormInput = z.input<typeof ChangePasswordFormSchema>;
+
+/* ================================== */
+/* ====== User Bloomlist Forms  ===== */
+/* ================================== */
 export const CreateTodoListFormSchema = z.object({
   name: z.string().min(1, { error: 'Todo List name is required' }),
 });
