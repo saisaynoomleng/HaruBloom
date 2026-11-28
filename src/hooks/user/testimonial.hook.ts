@@ -16,7 +16,7 @@ export const useCreateTestimonial = () => {
         return toast.error(result.errorMessage);
       }
 
-      toast.success(result.success);
+      toast.success(result.message);
 
       await queryClient.invalidateQueries({
         queryKey: queryKeys.user.testimonials.all,
