@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { TestimonialForm } from '@/components/forms/user/TestimonialForm';
-import { expect, fn, screen } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 
 const meta: Meta<typeof TestimonialForm> = {
   title: 'Forms/User/Testimonial',
