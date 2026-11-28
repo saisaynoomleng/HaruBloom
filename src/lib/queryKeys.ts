@@ -7,5 +7,8 @@ export const queryKeys = {
     todos: {
       all: (id: string) => ['todos', id] as const,
     },
+    testimonials: {
+      all: ['testimonials'] as const,
+    },
   },
 };
