@@ -43,3 +43,21 @@ export const taskPriority = t.pgEnum('task_priority', [
 ]);
 
 export const taskStatus = t.pgEnum('learning_goal_status', ['complete', 'new']);
+
+export const featureRequestCategory = t.pgEnum('feature_request_category', [
+  'ai_chat_and_conversation',
+  'grammar_and_vocabulary',
+  'speaking_and_pronunciation',
+  'flashcards_and_learning_tools',
+  'dashboard_and_progress',
+  'other',
+]);
+
+export const featureRequestStatus = t.pgEnum('feature_request_status', [
+  'new',
+  'beta_testing',
+  'in_progress',
+  'under_reviewed',
+  'planned',
+  'declined',
+]);

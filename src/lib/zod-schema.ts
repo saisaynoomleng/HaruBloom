@@ -218,6 +218,23 @@ export const TestimonialFormSchema = z.object({
 });
 export type TestimonialFormInput = z.input<typeof TestimonialFormSchema>;
 
+export const FeatureRequestFormSchema = z.object({
+  title: z.string(),
+  body: z
+    .string()
+    .min(10, { error: 'Description must have at least 10 characters' })
+    .max(10000, { error: 'Description cannot exceeds 10,000 characters' }),
+  category: z.enum([
+    'ai_chat_and_conversation',
+    'grammar_and_vocabulary',
+    'speaking_and_pronunciation',
+    'flashcards_and_learning_tools',
+    'dashboard_and_progress',
+    'other',
+  ]),
+});
+export type FeatureRequestFormInput = z.input<typeof FeatureRequestFormSchema>;
+
 /* ================================== */
 /* ====== User Bloomlist Forms  ===== */
 /* ================================== */
