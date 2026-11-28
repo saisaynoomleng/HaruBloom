@@ -31,9 +31,9 @@ export const contactTopic = t.pgEnum('contact_topic', [
 ]);
 
 export const testimonialStatus = t.pgEnum('testimonial_status', [
-  'new',
-  'spam',
-  'verified',
+  'pending',
+  'rejected',
+  'approved',
 ]);
 
 export const taskPriority = t.pgEnum('task_priority', [

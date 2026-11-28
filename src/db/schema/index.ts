@@ -6,3 +6,4 @@ export * from './accounts.schema';
 export * from './verification.schema';
 export * from './todo-lists.schema';
 export * from './todos.schema';
+export * from './testimonials.schema';

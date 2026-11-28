@@ -206,6 +206,18 @@ export const ChangePasswordFormSchema = z
   });
 export type ChangePasswordFormInput = z.input<typeof ChangePasswordFormSchema>;
 
+export const TestimonialFormSchema = z.object({
+  title: z
+    .string()
+    .min(1, { error: 'Title is required' })
+    .max(255, { error: 'Title cannot exceeds 255 characters' }),
+  body: z
+    .string()
+    .min(10, { error: 'Description must have at least 10 characters' })
+    .max(5000, { error: 'Description cannot exceeds 5000 characters' }),
+});
+export type TestimonialFormInput = z.input<typeof TestimonialFormSchema>;
+
 /* ================================== */
 /* ====== User Bloomlist Forms  ===== */
 /* ================================== */

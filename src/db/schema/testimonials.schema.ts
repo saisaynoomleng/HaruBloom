@@ -1,0 +1,19 @@
+import * as t from 'drizzle-orm/pg-core';
+import { UserTable } from './users.schema';
+import { testimonialStatus, timestamps } from './schema-helper';
+
+export const TestimonialTable = t.pgTable(
+  'testimonials',
+  {
+    id: t.uuid('id').primaryKey().notNull().defaultRandom(),
+    userId: t
+      .uuid('user_id')
+      .references(() => UserTable.id, { onDelete: 'cascade' })
+      .notNull(),
+    title: t.varchar('title', { length: 255 }).notNull(),
+    body: t.text('body').notNull(),
+    status: testimonialStatus('status').notNull().default('pending'),
+    ...timestamps,
+  },
+  (table) => [t.index('testimonial_userId_idx').on(table.userId)],
+);

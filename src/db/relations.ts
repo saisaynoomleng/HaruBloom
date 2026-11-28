@@ -12,6 +12,11 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.UserTable.id,
       to: r.TodoListTable.userId,
     }),
+
+    testimonials: r.many.TestimonialTable({
+      from: r.UserTable.id,
+      to: r.TestimonialTable.userId,
+    }),
   },
 
   AccountTable: {
