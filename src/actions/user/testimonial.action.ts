@@ -8,6 +8,10 @@ import {
 import { getUserAuth } from '../auth.action';
 import db from '@/db';
 import { TestimonialTable } from '@/db/schema';
+import { renderTestimonialEmail } from '@/components/emails/templates/TestimonialEmail';
+import { emailClient } from '@/lib/email-client';
+import { SendEmailCommand } from '@aws-sdk/client-ses';
+import { env } from '@/lib/env/server';
 
 export const createUserTestimonial = async (
   data: TestimonialFormInput,
@@ -54,6 +58,43 @@ export const createUserTestimonial = async (
       return {
         success: false,
         errorMessage: 'Error submitting the testimonial',
+      };
+    }
+
+    try {
+      const html = await renderTestimonialEmail({
+        name: user.username ?? user.name,
+      });
+
+      await emailClient.send(
+        new SendEmailCommand({
+          Source: env.NOREPLY_EMAIL,
+
+          Destination: {
+            ToAddresses: [user.email],
+          },
+
+          Message: {
+            Subject: {
+              Data: `Thank you for sharing your story`,
+              Charset: 'utf-8',
+            },
+
+            Body: {
+              Html: {
+                Data: html,
+                Charset: 'utf-8',
+              },
+            },
+          },
+        }),
+      );
+    } catch (error) {
+      console.error(`createUserTestimonial email error`, error);
+
+      return {
+        success: false,
+        errorMessage: 'Email was not sent',
       };
     }
 
