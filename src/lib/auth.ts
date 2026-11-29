@@ -1,6 +1,6 @@
 import { betterAuth } from 'better-auth';
 import { env } from './env/server';
-import { admin, emailOTP, username } from 'better-auth/plugins';
+import { admin as adminPlugin, emailOTP, username } from 'better-auth/plugins';
 import { nextCookies } from 'better-auth/next-js';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import db from '@/db';
@@ -9,11 +9,18 @@ import { VerificationTable } from '@/db/schema/verification.schema';
 import { redisSecondaryStorage } from './redis';
 import { validateUserEmail } from '@/actions/user/validate-user-email.action';
 import { activationEmail } from '@/actions/user/activation-email.action';
-import { deleteUserVerificationEmail } from '@/actions/user/delete-verification-email.action';
+import { accessControl, admin, superadmin, user } from './access-control';
 
 export const auth = betterAuth({
   plugins: [
-    admin(),
+    adminPlugin({
+      ac: accessControl,
+      roles: {
+        admin,
+        user,
+        superadmin,
+      },
+    }),
     username(),
     emailOTP({
       overrideDefaultEmailVerification: true,
