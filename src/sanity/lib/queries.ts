@@ -251,33 +251,33 @@ export const BLOG_PAGE_QUERY = defineQuery(`{
             "description": seo.metaDescription
           },
   "blogsNewest": *[_type == 'blog'
-            && defined(slug.current)
-            && select(defined($category) => category->slug.current == $category, true)]
-            | order(publishedAt desc){
-                _id,
-                name,
-                "slug": slug.current,
-                publishedAt,
-                "category": category->name,
-                minRead,
-                "imageUrl": imageUrl.asset->url,
-                "imageAlt": imageUrl.alt,
-                excerpt
-             },
+                  && defined(slug.current)
+                  && category._ref in *[_type == 'category' && slug.current == $category]._id
+                ] | order(publishedAt desc){ 
+                  _id,
+                  name,
+                  "slug": slug.current,
+                  publishedAt,
+                  "category": category->name,
+                  minRead,
+                  "imageUrl": imageUrl.asset->url,
+                  "imageAlt": imageUrl.alt,
+                  excerpt
+              },
   "blogsOldest": *[_type == 'blog'
-            && defined(slug.current)
-            && select(defined($category) => category->slug.current == $category, true)]
-            | order(publishedAt asc){
-                _id,
-                name,
-                "slug": slug.current,
-                publishedAt,
-                "category": category->name,
-                minRead,
-                "imageUrl": imageUrl.asset->url,
-                "imageAlt": imageUrl.alt,
-                excerpt
-             },
+                  && defined(slug.current)
+                  && category._ref in *[_type == 'category' && slug.current == $category]._id
+                  ] | order(publishedAt desc){ 
+                  _id,
+                  name,
+                  "slug": slug.current,
+                  publishedAt,
+                  "category": category->name,
+                  minRead,
+                  "imageUrl": imageUrl.asset->url,
+                  "imageAlt": imageUrl.alt,
+                  excerpt
+                },
 }`);
 
 export const FAQS_PAGE_QUERY = defineQuery(`{
@@ -356,4 +356,14 @@ export const TESTIMONIAL_PAGE_QUERY = defineQuery(`{
             "title": seo.metaTitle,
             "description": seo.metaDescription
           },
+}`);
+
+export const MAIN_PAGE_METADATA_QUERY = defineQuery(`*[_type == 'page'
+  && type == 'main'
+  && slug.current == $pageName
+][0]{
+  "title": seo.metaTitle,
+  "description": seo.metaDescription,
+  "noIndex": !!seo.noIndex,
+  "ogImage": coalesce(seo.ogImage.asset->url, '')
 }`);

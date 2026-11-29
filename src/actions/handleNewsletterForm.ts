@@ -50,7 +50,7 @@ export const handleNewsletterForm = async (
 
       await emailClient.send(
         new SendEmailCommand({
-          Source: env.SUPPORT_EMAIL,
+          Source: env.NOREPLY_EMAIL,
 
           Destination: {
             ToAddresses: [subscribe.email],
