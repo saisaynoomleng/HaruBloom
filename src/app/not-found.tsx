@@ -1,4 +1,5 @@
 import { Bounded } from '@/components/shared/Bounded';
+import { SectionTitle } from '@/components/shared/SectionTitle';
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,10 +11,12 @@ const NotFoundPage = (): React.JSX.Element => {
       as={'main'}
       className="flex min-h-dvh flex-col items-center justify-center gap-y-2 text-center"
       spacing="lg"
+      size="md"
+      isCentered
     >
-      <p className="font-header text-accent text-fs-800 md:text-fs-900 leading-normal font-black">
+      <SectionTitle as="h1" size="lg">
         404.
-      </p>
+      </SectionTitle>
       <p className="text-fs-500 md:text-fs-600">
         The resource you are looking for is not in our garden.
       </p>
