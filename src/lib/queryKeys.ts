@@ -10,5 +10,8 @@ export const queryKeys = {
     testimonials: {
       all: ['testimonials'] as const,
     },
+    featureRequests: {
+      all: ['feature-requests'] as const,
+    },
   },
 };
