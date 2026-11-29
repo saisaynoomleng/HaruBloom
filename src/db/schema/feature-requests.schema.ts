@@ -13,8 +13,7 @@ export const FeatureRequestTable = t.pgTable(
     id: t.uuid('id').primaryKey().notNull().defaultRandom(),
     userId: t
       .uuid('user_id')
-      .references(() => UserTable.id, { onDelete: 'cascade' })
-      .notNull(),
+      .references(() => UserTable.id, { onDelete: 'set null' }),
     usernameSnapshot: t.varchar('username_snapshot').notNull(),
     title: t.text('title').notNull(),
     category: featureRequestCategory('category').notNull().default('other'),
