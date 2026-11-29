@@ -8,3 +8,4 @@ export * from './todo-lists.schema';
 export * from './todos.schema';
 export * from './testimonials.schema';
 export * from './feature-requests.schema';
+export * from './report-issues.schema';

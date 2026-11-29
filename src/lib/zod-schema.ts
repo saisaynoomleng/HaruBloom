@@ -235,6 +235,25 @@ export const FeatureRequestFormSchema = z.object({
 });
 export type FeatureRequestFormInput = z.input<typeof FeatureRequestFormSchema>;
 
+export const ReportIssueFormSchema = z.object({
+  title: z.string(),
+  body: z
+    .string()
+    .min(10, { error: 'Description must have at least 10 characters' })
+    .max(10000, { error: 'Description cannot exceeds 10,000 characters' }),
+  category: z.enum([
+    'ai_chat_and_conversation',
+    'account_and_authentication',
+    'subscription_and_billing',
+    'flashcards_and_learning_tools',
+    'ui_and_design',
+    'other',
+  ]),
+  imageUrl: z.url().nullable().optional(),
+  image: z.instanceof(File).optional().nullable(),
+});
+export type ReportIssueFormInput = z.input<typeof ReportIssueFormSchema>;
+
 /* ================================== */
 /* ====== User Bloomlist Forms  ===== */
 /* ================================== */

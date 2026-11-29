@@ -223,5 +223,5 @@
 }
 
 @utility dashboard-section {
-  @apply shadow-brand-accent rounded-lg! py-4! shadow-sm md:py-8!;
+  @apply shadow-brand-accent rounded-lg shadow-sm;
 }

@@ -61,3 +61,21 @@ export const featureRequestStatus = t.pgEnum('feature_request_status', [
   'planned',
   'declined',
 ]);
+
+export const reportIssueCategory = t.pgEnum('report_issue_category', [
+  'ai_chat_and_conversation',
+  'account_and_authentication',
+  'subscription_and_billing',
+  'flashcards_and_learning_tools',
+  'ui_and_design',
+  'other',
+]);
+
+export const reportIssueStatus = t.pgEnum('report_issue_status', [
+  'new',
+  'in_progress',
+  'awaiting_approval',
+  'resolved',
+  'reopen',
+  'critical',
+]);

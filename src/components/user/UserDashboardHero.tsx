@@ -3,6 +3,13 @@ import type React from 'react';
 import { SectionTitle } from '../shared/SectionTitle';
 import { toTitleCase } from '@/lib/formatter';
 import { TbFlowerFilled } from 'react-icons/tb';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '../ui/card';
 
 type UserDashboardHero = {
   className?: string;
@@ -20,33 +27,34 @@ export const UserDashboardHero = ({
   body2,
 }: UserDashboardHero): React.JSX.Element => {
   return (
-    <div
+    <Card
       className={twMerge(
-        clsx(
-          'dashboard-section flex flex-col gap-y-2 p-4 md:gap-y-4 md:p-6',
-          className,
-        ),
+        clsx('dashboard-section flex flex-col gap-y-2 md:gap-y-4', className),
       )}
     >
-      <SectionTitle as="h2" size="sm">
-        {toTitleCase(title)}
-      </SectionTitle>
-      <p data-testid="eyebrow" className="text-fs-500 md:text-fs-600">
-        {toTitleCase(eyebrow)}
-      </p>
+      <CardHeader>
+        <CardTitle className="font-header text-fs-500">
+          {toTitleCase(title)}
+        </CardTitle>
+        <CardDescription className="text-fs-500 md:text-fs-600">
+          {toTitleCase(eyebrow)}
+        </CardDescription>
+      </CardHeader>
 
-      <p className="flex items-center gap-x-1">
-        <span className="text-accent">
-          <TbFlowerFilled aria-hidden />
-        </span>
-        {body1}
-      </p>
-      <p className="flex items-center gap-x-1">
-        <span className="text-accent">
-          <TbFlowerFilled aria-hidden />
-        </span>
-        {body2}
-      </p>
-    </div>
+      <CardContent className="space-y-2">
+        <p className="flex items-center gap-x-1">
+          <span className="text-accent">
+            <TbFlowerFilled aria-hidden />
+          </span>
+          {body1}
+        </p>
+        <p className="flex items-center gap-x-1">
+          <span className="text-accent">
+            <TbFlowerFilled aria-hidden />
+          </span>
+          {body2}
+        </p>
+      </CardContent>
+    </Card>
   );
 };
