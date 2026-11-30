@@ -1,4 +1,5 @@
 import { handleContactUsForm } from '@/actions/handleContactUsForm';
+import { AnimateSlideIn } from '@/components/animations';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
 import { HomeFAQs } from '@/components/home-sections/FAQs';
 import { HomeFeatures } from '@/components/home-sections/Features';
@@ -34,7 +35,10 @@ export default async function Home() {
       <HomeUserFeatures />
       <HomePricing pricing={pricing} />
       <HomeFAQs faqs={faqs} />
-      <ContactUsForm action={handleContactUsForm} />
+
+      <AnimateSlideIn direction="bottom">
+        <ContactUsForm action={handleContactUsForm} />
+      </AnimateSlideIn>
     </Bounded>
   );
 }

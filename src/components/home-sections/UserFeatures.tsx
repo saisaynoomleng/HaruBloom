@@ -8,6 +8,7 @@ import { GoCreditCard } from 'react-icons/go';
 import { LuClock } from 'react-icons/lu';
 import { BsChatLeftText } from 'react-icons/bs';
 import { CiTextAlignJustify } from 'react-icons/ci';
+import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
 
 type UserFeatures = {
   icon: React.ReactNode;
@@ -44,7 +45,7 @@ const USER_FEATURES: UserFeatures[] = [
 export const HomeUserFeatures = (): React.JSX.Element => {
   return (
     <Bounded className="max-md:px-0" spacing="md">
-      <div className="space-y-4 text-center">
+      <AnimateSlideInGroup direction="top" className="space-y-4 text-center">
         <SectionTitle as="h2" size="md">
           Your progress in one place
         </SectionTitle>
@@ -52,10 +53,10 @@ export const HomeUserFeatures = (): React.JSX.Element => {
           Turn everyday practice into lasting progress. Build better habits,
           remember what you learn, and see how far you've come.
         </p>
-      </div>
+      </AnimateSlideInGroup>
 
       <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-around md:gap-x-6">
-        <div className="flex-1 overflow-hidden">
+        <AnimateSlideIn direction="left" className="flex-1 overflow-hidden">
           <Image
             src={'/home-page/girl-chatting.svg'}
             alt="girl chatting on a phone"
@@ -63,9 +64,12 @@ export const HomeUserFeatures = (): React.JSX.Element => {
             height={600}
             className="mx-auto min-w-full"
           />
-        </div>
+        </AnimateSlideIn>
 
-        <div className="flex-1 space-y-2 self-center">
+        <AnimateSlideInGroup
+          direction="top"
+          className="flex-1 space-y-2 self-center"
+        >
           {USER_FEATURES.map((f, i) => (
             <div key={i} className="flex items-center gap-x-4">
               <span className="accent-shadow rounded-sm border p-1">
@@ -74,7 +78,7 @@ export const HomeUserFeatures = (): React.JSX.Element => {
               <span>{f.body}</span>
             </div>
           ))}
-        </div>
+        </AnimateSlideInGroup>
       </div>
     </Bounded>
   );
