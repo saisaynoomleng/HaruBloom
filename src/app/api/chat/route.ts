@@ -3,6 +3,7 @@ import {
   createUIMessageStreamResponse,
   streamText,
   toUIMessageStream,
+  type UIMessage,
 } from 'ai';
 import { NextResponse, type NextRequest } from 'next/server';
 import {
@@ -15,7 +16,7 @@ export const maxDuration = 30;
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages, chatId } = await req.json();
+    const { messages }: { messages: UIMessage[] } = await req.json();
 
     const result = streamText({
       model: openai('gpt-5.4-mini'),
