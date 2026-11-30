@@ -73,6 +73,7 @@ export const HomeHero = (): React.JSX.Element => {
           y: 0,
           stagger: 0.2,
         },
+        '<',
       );
     },
     { scope: containerRef },
