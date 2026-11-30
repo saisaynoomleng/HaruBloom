@@ -36,7 +36,7 @@ const ChatPage = () => {
       size="md"
       spacing="lg"
       isCentered
-      className="rounded-lg border-2 p-4"
+      className="mb-4 rounded-lg border-2 p-4"
     >
       <Conversation className="font-header">
         <ConversationContent>
