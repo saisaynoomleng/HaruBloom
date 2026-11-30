@@ -8,11 +8,11 @@ import Link from 'next/link';
 import { HomeHeroSVG } from '../shared/MainHero';
 
 import gsap from 'gsap';
-import { DrawSVGPlugin, SplitText, GSDevTools } from 'gsap/all';
+import { DrawSVGPlugin, SplitText } from 'gsap/all';
 import { useGSAP } from '@gsap/react';
 import { useRef } from 'react';
 
-gsap.registerPlugin(DrawSVGPlugin, SplitText, GSDevTools);
+gsap.registerPlugin(DrawSVGPlugin, SplitText);
 
 const PEOPLE = [
   '/home-page/person-2.svg',
@@ -45,9 +45,6 @@ export const HomeHero = (): React.JSX.Element => {
       const buttons = buttonContainer.querySelectorAll('a');
 
       const tl = gsap.timeline();
-      GSDevTools.create({
-        animation: tl,
-      });
 
       tl.fromTo(
         paths,
