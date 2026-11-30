@@ -34,7 +34,7 @@ export const CategoryFilter = ({
     if (value) params.set('category', value);
     else params.delete('category');
 
-    router.push(`${pathname}?${params.toString()}`);
+    router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
   return (
