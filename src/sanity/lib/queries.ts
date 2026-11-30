@@ -252,7 +252,7 @@ export const BLOG_PAGE_QUERY = defineQuery(`{
           },
   "blogsNewest": *[_type == 'blog'
                   && defined(slug.current)
-                  && category._ref in *[_type == 'category' && slug.current == $category]._id
+                  && (!defined($category) || category._ref in *[_type == 'category' && slug.current == $category]._id)
                 ] | order(publishedAt desc){ 
                   _id,
                   name,
@@ -266,8 +266,8 @@ export const BLOG_PAGE_QUERY = defineQuery(`{
               },
   "blogsOldest": *[_type == 'blog'
                   && defined(slug.current)
-                  && category._ref in *[_type == 'category' && slug.current == $category]._id
-                  ] | order(publishedAt desc){ 
+                   && (!defined($category) || category._ref in *[_type == 'category' && slug.current == $category]._id)
+                  ] | order(publishedAt asc){ 
                   _id,
                   name,
                   "slug": slug.current,
