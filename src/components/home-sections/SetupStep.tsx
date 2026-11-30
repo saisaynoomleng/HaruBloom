@@ -4,6 +4,7 @@ import { SectionTitle } from '../shared/SectionTitle';
 import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
 import { StepCard } from '../shared/StepCard';
 import Image from 'next/image';
+import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
 
 const STEPS = [];
 
@@ -20,11 +21,16 @@ export const HomeSetupStep = ({
 
   return (
     <Bounded className="max-md:px-0" spacing="md">
-      <SectionTitle as="h2" size="md" className="text-center">
-        How it works
-      </SectionTitle>
+      <AnimateSlideIn direction="top">
+        <SectionTitle as="h2" size="md" className="text-center">
+          How it works
+        </SectionTitle>
+      </AnimateSlideIn>
 
-      <div className="flex flex-col items-center gap-x-4 gap-y-4 md:flex-row md:justify-between">
+      <AnimateSlideInGroup
+        direction="bottom"
+        className="flex flex-col items-center gap-x-4 gap-y-4 md:flex-row md:justify-between"
+      >
         {steps?.map((step) => {
           const isLast = step.step === 3;
 
@@ -55,7 +61,7 @@ export const HomeSetupStep = ({
             </React.Fragment>
           );
         })}
-      </div>
+      </AnimateSlideInGroup>
     </Bounded>
   );
 };

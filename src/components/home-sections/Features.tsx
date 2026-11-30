@@ -3,6 +3,7 @@ import { Bounded } from '../shared/Bounded';
 import { SectionTitle } from '../shared/SectionTitle';
 import { GoCheckbox } from 'react-icons/go';
 import Image from 'next/image';
+import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
 
 const TOPICS = [
   'Everyday conversations',
@@ -23,17 +24,25 @@ const FIXES = [
 export const HomeFeatures = (): React.JSX.Element => {
   return (
     <Bounded className="max-md:px-0" spacing="md">
-      <SectionTitle size="md" as="h2" className="text-center">
-        Our Signature Features
-      </SectionTitle>
+      <AnimateSlideIn direction="top">
+        <SectionTitle size="md" as="h2" className="text-center">
+          Our Signature Features
+        </SectionTitle>
+      </AnimateSlideIn>
 
       <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-around">
         <div className="space-y-4 max-md:self-center">
-          <SectionTitle size="sm" as="h3">
-            Select a topic
-          </SectionTitle>
+          <AnimateSlideIn direction="left">
+            <SectionTitle size="sm" as="h3">
+              Select a topic
+            </SectionTitle>
+          </AnimateSlideIn>
 
-          <ul className="list-inside">
+          <AnimateSlideInGroup
+            direction="left"
+            as={'ul'}
+            className="list-inside"
+          >
             {TOPICS.map((topic) => (
               <li key={topic} className="flex items-center gap-x-1">
                 <span>
@@ -42,10 +51,10 @@ export const HomeFeatures = (): React.JSX.Element => {
                 <span>{topic}</span>
               </li>
             ))}
-          </ul>
+          </AnimateSlideInGroup>
         </div>
 
-        <div className="relative overflow-hidden">
+        <AnimateSlideIn direction="right" className="relative overflow-hidden">
           <Image
             src={'/home-page/topics.svg'}
             alt="phone chat interface"
@@ -54,11 +63,11 @@ export const HomeFeatures = (): React.JSX.Element => {
             priority
             className="mx-auto w-full"
           />
-        </div>
+        </AnimateSlideIn>
       </div>
 
       <div className="flex flex-col gap-y-4 md:flex-row md:items-center md:justify-around">
-        <div className="relative overflow-hidden">
+        <AnimateSlideIn direction="left" className="relative overflow-hidden">
           <Image
             src={'/home-page/fixes.svg'}
             alt="phone chat interface"
@@ -67,13 +76,16 @@ export const HomeFeatures = (): React.JSX.Element => {
             priority
             className="mx-auto min-w-full"
           />
-        </div>
+        </AnimateSlideIn>
 
         <div className="space-y-4 max-md:self-center">
-          <SectionTitle size="sm" as="h3">
-            Grammer Fixes
-          </SectionTitle>
-          <ul className="list-inside">
+          <AnimateSlideIn direction="right">
+            <SectionTitle size="sm" as="h3">
+              Grammer Fixes
+            </SectionTitle>
+          </AnimateSlideIn>
+
+          <AnimateSlideInGroup direction="right" className="list-inside">
             {FIXES.map((fix) => (
               <li key={fix} className="flex items-center gap-x-1">
                 <span>
@@ -82,7 +94,7 @@ export const HomeFeatures = (): React.JSX.Element => {
                 <span>{fix}</span>
               </li>
             ))}
-          </ul>
+          </AnimateSlideInGroup>
         </div>
       </div>
     </Bounded>
