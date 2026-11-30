@@ -29,7 +29,6 @@ export const HomeMarketingText = (): React.JSX.Element => {
           trigger: target,
           start: 'top center',
           end: 'bottom center',
-          markers: true,
           scrub: 1,
         },
       });
