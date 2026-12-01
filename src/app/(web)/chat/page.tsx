@@ -1,91 +1,229 @@
 'use client';
 
+import { Bounded } from '@/components/shared/Bounded';
+import React, { useRef, useState } from 'react';
+import { useChat } from '@ai-sdk/react';
 import {
-  Conversation,
-  ConversationContent,
-  ConversationEmptyState,
-} from '@/components/ai-elements/conversation';
+  MessageScroller,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from '@/components/ui/message-scroller';
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty';
+import { IoMdChatbubbles } from 'react-icons/io';
 import {
   Message,
   MessageContent,
-  MessageResponse,
-} from '@/components/ai-elements/message';
+  MessageFooter,
+} from '@/components/ui/message';
+import { Bubble, BubbleContent } from '@/components/ui/bubble';
 import {
-  PromptInput,
-  PromptInputSubmit,
-  PromptInputTextarea,
-} from '@/components/ai-elements/prompt-input';
-import { Bounded } from '@/components/shared/Bounded';
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupText,
+  InputGroupTextarea,
+} from '@/components/ui/input-group';
+import { IoSend, IoStop } from 'react-icons/io5';
+import { Button } from '@/components/ui/button';
+import { Streamdown } from 'streamdown';
 import { Loading } from '@/components/shared/Loading';
-import { useChat } from '@ai-sdk/react';
-import { DefaultChatTransport } from 'ai';
-import { useState } from 'react';
+import { BsArrowClockwise } from 'react-icons/bs';
 
-const ChatPage = () => {
-  const { messages, sendMessage, status } = useChat({
-    transport: new DefaultChatTransport({
-      api: '/api/chat',
-    }),
-  });
-  const [input, setInput] = useState<string>('');
-  const isLoading = status === 'streaming' || status === 'submitted';
+const ChatPage = (): React.JSX.Element => {
+  const [text, setText] = useState<string>('');
+  const { messages, sendMessage, status, stop, regenerate } = useChat();
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const assistantLoading = status === 'submitted' || status === 'streaming';
+  const canSend = text.trim().length > 0 && !assistantLoading;
+
+  const onSubmit = (e: React.SubmitEvent) => {
+    e.preventDefault();
+
+    if (!canSend) return;
+
+    sendMessage({ text });
+    setText('');
+  };
 
   return (
     <Bounded
       as={'main'}
-      size="md"
       spacing="lg"
       isCentered
-      className="mb-4 rounded-lg border-2 p-4"
+      size="md"
+      className="min-h-dvh"
     >
-      <Conversation className="font-header">
-        <ConversationContent>
-          {messages.length === 0 ? (
-            <ConversationEmptyState
-              title="Start a conversation with Haru"
-              description="Want to learn about grammar or be in a real life chat conversation?"
-            />
-          ) : (
-            messages.map((message) => (
-              <Message key={message.id} from={message.role}>
-                <MessageContent>
-                  {message.role === 'assistant'
-                    ? message.parts.map((part, i) => (
-                        <MessageResponse key={`${message.id}-${i}`}>
-                          {part.type === 'text' ? part.text : ''}
-                        </MessageResponse>
-                      ))
-                    : message.parts.map(
-                        (part) => part.type === 'text' && part.text,
-                      )}
-                </MessageContent>
-              </Message>
-            ))
-          )}
+      <MessageScrollerProvider autoScroll>
+        {messages.length === 0 ? (
+          <Empty className="h-full">
+            <EmptyHeader>
+              <EmptyMedia
+                variant="icon"
+                className="bg-accent size-10 rounded-lg"
+              >
+                <IoMdChatbubbles aria-hidden />
+              </EmptyMedia>
+              <EmptyTitle>What should we practice today?</EmptyTitle>
+              <EmptyDescription>
+                Ask Haru anything about English. Practice speaking, learn new
+                vocabulary, or improve your grammar. Make mistakes, ask
+                questions, and learn at your own pace.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        ) : (
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent aria-busy={assistantLoading} className="">
+                {messages.map((message) => {
+                  // user
+                  if (message.role === 'user') {
+                    return (
+                      <MessageScrollerItem
+                        key={message.id}
+                        scrollAnchor
+                        messageId={message.id}
+                      >
+                        <Message align="end">
+                          <MessageContent>
+                            <Bubble
+                              align="end"
+                              variant={'default'}
+                              className="rounded-lg"
+                            >
+                              {message.parts.map(
+                                (part, i) =>
+                                  part.type === 'text' && (
+                                    <BubbleContent key={`${message.id}-${i}`}>
+                                      {part.text}
+                                    </BubbleContent>
+                                  ),
+                              )}
+                            </Bubble>
+                            <MessageFooter>
+                              <Button
+                                variant={'outline'}
+                                type="button"
+                                disabled={assistantLoading}
+                                onClick={() => regenerate}
+                              >
+                                <BsArrowClockwise />
+                              </Button>
+                            </MessageFooter>
+                          </MessageContent>
+                        </Message>
+                      </MessageScrollerItem>
+                    );
+                  }
 
-          {isLoading && <Loading fill="#ff7664" />}
-        </ConversationContent>
-      </Conversation>
+                  // assistant
+                  return (
+                    <MessageScrollerItem
+                      key={message.id}
+                      messageId={message.id}
+                    >
+                      <Message align="start">
+                        <MessageContent>
+                          {message.parts.map((part, i) => {
+                            switch (part.type) {
+                              case 'text':
+                                return (
+                                  <Streamdown
+                                    key={`${message.id}-${i}`}
+                                    isAnimating={assistantLoading}
+                                  >
+                                    {part.text}
+                                  </Streamdown>
+                                );
+                            }
+                          })}
+                        </MessageContent>
+                      </Message>
+                    </MessageScrollerItem>
+                  );
+                })}
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+          </MessageScroller>
+        )}
+      </MessageScrollerProvider>
 
-      <PromptInput
-        onSubmit={(message, event) => {
-          event.preventDefault();
+      {assistantLoading && (
+        <div className="flex flex-col gap-y-4">
+          <p>
+            Haru is thinking...{' '}
+            <span>
+              <Loading />
+            </span>
+          </p>
+          <Button
+            variant={'destructive'}
+            type="button"
+            onClick={() => stop()}
+            className="inline-block w-fit"
+          >
+            <IoStop aria-hidden />
+          </Button>
+        </div>
+      )}
 
-          if (message.text) {
-            sendMessage({ text: message.text });
-            setInput('');
-          }
-        }}
-        className="font-header"
-      >
-        <PromptInputTextarea
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your message..."
-          disabled={isLoading}
-        />
-        <PromptInputSubmit disabled={isLoading} className="mr-2" />
-      </PromptInput>
+      <form noValidate onSubmit={onSubmit} ref={formRef}>
+        <InputGroup>
+          <InputGroupTextarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Want to talk about your previous trip?"
+            className="p-3"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                formRef.current?.requestSubmit();
+              }
+            }}
+          />
+
+          <InputGroupAddon align={'block-end'} className="p-2">
+            <InputGroupText className="rounded-sm border p-2">
+              Mode:{' '}
+              <span className="text-accent font-semibold">Free Bloom</span>
+            </InputGroupText>
+
+            <InputGroupText className="rounded-sm border p-2">
+              Style:{' '}
+              <span className="text-accent font-semibold">Soft Breeze</span>
+            </InputGroupText>
+
+            <InputGroupButton asChild className="ml-auto">
+              {assistantLoading ? (
+                <Button
+                  variant={'destructive'}
+                  type="button"
+                  onClick={() => stop()}
+                >
+                  <IoStop aria-hidden />
+                </Button>
+              ) : (
+                <Button
+                  type="submit"
+                  disabled={status !== 'ready'}
+                  className="size-10"
+                >
+                  <IoSend aria-hidden />
+                </Button>
+              )}
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+      </form>
     </Bounded>
   );
 };
