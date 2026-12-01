@@ -28,6 +28,13 @@ export const env = createEnv({
       .default(604800),
     BETTER_AUTH_UPDATE_AGE: z.coerce.number().positive().default(86400),
 
+    GOOGLE_CLIENT_ID: z
+      .string()
+      .min(1, { error: 'Goolge Client ID is required' }),
+    GOOGLE_CLIENT_SECRET: z
+      .string()
+      .min(1, { error: 'Google Client secret is requried' }),
+
     AWS_SECRET_ACCESS_KEY: z
       .string()
       .min(1, { error: 'AWS secret access key is required' }),
@@ -55,6 +62,9 @@ export const env = createEnv({
     BETTER_AUTH_EXPIRES_IN: process.env.BETTER_AUTH_TOKEN_EXPIRES_IN,
     BETTER_AUTH_SESSION_EXPIRES_IN: process.env.BETTER_AUTH_SESSION_EXPIRES_IN,
     BETTER_AUTH_UPDATE_AGE: process.env.BETTER_AUTH_UPDATE_AGE,
+
+    GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
+    GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
 
     AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
     AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
