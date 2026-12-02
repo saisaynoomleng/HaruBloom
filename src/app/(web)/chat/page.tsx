@@ -5,6 +5,7 @@ import React, { useRef, useState } from 'react';
 import { useChat } from '@ai-sdk/react';
 import {
   MessageScroller,
+  MessageScrollerButton,
   MessageScrollerContent,
   MessageScrollerItem,
   MessageScrollerProvider,
@@ -36,10 +37,12 @@ import { Button } from '@/components/ui/button';
 import { Streamdown } from 'streamdown';
 import { Loading } from '@/components/shared/Loading';
 import { BsArrowClockwise } from 'react-icons/bs';
+import { clsx } from 'cn';
+import { SectionTitle } from '@/components/shared/SectionTitle';
 
 const ChatPage = (): React.JSX.Element => {
   const [text, setText] = useState<string>('');
-  const { messages, sendMessage, status, stop, regenerate } = useChat();
+  const { messages, sendMessage, status, stop, regenerate, error } = useChat();
   const formRef = useRef<HTMLFormElement>(null);
 
   const assistantLoading = status === 'submitted' || status === 'streaming';
@@ -60,170 +63,203 @@ const ChatPage = (): React.JSX.Element => {
       spacing="lg"
       isCentered
       size="md"
-      className="min-h-dvh"
+      className="grid h-[calc(100vh-6rem)] md:h-[calc(100vh-8rem)] md:grid-cols-[12vw_1fr] md:gap-x-4"
     >
+      <div className="flex h-full flex-col gap-y-4 rounded-lg border-2 p-4 md:p-6">
+        <SectionTitle
+          as="h2"
+          className="text-fs-500 border-b text-center font-semibold"
+        >
+          Your Chats
+        </SectionTitle>
+      </div>
       <MessageScrollerProvider autoScroll>
-        {messages.length === 0 ? (
-          <Empty className="h-full">
-            <EmptyHeader>
-              <EmptyMedia
-                variant="icon"
-                className="bg-accent size-10 rounded-lg"
-              >
-                <IoMdChatbubbles aria-hidden />
-              </EmptyMedia>
-              <EmptyTitle>What should we practice today?</EmptyTitle>
-              <EmptyDescription>
-                Ask Haru anything about English. Practice speaking, learn new
-                vocabulary, or improve your grammar. Make mistakes, ask
-                questions, and learn at your own pace.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        ) : (
-          <MessageScroller>
-            <MessageScrollerViewport>
-              <MessageScrollerContent aria-busy={assistantLoading} className="">
-                {messages.map((message) => {
-                  // user
-                  if (message.role === 'user') {
+        <div className="relative flex h-full min-h-0 flex-col">
+          <div className="flex items-center justify-center gap-x-4 md:gap-x-8">
+            <p className="dashboard-section rounded-sm p-2">
+              Mode:{' '}
+              <span className="text-accent font-semibold">Free Bloom</span>
+            </p>
+
+            <p className="dashboard-section rounded-sm p-2">
+              Style:{' '}
+              <span className="text-accent font-semibold">Soft Breeze</span>
+            </p>
+          </div>
+          {messages.length === 0 ? (
+            <Empty className="h-full">
+              <EmptyHeader>
+                <EmptyMedia
+                  variant="icon"
+                  className="bg-accent size-10 rounded-lg"
+                >
+                  <IoMdChatbubbles aria-hidden />
+                </EmptyMedia>
+                <EmptyTitle>What should we practice today?</EmptyTitle>
+                <EmptyDescription>
+                  Ask Haru anything about English. Practice speaking, learn new
+                  vocabulary, or improve your grammar. Make mistakes, ask
+                  questions, and learn at your own pace.
+                </EmptyDescription>
+              </EmptyHeader>
+            </Empty>
+          ) : (
+            <MessageScroller className="text-fs-500 min-h-0 flex-1">
+              <MessageScrollerViewport className="h-full overflow-y-auto overscroll-contain">
+                <MessageScrollerContent
+                  aria-busy={assistantLoading}
+                  className=""
+                >
+                  {messages.map((message) => {
+                    // user
+                    if (message.role === 'user') {
+                      return (
+                        <MessageScrollerItem
+                          key={message.id}
+                          messageId={message.id}
+                        >
+                          <Message align="end">
+                            <MessageContent>
+                              <Bubble
+                                align="end"
+                                variant={'default'}
+                                className="rounded-lg"
+                              >
+                                {message.parts.map(
+                                  (part, i) =>
+                                    part.type === 'text' && (
+                                      <BubbleContent key={`${message.id}-${i}`}>
+                                        {part.text}
+                                      </BubbleContent>
+                                    ),
+                                )}
+                              </Bubble>
+                              <MessageFooter></MessageFooter>
+                            </MessageContent>
+                          </Message>
+                        </MessageScrollerItem>
+                      );
+                    }
+
+                    // assistant
                     return (
                       <MessageScrollerItem
                         key={message.id}
-                        scrollAnchor
                         messageId={message.id}
                       >
-                        <Message align="end">
+                        <Message align="start">
                           <MessageContent>
-                            <Bubble
-                              align="end"
-                              variant={'default'}
-                              className="rounded-lg"
-                            >
-                              {message.parts.map(
-                                (part, i) =>
-                                  part.type === 'text' && (
-                                    <BubbleContent key={`${message.id}-${i}`}>
+                            {message.parts.map((part, i) => {
+                              switch (part.type) {
+                                case 'text':
+                                  return (
+                                    <Streamdown
+                                      key={`${message.id}-${i}`}
+                                      isAnimating={assistantLoading}
+                                    >
                                       {part.text}
-                                    </BubbleContent>
-                                  ),
-                              )}
-                            </Bubble>
+                                    </Streamdown>
+                                  );
+                              }
+                            })}
                             <MessageFooter>
-                              <Button
-                                variant={'outline'}
-                                type="button"
-                                disabled={assistantLoading}
-                                onClick={() => regenerate}
-                              >
-                                <BsArrowClockwise />
-                              </Button>
+                              {error && (
+                                <>
+                                  <p className="text-destructive">
+                                    An error occurred.
+                                  </p>
+                                  <Button
+                                    size={'sm'}
+                                    variant={'outline'}
+                                    type="button"
+                                    disabled={assistantLoading}
+                                    onClick={() => regenerate()}
+                                    className={clsx(
+                                      assistantLoading && 'hidden',
+                                    )}
+                                  >
+                                    <BsArrowClockwise />
+                                    <span>Retry</span>
+                                  </Button>
+                                </>
+                              )}
                             </MessageFooter>
                           </MessageContent>
                         </Message>
                       </MessageScrollerItem>
                     );
-                  }
+                  })}
+                </MessageScrollerContent>
+              </MessageScrollerViewport>
+              <MessageScrollerButton />
+            </MessageScroller>
+          )}
 
-                  // assistant
-                  return (
-                    <MessageScrollerItem
-                      key={message.id}
-                      messageId={message.id}
-                    >
-                      <Message align="start">
-                        <MessageContent>
-                          {message.parts.map((part, i) => {
-                            switch (part.type) {
-                              case 'text':
-                                return (
-                                  <Streamdown
-                                    key={`${message.id}-${i}`}
-                                    isAnimating={assistantLoading}
-                                  >
-                                    {part.text}
-                                  </Streamdown>
-                                );
-                            }
-                          })}
-                        </MessageContent>
-                      </Message>
-                    </MessageScrollerItem>
-                  );
-                })}
-              </MessageScrollerContent>
-            </MessageScrollerViewport>
-          </MessageScroller>
-        )}
-      </MessageScrollerProvider>
+          {assistantLoading && (
+            <div className="flex flex-col gap-y-4">
+              <p>
+                Haru is thinking...{' '}
+                <span>
+                  <Loading />
+                </span>
+              </p>
+              <Button
+                variant={'destructive'}
+                type="button"
+                onClick={() => stop()}
+                className="inline-block w-fit"
+              >
+                <IoStop aria-hidden />
+              </Button>
+            </div>
+          )}
 
-      {assistantLoading && (
-        <div className="flex flex-col gap-y-4">
-          <p>
-            Haru is thinking...{' '}
-            <span>
-              <Loading />
-            </span>
-          </p>
-          <Button
-            variant={'destructive'}
-            type="button"
-            onClick={() => stop()}
-            className="inline-block w-fit"
+          <form
+            noValidate
+            onSubmit={onSubmit}
+            ref={formRef}
+            className="mt-auto w-full shrink-0 pt-4"
           >
-            <IoStop aria-hidden />
-          </Button>
+            <InputGroup>
+              <InputGroupTextarea
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder="Want to talk about your previous trip?"
+                className="p-3"
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    formRef.current?.requestSubmit();
+                  }
+                }}
+              />
+
+              <InputGroupAddon align={'block-end'} className="p-2">
+                <InputGroupButton asChild className="ml-auto">
+                  {assistantLoading ? (
+                    <Button
+                      variant={'destructive'}
+                      type="button"
+                      onClick={() => stop()}
+                    >
+                      <IoStop aria-hidden />
+                    </Button>
+                  ) : (
+                    <Button
+                      type="submit"
+                      disabled={status !== 'ready'}
+                      className="size-10"
+                    >
+                      <IoSend aria-hidden />
+                      <span className="sr-only">send</span>
+                    </Button>
+                  )}
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+          </form>
         </div>
-      )}
-
-      <form noValidate onSubmit={onSubmit} ref={formRef}>
-        <InputGroup>
-          <InputGroupTextarea
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            placeholder="Want to talk about your previous trip?"
-            className="p-3"
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                formRef.current?.requestSubmit();
-              }
-            }}
-          />
-
-          <InputGroupAddon align={'block-end'} className="p-2">
-            <InputGroupText className="rounded-sm border p-2">
-              Mode:{' '}
-              <span className="text-accent font-semibold">Free Bloom</span>
-            </InputGroupText>
-
-            <InputGroupText className="rounded-sm border p-2">
-              Style:{' '}
-              <span className="text-accent font-semibold">Soft Breeze</span>
-            </InputGroupText>
-
-            <InputGroupButton asChild className="ml-auto">
-              {assistantLoading ? (
-                <Button
-                  variant={'destructive'}
-                  type="button"
-                  onClick={() => stop()}
-                >
-                  <IoStop aria-hidden />
-                </Button>
-              ) : (
-                <Button
-                  type="submit"
-                  disabled={status !== 'ready'}
-                  className="size-10"
-                >
-                  <IoSend aria-hidden />
-                </Button>
-              )}
-            </InputGroupButton>
-          </InputGroupAddon>
-        </InputGroup>
-      </form>
+      </MessageScrollerProvider>
     </Bounded>
   );
 };
