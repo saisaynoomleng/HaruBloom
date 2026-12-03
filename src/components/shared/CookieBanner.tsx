@@ -16,6 +16,7 @@ import {
   handleAllConsentCookie,
   handleOnlyEssentialsConsentCookie,
 } from '@/actions/handleConsentCookie';
+import { FaInfoCircle } from 'react-icons/fa';
 
 type CookieBannerProps = {
   className?: string;
@@ -43,6 +44,10 @@ export const CookieBanner = ({
             Privacy Policy
           </Link>
           !
+          <span className="flex items-center gap-x-1">
+            <FaInfoCircle aria-hidden className="text-accent" />
+            You can adjust the setting later in the footer.
+          </span>
         </CardDescription>
       </CardHeader>
 
