@@ -63,18 +63,19 @@ const ChatPage = (): React.JSX.Element => {
       spacing="lg"
       isCentered
       size="md"
-      className="grid h-[calc(100vh-6rem)] md:h-[calc(100vh-8rem)] md:grid-cols-[12vw_1fr] md:gap-x-4"
+      className="grid h-[calc(100vh-6rem)] gap-y-6 md:h-[calc(100vh-8rem)] md:grid-cols-[12vw_1fr] md:gap-x-4"
     >
       <div className="flex h-full flex-col gap-y-4 rounded-lg border-2 p-4 md:p-6">
         <SectionTitle
           as="h2"
-          className="text-fs-500 border-b text-center font-semibold"
+          className="text-fs-500 border-b pb-2 text-center font-semibold"
         >
           Your Chats
         </SectionTitle>
       </div>
+
       <MessageScrollerProvider autoScroll>
-        <div className="relative flex h-full min-h-0 flex-col">
+        <div className="relative flex h-full min-h-0 flex-col gap-y-2">
           <div className="flex items-center justify-center gap-x-4 md:gap-x-8">
             <p className="dashboard-section rounded-sm p-2">
               Mode:{' '}
@@ -168,21 +169,19 @@ const ChatPage = (): React.JSX.Element => {
                                   <p className="text-destructive">
                                     An error occurred.
                                   </p>
-                                  <Button
-                                    size={'sm'}
-                                    variant={'outline'}
-                                    type="button"
-                                    disabled={assistantLoading}
-                                    onClick={() => regenerate()}
-                                    className={clsx(
-                                      assistantLoading && 'hidden',
-                                    )}
-                                  >
-                                    <BsArrowClockwise />
-                                    <span>Retry</span>
-                                  </Button>
                                 </>
                               )}
+                              <Button
+                                size={'sm'}
+                                variant={'outline'}
+                                type="button"
+                                disabled={assistantLoading}
+                                onClick={() => regenerate()}
+                                className={clsx(assistantLoading && 'hidden')}
+                              >
+                                <BsArrowClockwise />
+                                <span>Retry</span>
+                              </Button>
                             </MessageFooter>
                           </MessageContent>
                         </Message>
