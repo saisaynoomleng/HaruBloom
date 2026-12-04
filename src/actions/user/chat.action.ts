@@ -26,7 +26,6 @@ export const getAllChats = async () => {
         messages: {
           columns: {
             id: true,
-            content: true,
           },
         },
       },
@@ -52,41 +51,5 @@ export const getAllChats = async () => {
       success: false,
       errorMessage: 'Something went wrong, try again later.',
     };
-  }
-};
-
-export const createChat = async (): Promise<string> => {
-  try {
-    const authData = await getUserAuth();
-
-    if (!authData) {
-      return '';
-    }
-
-    const { user } = authData;
-
-    const [chat] = await db
-      .insert(ChatTable)
-      .values({
-        userId: user.id,
-        title: '', // ai generated title when user type
-        mode: 'free_conversation', // will get from searchParams
-        level: 'a1', // will get from User's level table
-      })
-      .onConflictDoUpdate({
-        target: ChatTable.id,
-        set: {
-          title: '',
-          mode: 'free_conversation',
-          level: 'a1', // will get from User's level table
-        },
-      })
-      .returning({ id: ChatTable.id });
-
-    return chat.id;
-  } catch (error) {
-    console.error('createChat error', error);
-
-    return '';
   }
 };

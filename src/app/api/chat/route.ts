@@ -12,28 +12,18 @@ import {
   type OpenAILanguageModelResponsesOptions,
 } from '@ai-sdk/openai';
 import { ChatPrompt } from '@/lib/ai/system-prompts/chat-promt';
-import { getAllChats } from '@/actions/user/chat.action';
-import db from '@/db';
-import { ChatMessageTable } from '@/db/schema';
 
 export const maxDuration = 30;
 
 export async function POST(req: NextRequest) {
   try {
-    const { message, chatId }: { message: UIMessage[]; chatId: string } =
-      await req.json();
+    const { messages }: { messages: UIMessage[] } = await req.json();
 
-    const previousMessages = (await getAllChats()).data;
-
-    const messages = [...previousMessages, message];
-
-    const validateMessages = await validateUIMessages({
-      messages,
-    });
+    const validatedMessages = await validateUIMessages({ messages });
 
     const result = streamText({
       model: openai('gpt-5.4-mini'),
-      messages: await convertToModelMessages(validateMessages),
+      messages: await convertToModelMessages(validatedMessages),
       instructions: ChatPrompt,
       providerOptions: {
         openai: {
@@ -47,13 +37,6 @@ export async function POST(req: NextRequest) {
     return createUIMessageStreamResponse({
       stream: toUIMessageStream({
         stream: result.stream,
-        originalMessages: messages,
-        onEnd: async ({ messages }) => {
-          await db.insert(ChatMessageTable).values({
-            chatId,
-            content: messages,
-          });
-        },
       }),
     });
   } catch (error) {
