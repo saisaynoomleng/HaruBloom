@@ -1,9 +1,9 @@
-import { createChat } from '@/actions/user/chat.action';
 import { redirect } from 'next/navigation';
+import { connection } from 'next/server';
 
 const ChatPage = async () => {
-  const id = await createChat();
-  redirect(`/chat/${id}`);
+  await connection();
+  redirect(`/chat/${crypto.randomUUID()}`);
 };
 
 export default ChatPage;

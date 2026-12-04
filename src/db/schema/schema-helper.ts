@@ -95,3 +95,14 @@ export const chatLevel = t.pgEnum('chat_level', [
   'c1',
   'c2',
 ]);
+
+export const chatMessageRole = t.pgEnum('chat_message_role', [
+  'system',
+  'user',
+  'assistant',
+]);
+
+export const chatMessageStatus = t.pgEnum('chat_message_status', [
+  'completed',
+  'streaming',
+]);

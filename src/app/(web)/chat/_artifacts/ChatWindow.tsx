@@ -40,24 +40,15 @@ import { DefaultChatTransport } from 'ai';
 
 type ChatWindowProps = {
   className?: string;
-  id?: string | undefined;
-  initialMessages?: UIMessage[];
 };
 
 export const ChatWindow = ({
   className,
-  id,
-  initialMessages,
 }: ChatWindowProps): React.JSX.Element => {
   const [text, setText] = useState<string>('');
   const { messages, sendMessage, status, stop, regenerate, error } = useChat({
-    id,
-    messages: initialMessages,
     transport: new DefaultChatTransport({
       api: '/api/chat',
-      prepareSendMessagesRequest({ messages, id }) {
-        return { body: { message: messages[messages.length - 1] }, id };
-      },
     }),
   });
   const formRef = useRef<HTMLFormElement>(null);

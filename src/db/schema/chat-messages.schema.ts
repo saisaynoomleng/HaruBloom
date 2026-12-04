@@ -1,18 +1,32 @@
 import * as t from 'drizzle-orm/pg-core';
 import { ChatTable } from './chat.schema';
-import { timestamps } from './schema-helper';
+import {
+  chatMessageRole,
+  chatMessageStatus,
+  timestamps,
+} from './schema-helper';
 import type { UIMessage } from 'ai';
 
 export const ChatMessageTable = t.pgTable(
   'chat_messages',
   {
-    id: t.uuid('id').primaryKey().defaultRandom().notNull(),
+    id: t.text('id').notNull(),
     chatId: t
       .uuid('chat_id')
       .references(() => ChatTable.id, { onDelete: 'cascade' })
       .notNull(),
-    content: t.jsonb('content').notNull().$type<UIMessage[]>,
+    seq: t
+      .bigint('seq', { mode: 'number' })
+      .notNull()
+      .generatedAlwaysAsIdentity(),
+    role: chatMessageRole('role').notNull(),
+    parts: t.json('parts').notNull().$type<UIMessage['parts']>(),
+    metadata: t.json('metadata').$type<UIMessage['metadata']>(),
+    status: chatMessageStatus('status').notNull().default('completed'),
     ...timestamps,
   },
-  (table) => [t.index('chatMessage_chatId_idx').on(table.chatId)],
+  (table) => [
+    t.index('chatMessage_chatId_seq_idx').on(table.chatId, table.seq),
+    t.primaryKey({ columns: [table.chatId, table.id] }),
+  ],
 );

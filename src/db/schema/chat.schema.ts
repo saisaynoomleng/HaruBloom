@@ -15,5 +15,7 @@ export const ChatTable = t.pgTable(
     level: chatLevel('level').notNull().default('a1'),
     ...timestamps,
   },
-  (table) => [t.index('chat_userId_idx').on(table.userId)],
+  (table) => [
+    t.index('chat_userId_updatedAt_idx').on(table.userId, table.updatedAt),
+  ],
 );
