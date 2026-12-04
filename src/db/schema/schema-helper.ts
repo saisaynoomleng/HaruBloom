@@ -79,3 +79,19 @@ export const reportIssueStatus = t.pgEnum('report_issue_status', [
   'reopen',
   'critical',
 ]);
+
+export const chatMode = t.pgEnum('chat_mode', [
+  'free_conversation',
+  'grammar',
+  'role_play',
+  'test_prep',
+]);
+
+export const chatLevel = t.pgEnum('chat_level', [
+  'a1',
+  'a2',
+  'b1',
+  'b2',
+  'c1',
+  'c2',
+]);

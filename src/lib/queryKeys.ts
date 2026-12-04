@@ -13,5 +13,9 @@ export const queryKeys = {
     featureRequests: {
       all: ['feature-requests'] as const,
     },
+    chats: {
+      all: ['chats'] as const,
+      byId: (id: string) => ['chats', id] as const,
+    },
   },
 };
