@@ -22,6 +22,11 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.UserTable.id,
       to: r.ReportIssueTable.userId,
     }),
+
+    chats: r.many.ChatTable({
+      from: r.UserTable.id,
+      to: r.ChatTable.userId,
+    }),
   },
 
   AccountTable: {
@@ -40,6 +45,25 @@ export const relations = defineRelations(schema, (r) => ({
     todos: r.many.TodoTable({
       from: r.TodoListTable.id,
       to: r.TodoTable.listId,
+    }),
+  },
+
+  ChatTable: {
+    user: r.one.UserTable({
+      from: r.ChatTable.userId,
+      to: r.UserTable.id,
+    }),
+
+    messages: r.many.ChatMessageTable({
+      from: r.ChatTable.id,
+      to: r.ChatMessageTable.chatId,
+    }),
+  },
+
+  ChatMessageTable: {
+    chat: r.one.ChatTable({
+      from: r.ChatMessageTable.chatId,
+      to: r.ChatTable.id,
     }),
   },
 }));

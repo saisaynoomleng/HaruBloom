@@ -9,3 +9,5 @@ export * from './todos.schema';
 export * from './testimonials.schema';
 export * from './feature-requests.schema';
 export * from './report-issues.schema';
+export * from './chat-messages.schema';
+export * from './chat.schema';

@@ -3,6 +3,7 @@ import {
   createUIMessageStreamResponse,
   streamText,
   toUIMessageStream,
+  validateUIMessages,
   type UIMessage,
 } from 'ai';
 import { NextResponse, type NextRequest } from 'next/server';
@@ -11,16 +12,28 @@ import {
   type OpenAILanguageModelResponsesOptions,
 } from '@ai-sdk/openai';
 import { ChatPrompt } from '@/lib/ai/system-prompts/chat-promt';
+import { getAllChats } from '@/actions/user/chat.action';
+import db from '@/db';
+import { ChatMessageTable } from '@/db/schema';
 
 export const maxDuration = 30;
 
 export async function POST(req: NextRequest) {
   try {
-    const { messages }: { messages: UIMessage[] } = await req.json();
+    const { message, chatId }: { message: UIMessage[]; chatId: string } =
+      await req.json();
+
+    const previousMessages = (await getAllChats()).data;
+
+    const messages = [...previousMessages, message];
+
+    const validateMessages = await validateUIMessages({
+      messages,
+    });
 
     const result = streamText({
       model: openai('gpt-5.4-mini'),
-      messages: await convertToModelMessages(messages),
+      messages: await convertToModelMessages(validateMessages),
       instructions: ChatPrompt,
       providerOptions: {
         openai: {
@@ -29,8 +42,19 @@ export async function POST(req: NextRequest) {
       },
     });
 
+    result.consumeStream();
+
     return createUIMessageStreamResponse({
-      stream: toUIMessageStream({ stream: result.stream }),
+      stream: toUIMessageStream({
+        stream: result.stream,
+        originalMessages: messages,
+        onEnd: async ({ messages }) => {
+          await db.insert(ChatMessageTable).values({
+            chatId,
+            content: messages,
+          });
+        },
+      }),
     });
   } catch (error) {
     console.error('Chat API error', error);
