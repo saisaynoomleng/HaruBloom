@@ -13,6 +13,7 @@ export const ChatTable = t.pgTable(
     title: t.text('title').notNull(),
     mode: chatMode('mode').notNull().default('free_conversation'),
     level: chatLevel('level').notNull().default('a1'),
+    isPinned: t.boolean('is_pinned').notNull().default(false),
     ...timestamps,
   },
   (table) => [
