@@ -6,6 +6,8 @@ export const env = createEnv({
   server: {
     OPENAI_API_KEY: z.string().min(1, { error: 'OpenAI API key is required' }),
 
+    OPEN_METEO_GEOCODING_URL: z.url({ error: 'Must be a valid URL' }),
+
     DATABASE_URL: z.string().startsWith('postgresql://'),
 
     UPSTASH_REDIS_REST_URL: z
@@ -53,6 +55,9 @@ export const env = createEnv({
   },
   runtimeEnv: {
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+
+    OPEN_METEO_GEOCODING_URL: process.env.OPEN_METEO_GEOCODING_URL,
+
     DATABASE_URL: process.env.DATABASE_URL,
     UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
     UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,

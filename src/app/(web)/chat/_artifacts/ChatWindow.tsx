@@ -169,6 +169,14 @@ export const ChatWindow = ({
                                     {part.text}
                                   </Streamdown>
                                 );
+
+                              case 'tool-dateTime': {
+                                return (
+                                  <p key={`${message.id}-${i}`}>
+                                    {JSON.stringify(part.output)}
+                                  </p>
+                                );
+                              }
                             }
                           })}
                           <MessageFooter>
