@@ -37,19 +37,36 @@ import { Loading } from '@/components/shared/Loading';
 import { BsArrowClockwise } from 'react-icons/bs';
 import { clsx, twMerge } from 'cn';
 import { DefaultChatTransport } from 'ai';
+import { useQueryClient } from '@tanstack/react-query';
+import { queryKeys } from '@/lib/queryKeys';
 
 type ChatWindowProps = {
   className?: string;
+  id: string;
+  initialMessages: UIMessage[];
 };
 
 export const ChatWindow = ({
   className,
+  id,
+  initialMessages,
 }: ChatWindowProps): React.JSX.Element => {
+  const queryClient = useQueryClient();
   const [text, setText] = useState<string>('');
   const { messages, sendMessage, status, stop, regenerate, error } = useChat({
+    id,
+    messages: initialMessages,
     transport: new DefaultChatTransport({
       api: '/api/chat',
+      // prepareSendMessagesRequest({ messages, id }) {
+      //   return { body: { id, message: messages[messages.length - 1] } };
+      // },
     }),
+    onFinish: async () => {
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.user.chats.all,
+      });
+    },
   });
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -104,7 +121,6 @@ export const ChatWindow = ({
             <MessageScrollerViewport className="h-full overflow-y-auto overscroll-contain">
               <MessageScrollerContent aria-busy={assistantLoading}>
                 {messages.map((message) => {
-                  // user
                   if (message.role === 'user') {
                     return (
                       <MessageScrollerItem
@@ -134,7 +150,6 @@ export const ChatWindow = ({
                     );
                   }
 
-                  // assistant
                   return (
                     <MessageScrollerItem
                       key={message.id}
@@ -189,8 +204,8 @@ export const ChatWindow = ({
 
         {assistantLoading && (
           <div className="flex flex-col gap-y-4">
-            <p>
-              Haru is thinking...{' '}
+            <p className="flex items-end gap-x-1">
+              Haru is thinking{' '}
               <span>
                 <Loading />
               </span>
