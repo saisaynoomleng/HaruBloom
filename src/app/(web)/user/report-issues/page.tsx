@@ -1,10 +1,14 @@
-import { createReportIssue } from '@/actions/user/report-issue.action';
+'use client';
+
 import { ReportIssueForm } from '@/components/forms/user/ReportIssueForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
+import { useCreateReportIssue } from '@/hooks/user/report-issues.hook';
 import React from 'react';
 
 const UserReportIssuesPage = (): React.JSX.Element => {
+  const createReportAction = useCreateReportIssue();
+
   return (
     <Bounded as={'main'} spacing="lg">
       <UserDashboardHero
@@ -14,7 +18,9 @@ const UserReportIssuesPage = (): React.JSX.Element => {
         body2={`Describe what went wrong and include a screenshot if it helps explain the issue. Every detail gives us a better chance of finding the cause and fixing it.`}
       />
 
-      <ReportIssueForm action={createReportIssue} />
+      <ReportIssueForm
+        action={async (input) => await createReportAction.mutateAsync(input)}
+      />
     </Bounded>
   );
 };

@@ -17,5 +17,8 @@ export const queryKeys = {
       all: ['chats'] as const,
       byId: (id: string) => ['chats', id] as const,
     },
+    reportIssues: {
+      all: ['report-issues'] as const,
+    },
   },
 };
