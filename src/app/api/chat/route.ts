@@ -2,6 +2,7 @@ import {
   convertToModelMessages,
   createIdGenerator,
   createUIMessageStreamResponse,
+  stepCountIs,
   streamText,
   toUIMessageStream,
   validateUIMessages,
@@ -20,6 +21,7 @@ import {
   loadValidatedPreviousMessages,
 } from '@/lib/store/chat.store';
 import { getUserAuth } from '@/actions/auth.action';
+import { brandTools } from '@/lib/ai/tools';
 
 export const maxDuration = 30;
 
@@ -35,7 +37,7 @@ export async function POST(req: NextRequest) {
 
     const { messages }: { messages: UIMessage[] } = await req.json();
 
-    // const { user } = authData;
+    const { user } = authData;
 
     // const body: unknown = await req.json();
 
@@ -91,6 +93,8 @@ export async function POST(req: NextRequest) {
       model: openai('gpt-5.4-mini'),
       messages: await convertToModelMessages(messages),
       instructions: ChatPrompt,
+      tools: brandTools,
+      stopWhen: stepCountIs(5),
       providerOptions: {
         openai: {
           reasoningEffort: 'high',
