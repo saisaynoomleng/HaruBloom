@@ -139,15 +139,17 @@ export const UserSidebar = (): React.JSX.Element | null => {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <Image
-              src={userImageUrl}
-              alt="user profile photo"
-              width={75}
-              height={75}
-              className="mx-auto rounded-full"
-              loading="lazy"
-              unoptimized={isPlacehold}
-            />
+            <div className="accent-shadow mx-auto h-18.75 w-18.75 rounded-full border-3">
+              <Image
+                src={userImageUrl}
+                alt="user profile photo"
+                width={75}
+                height={75}
+                className="mx-auto rounded-full"
+                loading="lazy"
+                unoptimized={isPlacehold}
+              />
+            </div>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>

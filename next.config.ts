@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io' },
       { protocol: 'https', hostname: 'placehold.co' },
+      { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
     ],
   },
   output: 'standalone',
