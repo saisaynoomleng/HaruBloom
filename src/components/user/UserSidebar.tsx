@@ -19,31 +19,100 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SignOutButton } from '../shared/SignOutButton';
 
+import { MdOutlineDashboard, MdOutlineTextIncrease } from 'react-icons/md';
+import { FaRegUserCircle } from 'react-icons/fa';
+import { TbCards } from 'react-icons/tb';
+import { CiViewList } from 'react-icons/ci';
+import { BsCardText, BsChatLeftHeart, BsChatLeftQuote } from 'react-icons/bs';
+import { IoCashOutline, IoTrophyOutline } from 'react-icons/io5';
+import { GoTasklist } from 'react-icons/go';
+import { LuChartColumnStacked } from 'react-icons/lu';
+import { VscChatSparkleError } from 'react-icons/vsc';
+import { HiOutlineDocumentCurrencyDollar } from 'react-icons/hi2';
+
 type SidebarLinkProps = {
   label: string;
   href: string;
+  icon: React.ReactNode;
 };
 
 const PERSONAL_LINKS: SidebarLinkProps[] = [
-  { label: 'Dashboard', href: '/user' },
-  { label: 'Profile', href: '/user/profile' },
-  { label: 'Flashcards', href: '/user/flashcards' },
-  { label: 'Chat Histories', href: '/user/chat-histories' },
-  { label: 'Summaries', href: '/user/session-summaries' },
-  { label: 'Badges', href: '/user/badges' },
-  { label: 'Bloomlist', href: '/user/bloomlist' },
+  {
+    label: 'Dashboard',
+    href: '/user',
+    icon: <MdOutlineDashboard aria-hidden />,
+  },
+  {
+    label: 'Profile',
+    href: '/user/profile',
+    icon: <FaRegUserCircle aria-hidden />,
+  },
+  {
+    label: 'Flashcards',
+    href: '/user/flashcards',
+    icon: <TbCards aria-hidden />,
+  },
+  {
+    label: 'Chat Histories',
+    href: '/user/chat-histories',
+    icon: <CiViewList aria-hidden />,
+  },
+  {
+    label: 'Summaries',
+    href: '/user/session-summaries',
+    icon: <BsCardText aria-hidden />,
+  },
+  {
+    label: 'Badges',
+    href: '/user/badges',
+    icon: <IoTrophyOutline aria-hidden />,
+  },
+  {
+    label: 'Bloomlist',
+    href: '/user/bloomlist',
+    icon: <GoTasklist aria-hidden />,
+  },
+  {
+    label: 'Vocab Labs',
+    href: '/user/vocab-lab',
+    icon: <MdOutlineTextIncrease aria-hidden />,
+  },
 ];
 
 const FINANCIAL_LINKS: SidebarLinkProps[] = [
-  { label: 'Usage', href: '/user/usage' },
-  { label: 'Payment Histories', href: '/user/payment-histories' },
-  { label: 'Subscription', href: '/user/subscription' },
+  {
+    label: 'Usage',
+    href: '/user/usage',
+    icon: <LuChartColumnStacked aria-hidden />,
+  },
+  {
+    label: 'Payment Histories',
+    href: '/user/payment-histories',
+    icon: <HiOutlineDocumentCurrencyDollar aria-hidden />,
+  },
+  {
+    label: 'Subscription',
+    href: '/user/subscription',
+    icon: <IoCashOutline aria-hidden />,
+  },
 ];
 
 const SUPPORT_LINKS: SidebarLinkProps[] = [
-  { label: 'Testimonial', href: '/user/testimonial' },
-  { label: 'Feature Requests', href: '/user/feature-requests' },
-  { label: 'Report Issues', href: '/user/report-issues' },
+  {
+    label: 'Testimonial',
+    href: '/user/testimonial',
+    icon: <BsChatLeftQuote aria-hidden />,
+  },
+  {
+    label: 'Feature Requests',
+    href: '/user/feature-requests',
+    icon: <BsChatLeftHeart aria-hidden />,
+  },
+  {
+    label: 'Report Issues',
+    href: '/user/report-issues',
+    icon: <VscChatSparkleError aria-hidden />,
+  },
 ];
 
 export const UserSidebar = (): React.JSX.Element | null => {
@@ -94,7 +163,10 @@ export const UserSidebar = (): React.JSX.Element | null => {
                   isActive={pathname === link.href}
                   onClick={() => setOpenMobile(false)}
                 >
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link href={link.href}>
+                    <span>{link.icon}</span>
+                    <span>{link.label}</span>
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
@@ -106,9 +178,14 @@ export const UserSidebar = (): React.JSX.Element | null => {
           <SidebarMenu>
             {FINANCIAL_LINKS.map((link) => (
               <SidebarMenuItem key={link.label}>
-                <SidebarMenuButton asChild isActive={pathname === link.href}>
-                  <Link href={link.href} onClick={() => setOpenMobile(false)}>
-                    {link.label}
+                <SidebarMenuButton
+                  asChild
+                  isActive={pathname === link.href}
+                  onClick={() => setOpenMobile(false)}
+                >
+                  <Link href={link.href}>
+                    <span>{link.icon}</span>
+                    <span>{link.label}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -126,7 +203,10 @@ export const UserSidebar = (): React.JSX.Element | null => {
                   isActive={pathname === link.href}
                   onClick={() => setOpenMobile(false)}
                 >
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link href={link.href}>
+                    <span>{link.icon}</span>
+                    <span>{link.label}</span>
+                  </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
