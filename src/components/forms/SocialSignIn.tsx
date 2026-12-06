@@ -12,8 +12,8 @@ type SocialSignInProps = {
 
 const STRATEGIES = [
   { name: 'Google', value: 'google' },
-  { name: 'Facebook', value: 'facebook' },
-  { name: 'LinkedIn', value: 'linkedin' },
+  // { name: 'Facebook', value: 'facebook' },
+  // { name: 'LinkedIn', value: 'linkedin' },
 ] as const;
 
 export const SocialSignIn = ({
