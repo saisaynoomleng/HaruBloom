@@ -14,8 +14,8 @@ type Link = {
 
 const LINKS: Link[] = [
   { label: 'Google', provider: 'google' },
-  { label: 'Facebook', provider: 'facebook' },
-  { label: 'LinkedIn', provider: 'linkedin' },
+  // { label: 'Facebook', provider: 'facebook' },
+  // { label: 'LinkedIn', provider: 'linkedin' },
 ];
 
 interface Account {
@@ -72,27 +72,34 @@ export const AccountLinkingForm = ({ className }: { className?: string }) => {
           const account = getAccount(link.provider);
 
           return (
-            <div key={link.label} className="flex gap-2">
-              <Button
-                variant={linked ? 'outline' : 'default'}
-                disabled={isLoading || linked}
-                onClick={() => handleLinking(link.provider)}
-              >
-                {linked ? `${link.label} Linked` : `Link ${link.label}`}{' '}
-              </Button>
-              {linked && account && (
+            <div
+              key={link.label}
+              className="flex items-center justify-between gap-2"
+            >
+              <p className="text-fs-500">{link.label}</p>
+
+              <div className="flex gap-x-2">
                 <Button
-                  variant="destructive"
-                  onClick={() => handleUnlink(account.id)}
-                  disabled={isLoading}
+                  variant={linked ? 'outline' : 'default'}
+                  disabled={isLoading || linked}
+                  onClick={() => handleLinking(link.provider)}
                 >
-                  Unlink{' '}
+                  {linked ? `${link.label} Linked` : `Link ${link.label}`}
                 </Button>
-              )}{' '}
+                {linked && account && (
+                  <Button
+                    variant="destructive"
+                    onClick={() => handleUnlink(account.id)}
+                    disabled={isLoading}
+                  >
+                    Unlink
+                  </Button>
+                )}
+              </div>
             </div>
           );
-        })}{' '}
-      </CardContent>{' '}
+        })}
+      </CardContent>
     </Card>
   );
 };
