@@ -68,3 +68,10 @@ export const ALLOW_IMAGE_TYPES = [
   'image/webp',
   'image/avif',
 ];
+
+export const isUUID = (input: string): boolean => {
+  const UUID_REGEX =
+    /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i;
+
+  return UUID_REGEX.test(input);
+};

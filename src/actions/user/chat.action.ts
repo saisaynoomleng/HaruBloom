@@ -3,8 +3,18 @@
 import db from '@/db';
 import { getUserAuth } from '../auth.action';
 import { ChatTable } from '@/db/schema';
+import type { GetAllDataResult } from '@/lib/types';
 
-export const getAllChats = async () => {
+type ChatListItem = {
+  id: string;
+  title: string;
+  updatedAt: string | Date;
+  isPinned: boolean;
+};
+
+export const getAllChats = async (): Promise<
+  GetAllDataResult<ChatListItem[]>
+> => {
   try {
     const authData = await getUserAuth();
 
@@ -12,6 +22,7 @@ export const getAllChats = async () => {
       return {
         success: false,
         errorMessage: 'Unauthorized',
+        data: [],
       };
     }
 
@@ -21,15 +32,12 @@ export const getAllChats = async () => {
       columns: {
         id: true,
         title: true,
-      },
-      with: {
-        messages: {
-          columns: {
-            id: true,
-          },
-        },
+        updatedAt: true,
+        isPinned: true,
       },
       where: { userId: user.id },
+      orderBy: { updatedAt: 'desc' },
+      limit: 100,
     });
 
     if (!chats) {
@@ -50,6 +58,7 @@ export const getAllChats = async () => {
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later.',
+      data: [],
     };
   }
 };

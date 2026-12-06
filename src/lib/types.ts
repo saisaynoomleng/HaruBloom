@@ -43,3 +43,7 @@ export type CreateImageUploadResult =
       };
     }
   | { success: false; errorMessage: string };
+
+export type GetAllDataResult<T> =
+  | { success: true; data: T }
+  | { success: false; errorMessage: string; data: T };
