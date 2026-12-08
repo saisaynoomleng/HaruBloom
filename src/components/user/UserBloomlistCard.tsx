@@ -17,6 +17,7 @@ import {
 import { Dialog, DialogTrigger } from '../ui/dialog';
 import { formatDateUS } from '@/lib/formatter';
 import Link from 'next/link';
+import type { ActionResponse } from '@/lib/types';
 
 type UserBloomlistCardProps = {
   className?: string;
@@ -25,7 +26,7 @@ type UserBloomlistCardProps = {
   totalTodos: number;
   createdAt: Date | string;
   editAction: (id: string) => void;
-  deleteAction: (id: string) => void;
+  deleteAction: (id: string) => Promise<ActionResponse>;
 };
 
 export const UserBloomlistCard = ({

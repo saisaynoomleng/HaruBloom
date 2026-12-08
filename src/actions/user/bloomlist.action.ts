@@ -12,7 +12,10 @@ import {
   BloomlistsSchema,
   type BloomlistsSchemaOutput,
 } from '@/lib/data-access-schema';
-import { getAllBloomlistQuery } from '@/db/query/bloomlist.query';
+import {
+  deleteBloomlistQuery,
+  getAllBloomlistQuery,
+} from '@/db/query/bloomlist.query';
 
 export const getBloomlists = async (): Promise<
   ActionResponseWithData<BloomlistsSchemaOutput>
@@ -103,6 +106,42 @@ export const createBloomlist = async (
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const deleteBloomlist = async (id: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const deleted = await deleteBloomlistQuery({ userId: user.id, id });
+
+    if (!deleted) {
+      return {
+        success: false,
+        errorMessage: 'Cannot find the bloomlist to delete',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloomlist deleted!',
+    };
+  } catch (error) {
+    console.error(`deleteBloomlist error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again.',
     };
   }
 };

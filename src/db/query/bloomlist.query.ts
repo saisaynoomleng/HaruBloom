@@ -1,18 +1,23 @@
 'use server';
 
-import { count, eq, desc, sql, asc } from 'drizzle-orm';
+import { count, eq, desc, sql, asc, and } from 'drizzle-orm';
 import db from '..';
 import { BloomlistTable, TodoTable } from '../schema';
 
-type BloomlistQueryProps = {
+type GetBloomlistQueryProps = {
   userId: string;
   orderBy?: 'asc' | 'desc';
+};
+
+type DeleteBloomlistQueryProps = {
+  userId: string;
+  id: string;
 };
 
 export const getAllBloomlistQuery = async ({
   userId,
   orderBy = 'desc',
-}: BloomlistQueryProps) => {
+}: GetBloomlistQueryProps) => {
   const rows = await db
     .select({
       id: BloomlistTable.id,
@@ -36,3 +41,15 @@ export const getAllBloomlistQuery = async ({
 export type getAllBloomlistQueryResult = Awaited<
   ReturnType<typeof getAllBloomlistQuery>
 >;
+
+export const deleteBloomlistQuery = async ({
+  userId,
+  id,
+}: DeleteBloomlistQueryProps) => {
+  const [deleted] = await db
+    .delete(BloomlistTable)
+    .where(and(eq(BloomlistTable.userId, userId), eq(BloomlistTable.id, id)))
+    .returning({ id: BloomlistTable.id });
+
+  return deleted ?? null;
+};
