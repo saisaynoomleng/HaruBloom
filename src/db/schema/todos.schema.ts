@@ -1,6 +1,6 @@
 import * as t from 'drizzle-orm/pg-core';
 import { taskPriority, taskStatus, timestamps } from './schema-helper';
-import { TodoListTable } from './todo-lists.schema';
+import { BloomlistTable } from './bloomlist.schema';
 
 export const TodoTable = t.pgTable(
   'todos',
@@ -8,7 +8,7 @@ export const TodoTable = t.pgTable(
     id: t.uuid('id').primaryKey().defaultRandom(),
     listId: t
       .uuid('list_id')
-      .references(() => TodoListTable.id, { onDelete: 'cascade' })
+      .references(() => BloomlistTable.id, { onDelete: 'cascade' })
       .notNull(),
     name: t.varchar('name', { length: 255 }).notNull(),
     priority: taskPriority('priority').notNull().default('low'),

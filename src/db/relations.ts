@@ -8,9 +8,9 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.AccountTable.userId,
     }),
 
-    todoLists: r.many.TodoListTable({
+    bloomlists: r.many.BloomlistTable({
       from: r.UserTable.id,
-      to: r.TodoListTable.userId,
+      to: r.BloomlistTable.userId,
     }),
 
     testimonials: r.many.TestimonialTable({
@@ -38,12 +38,12 @@ export const relations = defineRelations(schema, (r) => ({
 
   TodoListTable: {
     user: r.one.UserTable({
-      from: r.TodoListTable.userId,
+      from: r.BloomlistTable.userId,
       to: r.UserTable.id,
     }),
 
     todos: r.many.TodoTable({
-      from: r.TodoListTable.id,
+      from: r.BloomlistTable.id,
       to: r.TodoTable.listId,
     }),
   },
@@ -64,6 +64,18 @@ export const relations = defineRelations(schema, (r) => ({
     chat: r.one.ChatTable({
       from: r.ChatMessageTable.chatId,
       to: r.ChatTable.id,
+    }),
+  },
+
+  BloomlistTable: {
+    user: r.one.UserTable({
+      from: r.BloomlistTable.userId,
+      to: r.UserTable.id,
+    }),
+
+    todos: r.many.TodoTable({
+      from: r.BloomlistTable.id,
+      to: r.TodoTable.listId,
     }),
   },
 }));
