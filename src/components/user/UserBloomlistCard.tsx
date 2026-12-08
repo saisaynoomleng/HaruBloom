@@ -1,5 +1,3 @@
-'use client';
-
 import type React from 'react';
 import { clsx, twMerge } from 'cn';
 import { MdOutlineFormatListBulleted } from 'react-icons/md';
@@ -50,7 +48,7 @@ export const UserBloomlistCard = ({
 
       <div className="flex items-center gap-x-2">
         <div className="rounded border px-2 py-1">
-          <p className="tablular-num">{totalTodos}</p>
+          <p className="tabular-nums">{totalTodos}</p>
         </div>
 
         <AlertDialog>
