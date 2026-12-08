@@ -7,11 +7,12 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { twMerge } from 'cn';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/navigation';
 import { IoIosArrowDropdown } from 'react-icons/io';
 
-export const SortFilter = () => {
+export const SortFilter = ({ className }: { className?: string }) => {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -26,7 +27,7 @@ export const SortFilter = () => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger asChild className={twMerge(className)}>
         <Button variant="filter">
           <span>Sort By</span>
           <span>
@@ -34,6 +35,7 @@ export const SortFilter = () => {
           </span>
         </Button>
       </DropdownMenuTrigger>
+
       <DropdownMenuContent>
         <DropdownMenuItem onClick={() => handleSort('latest')}>
           Latest
