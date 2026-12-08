@@ -2,9 +2,9 @@
 
 import { CreateBloomlistForm } from '@/components/forms/user/bloomlist/CreateBloomlistForm';
 import { Bounded } from '@/components/shared/Bounded';
+import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { BloomlistSkeleton } from '@/components/shared/Skeletons';
-import { SortFilter } from '@/components/shared/SortFilter';
 import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { UserBloomlistCard } from '@/components/user/UserBloomlistCard';
@@ -12,9 +12,10 @@ import {
   useCreateBloomlist,
   useDeleteBloomlist,
   useEditBloomlist,
-  useGetBloomlist,
+  useGetBloomlists,
 } from '@/hooks/user/bloomlists.hook';
 import { clsx, twMerge } from 'cn';
+import { useParams, useSearchParams } from 'next/navigation';
 import type React from 'react';
 
 type BloomlistProps = {
@@ -22,7 +23,15 @@ type BloomlistProps = {
 };
 
 export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
-  const { data: bloomlists, isPending, isError, refetch } = useGetBloomlist();
+  const searchParams = useSearchParams();
+  const orderBy = searchParams.get('orderBy');
+
+  const {
+    data: bloomlists,
+    isPending,
+    isError,
+    refetch,
+  } = useGetBloomlists(orderBy as 'asc' | 'desc');
 
   const createAction = useCreateBloomlist();
   const editAction = useEditBloomlist();
@@ -43,7 +52,7 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
         />
       </div>
 
-      <SortFilter />
+      <OrderByFilter />
 
       {isPending ? (
         <BloomlistSkeleton />

@@ -1,8 +1,14 @@
 export const queryKeys = {
   user: {
     bloomlists: {
-      all: ['bloomlists'] as const,
-      withId: (id: string) => ['todos', id] as const,
+      all: ['user', 'bloomlists'] as const,
+      withId: (id: string) => ['user', 'bloomlists', id] as const,
+      list: (orderBy: 'desc' | 'asc') => [
+        'user',
+        'bloomlists',
+        'list',
+        orderBy,
+      ],
     },
     todos: {
       all: (id: string) => ['todos', id] as const,
