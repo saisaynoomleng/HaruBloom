@@ -177,6 +177,6 @@ export const mockFAQAccordion = {
   name: 'Chatting with Haru',
 };
 
-export const mockUUID = '550e8400-e29b-41d4-a716-446655440000';
+export const mockUUID = 'd59bbc2c-7354-4e2b-b952-4054d21f063c';
 export const mockImageUrl =
   'https://cdn.sanity.io/images/7gsg8qpu/production/4b41ee3157bded5803517e7b84172cdf2ef18245-1200x800.jpg';
