@@ -20,9 +20,9 @@ import {
   getAllBloomlistQuery,
 } from '@/db/query/bloomlist.query';
 
-export const getBloomlists = async (): Promise<
-  ActionResponseWithData<BloomlistsSchemaOutput>
-> => {
+export const getBloomlists = async (
+  orderBy: 'asc' | 'desc',
+): Promise<ActionResponseWithData<BloomlistsSchemaOutput>> => {
   try {
     const authData = await getUserAuth();
 
@@ -36,7 +36,7 @@ export const getBloomlists = async (): Promise<
 
     const { user } = authData;
 
-    const data = await getAllBloomlistQuery({ userId: user.id });
+    const data = await getAllBloomlistQuery({ userId: user.id, orderBy });
 
     const result = BloomlistsSchema.parse(data);
 

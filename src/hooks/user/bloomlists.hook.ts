@@ -34,11 +34,11 @@ export const useCreateBloomlist = () => {
   });
 };
 
-export const useGetBloomlist = () => {
+export const useGetBloomlists = (orderBy: 'asc' | 'desc' = 'desc') => {
   return useQuery({
-    queryKey: queryKeys.user.bloomlists.all,
+    queryKey: queryKeys.user.bloomlists.list(orderBy),
     queryFn: async () => {
-      const result = await getBloomlists();
+      const result = await getBloomlists(orderBy);
 
       if (!result.success) throw new Error(result.errorMessage);
 
