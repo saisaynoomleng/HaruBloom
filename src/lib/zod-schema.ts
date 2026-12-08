@@ -257,12 +257,14 @@ export type ReportIssueFormInput = z.input<typeof ReportIssueFormSchema>;
 /* ================================== */
 /* ====== User Bloomlist Forms  ===== */
 /* ================================== */
-export const CreateTodoListFormSchema = z.object({
+export const CreateBloomlistFormSchema = z.object({
   name: z.string().min(1, { error: 'Todo List name is required' }),
 });
-export type CreateTodoListFormInput = z.input<typeof CreateTodoListFormSchema>;
+export type CreateBloomlistFormInput = z.input<
+  typeof CreateBloomlistFormSchema
+>;
 
-export const EditTodoListFormSchema = CreateTodoListFormSchema.extend({
+export const EditTodoListFormSchema = CreateBloomlistFormSchema.extend({
   id: z.uuid(),
 });
 export type EditTodoListFormInput = z.input<typeof EditTodoListFormSchema>;
