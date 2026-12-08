@@ -2,6 +2,7 @@
 
 import {
   createBloomlist,
+  deleteBloomlist,
   getBloomlists,
 } from '@/actions/user/bloomlist.action';
 import { queryKeys } from '@/lib/queryKeys';
@@ -41,6 +42,28 @@ export const useGetBloomlist = () => {
       if (!result.success) throw new Error(result.errorMessage);
 
       return result.data;
+    },
+  });
+};
+
+export const useDeleteBloomlist = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteBloomlist,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.bloomlists.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later.');
     },
   });
 };

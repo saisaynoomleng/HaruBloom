@@ -10,6 +10,7 @@ import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { UserBloomlistCard } from '@/components/user/UserBloomlistCard';
 import {
   useCreateBloomlist,
+  useDeleteBloomlist,
   useGetBloomlist,
 } from '@/hooks/user/bloomlists.hook';
 import { clsx, twMerge } from 'cn';
@@ -20,8 +21,10 @@ type BloomlistProps = {
 };
 
 export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
-  const createAction = useCreateBloomlist();
   const { data: bloomlists, isPending, isError, refetch } = useGetBloomlist();
+
+  const createAction = useCreateBloomlist();
+  const deleteAction = useDeleteBloomlist();
 
   return (
     <Bounded
@@ -61,6 +64,9 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
                   createdAt={list.createdAt}
                   totalTodos={list.totalTodos}
                   id={list.id}
+                  deleteAction={async (data) =>
+                    await deleteAction.mutateAsync(data)
+                  }
                 />
               </li>
             ))}
