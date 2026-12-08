@@ -4,7 +4,7 @@ export * from './contacts.schema';
 export * from './users.schema';
 export * from './accounts.schema';
 export * from './verification.schema';
-export * from './todo-lists.schema';
+export * from './bloomlist.schema';
 export * from './todos.schema';
 export * from './testimonials.schema';
 export * from './feature-requests.schema';
