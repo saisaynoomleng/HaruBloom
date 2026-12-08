@@ -1,0 +1,67 @@
+'use server';
+
+import type { ActionResponse } from '@/lib/types';
+import {
+  CreateBloomlistFormSchema,
+  type CreateBloomlistFormInput,
+} from '@/lib/zod-schema';
+import { getUserAuth } from '../auth.action';
+import db from '@/db';
+import { BloomlistTable } from '@/db/schema';
+
+export const createBloomlist = async (
+  data: CreateBloomlistFormInput,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized!',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = CreateBloomlistFormSchema.safeParse(data);
+
+    if (!result.success) {
+      const error = result.error.issues[0];
+
+      return {
+        success: false,
+        errorMessage: error.message,
+      };
+    }
+
+    const { name } = result.data;
+
+    const [bloomlist] = await db
+      .insert(BloomlistTable)
+      .values({
+        userId: user.id,
+        name,
+      })
+      .returning({ id: BloomlistTable.id });
+
+    if (!bloomlist) {
+      return {
+        success: false,
+        errorMessage: 'Cannot create a Bloomlist right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: `A new Bloomlist: ${name} was created successfully!`,
+    };
+  } catch (error) {
+    console.error(`createBloomlist error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};

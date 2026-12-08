@@ -5,37 +5,39 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
+  DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from '@/components/ui/dialog';
-import type React from 'react';
-import { FaPlus } from 'react-icons/fa';
-import { FormTextField } from '../../FormTextField';
-import { useForm, type SubmitHandler } from 'react-hook-form';
 import {
-  type CreateTodoListFormInput,
-  CreateTodoListFormSchema,
+  CreateBloomlistFormSchema,
+  type CreateBloomlistFormInput,
 } from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { SubmitButton } from '@/components/shared/SubmitButton';
 import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { useForm, type SubmitHandler } from 'react-hook-form';
+import { FaPlus } from 'react-icons/fa';
+import { FormTextField } from '../../FormTextField';
+import { SubmitButton } from '@/components/shared/SubmitButton';
 import { useState } from 'react';
+import type { ActionResponse } from '@/lib/types';
 
-type CreateTodoListFormProps = {
+type CreateBloomlistFormProps = {
   className?: string;
-  action: (data: CreateTodoListFormInput) => Promise<void>;
+  action: (data: CreateBloomlistFormInput) => Promise<ActionResponse>;
 };
 
-export const CreateTodoListForm = ({
+export const CreateBloomlistForm = ({
   className,
   action,
-}: CreateTodoListFormProps): React.JSX.Element => {
+}: CreateBloomlistFormProps): React.JSX.Element => {
   const [open, setOpen] = useState<boolean>(false);
 
-  const form = useForm<CreateTodoListFormInput>({
-    resolver: zodResolver(CreateTodoListFormSchema),
+  const form = useForm<CreateBloomlistFormInput>({
+    resolver: zodResolver(CreateBloomlistFormSchema),
     defaultValues: {
       name: '',
     },
@@ -43,14 +45,15 @@ export const CreateTodoListForm = ({
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit: SubmitHandler<CreateTodoListFormInput> = async (data) => {
+  const onSubmit: SubmitHandler<CreateBloomlistFormInput> = async (data) => {
     await action(data);
+
     form.reset();
   };
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
+      <DialogTrigger asChild className={twMerge(clsx('', className))}>
         <Button
           type="button"
           className="bg-brand-success hover:bg-brand-success/80 group"
@@ -66,29 +69,32 @@ export const CreateTodoListForm = ({
         <form
           noValidate
           onSubmit={form.handleSubmit(onSubmit)}
-          className={twMerge(clsx('generic-form', className))}
+          className="generic-form"
         >
           <DialogHeader>
-            <DialogTitle>Create new task list</DialogTitle>
+            <DialogTitle>Create new Bloomlist!</DialogTitle>
+            <DialogDescription>
+              Keep your days organized and your goals within reach.
+            </DialogDescription>
           </DialogHeader>
 
           <FormTextField
             name="name"
             control={form.control}
-            label="Title"
+            label="List Name"
             type="text"
+            placeholder="Learn English"
           />
 
           <DialogFooter>
             <DialogClose asChild>
-              <Button type="button" variant="outline">
+              <Button type="button" className="" variant={'outline'}>
                 Cancel
               </Button>
             </DialogClose>
 
             <SubmitButton
               isPending={isSubmitting}
-              className="max-md:w-full"
               onClick={() => setOpen(false)}
             >
               Create

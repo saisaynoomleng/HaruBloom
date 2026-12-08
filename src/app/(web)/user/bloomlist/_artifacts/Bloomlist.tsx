@@ -1,19 +1,20 @@
 'use client';
 
+import { CreateBloomlistForm } from '@/components/forms/user/bloomlist/CreateBloomlistForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { SortFilter } from '@/components/shared/SortFilter';
-import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
+import { useCreateBloomlist } from '@/hooks/user/bloomlists.hook';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
-import { FaPlus } from 'react-icons/fa6';
 
 type BloomlistProps = {
   className?: string;
 };
 
 export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
+  const createAction = useCreateBloomlist();
+
   return (
     <Bounded
       spacing="md"
@@ -24,21 +25,9 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
           Lists
         </SectionTitle>
 
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button className="group">
-              <span>
-                <FaPlus
-                  aria-hidden
-                  className="duration-200 group-hover:rotate-180"
-                />
-              </span>
-              <span>New List</span>
-            </Button>
-          </DialogTrigger>
-
-          <DialogContent></DialogContent>
-        </Dialog>
+        <CreateBloomlistForm
+          action={async (data) => await createAction.mutateAsync(data)}
+        />
       </div>
 
       <SortFilter />
