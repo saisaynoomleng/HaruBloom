@@ -14,10 +14,11 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../ui/alert-dialog';
-import { Dialog, DialogTrigger } from '../ui/dialog';
 import { formatDateUS } from '@/lib/formatter';
 import Link from 'next/link';
 import type { ActionResponse } from '@/lib/types';
+import { EditBloomlistForm } from '../forms/user/bloomlist/EditBloomlistForm';
+import type { EditBloomlistFormInput } from '@/lib/zod-schema';
 
 type UserBloomlistCardProps = {
   className?: string;
@@ -25,7 +26,7 @@ type UserBloomlistCardProps = {
   name: string;
   totalTodos: number;
   createdAt: Date | string;
-  editAction: (id: string) => void;
+  editAction: (data: EditBloomlistFormInput) => Promise<ActionResponse>;
   deleteAction: (id: string) => Promise<ActionResponse>;
 };
 
@@ -64,11 +65,11 @@ export const UserBloomlistCard = ({
           <Link href={`/user/bloomlist/${id}`}>Preview</Link>
         </Button>
 
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant={'secondary'}>Edit</Button>
-          </DialogTrigger>
-        </Dialog>
+        <EditBloomlistForm
+          name={name}
+          id={id}
+          action={(data) => editAction(data)}
+        />
 
         <AlertDialog>
           <AlertDialogTrigger asChild>

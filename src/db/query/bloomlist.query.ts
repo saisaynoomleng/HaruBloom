@@ -14,6 +14,8 @@ type DeleteBloomlistQueryProps = {
   id: string;
 };
 
+type EditBloomlistQueryProps = DeleteBloomlistQueryProps & { name: string };
+
 export const getAllBloomlistQuery = async ({
   userId,
   orderBy = 'desc',
@@ -38,10 +40,6 @@ export const getAllBloomlistQuery = async ({
   return rows;
 };
 
-export type getAllBloomlistQueryResult = Awaited<
-  ReturnType<typeof getAllBloomlistQuery>
->;
-
 export const deleteBloomlistQuery = async ({
   userId,
   id,
@@ -52,4 +50,18 @@ export const deleteBloomlistQuery = async ({
     .returning({ id: BloomlistTable.id });
 
   return deleted ?? null;
+};
+
+export const editBloomlistQuery = async ({
+  userId,
+  id,
+  name,
+}: EditBloomlistQueryProps) => {
+  const [list] = await db
+    .update(BloomlistTable)
+    .set({ name, updatedAt: new Date() })
+    .where(and(eq(BloomlistTable.userId, userId), eq(BloomlistTable.id, id)))
+    .returning({ id: BloomlistTable.id });
+
+  return list ?? null;
 };

@@ -3,7 +3,9 @@
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   CreateBloomlistFormSchema,
+  EditBloomlistFormSchema,
   type CreateBloomlistFormInput,
+  type EditBloomlistFormInput,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
 import db from '@/db';
@@ -14,6 +16,7 @@ import {
 } from '@/lib/data-access-schema';
 import {
   deleteBloomlistQuery,
+  editBloomlistQuery,
   getAllBloomlistQuery,
 } from '@/db/query/bloomlist.query';
 
@@ -142,6 +145,57 @@ export const deleteBloomlist = async (id: string): Promise<ActionResponse> => {
     return {
       success: false,
       errorMessage: 'Something went wrong, try again.',
+    };
+  }
+};
+
+export const editBloomlist = async (
+  data: EditBloomlistFormInput,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized!',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = EditBloomlistFormSchema.safeParse(data);
+
+    if (!result.success) {
+      const error = result.error.issues[0];
+
+      return {
+        success: false,
+        errorMessage: error.message,
+      };
+    }
+
+    const { id, name } = result.data;
+
+    const edited = await editBloomlistQuery({ userId: user.id, id, name });
+
+    if (!edited) {
+      return {
+        success: false,
+        errorMessage: 'Cannot edit the list this time, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloomlist edited successfully!',
+    };
+  } catch (error) {
+    console.error(`editBloomlist error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
     };
   }
 };
