@@ -272,7 +272,7 @@ export const CreateTodoFormSchema = z.object({
   name: z.string().min(1, { error: 'Task name is required' }),
   priority: z.enum(['low', 'medium', 'high']),
   body: z.string().optional().nullable(),
-  dueAt: z.union([z.date(), z.string()]).optional().nullable(),
+  dueAt: z.union([z.date(), z.string()]).nullable(),
   status: z.enum(['completed', 'new']).default('new'),
 });
 export type CreateTodoFormInput = z.input<typeof CreateTodoFormSchema>;
