@@ -7,7 +7,7 @@ import { Bloomlist } from './_artifacts/Bloomlist';
 
 const BloomlistPage = (): React.JSX.Element => {
   return (
-    <Bounded as={'main'} spacing="lg">
+    <Bounded as={'main'} spacing="md">
       <UserDashboardHero
         title="Bloomlist"
         eyebrow="A little progress, every day."

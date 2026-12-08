@@ -1,6 +1,6 @@
 'use server';
 
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   CreateBloomlistFormSchema,
   type CreateBloomlistFormInput,
@@ -8,6 +8,47 @@ import {
 import { getUserAuth } from '../auth.action';
 import db from '@/db';
 import { BloomlistTable } from '@/db/schema';
+import {
+  BloomlistsSchema,
+  type BloomlistsSchemaOutput,
+} from '@/lib/data-access-schema';
+import { getAllBloomlistQuery } from '@/db/query/bloomlist.query';
+
+export const getBloomlists = async (): Promise<
+  ActionResponseWithData<BloomlistsSchemaOutput>
+> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized!',
+        data: [],
+      };
+    }
+
+    const { user } = authData;
+
+    const data = await getAllBloomlistQuery({ userId: user.id });
+
+    const result = BloomlistsSchema.parse(data);
+
+    return {
+      success: true,
+      message: '',
+      data: result,
+    };
+  } catch (error) {
+    console.error(`getBloomlist error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+      data: [],
+    };
+  }
+};
 
 export const createBloomlist = async (
   data: CreateBloomlistFormInput,
