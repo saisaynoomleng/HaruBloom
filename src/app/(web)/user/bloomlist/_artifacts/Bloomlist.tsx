@@ -3,8 +3,15 @@
 import { CreateBloomlistForm } from '@/components/forms/user/bloomlist/CreateBloomlistForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
+import { BloomlistSkeleton } from '@/components/shared/Skeletons';
 import { SortFilter } from '@/components/shared/SortFilter';
-import { useCreateBloomlist } from '@/hooks/user/bloomlists.hook';
+import { Button } from '@/components/ui/button';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { UserBloomlistCard } from '@/components/user/UserBloomlistCard';
+import {
+  useCreateBloomlist,
+  useGetBloomlist,
+} from '@/hooks/user/bloomlists.hook';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
 
@@ -14,6 +21,7 @@ type BloomlistProps = {
 
 export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
   const createAction = useCreateBloomlist();
+  const { data: bloomlists, isPending, isError, refetch } = useGetBloomlist();
 
   return (
     <Bounded
@@ -32,7 +40,35 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
 
       <SortFilter />
 
-      <div className="flex flex-col gap-y-4"></div>
+      {isPending ? (
+        <BloomlistSkeleton />
+      ) : isError ? (
+        <div className="flex flex-col items-center justify-center text-center">
+          <p>Error getting the Bloomlists</p>
+          <Button type="button" onClick={() => refetch()}>
+            Reload
+          </Button>
+        </div>
+      ) : bloomlists.length === 0 ? (
+        <p>There are no Bloomlists yet, create one!</p>
+      ) : (
+        <ScrollArea className="flex h-95 flex-col gap-y-4">
+          <ul className="flex flex-col gap-y-4 py-4 pr-8">
+            {bloomlists.map((list) => (
+              <li key={list.id}>
+                <UserBloomlistCard
+                  name={list.name}
+                  createdAt={list.createdAt}
+                  totalTodos={list.totalTodos}
+                  id={list.id}
+                />
+              </li>
+            ))}
+          </ul>
+
+          <ScrollBar />
+        </ScrollArea>
+      )}
     </Bounded>
   );
 };

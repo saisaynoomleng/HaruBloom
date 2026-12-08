@@ -1,8 +1,11 @@
 'use client';
 
-import { createBloomlist } from '@/actions/user/bloomlist.action';
+import {
+  createBloomlist,
+  getBloomlists,
+} from '@/actions/user/bloomlist.action';
 import { queryKeys } from '@/lib/queryKeys';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 export const useCreateBloomlist = () => {
@@ -25,6 +28,19 @@ export const useCreateBloomlist = () => {
 
     onError: () => {
       return toast.error('Something went wrong, try again later!');
+    },
+  });
+};
+
+export const useGetBloomlist = () => {
+  return useQuery({
+    queryKey: queryKeys.user.bloomlists.all,
+    queryFn: async () => {
+      const result = await getBloomlists();
+
+      if (!result.success) throw new Error(result.errorMessage);
+
+      return result.data;
     },
   });
 };

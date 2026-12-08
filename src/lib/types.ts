@@ -21,8 +21,8 @@ export interface PasswordRules {
 }
 
 export type ActionResponseWithData<T> =
-  | { success: true; message: string; data?: T }
-  | { success: false; errorMessage: string; field?: keyof T };
+  | { success: true; message: string; data: T }
+  | { success: false; errorMessage: string; field?: keyof T; data: T };
 
 export type ActionResponse =
   { success: true; message: string } | { success: false; errorMessage: string };

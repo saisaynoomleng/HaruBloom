@@ -14,42 +14,60 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../ui/alert-dialog';
+import { Dialog, DialogTrigger } from '../ui/dialog';
+import { formatDateUS } from '@/lib/formatter';
+import Link from 'next/link';
 
 type UserBloomlistCardProps = {
   className?: string;
+  id: string;
   name: string;
   totalTodos: number;
-  id: string;
+  createdAt: Date | string;
+  editAction: (id: string) => void;
   deleteAction: (id: string) => void;
 };
 
 export const UserBloomlistCard = ({
   className,
+  id,
   name,
   totalTodos,
+  createdAt,
   deleteAction,
-  id,
+  editAction,
 }: UserBloomlistCardProps): React.JSX.Element => {
   return (
     <div
       className={twMerge(
         clsx(
-          'accent-shadow flex items-center justify-between rounded-md border p-2',
+          'accent-shadow grid grid-cols-4 items-center rounded-md border p-2',
           className,
         ),
       )}
     >
-      <div className="flex items-center justify-between gap-x-2">
-        <div className="flex items-center gap-x-1">
-          <MdOutlineFormatListBulleted aria-hidden />
-          <p>{name}</p>
-        </div>
+      <div className="flex items-center gap-x-1">
+        <MdOutlineFormatListBulleted aria-hidden />
+        <p>{name}</p>
       </div>
 
-      <div className="flex items-center gap-x-2">
-        <div className="rounded border px-2 py-1">
-          <p className="tabular-nums">{totalTodos}</p>
-        </div>
+      <p>
+        Total todos:{' '}
+        <span className="text-accent font-semibold">{totalTodos}</span>
+      </p>
+
+      <p>Created On: {formatDateUS(createdAt)}</p>
+
+      <div className="flex items-center gap-x-2 place-self-end">
+        <Button asChild>
+          <Link href={`/user/bloomlist/${id}`}>Preview</Link>
+        </Button>
+
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant={'secondary'}>Edit</Button>
+          </DialogTrigger>
+        </Dialog>
 
         <AlertDialog>
           <AlertDialogTrigger asChild>
