@@ -11,6 +11,7 @@ import { UserBloomlistCard } from '@/components/user/UserBloomlistCard';
 import {
   useCreateBloomlist,
   useDeleteBloomlist,
+  useEditBloomlist,
   useGetBloomlist,
 } from '@/hooks/user/bloomlists.hook';
 import { clsx, twMerge } from 'cn';
@@ -24,6 +25,7 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
   const { data: bloomlists, isPending, isError, refetch } = useGetBloomlist();
 
   const createAction = useCreateBloomlist();
+  const editAction = useEditBloomlist();
   const deleteAction = useDeleteBloomlist();
 
   return (
@@ -66,6 +68,9 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
                   id={list.id}
                   deleteAction={async (data) =>
                     await deleteAction.mutateAsync(data)
+                  }
+                  editAction={async (data) =>
+                    await editAction.mutateAsync(data)
                   }
                 />
               </li>

@@ -264,10 +264,11 @@ export type CreateBloomlistFormInput = z.input<
   typeof CreateBloomlistFormSchema
 >;
 
-export const EditTodoListFormSchema = CreateBloomlistFormSchema.extend({
+export const EditBloomlistFormSchema = CreateBloomlistFormSchema.extend({
   id: z.uuid(),
+  name: z.string(),
 });
-export type EditTodoListFormInput = z.input<typeof EditTodoListFormSchema>;
+export type EditBloomlistFormInput = z.input<typeof EditBloomlistFormSchema>;
 
 export const CreateTodoFormSchema = z.object({
   listId: z.uuid(),
