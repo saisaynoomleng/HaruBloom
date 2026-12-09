@@ -276,9 +276,16 @@ export const CreateTodoFormSchema = z.object({
   priority: z.enum(['low', 'medium', 'high']).nullable().optional(),
   body: z.string().optional().nullable().optional(),
   dueAt: z.coerce.date().nullable().optional(),
-  status: z.enum(['complete', 'new']).default('new'),
+  status: z.enum(['complete', 'new']),
 });
 export type CreateTodoFormInput = z.input<typeof CreateTodoFormSchema>;
 export type CreateTodoFormOutput = z.output<typeof CreateTodoFormSchema>;
 
-export const EditTodoFormSchema = z.object({});
+export const EditTodoFormSchema = CreateTodoFormSchema.omit({
+  status: true,
+}).extend({
+  id: z.uuid(),
+  status: z.enum(['complete', 'new']),
+});
+export type EditTodoFormInput = z.input<typeof EditTodoFormSchema>;
+export type EditTodoFormOutput = z.output<typeof EditTodoFormSchema>;

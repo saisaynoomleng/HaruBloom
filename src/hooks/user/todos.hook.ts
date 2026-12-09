@@ -3,6 +3,7 @@
 import {
   createTodo,
   deleteTodo,
+  editTodo,
   getTodos,
   markCompleteTodo,
   markUncompleteTodo,
@@ -46,9 +47,15 @@ export const useCreateTodo = () => {
     onSuccess: async (result) => {
       if (!result.success) return toast.error(result.errorMessage);
 
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.user.todos.all,
-      });
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.user.todos.all,
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: queryKeys.user.bloomlists.all,
+        }),
+      ]);
 
       return toast.success(result.message);
     },
@@ -108,6 +115,28 @@ export const useMarkUncompleteTodo = () => {
 
   return useMutation({
     mutationFn: markUncompleteTodo,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.todos.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      toast.error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useEditTodo = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: editTodo,
 
     onSuccess: async (result) => {
       if (!result.success) return toast.error(result.errorMessage);
