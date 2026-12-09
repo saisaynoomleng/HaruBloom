@@ -18,6 +18,7 @@ import {
   deleteBloomlistQuery,
   editBloomlistQuery,
   getAllBloomlistQuery,
+  getBloomlistTitleQuery,
 } from '@/db/query/bloomlist.query';
 
 export const getBloomlists = async (
@@ -197,5 +198,28 @@ export const editBloomlist = async (
       success: false,
       errorMessage: 'Something went wrong, try again later.',
     };
+  }
+};
+
+export const getBloomlistTitle = async (id: string) => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized!',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = await getBloomlistTitleQuery(id, user.id);
+
+    return result;
+  } catch (error) {
+    console.error(`getBloomlistTitle error`, error);
+
+    return '';
   }
 };

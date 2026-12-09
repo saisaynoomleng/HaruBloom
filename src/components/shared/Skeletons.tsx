@@ -16,3 +16,7 @@ export const BloomlistSkeleton = (): React.JSX.Element => {
     </div>
   );
 };
+
+export const BloomlistTitleSkeleton = (): React.JSX.Element => {
+  return <Skeleton className="h-5 w-30" />;
+};

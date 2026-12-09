@@ -47,3 +47,8 @@ export type CreateImageUploadResult =
 export type GetAllDataResult<T> =
   | { success: true; data: T }
   | { success: false; errorMessage: string; data: T };
+
+export type OrderFilterList = {
+  title: string;
+  searchParams: string;
+};

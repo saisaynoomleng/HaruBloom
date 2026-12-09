@@ -14,8 +14,9 @@ import {
   useEditBloomlist,
   useGetBloomlists,
 } from '@/hooks/user/bloomlists.hook';
+import type { OrderFilterList } from '@/lib/types';
 import { clsx, twMerge } from 'cn';
-import { useParams, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import type React from 'react';
 
 type BloomlistProps = {
@@ -25,6 +26,11 @@ type BloomlistProps = {
 export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
   const searchParams = useSearchParams();
   const orderBy = searchParams.get('orderBy');
+
+  const orderLists: OrderFilterList[] = [
+    { title: 'Latest', searchParams: 'desc' },
+    { title: 'Oldest', searchParams: 'asc' },
+  ];
 
   const {
     data: bloomlists,
@@ -39,7 +45,7 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
 
   return (
     <Bounded
-      spacing="md"
+      spacing="sm"
       className={twMerge(clsx('dashboard-section px-8! md:px-6', className))}
     >
       <div className="flex items-center justify-between">
@@ -52,7 +58,7 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
         />
       </div>
 
-      <OrderByFilter />
+      <OrderByFilter orderLists={orderLists} />
 
       {isPending ? (
         <BloomlistSkeleton />
