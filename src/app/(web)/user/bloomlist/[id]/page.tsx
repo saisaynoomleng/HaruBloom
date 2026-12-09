@@ -1,8 +1,11 @@
 'use client';
 
 import { CreateTodoForm } from '@/components/forms/user/todos/CreateTodoForm';
+import BackToButton from '@/components/shared/BackToButton';
 import { Bounded } from '@/components/shared/Bounded';
+import { FilterByFilter } from '@/components/shared/FilterByFilter';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
+import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import {
   BloomlistTitleSkeleton,
@@ -20,7 +23,7 @@ import {
   useMarkCompleteTodo,
   useMarkUncompleteTodo,
 } from '@/hooks/user/todos.hook';
-import type { OrderFilterList } from '@/lib/types';
+import type { FilterByFilterList, OrderByFilterList } from '@/lib/types';
 import { useParams, useSearchParams } from 'next/navigation';
 import React from 'react';
 
@@ -52,7 +55,7 @@ const TodoListsPage = (): React.JSX.Element => {
   const uncompleteAction = useMarkUncompleteTodo();
   const editAction = useEditTodo();
 
-  const orderList: OrderFilterList[] = [
+  const orderList: OrderByFilterList[] = [
     {
       title: 'Latest',
       searchParams: 'desc',
@@ -60,16 +63,63 @@ const TodoListsPage = (): React.JSX.Element => {
     { title: 'Oldest', searchParams: 'asc' },
   ];
 
+  const filterList: FilterByFilterList[] = [
+    {
+      title: 'Low',
+      searchParams: 'low',
+    },
+    {
+      title: 'Medium',
+      searchParams: 'medium',
+    },
+    {
+      title: 'High',
+      searchParams: 'high',
+    },
+  ];
+
+  const total = todos && todos?.length > 0 && todos?.length;
+  const completed =
+    todos && todos.filter((todo) => todo.status === 'complete').length;
+  const inProgress =
+    todos && todos.filter((todo) => todo.status !== 'complete').length;
+
   return (
-    <Bounded as={'main'} spacing="lg">
+    <Bounded as={'main'} spacing="sm">
+      <BackToButton href="/user/bloomlist" label="Bloomlist" />
+
+      <div className="dashboard-section space-y-4">
+        <div className="flex items-center justify-between">
+          {titlePending ? (
+            <BloomlistTitleSkeleton />
+          ) : titleError ? (
+            <p>error title</p>
+          ) : typeof title === 'string' ? (
+            <SectionTitle as="h2">{title}</SectionTitle>
+          ) : null}
+        </div>
+
+        <div className="grid gap-y-4 text-center md:grid-cols-3 md:gap-x-4">
+          <div className="accent-shadow rounded-md border-2 p-4">
+            Total Todos: {total}
+          </div>
+
+          <div className="accent-shadow rounded-md border-2 p-4">
+            Completed Todos: {completed}
+          </div>
+
+          <div className="accent-shadow rounded-md border-2 p-4">
+            In Progress Todos: {inProgress}
+          </div>
+        </div>
+      </div>
+
       <div className="flex items-center justify-between">
-        {titlePending ? (
-          <BloomlistTitleSkeleton />
-        ) : titleError ? (
-          <p>error title</p>
-        ) : typeof title === 'string' ? (
-          <SectionTitle as="h2">{title}</SectionTitle>
-        ) : null}
+        <div className="flex gap-x-1">
+          <FilterByFilter filterList={filterList} name="filter by priority" />
+          <OrderByFilter orderLists={orderList} />
+          <ResetFilterButton />
+        </div>
 
         <CreateTodoForm
           action={async (data) => await createAction.mutateAsync(data)}
@@ -77,11 +127,7 @@ const TodoListsPage = (): React.JSX.Element => {
         />
       </div>
 
-      <div className="flex items-center justify-between">
-        <OrderByFilter orderLists={orderList} />
-      </div>
-
-      <div className="dashboard-section h-[calc(100vh-17rem)] px-8! py-4 md:px-12">
+      <div className="dashboard-section h-[calc(100vh-22.5rem)] px-8! py-4 md:px-12">
         {isPending ? (
           <TodoListSkeleton />
         ) : isError ? (
@@ -96,7 +142,7 @@ const TodoListsPage = (): React.JSX.Element => {
             There are no Todo lists yet, create one!
           </p>
         ) : (
-          <ScrollArea className="flex min-h-full flex-col gap-y-4">
+          <ScrollArea className="h-full gap-y-4">
             <ul className="flex flex-col gap-y-4 py-4 pr-8">
               {todos.map((list) => (
                 <li key={list.id}>

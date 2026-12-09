@@ -13,12 +13,12 @@ import { IoIosArrowDropdown } from 'react-icons/io';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { twMerge } from 'cn';
 import { toTitleCase } from '@/lib/formatter';
-import type { OrderFilterList } from '@/lib/types';
+import type { OrderByFilterList } from '@/lib/types';
 
 type OrderByFilterProps = {
   name?: string;
   className?: string;
-  orderLists: OrderFilterList[];
+  orderLists: OrderByFilterList[];
 };
 
 export const OrderByFilter = ({

@@ -1,0 +1,66 @@
+'use client';
+
+import type { FilterByFilterList } from '@/lib/types';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import type React from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '../ui/dropdown-menu';
+import { Button } from '../ui/button';
+import { toTitleCase } from '@/lib/formatter';
+import { IoIosArrowDropdown } from 'react-icons/io';
+import { twMerge } from 'cn';
+
+type FilterByFilterProps = {
+  name?: string;
+  filterList: FilterByFilterList[];
+  className?: string;
+};
+
+export const FilterByFilter = ({
+  className,
+  name = 'Filter By',
+  filterList,
+}: FilterByFilterProps): React.JSX.Element => {
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleFilter = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString());
+
+    params.set('filterBy', value);
+
+    return router.push(`${pathname}?${params.toString()}`, { scroll: false });
+  };
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild className={twMerge(className)}>
+        <Button variant="filter">
+          <span>{toTitleCase(name)}</span>
+          <span>
+            <IoIosArrowDropdown aria-hidden />
+          </span>
+        </Button>
+      </DropdownMenuTrigger>
+
+      <DropdownMenuContent>
+        <DropdownMenuGroup>
+          {filterList.map((list, i) => (
+            <DropdownMenuItem
+              key={i}
+              onClick={() => handleFilter(list.searchParams)}
+            >
+              {list.title}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};

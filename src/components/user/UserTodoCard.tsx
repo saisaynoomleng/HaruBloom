@@ -7,7 +7,7 @@ import { formatDateUS } from '@/lib/formatter';
 import { PiNotepad } from 'react-icons/pi';
 import type { ActionResponse } from '@/lib/types';
 import { EditTodoForm } from '../forms/user/todos/EditTodoForm';
-import type { EditTodoFormInput, EditTodoFormOutput } from '@/lib/zod-schema';
+import type { EditTodoFormInput } from '@/lib/zod-schema';
 
 type UserTodoCardProps = {
   bloomlistId: string;
