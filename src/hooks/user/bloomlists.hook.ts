@@ -5,6 +5,7 @@ import {
   deleteBloomlist,
   editBloomlist,
   getBloomlists,
+  getBloomlistTitle,
 } from '@/actions/user/bloomlist.action';
 import { queryKeys } from '@/lib/queryKeys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -37,6 +38,7 @@ export const useCreateBloomlist = () => {
 export const useGetBloomlists = (orderBy: 'asc' | 'desc' = 'desc') => {
   return useQuery({
     queryKey: queryKeys.user.bloomlists.list(orderBy),
+
     queryFn: async () => {
       const result = await getBloomlists(orderBy);
 
@@ -87,6 +89,20 @@ export const useEditBloomlist = () => {
 
     onError: () => {
       return toast.error('Something went wrong, try again later');
+    },
+  });
+};
+
+export const useGetBloomlistTitle = (id: string) => {
+  return useQuery({
+    queryKey: queryKeys.user.bloomlists.byId(id),
+
+    queryFn: async () => {
+      const result = await getBloomlistTitle(id);
+
+      if (!result) throw new Error('Something went wrong, try again later');
+
+      return result;
     },
   });
 };

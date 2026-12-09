@@ -1,6 +1,7 @@
 import * as t from 'drizzle-orm/pg-core';
 import { taskPriority, taskStatus, timestamps } from './schema-helper';
 import { BloomlistTable } from './bloomlist.schema';
+import type { InferSelectModel } from 'drizzle-orm';
 
 export const TodoTable = t.pgTable(
   'todos',
@@ -18,7 +19,9 @@ export const TodoTable = t.pgTable(
     ...timestamps,
   },
   (table) => [
-    t.index('tasks_listId_idx').on(table.listId),
-    t.index('tasks_listId_priority_idx').on(table.listId, table.priority),
+    t.index('todo_listId_idx').on(table.listId),
+    t.index('todo_listId_priority_idx').on(table.listId, table.priority),
   ],
 );
+
+export type InferSelectTodoTable = InferSelectModel<typeof TodoTable>;

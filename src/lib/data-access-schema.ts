@@ -9,3 +9,15 @@ export const BloomlistsSchema = z.array(
   }),
 );
 export type BloomlistsSchemaOutput = z.output<typeof BloomlistsSchema>;
+
+export const TodoListsSchema = z.array(
+  z.object({
+    id: z.uuid(),
+    name: z.string(),
+    createdAt: z.coerce.date(),
+    priority: z.enum(['low', 'medium', 'high']),
+    note: z.string().nullable(),
+    status: z.enum(['complete', 'new']),
+  }),
+);
+export type TodoListsSchemaOutput = z.output<typeof TodoListsSchema>;

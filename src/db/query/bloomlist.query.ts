@@ -65,3 +65,14 @@ export const editBloomlistQuery = async ({
 
   return list ?? null;
 };
+
+export const getBloomlistTitleQuery = async (id: string, userId: string) => {
+  const rows = await db.query.BloomlistTable.findFirst({
+    columns: {
+      name: true,
+    },
+    where: { id, userId },
+  });
+
+  return rows?.name ?? null;
+};

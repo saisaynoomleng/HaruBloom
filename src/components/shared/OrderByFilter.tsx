@@ -11,13 +11,20 @@ import {
 import { Button } from '../ui/button';
 import { IoIosArrowDropdown } from 'react-icons/io';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { twMerge } from 'cn';
+import { toTitleCase } from '@/lib/formatter';
+import type { OrderFilterList } from '@/lib/types';
 
 type OrderByFilterProps = {
+  name?: string;
   className?: string;
+  orderLists: OrderFilterList[];
 };
 
 export const OrderByFilter = ({
   className,
+  orderLists,
+  name = 'Sort By',
 }: OrderByFilterProps): React.JSX.Element => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -33,9 +40,9 @@ export const OrderByFilter = ({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenuTrigger asChild className={twMerge(className)}>
         <Button variant="filter">
-          <span>Sort By</span>
+          <span>{toTitleCase(name)}</span>
           <span>
             <IoIosArrowDropdown aria-hidden />
           </span>
@@ -44,12 +51,14 @@ export const OrderByFilter = ({
 
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          <DropdownMenuItem onClick={() => handleOrder('desc')}>
-            Latest
-          </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => handleOrder('asc')}>
-            Oldest
-          </DropdownMenuItem>
+          {orderLists.map((list, i) => (
+            <DropdownMenuItem
+              key={i}
+              onClick={() => handleOrder(list.searchParams)}
+            >
+              {toTitleCase(list.title)}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
