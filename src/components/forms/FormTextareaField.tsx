@@ -20,6 +20,7 @@ type FormTextareaFieldProps<T extends FieldValues> = {
   control: Control<T>;
   minLength?: number;
   maxLength?: number;
+  withMaxLength?: boolean;
 
   className?: string;
   label: string;
@@ -46,6 +47,7 @@ export const FormTextareaField = <T extends FieldValues>({
   maxLength,
   name,
   control,
+  withMaxLength,
   ...props
 }: FormTextareaFieldProps<T>): React.JSX.Element => {
   const id = useId();
@@ -69,11 +71,13 @@ export const FormTextareaField = <T extends FieldValues>({
               aria-invalid={fieldState.invalid}
             />
 
-            <InputGroupAddon align="block-end">
-              <p className="tabular-nums">
-                {field.value.length} / {maxLength}
-              </p>
-            </InputGroupAddon>
+            {withMaxLength && (
+              <InputGroupAddon align="block-end">
+                <p className="tabular-nums">
+                  {field.value.length} / {maxLength}
+                </p>
+              </InputGroupAddon>
+            )}
           </InputGroup>
 
           {fieldState.invalid && <FieldError errors={[fieldState.error]} />}

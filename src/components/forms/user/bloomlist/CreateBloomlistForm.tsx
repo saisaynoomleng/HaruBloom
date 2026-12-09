@@ -54,10 +54,7 @@ export const CreateBloomlistForm = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild className={twMerge(clsx('', className))}>
-        <Button
-          type="button"
-          className="bg-brand-success hover:bg-brand-success/80 group"
-        >
+        <Button type="button" variant={'create'}>
           <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
             <FaPlus aria-hidden />
           </span>

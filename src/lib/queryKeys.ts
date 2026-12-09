@@ -11,6 +11,7 @@ export const queryKeys = {
       ],
     },
     todos: {
+      all: ['user', 'todos'] as const,
       list: ({
         id,
         orderBy,

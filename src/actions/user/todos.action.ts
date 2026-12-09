@@ -1,13 +1,18 @@
 'use server';
 
-import type { InferSelectTodoTable } from '@/db/schema';
+import { TodoTable, type InferSelectTodoTable } from '@/db/schema';
 import {
   TodoListsSchema,
   type TodoListsSchemaOutput,
 } from '@/lib/data-access-schema';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
-import { getAllTodoQuery } from '@/db/query/todolist.query';
+import { getAllTodoQuery } from '@/db/query/todos.query';
+import {
+  CreateTodoFormSchema,
+  type CreateTodoFormInput,
+} from '@/lib/zod-schema';
+import db from '@/db';
 
 type GetTodosProps = {
   bloomlistId: string;
@@ -54,6 +59,67 @@ export const getTodos = async ({
       success: false,
       errorMessage: 'Something went wrong, try again later.',
       data: [],
+    };
+  }
+};
+
+export const createTodo = async (
+  data: CreateTodoFormInput,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = CreateTodoFormSchema.safeParse(data);
+
+    if (!result.success) {
+      const error = result.error.issues[0];
+
+      return {
+        success: false,
+        errorMessage: error.message,
+      };
+    }
+
+    const { listId, name, priority, body, dueAt, status } = result.data;
+
+    const [createdTodo] = await db
+      .insert(TodoTable)
+      .values({
+        listId,
+        name,
+        priority,
+        body,
+        dueAt,
+        status,
+      })
+      .returning({ id: TodoTable.id });
+
+    if (!createdTodo) {
+      return {
+        success: false,
+        errorMessage: 'Cannot create todo right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Todo created successfully',
+    };
+  } catch (error) {
+    console.error(`createTodo error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
     };
   }
 };

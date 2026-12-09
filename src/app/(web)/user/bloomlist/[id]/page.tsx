@@ -1,12 +1,13 @@
 'use client';
 
+import { CreateTodoForm } from '@/components/forms/user/todos/CreateTodoForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { BloomlistTitleSkeleton } from '@/components/shared/Skeletons';
 import { Button } from '@/components/ui/button';
 import type { InferSelectTodoTable } from '@/db/schema';
 import { useGetBloomlistTitle } from '@/hooks/user/bloomlists.hook';
-import { useGetAllTodos } from '@/hooks/user/todos.hook';
+import { useCreateTodo, useGetAllTodos } from '@/hooks/user/todos.hook';
 import { useParams, useSearchParams } from 'next/navigation';
 import React from 'react';
 
@@ -31,7 +32,7 @@ const TodoListsPage = (): React.JSX.Element => {
     isError,
   } = useGetAllTodos({ bloomlistId, orderBy, filterByPriority: filterBy });
 
-  console.log(todos);
+  const createAction = useCreateTodo();
 
   return (
     <Bounded as={'main'} spacing="lg">
@@ -44,7 +45,10 @@ const TodoListsPage = (): React.JSX.Element => {
           <SectionTitle as="h2">{title}</SectionTitle>
         ) : null}
 
-        <Button>New List</Button>
+        <CreateTodoForm
+          action={async (data) => await createAction.mutateAsync(data)}
+          listId={bloomlistId}
+        />
       </div>
     </Bounded>
   );
