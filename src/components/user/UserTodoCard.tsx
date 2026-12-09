@@ -11,7 +11,7 @@ type UserTodoCardProps = {
   name: string;
   id: string;
   dueDate?: Date | string;
-  priority: 'low' | 'medium' | 'high';
+  priority?: 'low' | 'medium' | 'high';
   note?: string;
   isCompleted: boolean;
   completeAction: (id: string) => void;
@@ -70,7 +70,7 @@ export const UserTodoCard = ({
       </div>
 
       <div className="flex items-center gap-x-4">
-        <p>Priority — {priority}</p>
+        {priority && <p>Priority — {priority}</p>}
 
         {dueDate && (
           <p className="flex items-center gap-x-1">

@@ -18,6 +18,7 @@ export const TodoListsSchema = z.array(
     priority: z.enum(['low', 'medium', 'high']).nullable(),
     note: z.string().nullable(),
     status: z.enum(['complete', 'new']),
+    dueAt: z.coerce.date().nullable(),
   }),
 );
 export type TodoListsSchemaOutput = z.output<typeof TodoListsSchema>;
