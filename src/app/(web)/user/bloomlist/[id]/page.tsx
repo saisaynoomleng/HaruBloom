@@ -2,12 +2,19 @@
 
 import { CreateTodoForm } from '@/components/forms/user/todos/CreateTodoForm';
 import { Bounded } from '@/components/shared/Bounded';
+import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { SectionTitle } from '@/components/shared/SectionTitle';
-import { BloomlistTitleSkeleton } from '@/components/shared/Skeletons';
+import {
+  BloomlistTitleSkeleton,
+  TodoListSkeleton,
+} from '@/components/shared/Skeletons';
 import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { UserTodoCard } from '@/components/user/UserTodoCard';
 import type { InferSelectTodoTable } from '@/db/schema';
 import { useGetBloomlistTitle } from '@/hooks/user/bloomlists.hook';
 import { useCreateTodo, useGetAllTodos } from '@/hooks/user/todos.hook';
+import type { OrderFilterList } from '@/lib/types';
 import { useParams, useSearchParams } from 'next/navigation';
 import React from 'react';
 
@@ -30,9 +37,18 @@ const TodoListsPage = (): React.JSX.Element => {
     data: todos,
     isPending,
     isError,
+    refetch,
   } = useGetAllTodos({ bloomlistId, orderBy, filterByPriority: filterBy });
 
   const createAction = useCreateTodo();
+
+  const orderList: OrderFilterList[] = [
+    {
+      title: 'Latest',
+      searchParams: 'desc',
+    },
+    { title: 'Oldest', searchParams: 'asc' },
+  ];
 
   return (
     <Bounded as={'main'} spacing="lg">
@@ -50,6 +66,40 @@ const TodoListsPage = (): React.JSX.Element => {
           listId={bloomlistId}
         />
       </div>
+
+      <div className="flex items-center justify-between">
+        <OrderByFilter orderLists={orderList} />
+      </div>
+
+      {isPending ? (
+        <TodoListSkeleton />
+      ) : isError ? (
+        <div className="flex flex-col items-center justify-center text-center">
+          <p>Error getting the Todo lists</p>
+          <Button type="button" onClick={() => refetch()}>
+            Reload
+          </Button>
+        </div>
+      ) : todos.length === 0 ? (
+        <p>There are no Todo lists yet, create one!</p>
+      ) : (
+        <ScrollArea>
+          <ul className="flex flex-col gap-y-4 py-4 pr-8">
+            {todos.map((list) => (
+              <li key={list.id}>
+                <UserTodoCard
+                  name={list.name}
+                  id={list.id}
+                  dueDate={list.dueAt ?? ''}
+                  priority={list.priority ?? undefined}
+                  note={list.note ?? ''}
+                  isCompleted={list.status === 'complete'}
+                />
+              </li>
+            ))}
+          </ul>
+        </ScrollArea>
+      )}
     </Bounded>
   );
 };

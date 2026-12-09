@@ -29,6 +29,7 @@ export const getAllTodoQuery = async ({
       priority: TodoTable.priority,
       note: TodoTable.body,
       status: TodoTable.status,
+      dueAt: TodoTable.dueAt,
     })
     .from(TodoTable)
     .where(

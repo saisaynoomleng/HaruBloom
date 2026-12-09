@@ -76,8 +76,6 @@ export const createTodo = async (
       };
     }
 
-    const { user } = authData;
-
     const result = CreateTodoFormSchema.safeParse(data);
 
     if (!result.success) {
