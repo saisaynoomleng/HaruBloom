@@ -159,3 +159,81 @@ export const deleteTodo = async (id: string): Promise<ActionResponse> => {
     };
   }
 };
+
+export const markCompleteTodo = async (id: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'unauthorized',
+      };
+    }
+
+    const [completed] = await db
+      .update(TodoTable)
+      .set({ status: 'complete', updatedAt: new Date() })
+      .where(eq(TodoTable.id, id))
+      .returning({ id: TodoTable.id });
+
+    if (!completed) {
+      return {
+        success: false,
+        errorMessage: 'Cannot update/edit todo right now, try again.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Congratulation! Keep up the great work.',
+    };
+  } catch (error) {
+    console.error(`deleteTodo error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const markUncompleteTodo = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'unauthorized',
+      };
+    }
+
+    const [uncompleted] = await db
+      .update(TodoTable)
+      .set({ status: 'new', updatedAt: new Date() })
+      .where(eq(TodoTable.id, id))
+      .returning({ id: TodoTable.id });
+
+    if (!uncompleted) {
+      return {
+        success: false,
+        errorMessage: 'Cannot update/edit todo right now, try again.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Todo marked uncompleted!',
+    };
+  } catch (error) {
+    console.error(`deleteTodo error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};

@@ -16,6 +16,8 @@ import {
   useCreateTodo,
   useDeleteTodo,
   useGetAllTodos,
+  useMarkCompleteTodo,
+  useMarkUncompleteTodo,
 } from '@/hooks/user/todos.hook';
 import type { OrderFilterList } from '@/lib/types';
 import { useParams, useSearchParams } from 'next/navigation';
@@ -45,6 +47,8 @@ const TodoListsPage = (): React.JSX.Element => {
 
   const createAction = useCreateTodo();
   const deleteAction = useDeleteTodo();
+  const completeAction = useMarkCompleteTodo();
+  const uncompleteAction = useMarkUncompleteTodo();
 
   const orderList: OrderFilterList[] = [
     {
@@ -104,6 +108,12 @@ const TodoListsPage = (): React.JSX.Element => {
                     isCompleted={list.status === 'complete'}
                     deleteAction={async (data) =>
                       await deleteAction.mutateAsync(data)
+                    }
+                    completeAction={async (data) =>
+                      await completeAction.mutateAsync(data)
+                    }
+                    uncompleteAction={async (data) =>
+                      await uncompleteAction.mutateAsync(data)
                     }
                   />
                 </li>
