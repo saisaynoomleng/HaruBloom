@@ -85,7 +85,7 @@ export const EditTodoForm = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button>Edit</Button>
+        <Button className="shadow-none!">Edit</Button>
       </DialogTrigger>
 
       <DialogContent className={twMerge(className)}>

@@ -12,6 +12,7 @@ import {
   TodoListSkeleton,
 } from '@/components/shared/Skeletons';
 import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { UserTodoCard } from '@/components/user/UserTodoCard';
 import { useGetBloomlistTitle } from '@/hooks/user/bloomlists.hook';
@@ -88,31 +89,33 @@ const TodoListsPage = (): React.JSX.Element => {
     <Bounded as={'main'} spacing="sm">
       <BackToButton href="/user/bloomlist" label="Bloomlist" />
 
-      <div className="dashboard-section space-y-4">
-        <div className="flex items-center justify-between">
-          {titlePending ? (
-            <BloomlistTitleSkeleton />
-          ) : titleError ? (
-            <p>error title</p>
-          ) : typeof title === 'string' ? (
-            <SectionTitle as="h2">{title}</SectionTitle>
-          ) : null}
-        </div>
-
-        <div className="grid gap-y-4 text-center md:grid-cols-3 md:gap-x-4">
-          <div className="accent-shadow rounded-md border-2 p-4">
-            Total Todos: {total}
+      <Card className="dashboard-section">
+        <CardContent className="space-y-4">
+          <div className="flex items-center justify-between">
+            {titlePending ? (
+              <BloomlistTitleSkeleton />
+            ) : titleError ? (
+              <p>error title</p>
+            ) : typeof title === 'string' ? (
+              <SectionTitle as="h2">{title}</SectionTitle>
+            ) : null}
           </div>
 
-          <div className="accent-shadow rounded-md border-2 p-4">
-            Completed Todos: {completed}
-          </div>
+          <div className="grid gap-y-4 text-center md:grid-cols-3 md:gap-x-4">
+            <div className="accent-shadow rounded-md border-2 p-4">
+              Total Todos: {total}
+            </div>
 
-          <div className="accent-shadow rounded-md border-2 p-4">
-            In Progress Todos: {inProgress}
+            <div className="accent-shadow rounded-md border-2 p-4">
+              Completed Todos: {completed}
+            </div>
+
+            <div className="accent-shadow rounded-md border-2 p-4">
+              In Progress Todos: {inProgress}
+            </div>
           </div>
-        </div>
-      </div>
+        </CardContent>
+      </Card>
 
       <div className="flex items-center justify-between">
         <div className="flex gap-x-1">
