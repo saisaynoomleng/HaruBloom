@@ -15,6 +15,7 @@ import { useGetBloomlistTitle } from '@/hooks/user/bloomlists.hook';
 import {
   useCreateTodo,
   useDeleteTodo,
+  useEditTodo,
   useGetAllTodos,
   useMarkCompleteTodo,
   useMarkUncompleteTodo,
@@ -49,6 +50,7 @@ const TodoListsPage = (): React.JSX.Element => {
   const deleteAction = useDeleteTodo();
   const completeAction = useMarkCompleteTodo();
   const uncompleteAction = useMarkUncompleteTodo();
+  const editAction = useEditTodo();
 
   const orderList: OrderFilterList[] = [
     {
@@ -99,6 +101,8 @@ const TodoListsPage = (): React.JSX.Element => {
               {todos.map((list) => (
                 <li key={list.id}>
                   <UserTodoCard
+                    bloomlistId={bloomlistId}
+                    status={list.status}
                     className="flex-1 self-start"
                     name={list.name}
                     id={list.id}
@@ -114,6 +118,9 @@ const TodoListsPage = (): React.JSX.Element => {
                     }
                     uncompleteAction={async (data) =>
                       await uncompleteAction.mutateAsync(data)
+                    }
+                    editAction={async (data) =>
+                      await editAction.mutateAsync(data)
                     }
                   />
                 </li>

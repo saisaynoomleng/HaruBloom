@@ -10,10 +10,14 @@ import { getUserAuth } from '../auth.action';
 import { getAllTodoQuery } from '@/db/query/todos.query';
 import {
   CreateTodoFormSchema,
+  EditTodoFormSchema,
   type CreateTodoFormInput,
+  type CreateTodoFormOutput,
+  type EditTodoFormInput,
+  type EditTodoFormOutput,
 } from '@/lib/zod-schema';
 import db from '@/db';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 
 type GetTodosProps = {
   bloomlistId: string;
@@ -189,7 +193,7 @@ export const markCompleteTodo = async (id: string): Promise<ActionResponse> => {
       message: 'Congratulation! Keep up the great work.',
     };
   } catch (error) {
-    console.error(`deleteTodo error`, error);
+    console.error(`markCompletedTodo error`, error);
 
     return {
       success: false,
@@ -229,7 +233,67 @@ export const markUncompleteTodo = async (
       message: 'Todo marked uncompleted!',
     };
   } catch (error) {
-    console.error(`deleteTodo error`, error);
+    console.error(`markUncompletedTodo error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const editTodo = async (
+  data: EditTodoFormInput,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'unauthorized',
+      };
+    }
+
+    const result = EditTodoFormSchema.safeParse(data);
+
+    if (!result.success) {
+      const error = result.error.issues[0];
+
+      return {
+        success: false,
+        errorMessage: error.message,
+      };
+    }
+
+    const { listId, id, name, priority, body, dueAt, status } = result.data;
+
+    const [editTodo] = await db
+      .update(TodoTable)
+      .set({
+        name,
+        priority,
+        body,
+        dueAt,
+        status,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(TodoTable.listId, listId), eq(TodoTable.id, id)))
+      .returning({ id: TodoTable.id });
+
+    if (!editTodo) {
+      return {
+        success: false,
+        errorMessage: 'Cannot create todo right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: `${name} edited successfully`,
+    };
+  } catch (error) {
+    console.error(`editTodo error`, error);
 
     return {
       success: false,

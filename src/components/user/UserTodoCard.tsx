@@ -6,8 +6,11 @@ import { BsCalendar2Check } from 'react-icons/bs';
 import { formatDateUS } from '@/lib/formatter';
 import { PiNotepad } from 'react-icons/pi';
 import type { ActionResponse } from '@/lib/types';
+import { EditTodoForm } from '../forms/user/todos/EditTodoForm';
+import type { EditTodoFormInput, EditTodoFormOutput } from '@/lib/zod-schema';
 
 type UserTodoCardProps = {
+  bloomlistId: string;
   className?: string;
   name: string;
   id: string;
@@ -15,13 +18,15 @@ type UserTodoCardProps = {
   priority?: 'low' | 'medium' | 'high';
   note?: string;
   isCompleted: boolean;
+  status: 'complete' | 'new';
   completeAction: (id: string) => Promise<ActionResponse>;
   uncompleteAction: (id: string) => Promise<ActionResponse>;
-  editAction: (id: string) => Promise<ActionResponse>;
+  editAction: (data: EditTodoFormInput) => Promise<ActionResponse>;
   deleteAction: (id: string) => Promise<ActionResponse>;
 };
 
 export const UserTodoCard = ({
+  bloomlistId,
   className,
   name,
   id,
@@ -29,12 +34,15 @@ export const UserTodoCard = ({
   priority,
   note,
   isCompleted,
+  status,
   completeAction,
   uncompleteAction,
   editAction,
   deleteAction,
 }: UserTodoCardProps): React.JSX.Element => {
   const hasNote = note && note.trim().length > 0;
+  const today = new Date();
+  const overdue = dueDate && today > dueDate;
 
   return (
     <div
@@ -58,7 +66,7 @@ export const UserTodoCard = ({
               className="bg-brand-error/50 hover:bg-brand-error/40 shadow-none!"
               onClick={() => uncompleteAction(id)}
             >
-              Mark Uncomplete
+              Mark not Completed
             </Button>
           ) : (
             <Button
@@ -69,7 +77,18 @@ export const UserTodoCard = ({
             </Button>
           )}
 
-          <Button className="shadow-none!">Edit</Button>
+          <EditTodoForm
+            action={(data) => editAction(data)}
+            todo={{
+              listId: bloomlistId,
+              id,
+              name,
+              priority,
+              body: note,
+              dueAt: dueDate,
+              status,
+            }}
+          />
 
           <Button
             variant={'destructive'}
@@ -89,9 +108,18 @@ export const UserTodoCard = ({
         {priority && <p>Priority — {priority}</p>}
 
         {dueDate && (
-          <p className="flex items-center gap-x-1">
+          <p
+            className={clsx(
+              'flex items-center gap-x-1',
+              overdue ? 'text-brand-error' : '',
+            )}
+          >
             <BsCalendar2Check aria-hidden />
-            <span>{formatDateUS(dueDate)}</span>
+            <span>
+              {overdue
+                ? `${formatDateUS(dueDate)} (Overdue)`
+                : formatDateUS(dueDate)}
+            </span>
           </p>
         )}
 
