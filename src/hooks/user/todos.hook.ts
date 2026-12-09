@@ -1,6 +1,6 @@
 'use client';
 
-import { createTodo, getTodos } from '@/actions/user/todos.action';
+import { createTodo, deleteTodo, getTodos } from '@/actions/user/todos.action';
 import { queryKeys } from '@/lib/queryKeys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -36,6 +36,28 @@ export const useCreateTodo = () => {
 
   return useMutation({
     mutationFn: createTodo,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.todos.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      toast.error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useDeleteTodo = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteTodo,
 
     onSuccess: async (result) => {
       if (!result.success) return toast.error(result.errorMessage);

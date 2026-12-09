@@ -11,9 +11,12 @@ import {
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { UserTodoCard } from '@/components/user/UserTodoCard';
-import type { InferSelectTodoTable } from '@/db/schema';
 import { useGetBloomlistTitle } from '@/hooks/user/bloomlists.hook';
-import { useCreateTodo, useGetAllTodos } from '@/hooks/user/todos.hook';
+import {
+  useCreateTodo,
+  useDeleteTodo,
+  useGetAllTodos,
+} from '@/hooks/user/todos.hook';
 import type { OrderFilterList } from '@/lib/types';
 import { useParams, useSearchParams } from 'next/navigation';
 import React from 'react';
@@ -41,6 +44,7 @@ const TodoListsPage = (): React.JSX.Element => {
   } = useGetAllTodos({ bloomlistId, orderBy, filterByPriority: filterBy });
 
   const createAction = useCreateTodo();
+  const deleteAction = useDeleteTodo();
 
   const orderList: OrderFilterList[] = [
     {
@@ -71,35 +75,43 @@ const TodoListsPage = (): React.JSX.Element => {
         <OrderByFilter orderLists={orderList} />
       </div>
 
-      {isPending ? (
-        <TodoListSkeleton />
-      ) : isError ? (
-        <div className="flex flex-col items-center justify-center text-center">
-          <p>Error getting the Todo lists</p>
-          <Button type="button" onClick={() => refetch()}>
-            Reload
-          </Button>
-        </div>
-      ) : todos.length === 0 ? (
-        <p>There are no Todo lists yet, create one!</p>
-      ) : (
-        <ScrollArea>
-          <ul className="flex flex-col gap-y-4 py-4 pr-8">
-            {todos.map((list) => (
-              <li key={list.id}>
-                <UserTodoCard
-                  name={list.name}
-                  id={list.id}
-                  dueDate={list.dueAt ?? ''}
-                  priority={list.priority ?? undefined}
-                  note={list.note ?? ''}
-                  isCompleted={list.status === 'complete'}
-                />
-              </li>
-            ))}
-          </ul>
-        </ScrollArea>
-      )}
+      <div className="dashboard-section h-[calc(100vh-17rem)] px-8! py-4 md:px-12">
+        {isPending ? (
+          <TodoListSkeleton />
+        ) : isError ? (
+          <div className="flex flex-col items-center justify-center text-center">
+            <p className="text-center">Error getting the Todo lists</p>
+            <Button type="button" onClick={() => refetch()}>
+              Reload
+            </Button>
+          </div>
+        ) : todos.length === 0 ? (
+          <p className="text-center">
+            There are no Todo lists yet, create one!
+          </p>
+        ) : (
+          <ScrollArea className="flex min-h-full flex-col gap-y-4">
+            <ul className="flex flex-col gap-y-4 py-4 pr-8">
+              {todos.map((list) => (
+                <li key={list.id}>
+                  <UserTodoCard
+                    className="flex-1 self-start"
+                    name={list.name}
+                    id={list.id}
+                    dueDate={list.dueAt ?? ''}
+                    priority={list.priority ?? undefined}
+                    note={list.note ?? ''}
+                    isCompleted={list.status === 'complete'}
+                    deleteAction={async (data) =>
+                      await deleteAction.mutateAsync(data)
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+          </ScrollArea>
+        )}
+      </div>
     </Bounded>
   );
 };

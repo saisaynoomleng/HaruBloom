@@ -273,9 +273,9 @@ export type EditBloomlistFormInput = z.input<typeof EditBloomlistFormSchema>;
 export const CreateTodoFormSchema = z.object({
   listId: z.uuid(),
   name: z.string().min(1, { error: 'Task name is required' }),
-  priority: z.enum(['low', 'medium', 'high']).nullable(),
-  body: z.string().optional().nullable(),
-  dueAt: z.coerce.date().nullable(),
+  priority: z.enum(['low', 'medium', 'high']).nullable().optional(),
+  body: z.string().optional().nullable().optional(),
+  dueAt: z.coerce.date().nullable().optional(),
   status: z.enum(['complete', 'new']).default('new'),
 });
 export type CreateTodoFormInput = z.input<typeof CreateTodoFormSchema>;

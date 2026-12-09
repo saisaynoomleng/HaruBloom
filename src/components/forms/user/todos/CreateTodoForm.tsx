@@ -24,6 +24,8 @@ import { FormSelectField } from '../../FormSelectField';
 import { FormTextareaField } from '../../FormTextareaField';
 import { FormDateField } from '../../FormDateField';
 import { SubmitButton } from '@/components/shared/SubmitButton';
+import { twMerge } from 'cn';
+import { useState } from 'react';
 
 type CreateTodoFormProps = {
   className?: string;
@@ -36,6 +38,8 @@ export const CreateTodoForm = ({
   className,
   action,
 }: CreateTodoFormProps): React.JSX.Element => {
+  const [open, setOpen] = useState<boolean>(false);
+
   const form = useForm<CreateTodoFormInput>({
     resolver: zodResolver(CreateTodoFormSchema),
     defaultValues: {
@@ -63,8 +67,8 @@ export const CreateTodoForm = ({
   ];
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogTrigger asChild className={twMerge(className)}>
         <Button variant={'create'} className="group">
           <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
             <FaPlus aria-hidden />
@@ -115,7 +119,12 @@ export const CreateTodoForm = ({
               </Button>
             </DialogClose>
 
-            <SubmitButton isPending={isSubmitting}>Create</SubmitButton>
+            <SubmitButton
+              isPending={isSubmitting}
+              onClick={() => setOpen(false)}
+            >
+              Create
+            </SubmitButton>
           </DialogFooter>
         </form>
       </DialogContent>
