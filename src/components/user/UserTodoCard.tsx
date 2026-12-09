@@ -5,6 +5,7 @@ import { FaRegTrashCan } from 'react-icons/fa6';
 import { BsCalendar2Check } from 'react-icons/bs';
 import { formatDateUS } from '@/lib/formatter';
 import { PiNotepad } from 'react-icons/pi';
+import type { ActionResponse } from '@/lib/types';
 
 type UserTodoCardProps = {
   className?: string;
@@ -14,9 +15,10 @@ type UserTodoCardProps = {
   priority?: 'low' | 'medium' | 'high';
   note?: string;
   isCompleted: boolean;
-  completeAction: (id: string) => void;
-  editAction: (id: string) => void;
-  deleteAction: (id: string) => void;
+  completeAction: (id: string) => Promise<ActionResponse>;
+  uncompleteAction: (id: string) => Promise<ActionResponse>;
+  editAction: (id: string) => Promise<ActionResponse>;
+  deleteAction: (id: string) => Promise<ActionResponse>;
 };
 
 export const UserTodoCard = ({
@@ -28,6 +30,7 @@ export const UserTodoCard = ({
   note,
   isCompleted,
   completeAction,
+  uncompleteAction,
   editAction,
   deleteAction,
 }: UserTodoCardProps): React.JSX.Element => {
@@ -50,9 +53,21 @@ export const UserTodoCard = ({
         </p>
 
         <div className="flex items-center gap-x-1">
-          <Button className="bg-brand-success hover:bg-brand-success/80 shadow-none!">
-            Mark complete
-          </Button>
+          {isCompleted ? (
+            <Button
+              className="bg-brand-error/50 hover:bg-brand-error/40 shadow-none!"
+              onClick={() => uncompleteAction(id)}
+            >
+              Mark Uncomplete
+            </Button>
+          ) : (
+            <Button
+              className="bg-brand-success hover:bg-brand-success/80 shadow-none!"
+              onClick={() => completeAction(id)}
+            >
+              Mark complete
+            </Button>
+          )}
 
           <Button className="shadow-none!">Edit</Button>
 
