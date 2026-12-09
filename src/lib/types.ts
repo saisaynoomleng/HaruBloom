@@ -48,7 +48,9 @@ export type GetAllDataResult<T> =
   | { success: true; data: T }
   | { success: false; errorMessage: string; data: T };
 
-export type OrderFilterList = {
+export type OrderByFilterList = {
   title: string;
   searchParams: string;
 };
+
+export type FilterByFilterList = OrderByFilterList;
