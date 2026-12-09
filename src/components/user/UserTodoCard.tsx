@@ -8,6 +8,13 @@ import { PiNotepad } from 'react-icons/pi';
 import type { ActionResponse } from '@/lib/types';
 import { EditTodoForm } from '../forms/user/todos/EditTodoForm';
 import type { EditTodoFormInput } from '@/lib/zod-schema';
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '../ui/drawer';
 
 type UserTodoCardProps = {
   bloomlistId: string;
@@ -61,6 +68,26 @@ export const UserTodoCard = ({
         </p>
 
         <div className="flex items-center gap-x-1">
+          {note && (
+            <Drawer direction="right">
+              <DrawerTrigger asChild>
+                <Button variant={'secondary'} className="shadow-none!">
+                  View Note
+                </Button>
+              </DrawerTrigger>
+
+              <DrawerContent className="text-fs-500 flex flex-col items-center justify-center">
+                <DrawerHeader>
+                  <DrawerTitle>{name}&apos;s note</DrawerTitle>
+                </DrawerHeader>
+
+                <div className="no-scrollbar overflow-y-auto px-4">
+                  <p>{note}</p>
+                </div>
+              </DrawerContent>
+            </Drawer>
+          )}
+
           {isCompleted ? (
             <Button
               className="bg-brand-error/50 hover:bg-brand-error/40 shadow-none!"
