@@ -60,6 +60,7 @@ export const UserTodoCard = ({
             variant={'destructive'}
             className="self-end"
             data-testid="delete"
+            onClick={() => deleteAction(id)}
           >
             <span>
               <FaRegTrashCan aria-hidden />

@@ -13,6 +13,7 @@ import {
   type CreateTodoFormInput,
 } from '@/lib/zod-schema';
 import db from '@/db';
+import { eq } from 'drizzle-orm';
 
 type GetTodosProps = {
   bloomlistId: string;
@@ -114,6 +115,43 @@ export const createTodo = async (
     };
   } catch (error) {
     console.error(`createTodo error`, error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const deleteTodo = async (id: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'unauthorized',
+      };
+    }
+
+    const [deleteTodo] = await db
+      .delete(TodoTable)
+      .where(eq(TodoTable.id, id))
+      .returning({ id: TodoTable.id });
+
+    if (!deleteTodo) {
+      return {
+        success: false,
+        errorMessage: 'Cannot delete todo right now, try again.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Todo deleted successfully!',
+    };
+  } catch (error) {
+    console.error(`deleteTodo error`, error);
 
     return {
       success: false,
