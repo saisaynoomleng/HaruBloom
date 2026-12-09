@@ -15,7 +15,7 @@ export const TodoListsSchema = z.array(
     id: z.uuid(),
     name: z.string(),
     createdAt: z.coerce.date(),
-    priority: z.enum(['low', 'medium', 'high']),
+    priority: z.enum(['low', 'medium', 'high']).nullable(),
     note: z.string().nullable(),
     status: z.enum(['complete', 'new']),
   }),

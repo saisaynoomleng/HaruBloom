@@ -12,7 +12,7 @@ export const TodoTable = t.pgTable(
       .references(() => BloomlistTable.id, { onDelete: 'cascade' })
       .notNull(),
     name: t.varchar('name', { length: 255 }).notNull(),
-    priority: taskPriority('priority').notNull().default('low'),
+    priority: taskPriority('priority'),
     body: t.text('body'),
     dueAt: t.timestamp('due_at', { withTimezone: true }),
     status: taskStatus('status').notNull().default('new'),

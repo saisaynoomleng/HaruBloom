@@ -1,8 +1,9 @@
 'use client';
 
-import { getTodos } from '@/actions/user/todos.action';
+import { createTodo, getTodos } from '@/actions/user/todos.action';
 import { queryKeys } from '@/lib/queryKeys';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 export const useGetAllTodos = ({
   bloomlistId,
@@ -26,6 +27,28 @@ export const useGetAllTodos = ({
       if (!result.success) throw new Error(result.errorMessage);
 
       return result.data;
+    },
+  });
+};
+
+export const useCreateTodo = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: createTodo,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.todos.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      toast.error('Something went wrong, try again later.');
     },
   });
 };
