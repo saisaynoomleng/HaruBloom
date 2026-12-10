@@ -3,7 +3,7 @@
 import { TodoTable, type InferSelectTodoTable } from '@/db/schema';
 import {
   TodoListsSchema,
-  type TodoListsSchemaOutput,
+  type TodoListsSchemaResult,
 } from '@/lib/data-access-schema';
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
@@ -29,7 +29,7 @@ export const getTodos = async ({
   bloomlistId,
   orderBy = 'desc',
   filterByPriority,
-}: GetTodosProps): Promise<ActionResponseWithData<TodoListsSchemaOutput>> => {
+}: GetTodosProps): Promise<ActionResponseWithData<TodoListsSchemaResult>> => {
   try {
     const authData = await getUserAuth();
 

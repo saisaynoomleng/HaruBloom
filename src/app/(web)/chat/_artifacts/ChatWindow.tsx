@@ -29,6 +29,8 @@ import { Streamdown } from 'streamdown';
 import { BsArrowClockwise } from 'react-icons/bs';
 import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
 import { DefaultChatTransport, type UIMessage } from 'ai';
+import { useQueryClient } from '@tanstack/react-query';
+import { queryKeys } from '@/lib/queryKeys';
 
 type ChatWindowProps = {
   className?: string;
@@ -43,6 +45,7 @@ const ChatWindow = ({
 }: ChatWindowProps): React.JSX.Element => {
   const searchParams = useSearchParams();
   const [text, setText] = useState<string>('');
+  const queryClient = useQueryClient();
 
   const mode = searchParams.get('mode') ?? 'free_conversation';
   const correctionSytle = searchParams.get('correction-style') ?? 'soft_breeze';
@@ -56,6 +59,11 @@ const ChatWindow = ({
         return { body: { id, message: messages.at(-1), mode } };
       },
     }),
+    onFinish: async () => {
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.chats.all,
+      });
+    },
   });
 
   const haruThinking = status === 'streaming' || status === 'submitted';
@@ -78,27 +86,19 @@ const ChatWindow = ({
         )}
       >
         <div className="flex items-center justify-center gap-x-4 md:gap-x-6">
-          <Card className="dashboard-section">
-            <CardContent>
-              <p>
-                Mode:{' '}
-                <span className="text-accent font-semibold">
-                  {toTitleCase(replaceDash(mode))}
-                </span>
-              </p>
-            </CardContent>
-          </Card>
+          <p className="dashboard-section rounded-lg px-4 py-2">
+            Mode:{' '}
+            <span className="text-accent font-semibold">
+              {toTitleCase(replaceDash(mode))}
+            </span>
+          </p>
 
-          <Card className="dashboard-section">
-            <CardContent>
-              <p>
-                Style:{' '}
-                <span className="text-accent font-semibold">
-                  {toTitleCase(replaceDash(correctionSytle))}
-                </span>
-              </p>
-            </CardContent>
-          </Card>
+          <p className="dashboard-section rounded-lg px-4 py-2">
+            Style:{' '}
+            <span className="text-accent font-semibold">
+              {toTitleCase(replaceDash(correctionSytle))}
+            </span>
+          </p>
         </div>
 
         {messages.length === 0 ? (

@@ -19,7 +19,7 @@ const ChatPage = async ({
       as={'main'}
       size="md"
       isCentered
-      className="h-[calc(100vh-6rem)] md:h-[calc(100vh-8rem)]"
+      className="h-[calc(100vh-9rem)] md:h-[calc(100vh-8rem)]"
     >
       <ChatWindow id={id} initialMessages={initialMessages} />
     </Bounded>
