@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { useChat } from '@ai-sdk/react';
 import {
   MessageScroller,
@@ -28,19 +28,35 @@ import {
 import { Streamdown } from 'streamdown';
 import { BsArrowClockwise } from 'react-icons/bs';
 import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
+import { DefaultChatTransport, type UIMessage } from 'ai';
 
 type ChatWindowProps = {
   className?: string;
+  id: string;
+  initialMessages: UIMessage[];
 };
 
-const ChatWindow = ({ className }: ChatWindowProps): React.JSX.Element => {
+const ChatWindow = ({
+  className,
+  id,
+  initialMessages,
+}: ChatWindowProps): React.JSX.Element => {
   const searchParams = useSearchParams();
   const [text, setText] = useState<string>('');
 
-  const mode = searchParams.get('mode') ?? 'free-bloom';
-  const correctionSytle = searchParams.get('correction-style') ?? 'soft-breeze';
+  const mode = searchParams.get('mode') ?? 'free_conversation';
+  const correctionSytle = searchParams.get('correction-style') ?? 'soft_breeze';
 
-  const { messages, sendMessage, status, regenerate, error } = useChat();
+  const { messages, sendMessage, status, regenerate, error } = useChat({
+    id,
+    messages: initialMessages,
+    transport: new DefaultChatTransport({
+      api: '/api/chat',
+      prepareSendMessagesRequest({ id, messages }) {
+        return { body: { id, message: messages.at(-1), mode } };
+      },
+    }),
+  });
 
   const haruThinking = status === 'streaming' || status === 'submitted';
   const canSend = text.trim().length > 0 && !haruThinking;

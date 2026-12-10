@@ -33,17 +33,16 @@ export const queryKeys = {
         ] as const,
     },
     testimonials: {
-      all: ['testimonials'] as const,
+      all: ['user', 'testimonials'] as const,
     },
     featureRequests: {
-      all: ['feature-requests'] as const,
-    },
-    chats: {
-      all: ['chats'] as const,
-      byId: (id: string) => ['chats', id] as const,
+      all: ['user', 'feature-requests'] as const,
     },
     reportIssues: {
-      all: ['report-issues'] as const,
+      all: ['user', 'report-issues'] as const,
+    },
+    chats: {
+      all: ['user', 'chats'],
     },
   },
 };

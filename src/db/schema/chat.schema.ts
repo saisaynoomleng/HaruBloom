@@ -1,6 +1,7 @@
 import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import { chatLevel, chatMode, timestamps } from './schema-helper';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const ChatTable = t.pgTable(
   'chats',
@@ -20,3 +21,6 @@ export const ChatTable = t.pgTable(
     t.index('chat_userId_updatedAt_idx').on(table.userId, table.updatedAt),
   ],
 );
+
+export type InferInsertChatTable = InferInsertModel<typeof ChatTable>;
+export type InferSelectChatTable = InferSelectModel<typeof ChatTable>;
