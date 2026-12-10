@@ -12,8 +12,7 @@ import {
 } from '@/components/ui/message-scroller';
 import { clsx, twMerge } from 'cn';
 import { useSearchParams } from 'next/navigation';
-import { Card, CardContent } from '@/components/ui/card';
-import { replaceDash, toTitleCase } from '@/lib/formatter';
+import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import EmptyChat from './EmptyChat';
 import ChatForm from './ChatForm';
 import { Loading } from '@/components/shared/Loading';
@@ -89,14 +88,14 @@ const ChatWindow = ({
           <p className="dashboard-section rounded-lg px-4 py-2">
             Mode:{' '}
             <span className="text-accent font-semibold">
-              {toTitleCase(replaceDash(mode))}
+              {toTitleCase(replaceUnderscore(mode))}
             </span>
           </p>
 
           <p className="dashboard-section rounded-lg px-4 py-2">
             Style:{' '}
             <span className="text-accent font-semibold">
-              {toTitleCase(replaceDash(correctionSytle))}
+              {toTitleCase(replaceUnderscore(correctionSytle))}
             </span>
           </p>
         </div>

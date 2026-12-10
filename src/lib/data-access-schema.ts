@@ -40,6 +40,7 @@ export const ChatsSchemaForPage = z.array(
     isPinned: z.boolean(),
     updatedAt: z.coerce.date(),
     createdAt: z.coerce.date(),
+    mode: z.enum(['free_conversation', 'grammar', 'role_play', 'test_prep']),
   }),
 );
 export type ChatsSchemaForPageResult = z.output<typeof ChatsSchemaForPage>;
