@@ -79,7 +79,7 @@ const TodoListsPage = (): React.JSX.Element => {
     },
   ];
 
-  const total = todos && todos?.length > 0 && todos?.length;
+  const total = todos && todos.length > 0 && todos.length;
   const completed =
     todos && todos.filter((todo) => todo.status === 'complete').length;
   const inProgress =
@@ -91,15 +91,13 @@ const TodoListsPage = (): React.JSX.Element => {
 
       <Card className="dashboard-section">
         <CardContent className="space-y-4">
-          <div className="flex items-center justify-between">
-            {titlePending ? (
-              <BloomlistTitleSkeleton />
-            ) : titleError ? (
-              <p>error title</p>
-            ) : typeof title === 'string' ? (
-              <SectionTitle as="h2">{title}</SectionTitle>
-            ) : null}
-          </div>
+          {titlePending ? (
+            <BloomlistTitleSkeleton />
+          ) : titleError ? (
+            <p>error title</p>
+          ) : typeof title === 'string' ? (
+            <SectionTitle as="h2">{title}</SectionTitle>
+          ) : null}
 
           <div className="grid gap-y-4 text-center md:grid-cols-3 md:gap-x-4">
             <div className="accent-shadow rounded-md border-2 p-4">
