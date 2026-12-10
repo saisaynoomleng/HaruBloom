@@ -27,6 +27,11 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.UserTable.id,
       to: r.ChatTable.userId,
     }),
+
+    tags: r.many.TagTable({
+      from: r.UserTable.id,
+      to: r.TagTable.userId,
+    }),
   },
 
   AccountTable: {
@@ -36,15 +41,25 @@ export const relations = defineRelations(schema, (r) => ({
     }),
   },
 
-  TodoListTable: {
+  TagTable: {
     user: r.one.UserTable({
-      from: r.BloomlistTable.userId,
+      from: r.TagTable.userId,
       to: r.UserTable.id,
     }),
 
-    todos: r.many.TodoTable({
-      from: r.BloomlistTable.id,
-      to: r.TodoTable.listId,
+    flashcards: r.many.FlashcardTable({
+      from: r.TagTable.id,
+      to: r.FlashcardTable.tagId,
+    }),
+
+    chats: r.many.ChatTable({
+      from: r.TagTable.id,
+      to: r.ChatTable.tagId,
+    }),
+
+    bloomlists: r.many.BloomlistTable({
+      from: r.TagTable.id,
+      to: r.BloomlistTable.tagId,
     }),
   },
 
@@ -54,9 +69,19 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.UserTable.id,
     }),
 
+    tag: r.one.TagTable({
+      from: r.ChatTable.tagId,
+      to: r.TagTable.id,
+    }),
+
     messages: r.many.ChatMessageTable({
       from: r.ChatTable.id,
       to: r.ChatMessageTable.chatId,
+    }),
+
+    flashcards: r.many.FlashcardTable({
+      from: r.ChatTable.id,
+      to: r.FlashcardTable.sourceChatId,
     }),
   },
 
@@ -73,9 +98,26 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.UserTable.id,
     }),
 
+    tag: r.one.TagTable({
+      from: r.BloomlistTable.tagId,
+      to: r.TagTable.id,
+    }),
+
     todos: r.many.TodoTable({
       from: r.BloomlistTable.id,
       to: r.TodoTable.listId,
+    }),
+  },
+
+  FlashcardTable: {
+    examples: r.many.FlashcardExampleTable({
+      from: r.FlashcardTable.id,
+      to: r.FlashcardExampleTable.flashcardId,
+    }),
+
+    tag: r.one.TagTable({
+      from: r.FlashcardTable.tagId,
+      to: r.TagTable.id,
     }),
   },
 }));
