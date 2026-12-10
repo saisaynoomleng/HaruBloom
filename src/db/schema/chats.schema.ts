@@ -2,6 +2,7 @@ import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import { chatLevel, chatMode, timestamps } from './schema-helper';
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
+import { TagTable } from './tags.schema';
 
 export const ChatTable = t.pgTable(
   'chats',
@@ -11,6 +12,9 @@ export const ChatTable = t.pgTable(
       .uuid('user_id')
       .references(() => UserTable.id, { onDelete: 'cascade' })
       .notNull(),
+    tagId: t
+      .uuid('tag_id')
+      .references(() => TagTable.id, { onDelete: 'set null' }),
     title: t.text('title').notNull(),
     mode: chatMode('mode').notNull().default('free_conversation'),
     level: chatLevel('level').notNull().default('a1'),
@@ -19,6 +23,7 @@ export const ChatTable = t.pgTable(
   },
   (table) => [
     t.index('chat_userId_updatedAt_idx').on(table.userId, table.updatedAt),
+    t.index('chat_tagId_idx').on(table.tagId),
   ],
 );
 

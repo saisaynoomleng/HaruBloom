@@ -12,5 +12,5 @@ export * from './report-issues.schema';
 export * from './chat-messages.schema';
 export * from './chats.schema';
 export * from './flashcards.schema';
-export * from './flashcard-tags.schema';
+export * from './tags.schema';
 export * from './flashcard-examples.schema';

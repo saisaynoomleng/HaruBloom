@@ -7,6 +7,7 @@ import {
 } from './schema-helper';
 import { sql } from 'drizzle-orm';
 import { ChatTable } from './chats.schema';
+import { TagTable } from './tags.schema';
 
 export const FlashcardTable = t.pgTable(
   'flashcards',
@@ -16,6 +17,9 @@ export const FlashcardTable = t.pgTable(
       .uuid('user_id')
       .references(() => UserTable.id, { onDelete: 'cascade' })
       .notNull(),
+    tagId: t
+      .uuid('tag_id')
+      .references(() => TagTable.id, { onDelete: 'set null' }),
     question: t.text('question').notNull(),
     answer: t.text('answer').notNull(),
     isFeatured: t.boolean('is_featured').notNull().default(false),
@@ -39,5 +43,6 @@ export const FlashcardTable = t.pgTable(
       .on(table.userId, table.updatedAt)
       .where(sql`${table.isFeatured} IS TRUE`),
     t.index('flashcard_chatId_idx').on(table.sourceChatId),
+    t.index('flashcard_tagId_idx').on(table.tagId),
   ],
 );

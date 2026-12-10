@@ -1,6 +1,5 @@
 import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
-import { timestamps } from './schema-helper';
 
 export const SessionSummaryTable = t.pgTable(
   'session_summaries',
