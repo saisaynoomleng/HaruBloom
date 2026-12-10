@@ -58,7 +58,7 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
         />
       </div>
 
-      <OrderByFilter orderLists={orderLists} />
+      <OrderByFilter orderList={orderLists} />
 
       {isPending ? (
         <BloomlistSkeleton />

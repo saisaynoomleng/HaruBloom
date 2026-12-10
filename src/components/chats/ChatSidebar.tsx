@@ -17,10 +17,13 @@ import {
   useSidebar,
 } from '../ui/sidebar';
 import { useGetAllChats } from '@/hooks/user/chats.hook';
-import { Skeleton } from '../ui/skeleton';
 import { ChatHistorySkeleton } from '../shared/Skeletons';
+import { usePathname } from 'next/navigation';
 
 export const ChatSidebar = () => {
+  const pathname = usePathname();
+  const id = pathname.split('/').filter(Boolean).at(-1);
+
   const { setOpenMobile, isMobile } = useSidebar();
 
   const { data: chats, isPending, isError, refetch } = useGetAllChats();
@@ -84,6 +87,7 @@ export const ChatSidebar = () => {
                         asChild
                         key={chat.id}
                         onClick={() => setOpenMobile(false)}
+                        isActive={id === chat.id}
                       >
                         <Link href={`/chat/${chat.id}`}>{chat.title}</Link>
                       </SidebarMenuButton>
@@ -102,6 +106,7 @@ export const ChatSidebar = () => {
                         asChild
                         key={chat.id}
                         onClick={() => setOpenMobile(false)}
+                        isActive={id === chat.id}
                       >
                         <Link href={`/chat/${chat.id}`}>{chat.title}</Link>
                       </SidebarMenuButton>

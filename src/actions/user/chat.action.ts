@@ -1,9 +1,17 @@
 'use server';
 
-import { ChatsSchema, type ChatsSchemaResult } from '@/lib/data-access-schema';
+import {
+  ChatsSchema,
+  ChatsSchemaForPage,
+  type ChatsSchemaForPageResult,
+  type ChatsSchemaResult,
+} from '@/lib/data-access-schema';
 import type { ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
-import { getAllChatsQuery } from '@/db/query/chats.query';
+import {
+  getAllChatsQuery,
+  getAllChatsQueryForUserPage,
+} from '@/db/query/chats.query';
 
 export const getAllChats = async (): Promise<
   ActionResponseWithData<ChatsSchemaResult>
@@ -21,6 +29,47 @@ export const getAllChats = async (): Promise<
 
     const result = await getAllChatsQuery({ userId: authData.user.id });
     const validatedResult = ChatsSchema.parse(result);
+
+    return {
+      success: true,
+      message: 'Chat data',
+      data: validatedResult,
+    };
+  } catch (error) {
+    console.error('getAllChats error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+      data: [],
+    };
+  }
+};
+
+export const getAllChatsForPage = async ({
+  filterBy,
+  orderBy,
+}: {
+  filterBy: 'all' | 'pinned';
+  orderBy: 'desc' | 'asc';
+}): Promise<ActionResponseWithData<ChatsSchemaForPageResult>> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized!',
+        data: [],
+      };
+    }
+
+    const result = await getAllChatsQueryForUserPage({
+      userId: authData.user.id,
+      filterBy,
+      orderBy,
+    });
+    const validatedResult = ChatsSchemaForPage.parse(result);
 
     return {
       success: true,

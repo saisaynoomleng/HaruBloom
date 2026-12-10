@@ -118,7 +118,7 @@ const TodoListsPage = (): React.JSX.Element => {
       <div className="flex items-center justify-between">
         <div className="flex gap-x-1">
           <FilterByFilter filterList={filterList} name="filter by priority" />
-          <OrderByFilter orderLists={orderList} />
+          <OrderByFilter orderList={orderList} />
           <ResetFilterButton />
         </div>
 

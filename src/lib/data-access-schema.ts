@@ -25,10 +25,21 @@ export type TodoListsSchemaResult = z.output<typeof TodoListsSchema>;
 
 export const ChatsSchema = z.array(
   z.object({
-    title: z.string(),
     id: z.uuid(),
-    updatedAt: z.coerce.date(),
+    title: z.string(),
     isPinned: z.boolean(),
+    updatedAt: z.coerce.date(),
   }),
 );
 export type ChatsSchemaResult = z.output<typeof ChatsSchema>;
+
+export const ChatsSchemaForPage = z.array(
+  z.object({
+    id: z.uuid(),
+    title: z.string(),
+    isPinned: z.boolean(),
+    updatedAt: z.coerce.date(),
+    createdAt: z.coerce.date(),
+  }),
+);
+export type ChatsSchemaForPageResult = z.output<typeof ChatsSchemaForPage>;
