@@ -4,6 +4,8 @@ import {
   deleteChat,
   getAllChats,
   getAllChatsForPage,
+  pinChat,
+  unPinChat,
 } from '@/actions/user/chat.action';
 import { queryKeys } from '@/lib/queryKeys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -48,6 +50,50 @@ export const useDeleteChat = () => {
 
   return useMutation({
     mutationFn: deleteChat,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.chats.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const usePinChat = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: pinChat,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.chats.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useUnPinChat = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: unPinChat,
 
     onSuccess: async (result) => {
       if (!result.success) return toast.error(result.errorMessage);

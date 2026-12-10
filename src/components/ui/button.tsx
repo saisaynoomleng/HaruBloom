@@ -20,7 +20,7 @@ const buttonVariants = cva(
           'bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40',
         link: 'border-4 border-accent border-dotted hover:text-accent',
         filter: 'border-2 border-input hover:border-accent hover:text-accent',
-        create: 'bg-brand-success hover:bg-brand-success/80 group',
+        success: 'bg-brand-success hover:bg-brand-success/80 group',
       },
       size: {
         default:

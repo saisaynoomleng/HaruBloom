@@ -1,5 +1,7 @@
 'use client';
 
+import { PinChat } from '@/components/chats/PinChat';
+import { UnPinChat } from '@/components/chats/UnPinChat';
 import { Bounded } from '@/components/shared/Bounded';
 import { FilterByFilter } from '@/components/shared/FilterByFilter';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
@@ -7,9 +9,14 @@ import { ChatHistorySkeleton } from '@/components/shared/Skeletons';
 import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { useDeleteChat, useGetAllChatsForPage } from '@/hooks/user/chats.hook';
+import {
+  useDeleteChat,
+  useGetAllChatsForPage,
+  usePinChat,
+} from '@/hooks/user/chats.hook';
 import { formatDateUS, replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import type { FilterByFilterList, OrderByFilterList } from '@/lib/types';
+import { clsx } from 'cn';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import React from 'react';
@@ -77,7 +84,10 @@ const ChatHistoriesPage = (): React.JSX.Element => {
             {chats.map((chat) => (
               <li
                 key={chat.id}
-                className="accent-shadow grid grid-cols-4 items-center rounded-sm border px-2 py-1"
+                className={clsx(
+                  'grid grid-cols-4 items-center rounded-sm border px-2 py-1',
+                  chat.isPinned ? 'success-shadow' : 'accent-shadow',
+                )}
               >
                 <p>{chat.title}</p>
                 <p>{formatDateUS(chat.createdAt)}</p>
@@ -89,7 +99,13 @@ const ChatHistoriesPage = (): React.JSX.Element => {
                 </p>
 
                 <div className="flex gap-x-2 place-self-end">
-                  <Button asChild className="shadow-none">
+                  {chat.isPinned ? (
+                    <UnPinChat withText chatId={chat.id} />
+                  ) : (
+                    <PinChat withText chatId={chat.id} />
+                  )}
+
+                  <Button asChild className="shadow-none!">
                     <Link href={`/chat/${chat.id}`}>Continue</Link>
                   </Button>
 
