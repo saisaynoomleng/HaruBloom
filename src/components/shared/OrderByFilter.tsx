@@ -18,12 +18,12 @@ import type { OrderByFilterList } from '@/lib/types';
 type OrderByFilterProps = {
   name?: string;
   className?: string;
-  orderLists: OrderByFilterList[];
+  orderList: OrderByFilterList[];
 };
 
 export const OrderByFilter = ({
   className,
-  orderLists,
+  orderList,
   name = 'Sort By',
 }: OrderByFilterProps): React.JSX.Element => {
   const pathname = usePathname();
@@ -51,7 +51,7 @@ export const OrderByFilter = ({
 
       <DropdownMenuContent>
         <DropdownMenuGroup>
-          {orderLists.map((list, i) => (
+          {orderList.map((list, i) => (
             <DropdownMenuItem
               key={i}
               onClick={() => handleOrder(list.searchParams)}

@@ -43,6 +43,14 @@ export const queryKeys = {
     },
     chats: {
       all: ['user', 'chats'],
+      list: ({ filterBy, orderBy }: { filterBy: string; orderBy: string }) => [
+        'user',
+        'chats',
+        'filterBy',
+        filterBy,
+        'orderBy',
+        orderBy,
+      ],
     },
   },
 };
