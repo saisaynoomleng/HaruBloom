@@ -6,12 +6,15 @@ import {
   type ChatsSchemaForPageResult,
   type ChatsSchemaResult,
 } from '@/lib/data-access-schema';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
 import {
   getAllChatsQuery,
   getAllChatsQueryForUserPage,
 } from '@/db/query/chats.query';
+import db from '@/db';
+import { ChatTable } from '@/db/schema';
+import { and, eq } from 'drizzle-orm';
 
 export const getAllChats = async (): Promise<
   ActionResponseWithData<ChatsSchemaResult>
@@ -83,6 +86,45 @@ export const getAllChatsForPage = async ({
       success: false,
       errorMessage: 'Something went wrong, try again later.',
       data: [],
+    };
+  }
+};
+
+export const deleteChat = async (chatId: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [deleteChat] = await db
+      .delete(ChatTable)
+      .where(and(eq(ChatTable.userId, user.id), eq(ChatTable.id, chatId)))
+      .returning({ id: ChatTable.id });
+
+    if (!deleteChat) {
+      return {
+        success: false,
+        errorMessage: 'Cannot delete the chat right now',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Chat deleted',
+    };
+  } catch (error) {
+    console.error('deleteChat error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later',
     };
   }
 };

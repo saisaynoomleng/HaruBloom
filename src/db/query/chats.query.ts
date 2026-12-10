@@ -43,6 +43,7 @@ export const getAllChatsQueryForUserPage = async ({
       updatedAt: ChatTable.updatedAt,
       createdAt: ChatTable.createdAt,
       isPinned: ChatTable.isPinned,
+      mode: ChatTable.mode,
     })
     .from(ChatTable)
     .where(where)

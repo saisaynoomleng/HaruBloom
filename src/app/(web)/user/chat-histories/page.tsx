@@ -7,8 +7,8 @@ import { ChatHistorySkeleton } from '@/components/shared/Skeletons';
 import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { useGetAllChatsForPage } from '@/hooks/user/chats.hook';
-import { formatDateUS } from '@/lib/formatter';
+import { useDeleteChat, useGetAllChatsForPage } from '@/hooks/user/chats.hook';
+import { formatDateUS, replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import type { FilterByFilterList, OrderByFilterList } from '@/lib/types';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -30,6 +30,8 @@ const ChatHistoriesPage = (): React.JSX.Element => {
     filterBy: filterBy as 'all' | 'pinned',
     orderBy: orderBy as 'asc' | 'desc',
   });
+
+  const deleteAction = useDeleteChat();
 
   const filterList: FilterByFilterList[] = [
     { title: 'Pinned', searchParams: 'pinned' },
@@ -75,17 +77,26 @@ const ChatHistoriesPage = (): React.JSX.Element => {
             {chats.map((chat) => (
               <li
                 key={chat.id}
-                className="accent-shadow grid grid-cols-3 items-center rounded-sm border px-2 py-1"
+                className="accent-shadow grid grid-cols-4 items-center rounded-sm border px-2 py-1"
               >
                 <p>{chat.title}</p>
                 <p>{formatDateUS(chat.createdAt)}</p>
+                <p>
+                  Mode:{' '}
+                  <span className="text-accent">
+                    {toTitleCase(replaceUnderscore(chat.mode))}
+                  </span>
+                </p>
 
                 <div className="flex gap-x-2 place-self-end">
                   <Button asChild className="shadow-none">
                     <Link href={`/chat/${chat.id}`}>Continue</Link>
                   </Button>
 
-                  <Button variant={'destructive'}>
+                  <Button
+                    variant={'destructive'}
+                    onClick={async () => deleteAction.mutateAsync(chat.id)}
+                  >
                     <FaTrashAlt aria-hidden />
                     <span className="sr-only">Delete this chat</span>
                   </Button>

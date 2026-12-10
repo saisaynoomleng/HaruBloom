@@ -1,8 +1,13 @@
 'use client';
 
-import { getAllChats, getAllChatsForPage } from '@/actions/user/chat.action';
+import {
+  deleteChat,
+  getAllChats,
+  getAllChatsForPage,
+} from '@/actions/user/chat.action';
 import { queryKeys } from '@/lib/queryKeys';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 
 export const useGetAllChats = () => {
   return useQuery({
@@ -34,6 +39,28 @@ export const useGetAllChatsForPage = ({
       if (!result.success) throw new Error(result.errorMessage);
 
       return result.data;
+    },
+  });
+};
+
+export const useDeleteChat = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteChat,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.chats.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later.');
     },
   });
 };
