@@ -128,3 +128,89 @@ export const deleteChat = async (chatId: string): Promise<ActionResponse> => {
     };
   }
 };
+
+export const pinChat = async (chatId: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [pinned] = await db
+      .update(ChatTable)
+      .set({
+        isPinned: true,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(ChatTable.userId, user.id), eq(ChatTable.id, chatId)))
+      .returning({ id: ChatTable.id });
+
+    if (!pinned) {
+      return {
+        success: false,
+        errorMessage: 'Cannot pin the chat right now, try again',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Chat is pinned successfully!',
+    };
+  } catch (error) {
+    console.error('pinChat error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const unPinChat = async (chatId: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [pinned] = await db
+      .update(ChatTable)
+      .set({
+        isPinned: false,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(ChatTable.userId, user.id), eq(ChatTable.id, chatId)))
+      .returning({ id: ChatTable.id });
+
+    if (!pinned) {
+      return {
+        success: false,
+        errorMessage: 'Cannot un-pin the chat right now, try again',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Chat is pinned successfully!',
+    };
+  } catch (error) {
+    console.error('unPinChat error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};

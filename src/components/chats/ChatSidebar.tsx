@@ -19,6 +19,8 @@ import {
 import { useGetAllChats } from '@/hooks/user/chats.hook';
 import { ChatHistorySkeleton } from '../shared/Skeletons';
 import { usePathname } from 'next/navigation';
+import { PinChat } from './PinChat';
+import { UnPinChat } from './UnPinChat';
 
 export const ChatSidebar = () => {
   const pathname = usePathname();
@@ -83,14 +85,18 @@ export const ChatSidebar = () => {
                 <SidebarMenu>
                   {pinned &&
                     pinned.map((chat) => (
-                      <SidebarMenuButton
-                        asChild
-                        key={chat.id}
-                        onClick={() => setOpenMobile(false)}
-                        isActive={id === chat.id}
-                      >
-                        <Link href={`/chat/${chat.id}`}>{chat.title}</Link>
-                      </SidebarMenuButton>
+                      <SidebarMenuItem key={chat.id}>
+                        <SidebarMenuButton
+                          asChild
+                          onClick={() => setOpenMobile(false)}
+                          isActive={id === chat.id}
+                        >
+                          <Link href={`/chat/${chat.id}`}>{chat.title}</Link>
+                        </SidebarMenuButton>
+                        <SidebarMenuAction asChild showOnHover>
+                          <UnPinChat chatId={chat.id} />
+                        </SidebarMenuAction>
+                      </SidebarMenuItem>
                     ))}
                 </SidebarMenu>
               </SidebarGroupContent>
@@ -102,14 +108,18 @@ export const ChatSidebar = () => {
                 <SidebarMenu>
                   {unpinned &&
                     unpinned.map((chat) => (
-                      <SidebarMenuButton
-                        asChild
-                        key={chat.id}
-                        onClick={() => setOpenMobile(false)}
-                        isActive={id === chat.id}
-                      >
-                        <Link href={`/chat/${chat.id}`}>{chat.title}</Link>
-                      </SidebarMenuButton>
+                      <SidebarMenuItem key={chat.id}>
+                        <SidebarMenuButton
+                          asChild
+                          onClick={() => setOpenMobile(false)}
+                          isActive={id === chat.id}
+                        >
+                          <Link href={`/chat/${chat.id}`}>{chat.title}</Link>
+                        </SidebarMenuButton>
+                        <SidebarMenuAction asChild showOnHover>
+                          <PinChat chatId={chat.id} />
+                        </SidebarMenuAction>
+                      </SidebarMenuItem>
                     ))}
                 </SidebarMenu>
               </SidebarGroupContent>
