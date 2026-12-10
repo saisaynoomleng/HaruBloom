@@ -4,6 +4,9 @@ import React, { useRef, useState } from 'react';
 import { useChat } from '@ai-sdk/react';
 import {
   MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@/components/ui/message-scroller';
@@ -17,6 +20,14 @@ import { Loading } from '@/components/shared/Loading';
 import { Button } from '@/components/ui/button';
 import { IoStop } from 'react-icons/io5';
 import UserBubble from './UserBubble';
+import {
+  Message,
+  MessageContent,
+  MessageFooter,
+} from '@/components/ui/message';
+import { Streamdown } from 'streamdown';
+import { BsArrowClockwise } from 'react-icons/bs';
+import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
 
 type ChatWindowProps = {
   className?: string;
@@ -78,18 +89,68 @@ const ChatWindow = ({ className }: ChatWindowProps): React.JSX.Element => {
           <EmptyChat />
         ) : (
           <MessageScroller className="min-h-0 flex-1">
-            <MessageScrollerViewport className="h-full">
-              {messages.map((message) => {
-                if (message.role === 'user')
+            <MessageScrollerViewport className="h-full overflow-y-auto overscroll-contain">
+              <MessageScrollerContent aria-busy={haruThinking}>
+                {messages.map((message) => {
+                  if (message.role === 'user')
+                    return (
+                      <UserBubble
+                        key={message.id}
+                        id={message.id}
+                        parts={message.parts}
+                      />
+                    );
+
                   return (
-                    <UserBubble
+                    <MessageScrollerItem
                       key={message.id}
-                      id={message.id}
-                      parts={message.parts}
-                    />
+                      messageId={message.id}
+                    >
+                      <Message align="start">
+                        <MessageContent>
+                          {message.parts.map((part, i) => {
+                            switch (part.type) {
+                              case 'text':
+                                return (
+                                  <Streamdown
+                                    key={`${message.id}-${i}`}
+                                    isAnimating={haruThinking}
+                                    className="md:text-fs-500"
+                                    components={StreamdownComponents}
+                                  >
+                                    {part.text}
+                                  </Streamdown>
+                                );
+                            }
+                          })}
+
+                          <MessageFooter>
+                            {error && (
+                              <p className="text-destructive">
+                                Oh no! An error occurred.
+                              </p>
+                            )}
+
+                            <Button
+                              size={'sm'}
+                              variant={'outline'}
+                              type="button"
+                              disabled={haruThinking}
+                              onClick={() => regenerate()}
+                              className={clsx(haruThinking && 'hidden')}
+                            >
+                              <BsArrowClockwise />
+                              <span>Retry</span>
+                            </Button>
+                          </MessageFooter>
+                        </MessageContent>
+                      </Message>
+                    </MessageScrollerItem>
                   );
-              })}
+                })}
+              </MessageScrollerContent>
             </MessageScrollerViewport>
+            <MessageScrollerButton />
           </MessageScroller>
         )}
 
