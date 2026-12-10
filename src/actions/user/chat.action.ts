@@ -1,19 +1,12 @@
 'use server';
 
-import db from '@/db';
+import { ChatsSchema, type ChatsSchemaResult } from '@/lib/data-access-schema';
+import type { ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
-import { ChatTable } from '@/db/schema';
-import type { GetAllDataResult } from '@/lib/types';
-
-type ChatListItem = {
-  id: string;
-  title: string;
-  updatedAt: string | Date;
-  isPinned: boolean;
-};
+import { getAllChatsQuery } from '@/db/query/chats.query';
 
 export const getAllChats = async (): Promise<
-  GetAllDataResult<ChatListItem[]>
+  ActionResponseWithData<ChatsSchemaResult>
 > => {
   try {
     const authData = await getUserAuth();
@@ -21,39 +14,21 @@ export const getAllChats = async (): Promise<
     if (!authData) {
       return {
         success: false,
-        errorMessage: 'Unauthorized',
+        errorMessage: 'Unauthorized!',
         data: [],
       };
     }
 
-    const { user } = authData;
-
-    const chats = await db.query.ChatTable.findMany({
-      columns: {
-        id: true,
-        title: true,
-        updatedAt: true,
-        isPinned: true,
-      },
-      where: { userId: user.id },
-      orderBy: { updatedAt: 'desc' },
-      limit: 100,
-    });
-
-    if (!chats) {
-      return {
-        success: false,
-        errorMessage: 'Unable to get the chats',
-        data: [],
-      };
-    }
+    const result = await getAllChatsQuery({ userId: authData.user.id });
+    const validatedResult = ChatsSchema.parse(result);
 
     return {
       success: true,
-      data: chats,
+      message: 'Chat data',
+      data: validatedResult,
     };
   } catch (error) {
-    console.log('getAllChats error', error);
+    console.error('getAllChats error', error);
 
     return {
       success: false,

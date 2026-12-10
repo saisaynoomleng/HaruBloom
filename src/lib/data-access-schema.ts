@@ -8,7 +8,7 @@ export const BloomlistsSchema = z.array(
     totalTodos: z.int().nonnegative(),
   }),
 );
-export type BloomlistsSchemaOutput = z.output<typeof BloomlistsSchema>;
+export type BloomlistsSchemaResult = z.output<typeof BloomlistsSchema>;
 
 export const TodoListsSchema = z.array(
   z.object({
@@ -21,4 +21,14 @@ export const TodoListsSchema = z.array(
     dueAt: z.coerce.date().nullable(),
   }),
 );
-export type TodoListsSchemaOutput = z.output<typeof TodoListsSchema>;
+export type TodoListsSchemaResult = z.output<typeof TodoListsSchema>;
+
+export const ChatsSchema = z.array(
+  z.object({
+    title: z.string(),
+    id: z.uuid(),
+    updatedAt: z.coerce.date(),
+    isPinned: z.boolean(),
+  }),
+);
+export type ChatsSchemaResult = z.output<typeof ChatsSchema>;

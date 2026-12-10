@@ -12,7 +12,7 @@ import db from '@/db';
 import { BloomlistTable } from '@/db/schema';
 import {
   BloomlistsSchema,
-  type BloomlistsSchemaOutput,
+  type BloomlistsSchemaResult,
 } from '@/lib/data-access-schema';
 import {
   deleteBloomlistQuery,
@@ -23,7 +23,7 @@ import {
 
 export const getBloomlists = async (
   orderBy: 'asc' | 'desc',
-): Promise<ActionResponseWithData<BloomlistsSchemaOutput>> => {
+): Promise<ActionResponseWithData<BloomlistsSchemaResult>> => {
   try {
     const authData = await getUserAuth();
 

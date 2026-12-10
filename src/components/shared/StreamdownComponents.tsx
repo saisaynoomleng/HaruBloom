@@ -1,4 +1,3 @@
-import { TbFlowerFilled } from 'react-icons/tb';
 import { defaultComponents, type Components } from 'streamdown';
 
 const DefaultH1 = defaultComponents.h1;
@@ -16,19 +15,18 @@ const DefaultOl = defaultComponents.ol;
 const DefaultUl = defaultComponents.ul;
 
 export const StreamdownComponents: Components = {
-  ol: (props) => <DefaultOl {...props} className="list-inside" />,
-  ul: (props) => <DefaultUl {...props} className="list-inside" />,
-  li: (props) => (
-    <DefaultLi
-      {...props}
-      className="marker:text-accent flex list-none items-center gap-x-1"
-    >
-      <span className="text-accent">
-        <TbFlowerFilled aria-hidden className="size-4" />
-      </span>
-      {props.children}
-    </DefaultLi>
+  ol: (props) => (
+    <DefaultOl {...props} className="list-outside list-decimal pl-6" />
   ),
+
+  ul: (props) => (
+    <DefaultUl
+      {...props}
+      className="[&>li]:before:text-accent list-none pl-0 [&>li]:relative [&>li]:pl-6 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:content-['✿']"
+    />
+  ),
+
+  li: (props) => <DefaultLi {...props} className="marker:text-accent pl-1" />,
 
   h1: (props) => <DefaultH1 {...props} className="font-header" />,
   h2: (props) => <DefaultH2 {...props} className="font-header" />,
@@ -40,7 +38,7 @@ export const StreamdownComponents: Components = {
   p: (props) => <DefaultP {...props} />,
 
   strong: (props) => (
-    <DefaultStrong {...props} className="text-accent font-semibold" />
+    <DefaultStrong {...props} className="text-accent font-normal" />
   ),
 
   em: (props) => (
