@@ -5,6 +5,10 @@ export const env = createEnv({
   emptyStringAsUndefined: true,
   server: {
     OPENAI_API_KEY: z.string().min(1, { error: 'OpenAI API key is required' }),
+    MODEL_TIER_1: z.string().min(1, { error: 'Model Tier 1 is required' }),
+    MODEL_TIER_2: z.string().min(1, { error: 'Model Tier 2 is required' }),
+    MODEL_TIER_3: z.string().min(1, { error: 'Model Tier 3 is required' }),
+    MODEL_TIER_4: z.string().min(1, { error: 'Model Tier 4 is required' }),
 
     OPEN_METEO_GEOCODING_URL: z.url({ error: 'Must be a valid URL' }),
 
@@ -55,6 +59,10 @@ export const env = createEnv({
   },
   runtimeEnv: {
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
+    MODEL_TIER_1: process.env.MODEL_TIER_1,
+    MODEL_TIER_2: process.env.MODEL_TIER_2,
+    MODEL_TIER_3: process.env.MODEL_TIER_3,
+    MODEL_TIER_4: process.env.MODEL_TIER_4,
 
     OPEN_METEO_GEOCODING_URL: process.env.OPEN_METEO_GEOCODING_URL,
 

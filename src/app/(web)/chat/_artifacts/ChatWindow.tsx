@@ -1,0 +1,126 @@
+'use client';
+
+import React, { useRef, useState } from 'react';
+import { useChat } from '@ai-sdk/react';
+import {
+  MessageScroller,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from '@/components/ui/message-scroller';
+import { clsx, twMerge } from 'cn';
+import { useSearchParams } from 'next/navigation';
+import { Card, CardContent } from '@/components/ui/card';
+import { replaceDash, toTitleCase } from '@/lib/formatter';
+import EmptyChat from './EmptyChat';
+import ChatForm from './ChatForm';
+import { Loading } from '@/components/shared/Loading';
+import { Button } from '@/components/ui/button';
+import { IoStop } from 'react-icons/io5';
+import UserBubble from './UserBubble';
+
+type ChatWindowProps = {
+  className?: string;
+};
+
+const ChatWindow = ({ className }: ChatWindowProps): React.JSX.Element => {
+  const searchParams = useSearchParams();
+  const [text, setText] = useState<string>('');
+
+  const mode = searchParams.get('mode') ?? 'free-bloom';
+  const correctionSytle = searchParams.get('correction-style') ?? 'soft-breeze';
+
+  const { messages, sendMessage, status, regenerate, error } = useChat();
+
+  const haruThinking = status === 'streaming' || status === 'submitted';
+  const canSend = text.trim().length > 0 && !haruThinking;
+
+  const onSend = (e: React.SubmitEvent) => {
+    e.preventDefault();
+
+    if (!canSend) return;
+
+    sendMessage({ text });
+    setText('');
+  };
+
+  return (
+    <MessageScrollerProvider autoScroll>
+      <div
+        className={twMerge(
+          clsx('relative flex h-full min-h-0 flex-col gap-y-2', className),
+        )}
+      >
+        <div className="flex items-center justify-center gap-x-4 md:gap-x-6">
+          <Card className="dashboard-section">
+            <CardContent>
+              <p>
+                Mode:{' '}
+                <span className="text-accent font-semibold">
+                  {toTitleCase(replaceDash(mode))}
+                </span>
+              </p>
+            </CardContent>
+          </Card>
+
+          <Card className="dashboard-section">
+            <CardContent>
+              <p>
+                Style:{' '}
+                <span className="text-accent font-semibold">
+                  {toTitleCase(replaceDash(correctionSytle))}
+                </span>
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+
+        {messages.length === 0 ? (
+          <EmptyChat />
+        ) : (
+          <MessageScroller className="min-h-0 flex-1">
+            <MessageScrollerViewport className="h-full">
+              {messages.map((message) => {
+                if (message.role === 'user')
+                  return (
+                    <UserBubble
+                      key={message.id}
+                      id={message.id}
+                      parts={message.parts}
+                    />
+                  );
+              })}
+            </MessageScrollerViewport>
+          </MessageScroller>
+        )}
+
+        {haruThinking && (
+          <div className="flex flex-col gap-y-4">
+            <p className="flex items-end gap-x-1">
+              Haru is thinking{' '}
+              <span>
+                <Loading />
+              </span>
+            </p>
+            <Button
+              variant={'destructive'}
+              type="button"
+              onClick={() => stop()}
+              className="inline-block w-fit"
+            >
+              <IoStop aria-hidden />
+            </Button>
+          </div>
+        )}
+
+        <ChatForm
+          loading={haruThinking}
+          onSubmit={onSend}
+          text={text}
+          setText={setText}
+        />
+      </div>
+    </MessageScrollerProvider>
+  );
+};
+
+export default ChatWindow;
