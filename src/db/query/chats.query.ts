@@ -2,7 +2,7 @@
 
 import { and, asc, desc, eq } from 'drizzle-orm';
 import db from '..';
-import { ChatTable } from '../schema/chat.schema';
+import { ChatTable } from '../schema/chats.schema';
 
 type GetAllChatsQueryProps = {
   userId: string;

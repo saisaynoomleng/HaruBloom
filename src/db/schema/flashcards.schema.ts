@@ -1,0 +1,43 @@
+import * as t from 'drizzle-orm/pg-core';
+import { UserTable } from './users.schema';
+import {
+  flashcardDifficulty,
+  flashcardType,
+  timestamps,
+} from './schema-helper';
+import { sql } from 'drizzle-orm';
+import { ChatTable } from './chats.schema';
+
+export const FlashcardTable = t.pgTable(
+  'flashcards',
+  {
+    id: t.uuid('id').primaryKey().defaultRandom(),
+    userId: t
+      .uuid('user_id')
+      .references(() => UserTable.id, { onDelete: 'cascade' })
+      .notNull(),
+    question: t.text('question').notNull(),
+    answer: t.text('answer').notNull(),
+    isFeatured: t.boolean('is_featured').notNull().default(false),
+    isArchived: t.boolean('is_archived').notNull().default(false),
+    type: flashcardType('type').notNull().default('free_conversation'),
+    difficulty: flashcardDifficulty('difficulty').notNull().default('beginner'),
+    explanation: t.text('explanation'),
+    sourceChatId: t
+      .uuid('source_chat_id')
+      .references(() => ChatTable.id, { onDelete: 'set null' }),
+    sourceUserMessageId: t.text('source_user_message_id'),
+    sourceAssistantMessageId: t.text('source_assistant_message_id'),
+    nextReviewAt: t.timestamp('next_review_at', { withTimezone: true }),
+    lastReviewAt: t.timestamp('last_review_at', { withTimezone: true }),
+    ...timestamps,
+  },
+  (table) => [
+    t.index('flashcard_userId_featured_idx').on(table.userId, table.isFeatured),
+    t
+      .index('flashcard_user_featured_idx')
+      .on(table.userId, table.updatedAt)
+      .where(sql`${table.isFeatured} IS TRUE`),
+    t.index('flashcard_chatId_idx').on(table.sourceChatId),
+  ],
+);
