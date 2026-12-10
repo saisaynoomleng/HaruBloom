@@ -10,4 +10,7 @@ export * from './testimonials.schema';
 export * from './feature-requests.schema';
 export * from './report-issues.schema';
 export * from './chat-messages.schema';
-export * from './chat.schema';
+export * from './chats.schema';
+export * from './flashcards.schema';
+export * from './flashcard-tags.schema';
+export * from './flashcard-examples.schema';

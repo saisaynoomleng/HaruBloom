@@ -1,5 +1,5 @@
 import * as t from 'drizzle-orm/pg-core';
-import { ChatTable } from './chat.schema';
+import { ChatTable } from './chats.schema';
 import {
   chatMessageRole,
   chatMessageStatus,
