@@ -81,7 +81,7 @@ const ChatHistoriesPage = (): React.JSX.Element => {
                 <p>{formatDateUS(chat.createdAt)}</p>
 
                 <div className="flex gap-x-2 place-self-end">
-                  <Button asChild>
+                  <Button asChild className="shadow-none">
                     <Link href={`/chat/${chat.id}`}>Continue</Link>
                   </Button>
 
