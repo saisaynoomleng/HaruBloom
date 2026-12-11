@@ -6,21 +6,34 @@ import { Loading } from '@/components/shared/Loading';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
 import { BloomtagsSkeleton } from '@/components/shared/Skeletons';
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTrigger,
+  AlertDialogTitle,
+  AlertDialogDescription,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import {
   useCreateBloomtag,
+  useDeleteBloomtag,
   useGetAllBloomtags,
 } from '@/hooks/user/bloomtags.hook';
 import { formatDateUS } from '@/lib/formatter';
 import type { FilterList } from '@/lib/types';
 import { useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
+import { FaTrashAlt } from 'react-icons/fa';
 
 const BloomTagsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
 
   const createAction = useCreateBloomtag();
+  const deleteAction = useDeleteBloomtag();
 
   const sortBy = searchParams.get('sortBy') as 'asc' | 'desc';
   const orderBy = searchParams.get('orderBy') as 'asc' | 'desc';
@@ -112,6 +125,40 @@ const BloomTagsPage = (): React.JSX.Element => {
                 <p>
                   Created On: <span>{formatDateUS(tag.createdAt)}</span>
                 </p>
+
+                <div className="flex justify-end gap-x-2">
+                  <AlertDialog>
+                    <AlertDialogTrigger asChild>
+                      <Button variant={'destructive'}>
+                        <span>
+                          <FaTrashAlt aria-hidden />
+                        </span>
+                        <span className="sr-only">Delete tag</span>
+                      </Button>
+                    </AlertDialogTrigger>
+
+                    <AlertDialogContent>
+                      <AlertDialogHeader>
+                        <AlertDialogTitle>
+                          Are you sure to delete this tag?
+                        </AlertDialogTitle>
+                        <AlertDialogDescription>
+                          This action cannot be undone.
+                        </AlertDialogDescription>
+                      </AlertDialogHeader>
+
+                      <AlertDialogFooter>
+                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                        <Button
+                          variant={'destructive'}
+                          onClick={async () => deleteAction.mutateAsync(tag.id)}
+                        >
+                          Delete
+                        </Button>
+                      </AlertDialogFooter>
+                    </AlertDialogContent>
+                  </AlertDialog>
+                </div>
               </div>
             ))
           )}
