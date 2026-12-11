@@ -13,6 +13,7 @@ import {
   BloomtagsSchema,
   type BloomtagsResult,
 } from '@/lib/data-access-schema';
+import { and, eq } from 'drizzle-orm';
 
 export const getUserTags = async () => {
   const authData = await getUserAuth();
@@ -126,6 +127,43 @@ export const getAllBloomtags = async ({
       success: false,
       errorMessage: 'Something went wrong, try again later.',
       data: { hasMore: false, rows: [] },
+    };
+  }
+};
+
+export const deleteBloomtag = async (id: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const deleteTag = await db
+      .delete(TagTable)
+      .where(and(eq(TagTable.id, id), eq(TagTable.userId, authData.user.id)))
+      .returning({ id: TagTable.id });
+
+    if (!deleteTag) {
+      return {
+        success: false,
+        errorMessage: 'Error deleting a Bloomtag, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloomtag deleted',
+    };
+  } catch (error) {
+    console.error('deleteBloomtag error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
     };
   }
 };
