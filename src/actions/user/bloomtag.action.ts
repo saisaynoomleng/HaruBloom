@@ -1,14 +1,18 @@
 'use server';
 
-import { getUserTagsQuery } from '@/db/query/tags.query';
+import { getAllTagsQuery, getUserTagsQuery } from '@/db/query/tags.query';
 import { getUserAuth } from '../auth.action';
-import type { ActionResponse } from '@/lib/types';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   CreateBloomTagFormSchema,
   type CreateBloomTagFormInput,
 } from '@/lib/zod-schema';
 import db from '@/db';
 import { TagTable } from '@/db/schema';
+import {
+  BloomtagsSchema,
+  type BloomtagsResult,
+} from '@/lib/data-access-schema';
 
 export const getUserTags = async () => {
   const authData = await getUserAuth();
@@ -75,6 +79,53 @@ export const createBloomtag = async (
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const getAllBloomtags = async ({
+  orderBy,
+  sortBy,
+  limit,
+}: {
+  orderBy: 'asc' | 'desc';
+  sortBy: 'asc' | 'desc';
+  limit: number;
+}): Promise<ActionResponseWithData<BloomtagsResult>> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+        data: [],
+      };
+    }
+
+    const { user } = authData;
+
+    const result = await getAllTagsQuery({
+      orderBy,
+      sortBy,
+      userId: user.id,
+      limit,
+    });
+
+    const validated = BloomtagsSchema.parse(result);
+
+    return {
+      success: true,
+      message: 'All bloomtags',
+      data: validated,
+    };
+  } catch (error) {
+    console.error('getAllBloomtags error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+      data: [],
     };
   }
 };

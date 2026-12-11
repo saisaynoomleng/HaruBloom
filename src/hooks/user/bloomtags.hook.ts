@@ -1,6 +1,10 @@
 'use client';
 
-import { createBloomtag, getUserTags } from '@/actions/user/bloomtag.action';
+import {
+  createBloomtag,
+  getAllBloomtags,
+  getUserTags,
+} from '@/actions/user/bloomtag.action';
 import { queryKeys } from '@/lib/queryKeys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
@@ -35,6 +39,28 @@ export const useCreateBloomtag = () => {
 
     onError: () => {
       return toast.error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useGetAllBloomtags = ({
+  orderBy,
+  sortBy,
+  limit,
+}: {
+  orderBy: 'asc' | 'desc';
+  sortBy: 'asc' | 'desc';
+  limit: number;
+}) => {
+  return useQuery({
+    queryKey: queryKeys.user.tags.list({ orderBy, sortBy, limit }),
+
+    queryFn: async () => {
+      const result = await getAllBloomtags({ orderBy, sortBy, limit });
+
+      if (!result.success) throw new Error(result.errorMessage);
+
+      return result.data;
     },
   });
 };

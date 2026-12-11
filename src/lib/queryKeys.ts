@@ -76,6 +76,25 @@ export const queryKeys = {
     },
     tags: {
       all: ['user', 'tags'] as const,
+      list: ({
+        orderBy,
+        sortBy,
+        limit,
+      }: {
+        orderBy: 'asc' | 'desc';
+        sortBy: 'asc' | 'desc';
+        limit: number;
+      }) =>
+        [
+          'user',
+          'tags',
+          'orderBy',
+          orderBy,
+          'sortBy',
+          sortBy,
+          'limit',
+          limit,
+        ] as const,
     },
   },
 };
