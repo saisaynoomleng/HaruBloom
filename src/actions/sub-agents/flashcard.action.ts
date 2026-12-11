@@ -11,7 +11,6 @@ import { env } from '@/lib/env/server';
 import db from '@/db';
 import {
   ChatMessageTable,
-  ChatTable,
   FlashcardExampleTable,
   FlashcardTable,
 } from '@/db/schema';
@@ -46,15 +45,17 @@ const FlashcardOutputSchema = z.object({
 
 const FlashcardInputSchema = z.object({
   chatId: z.uuid(),
-  userMesssageId: z.string(),
+  userMessageId: z.string(),
   assistantMessageId: z.string(),
-  type: z.enum([
-    'free_conversation',
-    'grammar',
-    'role-play',
-    'vocabulary',
-    'test_prep',
-  ]),
+  mode: z
+    .enum([
+      'free_conversation',
+      'grammar',
+      'role_play',
+      'vocabulary',
+      'test_prep',
+    ])
+    .default('free_conversation'),
 });
 export type FlashcardInputType = z.input<typeof FlashcardInputSchema>;
 
@@ -62,10 +63,11 @@ const flashcardAgent = createOpenAI({ apiKey: env.OPENAI_API_KEY });
 
 export const createFlashcard = async ({
   chatId,
-  userMesssageId,
+  userMessageId,
   assistantMessageId,
 }: FlashcardInputType): Promise<ActionResponse> => {
   try {
+    console.log('user message id', userMessageId);
     const authData = await getUserAuth();
 
     if (!authData) {
@@ -79,14 +81,14 @@ export const createFlashcard = async ({
 
     const result = FlashcardInputSchema.safeParse({
       chatId,
-      userMesssageId,
+      userMessageId,
       assistantMessageId,
     });
 
     if (!result.success) {
       return {
         success: false,
-        errorMessage: 'Invalid request body',
+        errorMessage: result.error.issues[0].message,
       };
     }
 
@@ -114,14 +116,14 @@ export const createFlashcard = async ({
         and(
           eq(ChatMessageTable.chatId, chat.id),
           inArray(ChatMessageTable.id, [
-            input.userMesssageId,
+            input.userMessageId,
             input.assistantMessageId,
           ]),
         ),
       );
 
     const userMessage = messages.find(
-      (message) => message.id === input.userMesssageId,
+      (message) => message.id === input.userMessageId,
     );
 
     const assistantMessage = messages.find(
@@ -170,7 +172,7 @@ export const createFlashcard = async ({
       ${answer}
       `,
       output: Output.object({
-        name: 'Flashcard output',
+        name: 'flashcard_output',
         schema: FlashcardOutputSchema,
       }),
       providerOptions: {
@@ -187,12 +189,12 @@ export const createFlashcard = async ({
         userId: user.id,
         question: output.question,
         answer: output.answer,
-        type: input.type,
+        type: input.mode,
         difficulty: output.difficulty,
         explanation: output.explanation,
         sourceChatId: input.chatId,
         sourceAssistantMessageId: input.assistantMessageId,
-        sourceUserMessageId: input.userMesssageId,
+        sourceUserMessageId: input.userMessageId,
       })
       .returning({ id: FlashcardTable.id });
 

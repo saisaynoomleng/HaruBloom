@@ -107,11 +107,22 @@ export async function POST(req: NextRequest) {
 
     result.consumeStream();
 
+    const userMessageId = [...messages]
+      .reverse()
+      .find((message) => message.role === 'user')?.id;
+
     return createUIMessageStreamResponse({
       stream: toUIMessageStream({
         stream: result.stream,
         originalMessages: messages,
         generateMessageId: () => assistantMessageId,
+        messageMetadata: ({ part }) => {
+          if (part.type === 'finish') {
+            return {
+              userMessageId,
+            };
+          }
+        },
 
         onEnd: async ({ messages: finalMessages }) => {
           try {
