@@ -5,7 +5,7 @@ import {
   ReportIssueFormSchema,
   type ReportIssueFormInput,
 } from '@/lib/zod-schema';
-import { getUserAuthQuery } from '../auth.action';
+import { getUserAuth } from '../auth.action';
 import db from '@/db';
 import { ReportIssueTable } from '@/db/schema';
 import { renderReportIssueEmail } from '@/components/emails/templates/ReportIssueEmail';
@@ -17,7 +17,7 @@ export const createReportIssue = async (
   data: ReportIssueFormInput,
 ): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuthQuery();
+    const authData = await getUserAuth();
 
     if (!authData) {
       return {
