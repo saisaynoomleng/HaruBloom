@@ -5,11 +5,14 @@ import {
   type GetAllFlashcardQueryProps,
 } from '@/db/query/flashcards.query';
 import { getUserAuth } from '../auth.action';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   FlashcardSchema,
   type FlashcardResult,
 } from '@/lib/data-access-schema';
+import db from '@/db';
+import { FlashcardTable } from '@/db/schema';
+import { and, eq } from 'drizzle-orm';
 
 export type GetAllFlashCardProps = Omit<GetAllFlashcardQueryProps, 'userId'>;
 
@@ -66,6 +69,48 @@ export const getAllFlashcard = async ({
       success: false,
       errorMessage: 'Something went wrong, try again later.',
       data: { hasMore: false, rows: [] },
+    };
+  }
+};
+
+export const deleteFlashcard = async (id: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const [deleteFlashcard] = await db
+      .delete(FlashcardTable)
+      .where(
+        and(
+          eq(FlashcardTable.userId, authData.user.id),
+          eq(FlashcardTable.id, id),
+        ),
+      )
+      .returning({ id: FlashcardTable.id });
+
+    if (!deleteFlashcard) {
+      return {
+        success: false,
+        errorMessage: 'Cannot delete a flashcard right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Flashcard deleted successfully',
+    };
+  } catch (error) {
+    console.error('deleteFlashcard error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
     };
   }
 };
