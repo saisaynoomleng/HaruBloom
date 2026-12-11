@@ -74,5 +74,8 @@ export const queryKeys = {
           tag,
         ] as const,
     },
+    tags: {
+      all: ['user', 'tags'] as const,
+    },
   },
 };

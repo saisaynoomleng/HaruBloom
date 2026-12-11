@@ -48,12 +48,11 @@ export type GetAllDataResult<T> =
   | { success: true; data: T }
   | { success: false; errorMessage: string; data: T };
 
-export type OrderByFilterList = {
+export type FilterList = {
   title: string;
   searchParams: string;
 };
-
-export type FilterByFilterList = OrderByFilterList;
+export type FilterByFilterList = FilterList;
 
 export type ChatMode =
   'free_conversation' | 'grammar' | 'role_play' | 'test_prep' | 'vocabulary';

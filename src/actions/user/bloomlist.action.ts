@@ -7,7 +7,7 @@ import {
   type CreateBloomlistFormInput,
   type EditBloomlistFormInput,
 } from '@/lib/zod-schema';
-import { getUserAuth } from '../auth.action';
+import { getUserAuthQuery } from '../auth.action';
 import db from '@/db';
 import { BloomlistTable } from '@/db/schema';
 import {
@@ -25,7 +25,7 @@ export const getBloomlists = async (
   orderBy: 'asc' | 'desc',
 ): Promise<ActionResponseWithData<BloomlistsSchemaResult>> => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {
@@ -61,7 +61,7 @@ export const createBloomlist = async (
   data: CreateBloomlistFormInput,
 ): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {
@@ -116,7 +116,7 @@ export const createBloomlist = async (
 
 export const deleteBloomlist = async (id: string): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {
@@ -154,7 +154,7 @@ export const editBloomlist = async (
   data: EditBloomlistFormInput,
 ): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {
@@ -203,7 +203,7 @@ export const editBloomlist = async (
 
 export const getBloomlistTitle = async (id: string) => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {

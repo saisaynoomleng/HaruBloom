@@ -5,7 +5,7 @@ import {
   FeatureRequestFormSchema,
   type FeatureRequestFormInput,
 } from '@/lib/zod-schema';
-import { getUserAuth } from '../auth.action';
+import { getUserAuthQuery } from '../auth.action';
 import db from '@/db';
 import { FeatureRequestTable } from '@/db/schema';
 import { renderFeatureRequestEmail } from '@/components/emails/templates/FeatureRequestEmail';
@@ -17,7 +17,7 @@ export const createFeatureRequest = async (
   data: FeatureRequestFormInput,
 ): Promise<ActionResponseWithData<FeatureRequestFormInput>> => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {

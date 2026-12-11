@@ -5,7 +5,7 @@ import {
   TestimonialFormSchema,
   type TestimonialFormInput,
 } from '@/lib/zod-schema';
-import { getUserAuth } from '../auth.action';
+import { getUserAuthQuery } from '../auth.action';
 import db from '@/db';
 import { TestimonialTable } from '@/db/schema';
 import { renderTestimonialEmail } from '@/components/emails/templates/TestimonialEmail';
@@ -17,7 +17,7 @@ export const createUserTestimonial = async (
   data: TestimonialFormInput,
 ): Promise<ActionResponseWithData<TestimonialFormInput>> => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {
