@@ -15,7 +15,7 @@ import {
   usePinChat,
 } from '@/hooks/user/chats.hook';
 import { formatDateUS, replaceUnderscore, toTitleCase } from '@/lib/formatter';
-import type { FilterByFilterList, OrderByFilterList } from '@/lib/types';
+import type { FilterByFilterList, FilterList } from '@/lib/types';
 import { clsx } from 'cn';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -45,7 +45,7 @@ const ChatHistoriesPage = (): React.JSX.Element => {
     { title: 'All Chats', searchParams: 'all' },
   ];
 
-  const orderList: OrderByFilterList[] = [
+  const orderList: FilterList[] = [
     { title: 'Lastest', searchParams: 'desc' },
     { title: 'Oldest', searchParams: 'asc' },
   ];

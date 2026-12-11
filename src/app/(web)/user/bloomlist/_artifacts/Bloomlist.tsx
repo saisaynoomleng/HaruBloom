@@ -14,7 +14,7 @@ import {
   useEditBloomlist,
   useGetBloomlists,
 } from '@/hooks/user/bloomlists.hook';
-import type { OrderByFilterList } from '@/lib/types';
+import type { FilterList } from '@/lib/types';
 import { clsx, twMerge } from 'cn';
 import { useSearchParams } from 'next/navigation';
 import type React from 'react';
@@ -27,7 +27,7 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
   const searchParams = useSearchParams();
   const orderBy = searchParams.get('orderBy');
 
-  const orderLists: OrderByFilterList[] = [
+  const orderLists: FilterList[] = [
     { title: 'Latest', searchParams: 'desc' },
     { title: 'Oldest', searchParams: 'asc' },
   ];

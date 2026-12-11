@@ -5,7 +5,7 @@ import type { CreateImageUploadResult } from '@/lib/types';
 import { S3Client } from '@aws-sdk/client-s3';
 import { createPresignedPost } from '@aws-sdk/s3-presigned-post';
 import z from 'zod';
-import { getUserAuth } from './auth.action';
+import { getUserAuthQuery } from './auth.action';
 import { randomUUID } from 'crypto';
 
 const MAX_BYTES = 1 * 1024 * 1024;
@@ -37,7 +37,7 @@ export const createImageUpload = async (
   input: z.input<typeof inputSchema>,
 ): Promise<CreateImageUploadResult> => {
   try {
-    const authData = await getUserAuth();
+    const authData = await getUserAuthQuery();
 
     if (!authData) {
       return {

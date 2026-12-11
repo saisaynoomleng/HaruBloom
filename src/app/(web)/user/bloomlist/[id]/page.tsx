@@ -24,7 +24,7 @@ import {
   useMarkCompleteTodo,
   useMarkUncompleteTodo,
 } from '@/hooks/user/todos.hook';
-import type { FilterByFilterList, OrderByFilterList } from '@/lib/types';
+import type { FilterByFilterList, FilterList } from '@/lib/types';
 import { useParams, useSearchParams } from 'next/navigation';
 import React from 'react';
 
@@ -56,7 +56,7 @@ const TodoListsPage = (): React.JSX.Element => {
   const uncompleteAction = useMarkUncompleteTodo();
   const editAction = useEditTodo();
 
-  const orderList: OrderByFilterList[] = [
+  const orderList: FilterList[] = [
     {
       title: 'Latest',
       searchParams: 'desc',
