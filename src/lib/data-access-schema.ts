@@ -45,12 +45,15 @@ export const ChatsSchemaForPage = z.array(
 );
 export type ChatsSchemaForPageResult = z.output<typeof ChatsSchemaForPage>;
 
-export const BloomtagsSchema = z.array(
-  z.object({
-    id: z.uuid(),
-    name: z.string(),
-    colorCode: z.string().regex(/^#[a-f0-9]{6}$/i),
-    createdAt: z.coerce.date(),
-  }),
-);
+export const BloomtagsSchema = z.object({
+  hasMore: z.boolean(),
+  rows: z.array(
+    z.object({
+      id: z.uuid(),
+      name: z.string(),
+      colorCode: z.string().regex(/^#[a-f0-9]{6}$/i),
+      createdAt: z.coerce.date(),
+    }),
+  ),
+});
 export type BloomtagsResult = z.output<typeof BloomtagsSchema>;

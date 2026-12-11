@@ -38,7 +38,7 @@ export const CreateBloomTagForm = ({
     resolver: zodResolver(CreateBloomTagFormSchema),
     defaultValues: {
       name: '',
-      colorCode: '',
+      colorCode: '#1a1a1a',
     },
   });
 
