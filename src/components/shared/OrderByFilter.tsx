@@ -19,12 +19,14 @@ type OrderByFilterProps = {
   name?: string;
   className?: string;
   orderList: FilterList[];
+  orderBy?: string;
 };
 
 export const OrderByFilter = ({
   className,
   orderList,
-  name = 'Sort By',
+  name = 'Sort By Date',
+  orderBy = 'orderBy',
 }: OrderByFilterProps): React.JSX.Element => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -33,7 +35,7 @@ export const OrderByFilter = ({
   const handleOrder = (value: string) => {
     const params = new URLSearchParams(searchParams.toString());
 
-    params.set('orderBy', value);
+    params.set(orderBy, value);
 
     router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };

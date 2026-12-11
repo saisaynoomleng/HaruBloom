@@ -29,6 +29,7 @@ import { GoTasklist } from 'react-icons/go';
 import { LuChartColumnStacked } from 'react-icons/lu';
 import { VscChatSparkleError } from 'react-icons/vsc';
 import { HiOutlineDocumentCurrencyDollar } from 'react-icons/hi2';
+import { AiOutlineTags } from 'react-icons/ai';
 
 type SidebarLinkProps = {
   label: string;
@@ -46,6 +47,11 @@ const PERSONAL_LINKS: SidebarLinkProps[] = [
     label: 'Profile',
     href: '/user/profile',
     icon: <FaRegUserCircle aria-hidden />,
+  },
+  {
+    label: 'Bloom Tags',
+    href: '/user/bloomtags',
+    icon: <AiOutlineTags aria-hidden />,
   },
   {
     label: 'Flashcards',
