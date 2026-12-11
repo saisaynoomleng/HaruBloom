@@ -36,7 +36,7 @@ export const TagFilter = ({ className }: TagFilterProps): React.JSX.Element => {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant={'filter'} className={twMerge(className)}>
-          <span>Filter By BloomTags</span>
+          <span>Bloom Tags</span>
           <span>
             <IoIosArrowDropdown aria-hidden />
           </span>
