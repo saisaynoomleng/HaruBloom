@@ -30,12 +30,20 @@ import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
 import { DefaultChatTransport, type UIMessage } from 'ai';
 import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/queryKeys';
+import { CreateFlashCardButton } from '@/components/user/CreateFlashcardButton';
+import type { ChatMode } from '@/lib/types';
 
 type ChatWindowProps = {
   className?: string;
   id: string;
-  initialMessages: UIMessage[];
+  initialMessages: ChatUIMessage[];
 };
+
+type ChatMetadata = {
+  userMessageId?: string;
+};
+
+type ChatUIMessage = UIMessage<ChatMetadata>;
 
 const ChatWindow = ({
   className,
@@ -49,21 +57,22 @@ const ChatWindow = ({
   const mode = searchParams.get('mode') ?? 'free_conversation';
   const style = searchParams.get('style') ?? 'gentle';
 
-  const { messages, sendMessage, status, regenerate, error } = useChat({
-    id,
-    messages: initialMessages,
-    transport: new DefaultChatTransport({
-      api: '/api/chat',
-      prepareSendMessagesRequest({ id, messages }) {
-        return { body: { id, message: messages.at(-1), mode } };
+  const { messages, sendMessage, status, regenerate, error } =
+    useChat<ChatUIMessage>({
+      id,
+      messages: initialMessages,
+      transport: new DefaultChatTransport({
+        api: '/api/chat',
+        prepareSendMessagesRequest({ id, messages }) {
+          return { body: { id, message: messages.at(-1), mode } };
+        },
+      }),
+      onFinish: async () => {
+        await queryClient.invalidateQueries({
+          queryKey: queryKeys.user.chats.all,
+        });
       },
-    }),
-    onFinish: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: queryKeys.user.chats.all,
-      });
-    },
-  });
+    });
 
   const haruThinking = status === 'streaming' || status === 'submitted';
   const canSend = text.trim().length > 0 && !haruThinking;
@@ -157,6 +166,17 @@ const ChatWindow = ({
                               <BsArrowClockwise />
                               <span>Retry</span>
                             </Button>
+
+                            {status === 'ready' && (
+                              <CreateFlashCardButton
+                                chatId={id}
+                                userMessageId={
+                                  message.metadata?.userMessageId as string
+                                }
+                                assistantMessageId={message.id}
+                                mode={mode as ChatMode}
+                              />
+                            )}
                           </MessageFooter>
                         </MessageContent>
                       </Message>

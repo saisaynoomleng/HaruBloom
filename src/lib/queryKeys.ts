@@ -52,5 +52,27 @@ export const queryKeys = {
         orderBy,
       ],
     },
+    flashcards: {
+      all: ['user', 'flashcards'] as const,
+      list: ({
+        filterBy,
+        orderBy,
+        tag,
+      }: {
+        filterBy: string;
+        orderBy: string;
+        tag: string;
+      }) =>
+        [
+          'user',
+          'flashcards',
+          'filterBy',
+          filterBy,
+          'orderBy',
+          orderBy,
+          'tag',
+          tag,
+        ] as const,
+    },
   },
 };

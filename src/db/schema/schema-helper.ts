@@ -110,7 +110,7 @@ export const chatMessageStatus = t.pgEnum('chat_message_status', [
 export const flashcardType = t.pgEnum('flashcard_type', [
   'free_conversation',
   'grammar',
-  'role-play',
+  'role_play',
   'vocabulary',
   'test_prep',
 ]);
