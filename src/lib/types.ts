@@ -1,3 +1,5 @@
+import type { InferSelectFlashcardTable } from '@/db/schema';
+
 export interface Media {
   src: string;
   alt: string;
@@ -58,3 +60,5 @@ export type ChatMode =
   'free_conversation' | 'grammar' | 'role_play' | 'test_prep' | 'vocabulary';
 
 export type ChatStyle = 'gentle' | 'detailed' | 'strict';
+
+export type ChatDifficulty = InferSelectFlashcardTable['difficulty'];

@@ -1,3 +1,5 @@
+import type { InferSelectFlashcardTable } from '@/db/schema';
+
 export const queryKeys = {
   user: {
     bloomlists: {
@@ -55,23 +57,27 @@ export const queryKeys = {
     flashcards: {
       all: ['user', 'flashcards'] as const,
       list: ({
-        filterBy,
         orderBy,
         tag,
+        limit,
+        difficulty,
       }: {
-        filterBy: string;
-        orderBy: string;
-        tag: string;
+        orderBy?: 'desc' | 'asc';
+        tag?: string;
+        limit?: number;
+        difficulty?: InferSelectFlashcardTable['difficulty'];
       }) =>
         [
           'user',
           'flashcards',
-          'filterBy',
-          filterBy,
           'orderBy',
           orderBy,
           'tag',
           tag,
+          'difficulty',
+          difficulty,
+          'limit',
+          limit,
         ] as const,
     },
     tags: {
