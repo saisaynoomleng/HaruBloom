@@ -1,7 +1,10 @@
 'use client';
 
+import { DeleteDocumentButton } from '@/components/shared/DeleteDocumentButton';
+import { AlertDialog } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import { toTitleCase } from '@/lib/formatter';
+import { useDeleteFlashcard } from '@/hooks/user/flashcard.hook';
+import { formatDateUS, toTitleCase } from '@/lib/formatter';
 import type { ActionResponse } from '@/lib/types';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
@@ -15,7 +18,6 @@ type FlashcardCardProps = {
   createdAt: Date;
   isFeatured: boolean;
   featureAction: (id: string) => Promise<ActionResponse>;
-  deleteAction: (id: string) => Promise<ActionResponse>;
 };
 
 export const FlashcardCard = ({
@@ -25,10 +27,11 @@ export const FlashcardCard = ({
   createdAt,
   isFeatured,
   featureAction,
-  deleteAction,
   id,
 }: FlashcardCardProps): React.JSX.Element => {
   const [reveal, setReveal] = useState<boolean>(false);
+
+  const deleteAction = useDeleteFlashcard();
 
   return (
     <div
@@ -40,10 +43,12 @@ export const FlashcardCard = ({
         ),
       )}
     >
+      <p>Created on: {formatDateUS(createdAt)}</p>
+
       {reveal ? (
         <p>{answer}</p>
       ) : (
-        <p className="text-fs-500 md:text-fs-600">{toTitleCase(question)}</p>
+        <p className="md:text-fs-500">{toTitleCase(question)}</p>
       )}
 
       {reveal ? (
@@ -61,7 +66,10 @@ export const FlashcardCard = ({
 
         <div className="flex items-center gap-x-2">
           <Button>set feature</Button>
-          <Button>delete</Button>
+
+          <DeleteDocumentButton
+            action={async () => deleteAction.mutateAsync(id)}
+          />
         </div>
       </div>
     </div>

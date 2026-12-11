@@ -2,6 +2,7 @@
 
 import { createFlashcard } from '@/actions/sub-agents/flashcard.action';
 import {
+  deleteFlashcard,
   getAllFlashcard,
   type GetAllFlashCardProps,
 } from '@/actions/user/flashcard.action';
@@ -51,6 +52,28 @@ export const useGetAllFlashcards = ({
       if (!result.success) throw new Error(result.errorMessage);
 
       return result.data;
+    },
+  });
+};
+
+export const useDeleteFlashcard = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteFlashcard,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.flashcards.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later');
     },
   });
 };
