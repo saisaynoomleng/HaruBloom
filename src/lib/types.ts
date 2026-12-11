@@ -54,3 +54,8 @@ export type OrderByFilterList = {
 };
 
 export type FilterByFilterList = OrderByFilterList;
+
+export type ChatMode =
+  'free_conversation' | 'grammar' | 'role_play' | 'test_prep' | 'vocabulary';
+
+export type ChatStyle = 'gentle' | 'detailed' | 'strict';

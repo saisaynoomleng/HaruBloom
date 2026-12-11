@@ -58,4 +58,6 @@ and the assistant's explanation into one useful flashcard.
 - Preserve important grammar concepts.
 - Do not introduce unrelated information.
 - Make the flashcard useful for future revision.
-- Question and Answer **MUST ALIGN** with the original user's question and assistant's explanation.`;
+- Question and Answer **MUST ALIGN** with the original user's question and assistant's explanation.
+
+`;

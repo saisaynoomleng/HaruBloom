@@ -1,6 +1,10 @@
-import { type OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
+import {
+  openai,
+  type OpenAILanguageModelResponsesOptions,
+} from '@ai-sdk/openai';
 import {
   generateText,
+  Output,
   stepCountIs,
   streamText,
   type LanguageModel,
@@ -12,7 +16,7 @@ interface AgentArgs<TTools extends ToolSet = ToolSet> {
   model: LanguageModel;
   instructions: string;
   messages: ModelMessage[];
-  maxSteps: number;
+  maxSteps?: number;
   providerOptions?: OpenAILanguageModelResponsesOptions;
   metadata?: {
     temperature?: number;
@@ -24,7 +28,7 @@ export const runAgent = async ({
   model,
   instructions,
   messages,
-  maxSteps,
+  maxSteps = 5,
   providerOptions,
   metadata,
   tools,
@@ -46,6 +50,32 @@ export const runAgent = async ({
   return { text: result.text, steps: result.steps };
 };
 
+// export const runAgentOutput = async ({
+//   model,
+//   instructions,
+//   messages,
+//   maxSteps = 5,
+//   providerOptions,
+//   metadata,
+//   tools,
+//   output,
+// }: AgentArgs & { output: Output<any, any, any> }) => {
+//   const result = await generateText({
+//     model,
+//     instructions,
+//     messages,
+//     stopWhen: stepCountIs(maxSteps),
+//     providerOptions: {
+//       openai: {
+//         ...providerOptions,
+//       } satisfies OpenAILanguageModelResponsesOptions,
+//     },
+//     temperature: metadata?.temperature ?? undefined,
+//     tools,
+//     output,
+//   });
+// };
+
 export const streamAgent = ({
   model,
   instructions,
@@ -60,7 +90,7 @@ export const streamAgent = ({
     instructions,
     messages,
     tools,
-    stopWhen: stepCountIs(maxSteps),
+    stopWhen: stepCountIs((maxSteps = 5)),
     providerOptions: {
       openai: {
         ...providerOptions,

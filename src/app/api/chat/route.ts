@@ -1,3 +1,4 @@
+import { generateChatTitle } from '@/actions/sub-agents/generateChatTitle.action';
 import type { InferInsertChatTable } from '@/db/schema';
 import { streamAgent } from '@/lib/ai/agent-core';
 import {
@@ -7,11 +8,9 @@ import {
   loadValidatedChatMessages,
   setChatTitleIfEmpty,
 } from '@/lib/ai/chat-store';
-import { generateChatTitle } from '@/lib/ai/generateChatTitle';
 import { SYSTEM_PROMPT } from '@/lib/ai/prompts/system-prompt';
 import { auth } from '@/lib/auth';
 import { env } from '@/lib/env/server';
-import { replaceDash } from '@/lib/formatter';
 import { isUUID } from '@/lib/helper';
 import { createOpenAI } from '@ai-sdk/openai';
 import {
@@ -70,6 +69,7 @@ export async function POST(req: NextRequest) {
     const chat = await ensureChatForUser({
       userId: user.id,
       chatId,
+      mode,
     });
 
     if (!chat) {
