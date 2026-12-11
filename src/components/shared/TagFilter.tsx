@@ -46,7 +46,10 @@ export const TagFilter = ({ className }: TagFilterProps): React.JSX.Element => {
       <DropdownMenuContent>
         {tags.length > 0
           ? tags.map((tag) => (
-              <DropdownMenuItem onClick={() => handleFilter(tag.id)}>
+              <DropdownMenuItem
+                key={tag.id}
+                onClick={() => handleFilter(tag.id)}
+              >
                 {toTitleCase(replaceUnderscore(replaceDash(tag.name)))}
               </DropdownMenuItem>
             ))

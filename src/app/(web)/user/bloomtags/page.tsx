@@ -4,8 +4,14 @@ import { CreateBloomTagForm } from '@/components/forms/user/tags/CreateBloomTagF
 import { Bounded } from '@/components/shared/Bounded';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
+import { BloomtagsSkeleton } from '@/components/shared/Skeletons';
+import { Button } from '@/components/ui/button';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { useCreateBloomtag } from '@/hooks/user/bloomtags.hook';
+import {
+  useCreateBloomtag,
+  useGetAllBloomtags,
+} from '@/hooks/user/bloomtags.hook';
+import { formatDateUS } from '@/lib/formatter';
 import type { FilterList } from '@/lib/types';
 import { useSearchParams } from 'next/navigation';
 import React from 'react';
@@ -15,8 +21,20 @@ const BloomTagsPage = (): React.JSX.Element => {
 
   const createAction = useCreateBloomtag();
 
-  const sortBy = searchParams.get('sortBy');
-  const orderBy = searchParams.get('orderBy');
+  const sortBy = searchParams.get('sortBy') as 'asc' | 'desc';
+  const orderBy = searchParams.get('orderBy') as 'asc' | 'desc';
+  const limit = searchParams.get('limit');
+
+  const {
+    data: tags,
+    isPending,
+    isError,
+    refetch,
+  } = useGetAllBloomtags({
+    orderBy,
+    sortBy,
+    limit: limit ? parseInt(limit) : 12,
+  });
 
   const hasFilters = sortBy || orderBy;
 
@@ -56,6 +74,45 @@ const BloomTagsPage = (): React.JSX.Element => {
         <CreateBloomTagForm
           action={async (data) => createAction.mutateAsync(data)}
         />
+
+        <div className="grid gap-y-4 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
+          {isPending ? (
+            <BloomtagsSkeleton />
+          ) : isError ? (
+            <div className="col-span-full space-y-2 place-self-center text-center">
+              <p>Error loading Bloomtags</p>
+              <Button onClick={() => refetch()}>Try again</Button>
+            </div>
+          ) : tags.length === 0 ? (
+            <p className="col-span-full text-center">
+              There are no tags yet, create one to track your progress!
+            </p>
+          ) : (
+            tags.map((tag) => (
+              <div
+                key={tag.id}
+                style={{ borderColor: tag.colorCode }}
+                className="p flex flex-col gap-y-2 rounded-lg border-2 p-2"
+              >
+                <p>{tag.name}</p>
+
+                <div className="flex items-center gap-x-2">
+                  <p>Color Tag: </p>
+                  <div className="rounded-full border p-1">
+                    <div
+                      className="h-5 w-5 rounded-full"
+                      style={{ backgroundColor: tag.colorCode }}
+                    />
+                  </div>
+                </div>
+
+                <p>
+                  Created On: <span>{formatDateUS(tag.createdAt)}</span>
+                </p>
+              </div>
+            ))
+          )}
+        </div>
       </div>
     </Bounded>
   );

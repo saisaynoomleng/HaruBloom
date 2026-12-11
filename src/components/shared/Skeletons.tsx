@@ -49,3 +49,13 @@ export const ChatHistorySkeleton = (): React.JSX.Element => {
     </>
   );
 };
+
+export const BloomtagsSkeleton = (): React.JSX.Element => {
+  return (
+    <div className="grid gap-y-4 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
+      {Array.from({ length: 12 }, (_, i) => (
+        <Skeleton key={i} className="h-20 w-100" />
+      ))}
+    </div>
+  );
+};
