@@ -47,7 +47,7 @@ const ChatWindow = ({
   const queryClient = useQueryClient();
 
   const mode = searchParams.get('mode') ?? 'free_conversation';
-  const correctionSytle = searchParams.get('correction-style') ?? 'soft_breeze';
+  const style = searchParams.get('style') ?? 'gentle';
 
   const { messages, sendMessage, status, regenerate, error } = useChat({
     id,
@@ -95,7 +95,7 @@ const ChatWindow = ({
           <p className="dashboard-section rounded-lg px-4 py-2">
             Style:{' '}
             <span className="text-accent font-semibold">
-              {toTitleCase(replaceUnderscore(correctionSytle))}
+              {toTitleCase(replaceUnderscore(style))}
             </span>
           </p>
         </div>
