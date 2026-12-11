@@ -1,15 +1,19 @@
 'use client';
 
+import { CreateBloomTagForm } from '@/components/forms/user/tags/CreateBloomTagForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
+import { useCreateBloomtag } from '@/hooks/user/bloomtags.hook';
 import type { FilterList } from '@/lib/types';
 import { useSearchParams } from 'next/navigation';
 import React from 'react';
 
 const BloomTagsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
+
+  const createAction = useCreateBloomtag();
 
   const sortBy = searchParams.get('sortBy');
   const orderBy = searchParams.get('orderBy');
@@ -46,6 +50,12 @@ const BloomTagsPage = (): React.JSX.Element => {
         </div>
 
         <OrderByFilter orderList={orderList} />
+      </div>
+
+      <div className="space-y-4">
+        <CreateBloomTagForm
+          action={async (data) => createAction.mutateAsync(data)}
+        />
       </div>
     </Bounded>
   );

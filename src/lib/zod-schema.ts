@@ -289,3 +289,12 @@ export const EditTodoFormSchema = CreateTodoFormSchema.omit({
 });
 export type EditTodoFormInput = z.input<typeof EditTodoFormSchema>;
 export type EditTodoFormOutput = z.output<typeof EditTodoFormSchema>;
+
+/* ================================== */
+/* ====== User BloomTags Forms  ===== */
+/* ================================== */
+export const CreateBloomTagFormSchema = z.object({
+  name: z.string().min(1, { error: 'Name is required' }),
+  colorCode: z.string().regex(/^#[0-9a-fA-F]{6}$/, { error: 'Invalid color' }),
+});
+export type CreateBloomTagFormInput = z.input<typeof CreateBloomTagFormSchema>;
