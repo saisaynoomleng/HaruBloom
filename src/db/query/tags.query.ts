@@ -44,7 +44,12 @@ export const getAllTagsQuery = async ({
       sortBy === 'asc' ? asc(TagTable.name) : desc(TagTable.name),
       orderBy === 'asc' ? asc(TagTable.createdAt) : desc(TagTable.createdAt),
     )
-    .limit(limit);
+    .limit(limit + 1);
 
-  return rows;
+  const hasMore = rows.length > limit;
+
+  return {
+    rows: rows.slice(0, limit),
+    hasMore,
+  };
 };

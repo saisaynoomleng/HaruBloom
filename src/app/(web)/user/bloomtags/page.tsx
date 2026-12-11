@@ -2,6 +2,7 @@
 
 import { CreateBloomTagForm } from '@/components/forms/user/tags/CreateBloomTagForm';
 import { Bounded } from '@/components/shared/Bounded';
+import { Loading } from '@/components/shared/Loading';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
 import { BloomtagsSkeleton } from '@/components/shared/Skeletons';
@@ -14,7 +15,7 @@ import {
 import { formatDateUS } from '@/lib/formatter';
 import type { FilterList } from '@/lib/types';
 import { useSearchParams } from 'next/navigation';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 const BloomTagsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
@@ -23,20 +24,22 @@ const BloomTagsPage = (): React.JSX.Element => {
 
   const sortBy = searchParams.get('sortBy') as 'asc' | 'desc';
   const orderBy = searchParams.get('orderBy') as 'asc' | 'desc';
-  const limit = searchParams.get('limit');
 
-  const {
-    data: tags,
-    isPending,
-    isError,
-    refetch,
-  } = useGetAllBloomtags({
+  const [limit, setLimit] = useState<number>(12);
+
+  const { data, isPending, isError, refetch, isFetching } = useGetAllBloomtags({
     orderBy,
     sortBy,
-    limit: limit ? parseInt(limit) : 12,
+    limit,
   });
 
-  const hasFilters = sortBy || orderBy;
+  useEffect(() => {
+    setLimit(12);
+  }, [sortBy, orderBy]);
+
+  const tags = data && data.rows;
+
+  const hasFilters = Boolean(sortBy || orderBy);
 
   const orderList: FilterList[] = [
     { title: 'Latest', searchParams: 'desc' },
@@ -83,12 +86,12 @@ const BloomTagsPage = (): React.JSX.Element => {
               <p>Error loading Bloomtags</p>
               <Button onClick={() => refetch()}>Try again</Button>
             </div>
-          ) : tags.length === 0 ? (
+          ) : tags?.length === 0 ? (
             <p className="col-span-full text-center">
               There are no tags yet, create one to track your progress!
             </p>
           ) : (
-            tags.map((tag) => (
+            tags?.map((tag) => (
               <div
                 key={tag.id}
                 style={{ borderColor: tag.colorCode }}
@@ -111,6 +114,16 @@ const BloomTagsPage = (): React.JSX.Element => {
                 </p>
               </div>
             ))
+          )}
+
+          {Boolean(data?.hasMore) && (
+            <Button
+              onClick={() => setLimit((prev) => prev + 4)}
+              className="col-span-full"
+              disabled={isFetching}
+            >
+              {isFetching ? <Loading /> : 'Load more'}
+            </Button>
           )}
         </div>
       </div>

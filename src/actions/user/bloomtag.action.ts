@@ -99,7 +99,7 @@ export const getAllBloomtags = async ({
       return {
         success: false,
         errorMessage: 'Unauthorized',
-        data: [],
+        data: { hasMore: false, rows: [] },
       };
     }
 
@@ -125,7 +125,7 @@ export const getAllBloomtags = async ({
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later.',
-      data: [],
+      data: { hasMore: false, rows: [] },
     };
   }
 };
