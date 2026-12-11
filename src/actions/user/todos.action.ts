@@ -6,7 +6,7 @@ import {
   type TodoListsSchemaResult,
 } from '@/lib/data-access-schema';
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
-import { getUserAuthQuery } from '../auth.action';
+import { getUserAuth } from '../auth.action';
 import { getAllTodoQuery } from '@/db/query/todos.query';
 import {
   CreateTodoFormSchema,
@@ -31,7 +31,7 @@ export const getTodos = async ({
   filterByPriority,
 }: GetTodosProps): Promise<ActionResponseWithData<TodoListsSchemaResult>> => {
   try {
-    const authData = await getUserAuthQuery();
+    const authData = await getUserAuth();
 
     if (!authData) {
       return {
@@ -72,7 +72,7 @@ export const createTodo = async (
   data: CreateTodoFormInput,
 ): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuthQuery();
+    const authData = await getUserAuth();
 
     if (!authData) {
       return {
@@ -129,7 +129,7 @@ export const createTodo = async (
 
 export const deleteTodo = async (id: string): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuthQuery();
+    const authData = await getUserAuth();
 
     if (!authData) {
       return {
@@ -166,7 +166,7 @@ export const deleteTodo = async (id: string): Promise<ActionResponse> => {
 
 export const markCompleteTodo = async (id: string): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuthQuery();
+    const authData = await getUserAuth();
 
     if (!authData) {
       return {
@@ -206,7 +206,7 @@ export const markUncompleteTodo = async (
   id: string,
 ): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuthQuery();
+    const authData = await getUserAuth();
 
     if (!authData) {
       return {
@@ -246,7 +246,7 @@ export const editTodo = async (
   data: EditTodoFormInput,
 ): Promise<ActionResponse> => {
   try {
-    const authData = await getUserAuthQuery();
+    const authData = await getUserAuth();
 
     if (!authData) {
       return {
