@@ -70,7 +70,7 @@ export const CreateTodoForm = ({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild className={twMerge(className)}>
-        <Button variant={'create'} className="group">
+        <Button variant={'success'} className="group">
           <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
             <FaPlus aria-hidden />
           </span>

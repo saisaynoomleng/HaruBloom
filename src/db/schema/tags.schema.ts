@@ -13,7 +13,7 @@ export const TagTable = t.pgTable(
       .notNull(),
     name: t.varchar('name', { length: 255 }).notNull(),
     colorCode: t
-      .varchar('color_code', { length: 255 })
+      .varchar('color_code', { length: 7 })
       .notNull()
       .default('#1a1a1a'),
     ...timestamps,

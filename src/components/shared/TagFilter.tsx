@@ -1,6 +1,6 @@
 'use client';
 
-import { useGetUserTags } from '@/hooks/user/tags.hook';
+import { useGetUserTags } from '@/hooks/user/bloomtags.hook';
 import type React from 'react';
 import {
   DropdownMenu,
