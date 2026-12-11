@@ -5,7 +5,9 @@ import { getUserAuth } from '../auth.action';
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   CreateBloomTagFormSchema,
+  EditBloomTagFormSchema,
   type CreateBloomTagFormInput,
+  type EditBloomTagFormInput,
 } from '@/lib/zod-schema';
 import db from '@/db';
 import { TagTable } from '@/db/schema';
@@ -160,6 +162,64 @@ export const deleteBloomtag = async (id: string): Promise<ActionResponse> => {
     };
   } catch (error) {
     console.error('deleteBloomtag error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const editBloomtag = async (
+  data: EditBloomTagFormInput,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = EditBloomTagFormSchema.safeParse(data);
+
+    if (!result.success) {
+      console.error(result.error.issues[0].message);
+
+      return {
+        success: false,
+        errorMessage: 'Invalid request body',
+      };
+    }
+
+    const { name, id, colorCode } = result.data;
+
+    const [edited] = await db
+      .update(TagTable)
+      .set({
+        name,
+        colorCode,
+      })
+      .where(and(eq(TagTable.id, id), eq(TagTable.userId, user.id)))
+      .returning({ id: TagTable.id });
+
+    if (!edited) {
+      return {
+        success: false,
+        errorMessage: 'Cannot edit the Bloom Tag right now',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloom Tag edited successfully.',
+    };
+  } catch (error) {
+    console.error('editBloomtag error', error);
 
     return {
       success: false,

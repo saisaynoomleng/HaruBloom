@@ -3,6 +3,7 @@
 import {
   createBloomtag,
   deleteBloomtag,
+  editBloomtag,
   getAllBloomtags,
   getUserTags,
 } from '@/actions/user/bloomtag.action';
@@ -71,6 +72,28 @@ export const useDeleteBloomtag = () => {
 
   return useMutation({
     mutationFn: deleteBloomtag,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.tags.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useEditBloomtag = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: editBloomtag,
 
     onSuccess: async (result) => {
       if (!result.success) return toast.error(result.errorMessage);

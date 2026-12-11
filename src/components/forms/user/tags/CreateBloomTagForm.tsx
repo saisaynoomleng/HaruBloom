@@ -23,6 +23,7 @@ import { FormColorField } from '../../FormColorField';
 import { Field } from '@/components/ui/field';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { useState } from 'react';
+import CreateNewButton from '@/components/shared/CreateNewButton';
 
 type CreateBloomTagFormProps = {
   className?: string;
@@ -51,14 +52,7 @@ export const CreateBloomTagForm = ({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild>
-        <Button variant={'success'} className="group">
-          <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
-            <FaPlus aria-hidden />
-          </span>
-          <span>New Bloom Tag</span>
-        </Button>
-      </DialogTrigger>
+      <CreateNewButton label="New Bloom Tag" />
 
       <DialogContent>
         <form

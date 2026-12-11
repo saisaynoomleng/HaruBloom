@@ -298,3 +298,8 @@ export const CreateBloomTagFormSchema = z.object({
   colorCode: z.string().regex(/^#[0-9a-fA-F]{6}$/, { error: 'Invalid color' }),
 });
 export type CreateBloomTagFormInput = z.input<typeof CreateBloomTagFormSchema>;
+
+export const EditBloomTagFormSchema = CreateBloomTagFormSchema.extend({
+  id: z.uuid(),
+});
+export type EditBloomTagFormInput = z.input<typeof EditBloomTagFormSchema>;
