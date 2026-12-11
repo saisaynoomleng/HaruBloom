@@ -5,7 +5,7 @@ import {
   flashcardType,
   timestamps,
 } from './schema-helper';
-import { sql } from 'drizzle-orm';
+import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
 import { ChatTable } from './chats.schema';
 import { TagTable } from './tags.schema';
 
@@ -46,3 +46,6 @@ export const FlashcardTable = t.pgTable(
     t.index('flashcard_tagId_idx').on(table.tagId),
   ],
 );
+
+export type InferSelectFlashcardTable = InferSelectModel<typeof FlashcardTable>;
+export type InferInsertFlashcardTable = InferInsertModel<typeof FlashcardTable>;

@@ -46,7 +46,7 @@ export const ChatsSchemaForPage = z.array(
 export type ChatsSchemaForPageResult = z.output<typeof ChatsSchemaForPage>;
 
 export const BloomtagsSchema = z.object({
-  hasMore: z.boolean(),
+  hasMore: z.boolean().default(false),
   rows: z.array(
     z.object({
       id: z.uuid(),
@@ -57,3 +57,17 @@ export const BloomtagsSchema = z.object({
   ),
 });
 export type BloomtagsResult = z.output<typeof BloomtagsSchema>;
+
+export const FlashcardSchema = z.object({
+  hasMore: z.boolean().default(false),
+  rows: z.array(
+    z.object({
+      id: z.uuid(),
+      question: z.string(),
+      answer: z.string(),
+      isFeatured: z.boolean(),
+      difficulty: z.enum(['beginner', 'intermediate', 'advanced']),
+    }),
+  ),
+});
+export type FlashcardResult = z.output<typeof FlashcardSchema>;
