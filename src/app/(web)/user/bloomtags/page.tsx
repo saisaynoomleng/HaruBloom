@@ -1,6 +1,7 @@
 'use client';
 
 import { CreateBloomTagForm } from '@/components/forms/user/tags/CreateBloomTagForm';
+import { EditBloomTagForm } from '@/components/forms/user/tags/EditBloomTagForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { Loading } from '@/components/shared/Loading';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
@@ -21,6 +22,7 @@ import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import {
   useCreateBloomtag,
   useDeleteBloomtag,
+  useEditBloomtag,
   useGetAllBloomtags,
 } from '@/hooks/user/bloomtags.hook';
 import { formatDateUS } from '@/lib/formatter';
@@ -34,6 +36,7 @@ const BloomTagsPage = (): React.JSX.Element => {
 
   const createAction = useCreateBloomtag();
   const deleteAction = useDeleteBloomtag();
+  const eidtAction = useEditBloomtag();
 
   const sortBy = searchParams.get('sortBy') as 'asc' | 'desc';
   const orderBy = searchParams.get('orderBy') as 'asc' | 'desc';
@@ -126,7 +129,16 @@ const BloomTagsPage = (): React.JSX.Element => {
                   Created On: <span>{formatDateUS(tag.createdAt)}</span>
                 </p>
 
-                <div className="flex justify-end gap-x-2">
+                <div className="flex items-center justify-end gap-x-2">
+                  <EditBloomTagForm
+                    action={async (data) => eidtAction.mutateAsync(data)}
+                    tag={{
+                      id: tag.id,
+                      name: tag.name,
+                      colorCode: tag.colorCode,
+                    }}
+                  />
+
                   <AlertDialog>
                     <AlertDialogTrigger asChild>
                       <Button variant={'destructive'}>
