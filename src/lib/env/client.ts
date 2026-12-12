@@ -17,6 +17,10 @@ export const env = createEnv({
     NEXT_PUBLIC_LOGO_DARK_URL: z.url({ error: 'Must be a valid URL' }),
     NEXT_PUBLIC_LINKEDIN_LOGO_URL: z.url({ error: 'Must be a valid URL' }),
     NEXT_PUBLIC_FACEBOOK_LOGO_URL: z.url({ error: 'Must be a valid URL' }),
+
+    NEXT_PUBLIC_DELETE_DOCUMENT_TEXT: z
+      .string()
+      .min(1, { error: 'Delete document text is required for alert dialogs.' }),
   },
   runtimeEnv: {
     NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL,
@@ -28,5 +32,8 @@ export const env = createEnv({
     NEXT_PUBLIC_LOGO_DARK_URL: process.env.NEXT_PUBLIC_LOGO_DARK_URL,
     NEXT_PUBLIC_LINKEDIN_LOGO_URL: process.env.NEXT_PUBLIC_LINKEDIN_LOGO_URL,
     NEXT_PUBLIC_FACEBOOK_LOGO_URL: process.env.NEXT_PUBLIC_FACEBOOK_LOGO_URL,
+
+    NEXT_PUBLIC_DELETE_DOCUMENT_TEXT:
+      process.env.NEXT_PUBLIC_DELETE_DOCUMENT_TEXT,
   },
 });

@@ -1,5 +1,6 @@
 'use client';
 
+import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { CreateBloomTagForm } from '@/components/forms/user/tags/CreateBloomTagForm';
 import { EditBloomTagForm } from '@/components/forms/user/tags/EditBloomTagForm';
 import { Bounded } from '@/components/shared/Bounded';
@@ -7,16 +8,6 @@ import { Loading } from '@/components/shared/Loading';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
 import { BloomtagsSkeleton } from '@/components/shared/Skeletons';
-import {
-  AlertDialog,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogFooter,
-  AlertDialogTrigger,
-  AlertDialogTitle,
-  AlertDialogDescription,
-} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import {
@@ -25,6 +16,7 @@ import {
   useEditBloomtag,
   useGetAllBloomtags,
 } from '@/hooks/user/bloomtags.hook';
+import { env } from '@/lib/env/client';
 import { formatDateUS } from '@/lib/formatter';
 import type { FilterList } from '@/lib/types';
 import { useSearchParams } from 'next/navigation';
@@ -139,37 +131,9 @@ const BloomTagsPage = (): React.JSX.Element => {
                     }}
                   />
 
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button variant={'destructive'}>
-                        <span>
-                          <FaTrashAlt aria-hidden />
-                        </span>
-                        <span className="sr-only">Delete tag</span>
-                      </Button>
-                    </AlertDialogTrigger>
-
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>
-                          Are you sure to delete this tag?
-                        </AlertDialogTitle>
-                        <AlertDialogDescription>
-                          This action cannot be undone.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-
-                      <AlertDialogFooter>
-                        <AlertDialogCancel>Cancel</AlertDialogCancel>
-                        <Button
-                          variant={'destructive'}
-                          onClick={async () => deleteAction.mutateAsync(tag.id)}
-                        >
-                          Delete
-                        </Button>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                  <DeleteEntry
+                    action={async () => deleteAction.mutateAsync(tag.id)}
+                  />
                 </div>
               </div>
             ))

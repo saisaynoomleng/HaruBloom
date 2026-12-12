@@ -1,7 +1,7 @@
 'use client';
 
-import { DeleteDocumentButton } from '@/components/crud/DeleteDocumentButton';
-import { AddToFeaturedDocumentButton } from '@/components/crud/AddToFeaturedDocumentButton';
+import { DeleteEntry } from '@/components/crud/DeleteEntry';
+import { FeatureMarker } from '@/components/features/AddToFeaturedDocumentButton';
 import { Button } from '@/components/ui/button';
 import {
   useAddTagToFlashcard,
@@ -109,15 +109,13 @@ export const FlashcardCard = ({
             }
           />
 
-          <AddToFeaturedDocumentButton
+          <FeatureMarker
             isFav={isFeatured}
             addAction={async () => setFeaturedAction.mutateAsync(id)}
             removeAction={async () => removeFeaturedAction.mutateAsync(id)}
           />
 
-          <DeleteDocumentButton
-            action={async () => deleteAction.mutateAsync(id)}
-          />
+          <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
         </div>
       </div>
     </div>
