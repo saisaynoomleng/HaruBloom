@@ -2,6 +2,7 @@
 
 import { PinChat } from '@/components/chats/PinChat';
 import { UnPinChat } from '@/components/chats/UnPinChat';
+import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { Bounded } from '@/components/shared/Bounded';
 import { FilterByFilter } from '@/components/shared/FilterByFilter';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
@@ -9,18 +10,13 @@ import { ChatHistorySkeleton } from '@/components/shared/Skeletons';
 import { Button } from '@/components/ui/button';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import {
-  useDeleteChat,
-  useGetAllChatsForPage,
-  usePinChat,
-} from '@/hooks/user/chats.hook';
+import { useDeleteChat, useGetAllChatsForPage } from '@/hooks/user/chats.hook';
 import { formatDateUS, replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import type { FilterByFilterList, FilterList } from '@/lib/types';
 import { clsx } from 'cn';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import React from 'react';
-import { FaTrashAlt } from 'react-icons/fa';
 
 const ChatHistoriesPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
@@ -109,13 +105,9 @@ const ChatHistoriesPage = (): React.JSX.Element => {
                     <Link href={`/chat/${chat.id}`}>Continue</Link>
                   </Button>
 
-                  <Button
-                    variant={'destructive'}
-                    onClick={async () => deleteAction.mutateAsync(chat.id)}
-                  >
-                    <FaTrashAlt aria-hidden />
-                    <span className="sr-only">Delete this chat</span>
-                  </Button>
+                  <DeleteEntry
+                    action={async () => deleteAction.mutateAsync(chat.id)}
+                  />
                 </div>
               </li>
             ))}

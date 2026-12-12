@@ -1,7 +1,6 @@
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { Button } from '../ui/button';
-import { FaRegTrashCan } from 'react-icons/fa6';
 import { BsCalendar2Check } from 'react-icons/bs';
 import { formatDateUS } from '@/lib/formatter';
 import { PiNotepad } from 'react-icons/pi';
@@ -15,6 +14,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
 } from '../ui/drawer';
+import { DeleteEntry } from '../crud/DeleteEntry';
 
 type UserTodoCardProps = {
   bloomlistId: string;
@@ -117,17 +117,7 @@ export const UserTodoCard = ({
             }}
           />
 
-          <Button
-            variant={'destructive'}
-            className="self-end"
-            data-testid="delete"
-            onClick={() => deleteAction(id)}
-          >
-            <span>
-              <FaRegTrashCan aria-hidden />
-            </span>
-            <span className="sr-only">Delete list</span>
-          </Button>
+          <DeleteEntry action={async () => deleteAction(id)} />
         </div>
       </div>
 

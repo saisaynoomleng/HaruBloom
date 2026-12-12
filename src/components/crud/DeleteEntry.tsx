@@ -14,16 +14,17 @@ import {
 } from '../ui/alert-dialog';
 import { FaRegTrashCan } from 'react-icons/fa6';
 import { clsx, twMerge } from 'cn';
+import { env } from '@/lib/env/client';
 
-type DeleteDocumentButtonProps = {
+type DeleteEntryProps = {
   className?: string;
   action: () => Promise<ActionResponse>;
 };
 
-export const DeleteDocumentButton = ({
+export const DeleteEntry = ({
   className,
   action,
-}: DeleteDocumentButtonProps): React.JSX.Element => {
+}: DeleteEntryProps): React.JSX.Element => {
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild className={twMerge(clsx(className))}>
@@ -31,7 +32,7 @@ export const DeleteDocumentButton = ({
           <span>
             <FaRegTrashCan aria-hidden />
           </span>
-          <span className="sr-only">Delete list</span>
+          <span className="sr-only">Delete this document</span>
         </Button>
       </AlertDialogTrigger>
 
@@ -39,8 +40,7 @@ export const DeleteDocumentButton = ({
         <AlertDialogHeader>
           <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
           <AlertDialogDescription>
-            Once it&apos;s gone, it&apos;s gone. There&apos;s no way to undo
-            this. Please make sure you&apos;re ready before continuing.
+            {env.NEXT_PUBLIC_DELETE_DOCUMENT_TEXT}
           </AlertDialogDescription>
         </AlertDialogHeader>
 

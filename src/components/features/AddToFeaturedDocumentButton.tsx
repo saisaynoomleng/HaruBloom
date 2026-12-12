@@ -1,18 +1,19 @@
 import type React from 'react';
 import { Button } from '../ui/button';
 import { FaHeart, FaRegHeart } from 'react-icons/fa6';
+import type { ActionResponse } from '@/lib/types';
 
-type AddToFeaturedDocumentButtonProps = {
-  addAction: () => void;
-  removeAction: () => void;
+type FeatureMarkerProps = {
+  addAction: () => Promise<ActionResponse>;
+  removeAction: () => Promise<ActionResponse>;
   isFav: boolean;
 };
 
-export const AddToFeaturedDocumentButton = ({
+export const FeatureMarker = ({
   isFav,
   addAction,
   removeAction,
-}: AddToFeaturedDocumentButtonProps): React.JSX.Element => {
+}: FeatureMarkerProps): React.JSX.Element => {
   return isFav ? (
     <Button onClick={removeAction} variant={'destructive'}>
       <span className="sr-only">remove from featured</span>
