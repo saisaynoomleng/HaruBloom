@@ -63,6 +63,7 @@ export const FlashcardSchema = z.object({
   rows: z.array(
     z.object({
       id: z.uuid(),
+      tagId: z.uuid().nullable(),
       question: z.string(),
       answer: z.string(),
       isFeatured: z.boolean(),
