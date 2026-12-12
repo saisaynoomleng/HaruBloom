@@ -2,6 +2,8 @@
 
 import {
   getAllFlashcardsQuery,
+  getFlashcardDetailQuery,
+  type FlashcardDetailResult,
   type GetAllFlashcardQueryProps,
 } from '@/db/query/flashcards.query';
 import { getUserAuth } from '../auth.action';
@@ -202,6 +204,50 @@ export const removeFeaturedFlashcard = async (
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const getFlashcardDetail = async ({
+  flashcardId,
+}: {
+  flashcardId: string;
+}): Promise<ActionResponseWithData<FlashcardDetailResult>> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = await getFlashcardDetailQuery({
+      flashcardId,
+      userId: user.id,
+    });
+
+    if (!result) {
+      return {
+        success: false,
+        errorMessage: 'Error getting flashcard detail',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'flashcard details',
+      data: result,
+    };
+  } catch (error) {
+    console.error('getFlashcardDetail error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Invalid response body',
     };
   }
 };

@@ -14,6 +14,7 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { FlashcardCard } from './_artifacts/FlashcardCard';
+import { Loading } from '@/components/shared/Loading';
 
 const DIFFICULTY_LIST: FilterList[] = [
   { title: 'Beginner', searchParams: 'beginner' },
@@ -87,6 +88,15 @@ const UserFlashCardsPage = (): React.JSX.Element => {
           data.rows.map((row) => <FlashcardCard key={row.id} {...row} />)
         )}
       </div>
+
+      {Boolean(data?.hasMore) && (
+        <Button
+          onClick={() => setLimit((prev) => prev + 4)}
+          disabled={isFetching}
+        >
+          {isFetching ? <Loading /> : 'Load More'}
+        </Button>
+      )}
     </Bounded>
   );
 };

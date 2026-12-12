@@ -4,6 +4,7 @@ import { createFlashcard } from '@/actions/sub-agents/flashcard.action';
 import {
   deleteFlashcard,
   getAllFlashcard,
+  getFlashcardDetail,
   removeFeaturedFlashcard,
   setFeaturedFlashcard,
   type GetAllFlashCardProps,
@@ -120,6 +121,20 @@ export const useRemoveFeaturedFlashcard = () => {
 
     onError: () => {
       return toast.error('Something went wrong, try again later');
+    },
+  });
+};
+
+export const useGetFlashcardDetail = (id: string) => {
+  return useQuery({
+    queryKey: queryKeys.user.flashcards.byId(id),
+
+    queryFn: async () => {
+      const result = await getFlashcardDetail({ flashcardId: id });
+
+      if (!result.success) throw new Error(result.errorMessage);
+
+      return result.data;
     },
   });
 };

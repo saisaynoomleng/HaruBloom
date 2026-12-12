@@ -2,7 +2,11 @@
 
 import { and, asc, desc, eq } from 'drizzle-orm';
 import db from '..';
-import { FlashcardTable, type InferSelectFlashcardTable } from '../schema';
+import {
+  FlashcardExampleTable,
+  FlashcardTable,
+  type InferSelectFlashcardTable,
+} from '../schema';
 
 export type GetAllFlashcardQueryProps = {
   userId: string;
@@ -33,6 +37,7 @@ export const getAllFlashcardsQuery = async ({
       isFeatured: FlashcardTable.isFeatured,
       difficulty: FlashcardTable.difficulty,
       createdAt: FlashcardTable.createdAt,
+      tagId: FlashcardTable.tagId,
     })
     .from(FlashcardTable)
     .where(where)
@@ -50,3 +55,39 @@ export const getAllFlashcardsQuery = async ({
     hasMoreRow,
   };
 };
+
+export const getFlashcardDetailQuery = async ({
+  flashcardId,
+  userId,
+}: {
+  flashcardId: string;
+  userId: string;
+}) => {
+  const row = await db.query.FlashcardTable.findFirst({
+    columns: {
+      id: true,
+      tagId: true,
+      question: true,
+      answer: true,
+      isFeatured: true,
+      difficulty: true,
+      createdAt: true,
+      type: true,
+      explanation: true,
+    },
+    with: {
+      examples: {
+        columns: {
+          id: true,
+          text: true,
+        },
+      },
+    },
+    where: { id: flashcardId, userId },
+  });
+
+  return row ?? null;
+};
+export type FlashcardDetailResult = Awaited<
+  ReturnType<typeof getFlashcardDetailQuery>
+>;
