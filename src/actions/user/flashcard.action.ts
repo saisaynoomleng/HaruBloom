@@ -114,3 +114,94 @@ export const deleteFlashcard = async (id: string): Promise<ActionResponse> => {
     };
   }
 };
+
+export const setFeaturedFlashcard = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const [setFeature] = await db
+      .update(FlashcardTable)
+      .set({ isFeatured: true, updatedAt: new Date() })
+      .where(
+        and(
+          eq(FlashcardTable.userId, authData.user.id),
+          eq(FlashcardTable.id, id),
+        ),
+      )
+      .returning({ id: FlashcardTable.id });
+
+    if (!setFeature) {
+      return {
+        success: false,
+        errorMessage: 'Cannot add to featured list right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Added to Featured list successfully',
+    };
+  } catch (error) {
+    console.error('setFeatureFlashcard error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const removeFeaturedFlashcard = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const [setFeature] = await db
+      .update(FlashcardTable)
+      .set({ isFeatured: false, updatedAt: new Date() })
+      .where(
+        and(
+          eq(FlashcardTable.userId, authData.user.id),
+          eq(FlashcardTable.id, id),
+        ),
+      )
+      .returning({ id: FlashcardTable.id });
+
+    if (!setFeature) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot remove from featured list right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Removed from featured list successfully.',
+    };
+  } catch (error) {
+    console.error('removeFeatureFlashcard error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};

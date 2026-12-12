@@ -12,7 +12,8 @@ import { useGetAllFlashcards } from '@/hooks/user/flashcard.hook';
 import type { ChatDifficulty, FilterList } from '@/lib/types';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { FlashcardCard } from './_artifacts/FlashcardCard';
 
 const DIFFICULTY_LIST: FilterList[] = [
   { title: 'Beginner', searchParams: 'beginner' },
@@ -27,13 +28,17 @@ const ORDER_LIST: FilterList[] = [
 
 const UserFlashCardsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
-  const [limit, setLimit] = useState<number>(12);
+  const [limit, setLimit] = useState<number>(4);
 
   const orderBy = searchParams.get('orderBy') as 'desc' | 'asc';
   const tag = searchParams.get('tag') ?? undefined;
   const difficulty = searchParams.get('difficulty') as ChatDifficulty;
 
   const hasFilters = Boolean(orderBy || tag || difficulty);
+
+  useEffect(() => {
+    setLimit(4);
+  }, [orderBy, tag, difficulty]);
 
   const { data, isPending, isError, refetch, isFetching } = useGetAllFlashcards(
     { orderBy, tag, limit, difficulty },
@@ -61,7 +66,7 @@ const UserFlashCardsPage = (): React.JSX.Element => {
         <OrderByFilter orderList={ORDER_LIST} />
       </div>
 
-      <div className="grid gap-y-4 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4">
+      <div className="grid gap-x-2 gap-y-4 md:grid-cols-2">
         {isPending ? (
           <FlashcardsSkeleton />
         ) : isError ? (
@@ -79,14 +84,7 @@ const UserFlashCardsPage = (): React.JSX.Element => {
             </Button>
           </div>
         ) : (
-          data.rows.map((row) => (
-            <div key={row.id} className="border">
-              <p>{row.question}</p>
-              <p className="prose prose-sm w-full">{row.answer}</p>
-              <p>{row.difficulty}</p>
-              <p>{row.isFeatured ? 'yes' : 'no'}</p>
-            </div>
-          ))
+          data.rows.map((row) => <FlashcardCard key={row.id} {...row} />)
         )}
       </div>
     </Bounded>

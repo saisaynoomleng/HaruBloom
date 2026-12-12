@@ -4,6 +4,8 @@ import { createFlashcard } from '@/actions/sub-agents/flashcard.action';
 import {
   deleteFlashcard,
   getAllFlashcard,
+  removeFeaturedFlashcard,
+  setFeaturedFlashcard,
   type GetAllFlashCardProps,
 } from '@/actions/user/flashcard.action';
 import { queryKeys } from '@/lib/queryKeys';
@@ -61,6 +63,50 @@ export const useDeleteFlashcard = () => {
 
   return useMutation({
     mutationFn: deleteFlashcard,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.flashcards.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later');
+    },
+  });
+};
+
+export const useSetFeaturedFlashcard = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: setFeaturedFlashcard,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.flashcards.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later');
+    },
+  });
+};
+
+export const useRemoveFeaturedFlashcard = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: removeFeaturedFlashcard,
 
     onSuccess: async (result) => {
       if (!result.success) return toast.error(result.errorMessage);
