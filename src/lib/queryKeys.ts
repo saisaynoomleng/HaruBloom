@@ -87,5 +87,8 @@ export const queryKeys = {
           limit,
         ] as const,
     },
+    summaries: {
+      all: ['user', 'summaries'] as const,
+    },
   },
 };

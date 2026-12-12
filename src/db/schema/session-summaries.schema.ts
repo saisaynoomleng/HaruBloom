@@ -1,15 +1,29 @@
 import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
+import { ChatTable } from './chats.schema';
+import { timestamps } from './schema-helper';
 
-export const SessionSummaryTable = t.pgTable(
-  'session_summaries',
+export const SummaryTable = t.pgTable(
+  'summaries',
   {
     id: t.uuid('id').primaryKey().defaultRandom(),
     userId: t
       .uuid('user_id')
       .references(() => UserTable.id, { onDelete: 'cascade' })
       .notNull(),
-    chatId: t.uuid('chat_id'),
+    sourceChatId: t
+      .uuid('source_chat_id')
+      .references(() => ChatTable.id, { onDelete: 'set null' }),
+    title: t.text('title').notNull(),
+    overview: t.text('overview').notNull(),
+    importantPoints: t.jsonb('important_points').notNull().$type<string[]>(),
+    furtherReadings: t.jsonb('further_readings').$type<string[]>(),
+    learningTips: t.jsonb('learning_tips').$type<string[]>().notNull(),
+    isFeatured: t.boolean('is_featured').notNull().default(false),
+    isArchived: t.boolean('is_archived').notNull().default(false),
+    nextReviewAt: t.timestamp('next_review_at', { withTimezone: true }),
+    lastReviewAt: t.timestamp('last_review_at', { withTimezone: true }),
+    ...timestamps,
   },
   (table) => [t.index('summary_userId_idx').on(table.userId)],
 );

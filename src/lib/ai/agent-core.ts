@@ -1,16 +1,16 @@
 import {
-  openai,
+  createOpenAI,
   type OpenAILanguageModelResponsesOptions,
 } from '@ai-sdk/openai';
 import {
   generateText,
-  Output,
   stepCountIs,
   streamText,
   type LanguageModel,
   type ModelMessage,
   type ToolSet,
 } from 'ai';
+import { env } from '../env/server';
 
 interface AgentArgs<TTools extends ToolSet = ToolSet> {
   model: LanguageModel;
@@ -23,6 +23,8 @@ interface AgentArgs<TTools extends ToolSet = ToolSet> {
   };
   tools?: TTools;
 }
+
+export const haru = createOpenAI({ apiKey: env.OPENAI_API_KEY });
 
 export const runAgent = async ({
   model,

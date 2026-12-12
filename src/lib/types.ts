@@ -62,3 +62,5 @@ export type ChatMode =
 export type ChatStyle = 'gentle' | 'detailed' | 'strict';
 
 export type ChatDifficulty = InferSelectFlashcardTable['difficulty'];
+
+export type CEFRLevel = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';

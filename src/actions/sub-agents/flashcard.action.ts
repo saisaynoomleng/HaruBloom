@@ -17,6 +17,7 @@ import {
 import { generateText, Output, type UIMessage } from 'ai';
 import { flashcardAgentPrompt } from '@/lib/ai/prompts/prompts';
 import { and, eq, inArray } from 'drizzle-orm';
+import { haru } from '@/lib/ai/agent-core';
 
 const FlashcardOutputSchema = z.object({
   question: z
@@ -58,8 +59,6 @@ const FlashcardInputSchema = z.object({
     .default('free_conversation'),
 });
 export type FlashcardInputType = z.input<typeof FlashcardInputSchema>;
-
-const flashcardAgent = createOpenAI({ apiKey: env.OPENAI_API_KEY });
 
 export const createFlashcard = async ({
   chatId,
@@ -160,7 +159,7 @@ export const createFlashcard = async ({
     }
 
     const { output } = await generateText({
-      model: flashcardAgent(env.MODEL_TIER_2),
+      model: haru(env.MODEL_TIER_2),
       instructions: flashcardAgentPrompt,
       prompt: `
       Create English learning flashcard.
@@ -177,7 +176,7 @@ export const createFlashcard = async ({
       }),
       providerOptions: {
         openai: {
-          reasoningEffort: 'high',
+          reasoningEffort: 'low',
           strictJsonSchema: true,
         } satisfies OpenAILanguageModelResponsesOptions,
       },

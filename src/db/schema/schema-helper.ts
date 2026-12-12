@@ -120,3 +120,8 @@ export const flashcardDifficulty = t.pgEnum('flashcard_difficulty', [
   'intermediate',
   'advanced',
 ]);
+
+export const vocabularyAddedBy = t.pgEnum('vocabulary_added_by', [
+  'haru',
+  'user',
+]);
