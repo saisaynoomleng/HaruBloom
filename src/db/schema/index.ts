@@ -14,3 +14,6 @@ export * from './chats.schema';
 export * from './flashcards.schema';
 export * from './tags.schema';
 export * from './flashcard-examples.schema';
+export * from './vocabulary.schema';
+export * from './session-summaries.schema';
+export * from './summary-vocab.schema';

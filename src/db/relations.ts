@@ -32,12 +32,15 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.UserTable.id,
       to: r.TagTable.userId,
     }),
-  },
 
-  AccountTable: {
-    user: r.one.UserTable({
-      from: r.AccountTable.userId,
-      to: r.UserTable.id,
+    vocabulary: r.many.VocabularyTable({
+      from: r.UserTable.id,
+      to: r.VocabularyTable.userId,
+    }),
+
+    summaries: r.many.SummaryTable({
+      from: r.UserTable.id,
+      to: r.SummaryTable.userId,
     }),
   },
 
@@ -60,6 +63,18 @@ export const relations = defineRelations(schema, (r) => ({
     bloomlists: r.many.BloomlistTable({
       from: r.TagTable.id,
       to: r.BloomlistTable.tagId,
+    }),
+
+    vocabulary: r.many.VocabularyTable({
+      from: r.TagTable.id,
+      to: r.VocabularyTable.tagId,
+    }),
+  },
+
+  AccountTable: {
+    user: r.one.UserTable({
+      from: r.AccountTable.userId,
+      to: r.UserTable.id,
     }),
   },
 
@@ -118,6 +133,25 @@ export const relations = defineRelations(schema, (r) => ({
     tag: r.one.TagTable({
       from: r.FlashcardTable.tagId,
       to: r.TagTable.id,
+    }),
+  },
+
+  SummaryTable: {
+    user: r.one.UserTable({
+      from: r.SummaryTable.userId,
+      to: r.UserTable.id,
+    }),
+
+    vocabulary: r.many.VocabularyTable({
+      from: r.SummaryTable.id.through(r.SummaryVocabJoinTable.summaryId),
+      to: r.VocabularyTable.id.through(r.SummaryVocabJoinTable.vocabularyId),
+    }),
+  },
+
+  VocabularyTable: {
+    user: r.one.UserTable({
+      from: r.VocabularyTable.userId,
+      to: r.UserTable.id,
     }),
   },
 }));

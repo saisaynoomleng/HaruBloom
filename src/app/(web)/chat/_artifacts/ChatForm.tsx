@@ -7,6 +7,7 @@ import {
   InputGroupButton,
   InputGroupTextarea,
 } from '@/components/ui/input-group';
+import { useCreateSummary } from '@/hooks/user/summaries.hook';
 import { clsx, twMerge } from 'cn';
 import React, { useRef } from 'react';
 import { IoSend, IoStop } from 'react-icons/io5';
@@ -17,9 +18,11 @@ type ChatFormProps = {
   text: string;
   setText: React.Dispatch<React.SetStateAction<string>>;
   loading: boolean;
+  chatId: string;
 };
 
 const ChatForm = ({
+  chatId,
   className,
   onSubmit,
   text = '',
@@ -27,6 +30,8 @@ const ChatForm = ({
   loading,
 }: ChatFormProps): React.JSX.Element => {
   const formRef = useRef<HTMLFormElement>(null);
+
+  const summarizedAction = useCreateSummary();
 
   return (
     <form
@@ -50,6 +55,15 @@ const ChatForm = ({
         />
 
         <InputGroupAddon align={'block-end'} className="p-2">
+          <InputGroupButton asChild>
+            <Button
+              variant={'default'}
+              onClick={() => summarizedAction.mutateAsync({ chatId })}
+            >
+              Summarize Chat
+            </Button>
+          </InputGroupButton>
+
           <InputGroupButton asChild className="ml-auto">
             {loading ? (
               <Button

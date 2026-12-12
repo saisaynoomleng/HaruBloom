@@ -213,6 +213,7 @@ const ChatWindow = ({
           onSubmit={onSend}
           text={text}
           setText={setText}
+          chatId={id}
         />
       </div>
     </MessageScrollerProvider>

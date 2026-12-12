@@ -4,6 +4,7 @@ import '../src/app/globals.css';
 import '@fontsource/patrick-hand-sc';
 import '@fontsource/patrick-hand';
 import '@fontsource-variable/archivo';
+import '@fontsource/noto-serif-myanmar';
 
 import { Toaster } from '../src/components/ui/sonner';
 
