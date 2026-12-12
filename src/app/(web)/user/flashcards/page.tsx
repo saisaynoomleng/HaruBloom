@@ -15,6 +15,7 @@ import { useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { FlashcardCard } from './_artifacts/FlashcardCard';
 import { Loading } from '@/components/shared/Loading';
+import { parseBoolean } from '@/lib/helper';
 
 const DIFFICULTY_LIST: FilterList[] = [
   { title: 'Beginner', searchParams: 'beginner' },
@@ -27,6 +28,11 @@ const ORDER_LIST: FilterList[] = [
   { title: 'Oldest', searchParams: 'asc' },
 ];
 
+const FEATURED_LIST: FilterList[] = [
+  { title: 'Only Featured cards', searchParams: 'true' },
+  { title: 'Only Non-Featured cards', searchParams: 'false' },
+];
+
 const UserFlashCardsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
   const [limit, setLimit] = useState<number>(4);
@@ -34,15 +40,18 @@ const UserFlashCardsPage = (): React.JSX.Element => {
   const orderBy = searchParams.get('orderBy') as 'desc' | 'asc';
   const tag = searchParams.get('tag') ?? undefined;
   const difficulty = searchParams.get('difficulty') as ChatDifficulty;
+  const isFeatured = parseBoolean(searchParams.get('isFeatured'));
 
-  const hasFilters = Boolean(orderBy || tag || difficulty);
+  const hasFilters = Boolean(
+    orderBy || tag || difficulty || isFeatured !== undefined,
+  );
 
   useEffect(() => {
     setLimit(4);
   }, [orderBy, tag, difficulty]);
 
   const { data, isPending, isError, refetch, isFetching } = useGetAllFlashcards(
-    { orderBy, tag, limit, difficulty },
+    { orderBy, tag, limit, difficulty, isFeatured },
   );
 
   return (
@@ -54,13 +63,19 @@ const UserFlashCardsPage = (): React.JSX.Element => {
         body2={`Review your flashcards, revisit concepts, and strengthen your understanding one card at a time. Keep the knowledge you've gained from every conversation.`}
       />
 
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-x-1">
+      <div className="flex flex-wrap items-center justify-between gap-y-2">
+        <div className="flex flex-wrap items-center gap-x-1 gap-y-2">
           <FilterByFilter
             name="filter by difficulty"
             filterList={DIFFICULTY_LIST}
+            filterBy="difficulty"
           />
           <TagFilter />
+          <FilterByFilter
+            name="filter by featured"
+            filterList={FEATURED_LIST}
+            filterBy="isFeatured"
+          />
           {hasFilters && <ResetFilterButton />}
         </div>
 

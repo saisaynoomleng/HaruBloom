@@ -1,11 +1,13 @@
 'use client';
 
-import { DeleteDocumentButton } from '@/components/shared/DeleteDocumentButton';
-import { AddToFeaturedDocumentButton } from '@/components/shared/AddToFeaturedDocumentButton';
+import { DeleteDocumentButton } from '@/components/crud/DeleteDocumentButton';
+import { AddToFeaturedDocumentButton } from '@/components/crud/AddToFeaturedDocumentButton';
 import { Button } from '@/components/ui/button';
 import {
+  useAddTagToFlashcard,
   useDeleteFlashcard,
   useRemoveFeaturedFlashcard,
+  useRemoveTagFromFlashcard,
   useSetFeaturedFlashcard,
 } from '@/hooks/user/flashcard.hook';
 import { formatDateUS, toTitleCase } from '@/lib/formatter';
@@ -14,6 +16,7 @@ import { clsx, twMerge } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { useState } from 'react';
+import TagSelector from '@/components/features/TagSelector';
 
 type FlashcardCardProps = {
   className?: string;
@@ -23,6 +26,7 @@ type FlashcardCardProps = {
   createdAt: Date;
   isFeatured: boolean;
   difficulty: ChatDifficulty;
+  tagId?: string | null;
 };
 
 export const FlashcardCard = ({
@@ -33,12 +37,15 @@ export const FlashcardCard = ({
   isFeatured,
   id,
   difficulty,
+  tagId,
 }: FlashcardCardProps): React.JSX.Element => {
   const [reveal, setReveal] = useState<boolean>(false);
 
   const deleteAction = useDeleteFlashcard();
   const setFeaturedAction = useSetFeaturedFlashcard();
   const removeFeaturedAction = useRemoveFeaturedFlashcard();
+  const addTagAction = useAddTagToFlashcard();
+  const removeTagAction = useRemoveTagFromFlashcard();
 
   return (
     <div
@@ -89,7 +96,18 @@ export const FlashcardCard = ({
         </Button>
 
         <div className="flex items-center gap-x-2">
-          <div>{/* add tag button */}</div>
+          <TagSelector
+            tagId={tagId}
+            addAction={async (tagId) =>
+              addTagAction.mutateAsync({
+                tagId: tagId,
+                flashcardId: id,
+              })
+            }
+            removeAction={async () =>
+              removeTagAction.mutateAsync({ flashcardId: id })
+            }
+          />
 
           <AddToFeaturedDocumentButton
             isFav={isFeatured}

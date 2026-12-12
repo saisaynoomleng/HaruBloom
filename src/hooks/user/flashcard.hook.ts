@@ -2,10 +2,12 @@
 
 import { createFlashcard } from '@/actions/sub-agents/flashcard.action';
 import {
+  addTagToFlashcard,
   deleteFlashcard,
   getAllFlashcard,
   getFlashcardDetail,
   removeFeaturedFlashcard,
+  removeTagFromFlashcard,
   setFeaturedFlashcard,
   type GetAllFlashCardProps,
 } from '@/actions/user/flashcard.action';
@@ -40,6 +42,7 @@ export const useGetAllFlashcards = ({
   limit = 12,
   orderBy,
   tag,
+  isFeatured,
 }: GetAllFlashCardProps) => {
   return useQuery({
     queryKey: queryKeys.user.flashcards.list({
@@ -47,10 +50,17 @@ export const useGetAllFlashcards = ({
       orderBy,
       tag,
       difficulty,
+      isFeatured,
     }),
 
     queryFn: async () => {
-      const result = await getAllFlashcard({ orderBy, limit, tag, difficulty });
+      const result = await getAllFlashcard({
+        orderBy,
+        limit,
+        tag,
+        difficulty,
+        isFeatured,
+      });
 
       if (!result.success) throw new Error(result.errorMessage);
 
@@ -135,6 +145,50 @@ export const useGetFlashcardDetail = (id: string) => {
       if (!result.success) throw new Error(result.errorMessage);
 
       return result.data;
+    },
+  });
+};
+
+export const useAddTagToFlashcard = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: addTagToFlashcard,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.flashcards.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later');
+    },
+  });
+};
+
+export const useRemoveTagFromFlashcard = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: removeTagFromFlashcard,
+
+    onSuccess: async (result) => {
+      if (!result.success) return toast.error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.flashcards.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      return toast.error('Something went wrong, try again later');
     },
   });
 };

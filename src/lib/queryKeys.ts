@@ -57,29 +57,13 @@ export const queryKeys = {
     flashcards: {
       all: ['user', 'flashcards'] as const,
       byId: (id: string) => ['user', 'flashcards', id] as const,
-      list: ({
-        orderBy,
-        tag,
-        limit,
-        difficulty,
-      }: {
+      list: (filters: {
         orderBy?: 'desc' | 'asc';
         tag?: string;
         limit?: number;
         difficulty?: InferSelectFlashcardTable['difficulty'];
-      }) =>
-        [
-          'user',
-          'flashcards',
-          'orderBy',
-          orderBy,
-          'tag',
-          tag,
-          'difficulty',
-          difficulty,
-          'limit',
-          limit,
-        ] as const,
+        isFeatured?: boolean;
+      }) => ['user', 'flashcards', 'list', filters] as const,
     },
     tags: {
       all: ['user', 'tags'] as const,
