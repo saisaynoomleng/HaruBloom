@@ -67,6 +67,7 @@ export const FlashcardSchema = z.object({
       answer: z.string(),
       isFeatured: z.boolean(),
       difficulty: z.enum(['beginner', 'intermediate', 'advanced']),
+      createdAt: z.coerce.date(),
     }),
   ),
 });

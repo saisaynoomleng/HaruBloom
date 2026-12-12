@@ -17,7 +17,7 @@ import { clsx, twMerge } from 'cn';
 
 type DeleteDocumentButtonProps = {
   className?: string;
-  action: (id: string) => Promise<ActionResponse>;
+  action: () => Promise<ActionResponse>;
 };
 
 export const DeleteDocumentButton = ({
@@ -46,7 +46,7 @@ export const DeleteDocumentButton = ({
 
         <AlertDialogFooter>
           <AlertDialogCancel>Cancel</AlertDialogCancel>
-          <AlertDialogAction onClick={() => action}>Delete</AlertDialogAction>
+          <AlertDialogAction onClick={action}>Delete</AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
