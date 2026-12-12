@@ -19,12 +19,14 @@ type FilterByFilterProps = {
   name?: string;
   filterList: FilterByFilterList[];
   className?: string;
+  filterBy?: string;
 };
 
 export const FilterByFilter = ({
   className,
   name = 'Filter By',
   filterList,
+  filterBy = 'filterBy',
 }: FilterByFilterProps): React.JSX.Element => {
   const searchParams = useSearchParams();
   const pathname = usePathname();
@@ -33,7 +35,7 @@ export const FilterByFilter = ({
   const handleFilter = (value: string) => {
     const params = new URLSearchParams(searchParams.toString());
 
-    params.set('filterBy', value);
+    params.set(filterBy, value);
 
     return router.push(`${pathname}?${params.toString()}`, { scroll: false });
   };
@@ -54,7 +56,7 @@ export const FilterByFilter = ({
           {filterList.map((list, i) => (
             <DropdownMenuItem
               key={i}
-              onClick={() => handleFilter(list.searchParams)}
+              onSelect={() => handleFilter(list.searchParams)}
             >
               {list.title}
             </DropdownMenuItem>

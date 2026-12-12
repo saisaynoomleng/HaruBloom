@@ -14,6 +14,7 @@ export type GetAllFlashcardQueryProps = {
   tag?: string;
   limit?: number;
   difficulty?: InferSelectFlashcardTable['difficulty'];
+  isFeatured?: boolean;
 };
 
 export const getAllFlashcardsQuery = async ({
@@ -22,11 +23,15 @@ export const getAllFlashcardsQuery = async ({
   tag,
   limit = 12,
   difficulty,
+  isFeatured,
 }: GetAllFlashcardQueryProps) => {
   const where = and(
     eq(FlashcardTable.userId, userId),
     tag ? eq(FlashcardTable.tagId, tag) : undefined,
     difficulty ? eq(FlashcardTable.difficulty, difficulty) : undefined,
+    isFeatured !== undefined
+      ? eq(FlashcardTable.isFeatured, isFeatured)
+      : undefined,
   );
 
   const rows = await db

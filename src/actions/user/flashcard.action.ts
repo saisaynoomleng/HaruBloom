@@ -23,6 +23,7 @@ export const getAllFlashcard = async ({
   tag,
   limit = 12,
   difficulty,
+  isFeatured,
 }: GetAllFlashCardProps): Promise<ActionResponseWithData<FlashcardResult>> => {
   try {
     const authData = await getUserAuth();
@@ -31,7 +32,6 @@ export const getAllFlashcard = async ({
       return {
         success: false,
         errorMessage: 'Unauthorized',
-        data: { hasMore: false, rows: [] },
       };
     }
 
@@ -43,6 +43,7 @@ export const getAllFlashcard = async ({
       limit,
       tag,
       difficulty,
+      isFeatured,
     });
 
     const validated = FlashcardSchema.safeParse(result);
@@ -53,7 +54,6 @@ export const getAllFlashcard = async ({
       return {
         success: false,
         errorMessage: 'Invalid Response body',
-        data: { hasMore: false, rows: [] },
       };
     }
 
@@ -70,7 +70,6 @@ export const getAllFlashcard = async ({
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later.',
-      data: { hasMore: false, rows: [] },
     };
   }
 };
@@ -248,6 +247,112 @@ export const getFlashcardDetail = async ({
     return {
       success: false,
       errorMessage: 'Invalid response body',
+    };
+  }
+};
+
+export const addTagToFlashcard = async ({
+  tagId,
+  flashcardId,
+}: {
+  tagId: string;
+  flashcardId: string;
+}): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [addTag] = await db
+      .update(FlashcardTable)
+      .set({
+        tagId,
+      })
+      .where(
+        and(
+          eq(FlashcardTable.id, flashcardId),
+          eq(FlashcardTable.userId, user.id),
+        ),
+      )
+      .returning({ id: FlashcardTable.id });
+
+    if (!addTag) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot add a tag to a flashcard right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Tag added to a flashcard',
+    };
+  } catch (error) {
+    console.error('addTagToFlashcard error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const removeTagFromFlashcard = async ({
+  flashcardId,
+}: {
+  flashcardId: string;
+}): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [addTag] = await db
+      .update(FlashcardTable)
+      .set({
+        tagId: null,
+      })
+      .where(
+        and(
+          eq(FlashcardTable.id, flashcardId),
+          eq(FlashcardTable.userId, user.id),
+        ),
+      )
+      .returning({ id: FlashcardTable.id });
+
+    if (!addTag) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot remove a tag from a flashcard right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Tag removed from a flashcard',
+    };
+  } catch (error) {
+    console.error('removeTagFromFlashcard error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
     };
   }
 };

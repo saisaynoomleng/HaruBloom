@@ -56,7 +56,7 @@ export const OrderByFilter = ({
           {orderList.map((list, i) => (
             <DropdownMenuItem
               key={i}
-              onClick={() => handleOrder(list.searchParams)}
+              onSelect={() => handleOrder(list.searchParams)}
             >
               {toTitleCase(list.title)}
             </DropdownMenuItem>
