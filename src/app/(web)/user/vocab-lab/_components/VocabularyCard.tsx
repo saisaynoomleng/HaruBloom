@@ -10,6 +10,11 @@ import { cn } from 'cn';
 import type React from 'react';
 import { useDeleteVocabulary } from '../_hooks/useDeleteVocabulary';
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
+import {
+  useAddTagToVocabulary,
+  useRemoveTagFromVocabulary,
+} from '../_hooks/useVocabularyTagMutation';
+import TagSelector from '@/components/features/TagSelector';
 
 type VocabularyCardProps = {
   className?: string;
@@ -22,6 +27,7 @@ type VocabularyCardProps = {
   examples: string[];
   addedBy?: 'haru' | 'user';
   id: string;
+  tagId?: string | null;
 };
 
 export const VocabularyCard = ({
@@ -35,8 +41,11 @@ export const VocabularyCard = ({
   addedBy,
   examples,
   id,
+  tagId,
 }: VocabularyCardProps): React.JSX.Element => {
   const deleteAction = useDeleteVocabulary();
+  const addTagAction = useAddTagToVocabulary();
+  const removeTagAction = useRemoveTagFromVocabulary();
 
   return (
     <Card className={cn('dashboard-section', className)}>
@@ -67,17 +76,28 @@ export const VocabularyCard = ({
         </div>
       </CardContent>
 
-      <CardFooter className="flex items-center justify-between">
-        <p>
+      <CardFooter className="flex flex-col gap-y-2">
+        <div className="flex min-w-full justify-between gap-x-2">
+          <TagSelector
+            tagId={tagId}
+            addAction={async (tagId) =>
+              addTagAction.mutateAsync({
+                tagId,
+                id,
+              })
+            }
+            removeAction={async () => removeTagAction.mutateAsync(id)}
+          />
+
+          <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
+        </div>
+
+        <p className="self-end">
           <span className="text-fs-300">added by </span>
           <span className="text-accent">
             {addedBy === 'haru' ? 'Haru' : 'You'}
           </span>
         </p>
-
-        <div className="flex items-center gap-x-2">
-          <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
-        </div>
       </CardFooter>
     </Card>
   );
