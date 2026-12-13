@@ -224,3 +224,7 @@
 @utility dashboard-section {
   @apply shadow-brand-accent rounded-lg shadow-sm;
 }
+
+@utility dashboard-empty-state {
+  @apply dashboard-section flex min-h-130 flex-col items-center justify-center gap-y-4 p-4;
+}

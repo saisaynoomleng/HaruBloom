@@ -2,6 +2,7 @@
 
 import { createSummary } from '@/actions/sub-agents/summarize.action';
 import {
+  deleteSummary,
   getAllSummaries,
   removeFeaturedSummary,
   setFeaturedSummary,
@@ -78,6 +79,28 @@ export const useRemoveFeaturedSummary = () => {
 
   return useMutation({
     mutationFn: removeFeaturedSummary,
+
+    onSuccess: async (result) => {
+      if (!result.success) throw new Error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.summaries.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      throw new Error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useDeleteSummary = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: deleteSummary,
 
     onSuccess: async (result) => {
       if (!result.success) throw new Error(result.errorMessage);

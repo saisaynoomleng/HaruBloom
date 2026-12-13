@@ -151,3 +151,42 @@ export const removeFeaturedSummary = async (
     };
   }
 };
+
+export const deleteSummary = async (id: string): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [deleteSummary] = await db
+      .delete(SummaryTable)
+      .where(and(eq(SummaryTable.userId, user.id), eq(SummaryTable.id, id)))
+      .returning({ id: SummaryTable.id });
+
+    if (!deleteSummary) {
+      return {
+        success: false,
+        errorMessage: 'Cannot delete a summary right now, try agian later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Summary deleted successfully.',
+    };
+  } catch (error) {
+    console.error('deleteSummary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
