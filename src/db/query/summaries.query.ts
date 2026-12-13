@@ -48,3 +48,47 @@ export const getAllSummariesQuery = async ({
     hasMore,
   };
 };
+
+export const getSummaryDetailQuery = async ({
+  userId,
+  summaryId,
+}: {
+  userId: string;
+  summaryId: string;
+}) => {
+  const row = await db.query.SummaryTable.findFirst({
+    columns: {
+      tagId: true,
+      title: true,
+      overview: true,
+      importantPoints: true,
+      furtherReadings: true,
+      learningTips: true,
+      mistakes: true,
+      isFeatured: true,
+      isArchived: true,
+      nextReviewAt: true,
+      lastReviewAt: true,
+      createdAt: true,
+    },
+    with: {
+      vocabulary: {
+        columns: {
+          id: true,
+          name: true,
+          phoneticInBurmese: true,
+          phoneticInEnglish: true,
+          definitionInBurmese: true,
+          definitionInEnglish: true,
+          examples: true,
+        },
+      },
+    },
+    where: { userId, id: summaryId },
+  });
+
+  return row ?? null;
+};
+export type getSummaryDetailQueryResult = Awaited<
+  ReturnType<typeof getSummaryDetailQuery>
+>;

@@ -5,7 +5,9 @@ import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
 import {
   getAllSummariesQuery,
+  getSummaryDetailQuery,
   type GetAllSummariesQueryProps,
+  type getSummaryDetailQueryResult,
 } from '@/db/query/summaries.query';
 import db from '@/db';
 import { SummaryTable } from '@/db/schema';
@@ -283,6 +285,46 @@ export const removeTagFromSummary = async ({
     };
   } catch (error) {
     console.error('removeTagFromSummary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const getSummaryDetail = async ({
+  summaryId,
+}: {
+  summaryId: string;
+}): Promise<ActionResponseWithData<getSummaryDetailQueryResult>> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = await getSummaryDetailQuery({ summaryId, userId: user.id });
+
+    if (!result) {
+      return {
+        success: false,
+        errorMessage: 'Summary not found, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      data: result,
+    };
+  } catch (error) {
+    console.error('getSummaryDetail error', error);
 
     return {
       success: false,

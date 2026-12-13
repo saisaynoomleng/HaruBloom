@@ -18,5 +18,6 @@ export const SummaryVocabJoinTable = t.pgTable(
     t.primaryKey({
       columns: [table.summaryId, table.vocabularyId],
     }),
+    t.index('summary_vocab_vocabularyId_idx').on(table.vocabularyId),
   ],
 );

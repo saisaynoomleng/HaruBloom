@@ -5,6 +5,7 @@ import {
   addTagToSummary,
   deleteSummary,
   getAllSummaries,
+  getSummaryDetail,
   removeFeaturedSummary,
   removeTagFromSummary,
   setFeaturedSummary,
@@ -160,6 +161,20 @@ export const useRemoveTagFromSummary = () => {
 
     onError: () => {
       throw new Error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useGetSummaryDetail = (id: string) => {
+  return useQuery({
+    queryKey: queryKeys.user.summaries.byId(id),
+
+    queryFn: async () => {
+      const result = await getSummaryDetail({ summaryId: id });
+
+      if (!result.success) throw new Error(result.errorMessage);
+
+      return result.data;
     },
   });
 };

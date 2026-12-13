@@ -23,14 +23,17 @@ export const SummaryTable = t.pgTable(
     importantPoints: t.jsonb('important_points').notNull().$type<string[]>(),
     furtherReadings: t.jsonb('further_readings').$type<string[]>(),
     learningTips: t.jsonb('learning_tips').$type<string[]>().notNull(),
-    mistakes: t.jsonb('mistakes').$type<
-      {
-        original: string;
-        correction: string;
-        explanation: string;
-        category: 'grammar' | 'word_choice' | 'spelling' | 'word_order';
-      }[]
-    >(),
+    mistakes: t
+      .jsonb('mistakes')
+      .$type<
+        {
+          original: string;
+          correction: string;
+          explanation: string;
+          category: 'grammar' | 'word_choice' | 'spelling' | 'word_order';
+        }[]
+      >()
+      .notNull(),
     isFeatured: t.boolean('is_featured').notNull().default(false),
     isArchived: t.boolean('is_archived').notNull().default(false),
     nextReviewAt: t.timestamp('next_review_at', { withTimezone: true }),

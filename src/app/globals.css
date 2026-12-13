@@ -228,3 +228,7 @@
 @utility dashboard-empty-state {
   @apply dashboard-section flex min-h-130 flex-col items-center justify-center gap-y-4 p-4;
 }
+
+@utility flower-list {
+  @apply [&>li]:before:text-accent list-none pl-0 [&>li]:relative [&>li]:pl-6 [&>li]:before:absolute [&>li]:before:left-0 [&>li]:before:content-['✿'];
+}
