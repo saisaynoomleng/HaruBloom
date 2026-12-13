@@ -82,7 +82,7 @@ export const SummarySchema = z.object({
       tagId: z.uuid().nullable(),
       title: z.string(),
       overview: z.string(),
-      isFeatured: z.boolean().nullable(),
+      isFeatured: z.boolean(),
       createdAt: z.coerce.date(),
     }),
   ),

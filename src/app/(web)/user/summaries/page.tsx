@@ -13,6 +13,8 @@ import type { FilterList } from '@/lib/types';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
+import { SummaryCard } from './_artifacts/SummaryCard';
+import { id } from 'zod/v4/locales';
 
 const SORTBY_DATE_LIST: FilterList[] = [
   { title: 'Latest', searchParams: 'desc' },
@@ -78,7 +80,7 @@ const UserSessionSummariesPage = () => {
             </Button>
           </div>
         ) : (
-          data.rows.map((row) => <div key={row.id}></div>)
+          data.rows.map((row) => <SummaryCard key={row.id} {...row} />)
         )}
       </div>
     </Bounded>
