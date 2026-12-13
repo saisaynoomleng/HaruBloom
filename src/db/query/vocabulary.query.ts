@@ -52,3 +52,6 @@ export const getAllVocabularyQuery = async ({
     rows: rows.slice(0, limit),
   };
 };
+export type GetAllVocabularyResult = Awaited<
+  ReturnType<typeof getAllVocabularyQuery>
+>;

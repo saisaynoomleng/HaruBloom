@@ -1,3 +1,4 @@
+import type { GetAllVocabularyQueryProps } from '@/db/query/vocabulary.query';
 import type { InferSelectFlashcardTable } from '@/db/schema';
 
 export const queryKeys = {
@@ -109,6 +110,12 @@ export const queryKeys = {
           'isFeatured',
           isFeatured,
         ] as const,
+    },
+    vocabulary: {
+      all: ['user', 'vocabulary'] as const,
+      byId: (id: string) => ['user', 'vocabulary', id] as const,
+      list: (filters?: Omit<GetAllVocabularyQueryProps, 'userId'>) =>
+        ['user', 'vocabulary', filters] as const,
     },
   },
 };
