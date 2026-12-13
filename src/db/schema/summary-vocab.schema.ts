@@ -1,5 +1,5 @@
 import * as t from 'drizzle-orm/pg-core';
-import { SummaryTable } from './session-summaries.schema';
+import { SummaryTable } from './summaries.schema';
 import { VocabularyTable } from './vocabulary.schema';
 
 export const SummaryVocabJoinTable = t.pgTable(

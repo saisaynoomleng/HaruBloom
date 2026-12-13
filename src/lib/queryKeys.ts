@@ -89,6 +89,25 @@ export const queryKeys = {
     },
     summaries: {
       all: ['user', 'summaries'] as const,
+      list: ({
+        sortByDate,
+        limit,
+        isFeatured,
+      }: {
+        sortByDate?: 'asc' | 'desc';
+        limit?: number;
+        isFeatured?: boolean;
+      }) =>
+        [
+          'user',
+          'summaries',
+          'limit',
+          limit,
+          'sortByDate',
+          sortByDate,
+          'isFeatured',
+          isFeatured,
+        ] as const,
     },
   },
 };

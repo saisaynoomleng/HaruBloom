@@ -69,6 +69,11 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.TagTable.id,
       to: r.VocabularyTable.tagId,
     }),
+
+    summaries: r.many.SummaryTable({
+      from: r.TagTable.id,
+      to: r.SummaryTable.tagId,
+    }),
   },
 
   AccountTable: {

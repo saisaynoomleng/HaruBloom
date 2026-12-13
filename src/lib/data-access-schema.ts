@@ -73,3 +73,18 @@ export const FlashcardSchema = z.object({
   ),
 });
 export type FlashcardResult = z.output<typeof FlashcardSchema>;
+
+export const SummarySchema = z.object({
+  hasMore: z.boolean().default(false),
+  rows: z.array(
+    z.object({
+      id: z.uuid(),
+      tagId: z.uuid().nullable(),
+      title: z.string(),
+      overview: z.string(),
+      isFeatured: z.boolean().nullable(),
+      createdAt: z.coerce.date(),
+    }),
+  ),
+});
+export type SummaryResult = z.output<typeof SummarySchema>;

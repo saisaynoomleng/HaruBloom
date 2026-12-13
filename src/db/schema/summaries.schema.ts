@@ -2,6 +2,7 @@ import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import { ChatTable } from './chats.schema';
 import { timestamps } from './schema-helper';
+import { TagTable } from './tags.schema';
 
 export const SummaryTable = t.pgTable(
   'summaries',
@@ -14,6 +15,9 @@ export const SummaryTable = t.pgTable(
     sourceChatId: t
       .uuid('source_chat_id')
       .references(() => ChatTable.id, { onDelete: 'set null' }),
+    tagId: t
+      .uuid('tag_id')
+      .references(() => TagTable.id, { onDelete: 'set null' }),
     title: t.text('title').notNull(),
     overview: t.text('overview').notNull(),
     importantPoints: t.jsonb('important_points').notNull().$type<string[]>(),

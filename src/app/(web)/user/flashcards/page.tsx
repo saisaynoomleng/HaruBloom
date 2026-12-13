@@ -42,10 +42,6 @@ const UserFlashCardsPage = (): React.JSX.Element => {
   const difficulty = searchParams.get('difficulty') as ChatDifficulty;
   const isFeatured = parseBoolean(searchParams.get('isFeatured'));
 
-  const hasFilters = Boolean(
-    orderBy || tag || difficulty || isFeatured !== undefined,
-  );
-
   useEffect(() => {
     setLimit(4);
   }, [orderBy, tag, difficulty]);
@@ -76,7 +72,7 @@ const UserFlashCardsPage = (): React.JSX.Element => {
             filterList={FEATURED_LIST}
             filterBy="isFeatured"
           />
-          {hasFilters && <ResetFilterButton />}
+          <ResetFilterButton />
         </div>
 
         <OrderByFilter orderList={ORDER_LIST} />
