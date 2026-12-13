@@ -65,6 +65,20 @@ const CreateSummaryOutputSchema = z.object({
     .describe('Array of learning tips for the user')
     .min(2)
     .max(3),
+  mistakes: z
+    .array(
+      z.object({
+        original: z.string().describe(`The learner's exact wrong sentence`),
+        correction: z.string().describe(`The correct sentence.`),
+        explanation: z
+          .string()
+          .describe('Explanation of the correction in one short line.'),
+        category: z
+          .enum(['grammar', 'word_choice', 'spelling', 'word_order'])
+          .describe('Mistake category.'),
+      }),
+    )
+    .describe("Array of user's mistakes during the chat"),
 });
 
 export const createSummary = async (
@@ -130,7 +144,7 @@ export const createSummary = async (
       tools: {
         webSearch: haru.tools.webSearch({
           externalWebAccess: true,
-          searchContextSize: 'medium',
+          searchContextSize: 'low',
         }),
       },
       output: Output.object({
@@ -153,16 +167,28 @@ export const createSummary = async (
         : [],
     );
 
+    const content = {
+      title: output.title,
+      overview: output.overview,
+      importantPoints: output.importantPoints,
+      furtherReadings,
+      learningTips: output.learningTips,
+      mistakes: output.mistakes,
+    };
+
     const summaryQuery = db
       .insert(SummaryTable)
       .values({
         userId: user.id,
         sourceChatId: chat.id,
-        title: output.title,
-        overview: output.overview,
-        importantPoints: output.importantPoints,
-        furtherReadings,
-        learningTips: output.learningTips,
+        ...content,
+      })
+      .onConflictDoUpdate({
+        target: SummaryTable.sourceChatId,
+        set: {
+          ...content,
+          updatedAt: new Date(),
+        },
       })
       .returning();
 
@@ -183,6 +209,7 @@ export const createSummary = async (
               })),
             )
             .returning()
+            .onConflictDoNothing()
         : null;
 
     vocabularyQuery

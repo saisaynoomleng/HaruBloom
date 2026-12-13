@@ -6,12 +6,11 @@ import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from '@/components/ui/card';
 import {
+  useDeleteSummary,
   useRemoveFeaturedSummary,
   useSetFeaturedSummary,
 } from '@/hooks/user/summaries.hook';
@@ -40,6 +39,8 @@ export const SummaryCard = ({
   const setFeaturedAction = useSetFeaturedSummary();
   const removeFeaturedAction = useRemoveFeaturedSummary();
 
+  const deleteAction = useDeleteSummary();
+
   return (
     <Card className={cn('dashboard-section', className)}>
       <CardHeader className="flex justify-end">
@@ -62,7 +63,9 @@ export const SummaryCard = ({
           <Link href={`/user/summaries/${id}`}>Detail</Link>
         </Button>
 
-        <div className="flex items-center gap-x-2"></div>
+        <div className="flex items-center gap-x-2">
+          <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
+        </div>
       </CardFooter>
     </Card>
   );

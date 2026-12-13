@@ -14,7 +14,6 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import { SummaryCard } from './_artifacts/SummaryCard';
-import { id } from 'zod/v4/locales';
 
 const SORTBY_DATE_LIST: FilterList[] = [
   { title: 'Latest', searchParams: 'desc' },
@@ -26,7 +25,7 @@ const FEATURED_LIST: FilterList[] = [
   { title: 'Only Non-Fatured Summaries', searchParams: 'false' },
 ];
 
-const UserSessionSummariesPage = () => {
+const UserSessionSummariesPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
   const [limit, setLimit] = useState<number>(10);
 
@@ -64,23 +63,27 @@ const UserSessionSummariesPage = () => {
         <OrderByFilter orderList={SORTBY_DATE_LIST} name="sort by date" />
       </div>
 
-      <div className="grid gap-y-4 md:grid-cols-2 md:gap-x-4">
+      <div className="">
         {isPending ? (
           <SummariesSkeleton />
         ) : isError ? (
-          <div>
+          <div className="dashboard-empty-state">
             <p>Error loading summaries.</p>
             <Button onClick={() => refetch()}>Try again</Button>
           </div>
         ) : data.rows.length === 0 ? (
-          <div className="col-span-full">
+          <div className="dashboard-empty-state">
             <p>You have no summary yet, create one?</p>
-            <Button asChild variant={'link'}>
+            <Button asChild variant={'link'} className="w-fit">
               <Link href={'/chat'}>Go to chat</Link>
             </Button>
           </div>
         ) : (
-          data.rows.map((row) => <SummaryCard key={row.id} {...row} />)
+          <div className="grid gap-y-4 md:grid-cols-2 md:gap-x-4">
+            {data.rows.map((row) => (
+              <SummaryCard key={row.id} {...row} />
+            ))}
+          </div>
         )}
       </div>
     </Bounded>
