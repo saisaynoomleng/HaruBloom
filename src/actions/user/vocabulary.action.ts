@@ -100,3 +100,101 @@ export const deleteVocabulary = async (id: string): Promise<ActionResponse> => {
     };
   }
 };
+
+export const addTagToVocabulary = async ({
+  id,
+  tagId,
+}: {
+  id: string;
+  tagId: string;
+}): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [addTag] = await db
+      .update(VocabularyTable)
+      .set({
+        tagId,
+      })
+      .where(
+        and(eq(VocabularyTable.userId, user.id), eq(VocabularyTable.id, id)),
+      )
+      .returning({ id: VocabularyTable.id });
+
+    if (!addTag) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot add tag to vocabulary right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloomtag added to vocabulary successfully.',
+    };
+  } catch (error) {
+    console.error('addTagToVocabulary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later',
+    };
+  }
+};
+
+export const removeTagFromVocabulary = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [removeTag] = await db
+      .update(VocabularyTable)
+      .set({
+        tagId: null,
+      })
+      .where(
+        and(eq(VocabularyTable.userId, user.id), eq(VocabularyTable.id, id)),
+      )
+      .returning({ id: VocabularyTable.id });
+
+    if (!removeTag) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot remove Bloomtag from vocabulary right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloomtag remove from vocabulary successfully.',
+    };
+  } catch (error) {
+    console.error('removeTagFromVocabulary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later',
+    };
+  }
+};
