@@ -2,9 +2,11 @@
 
 import { createSummary } from '@/actions/sub-agents/summarize.action';
 import {
+  addTagToSummary,
   deleteSummary,
   getAllSummaries,
   removeFeaturedSummary,
+  removeTagFromSummary,
   setFeaturedSummary,
 } from '@/actions/user/summaries.action';
 import type { GetAllSummariesQueryProps } from '@/db/query/summaries.query';
@@ -101,6 +103,50 @@ export const useDeleteSummary = () => {
 
   return useMutation({
     mutationFn: deleteSummary,
+
+    onSuccess: async (result) => {
+      if (!result.success) throw new Error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.summaries.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      throw new Error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useAddTagToSummary = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: addTagToSummary,
+
+    onSuccess: async (result) => {
+      if (!result.success) throw new Error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.summaries.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      throw new Error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useRemoveTagFromSummary = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: removeTagFromSummary,
 
     onSuccess: async (result) => {
       if (!result.success) throw new Error(result.errorMessage);
