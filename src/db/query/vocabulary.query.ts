@@ -4,20 +4,20 @@ import db from '..';
 
 export type GetAllVocabularyQueryProps = {
   userId: string;
-  limit?: number;
+  limit: number;
   sortAlphabet?: 'asc' | 'desc';
   sortDate?: 'asc' | 'desc';
   isFeatured?: boolean;
-  tagId?: string;
+  tag?: string;
 };
 
 export const getAllVocabularyQuery = async ({
   userId,
-  limit = 20,
+  limit,
   sortAlphabet = 'desc',
   sortDate = 'desc',
   isFeatured,
-  tagId,
+  tag: tagId,
 }: GetAllVocabularyQueryProps) => {
   const rows = await db.query.VocabularyTable.findMany({
     columns: {

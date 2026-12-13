@@ -82,9 +82,9 @@ export const SummariesSkeleton = (): React.JSX.Element => {
 
 export const VocabularySkeleton = (): React.JSX.Element => {
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid gap-4 md:grid-cols-3">
       {Array.from({ length: 20 }, (_, i) => (
-        <Skeleton key={i} className="h-40 w-full" />
+        <Skeleton key={i} className="h-60 w-full" />
       ))}
     </div>
   );
