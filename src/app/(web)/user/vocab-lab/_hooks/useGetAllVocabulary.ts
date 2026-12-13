@@ -10,7 +10,7 @@ export const useGetAllVocabulary = ({
   sortAlphabet,
   sortDate,
   isFeatured,
-  tagId,
+  tag: tagId,
 }: Omit<GetAllVocabularyQueryProps, 'userId'>) => {
   return useQuery({
     queryKey: queryKeys.user.vocabulary.list({
@@ -18,7 +18,7 @@ export const useGetAllVocabulary = ({
       sortAlphabet,
       sortDate,
       isFeatured,
-      tagId,
+      tag: tagId,
     }),
 
     queryFn: async () => {
@@ -27,7 +27,7 @@ export const useGetAllVocabulary = ({
         sortAlphabet,
         sortDate,
         isFeatured,
-        tagId,
+        tag: tagId,
       });
 
       if (!result.success) throw new Error(result.errorMessage);

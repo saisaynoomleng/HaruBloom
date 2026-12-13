@@ -33,34 +33,40 @@ const FEATURED_LIST: FilterList[] = [
 
 const VocabLab = (): React.JSX.Element => {
   const searchParams = useSearchParams();
-  const [limit, setLimit] = useState<number>(20);
+  const [limit, setLimit] = useState<number>(10);
 
   const sortAlphabet = searchParams.get('sortAlphabet') as 'desc' | 'asc';
   const sortDate = searchParams.get('sortDate') as 'asc' | 'desc';
   const isFeatured = parseBoolean(searchParams.get('isFeatured'));
-  const tagId = searchParams.get('tagId') ?? '';
+  const tag = searchParams.get('tag') ?? '';
 
   useEffect(() => {
-    setLimit(20);
-  }, [sortDate, isFeatured, tagId, sortAlphabet]);
+    setLimit(10);
+  }, [sortDate, isFeatured, tag, sortAlphabet]);
 
   const {
     data: vocabulary,
     isPending,
     isError,
     refetch,
-  } = useGetAllVocabulary({ limit, sortAlphabet, sortDate, isFeatured, tagId });
+  } = useGetAllVocabulary({
+    limit,
+    sortAlphabet,
+    sortDate,
+    isFeatured,
+    tag,
+  });
 
   return (
     <Bounded as={'main'} size="md" isCentered spacing="sm">
       <UserDashboardHero
         title="vocab lab"
         eyebrow="Every new word is a new possibility."
-        body1="Vocab Labs is your personal vocabulary collection, where you can keep track of new words and expressions you discover while learning with Harubloom. Save vocabulary from your conversations with your AI tutor or add words manually whenever you come across something worth remembering."
-        body2={` Revisit saved words, explore their meanings, and build your vocabulary one word at a time. Keep everything you've learned in one place and turn new discoveries into words you confidently use.`}
+        body1="Vocab Lab is your personal vocabulary collection, where you can keep track of new words and expressions you discover while learning with Harubloom. Save vocabulary from your conversations with Haru or add words manually whenever you come across something worth remembering."
+        body2={`Revisit saved words, explore their meanings, and build your vocabulary one word at a time. Keep everything you've learned in one place and turn new discoveries into words you confidently use.`}
       />
 
-      <div className="flex flex-wrap items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap gap-x-2">
           <FilterByFilter
             name="Filter By Featured"
@@ -78,7 +84,7 @@ const VocabLab = (): React.JSX.Element => {
             orderBy="sortDate"
           />
           <OrderByFilter
-            name="Sort By Letters"
+            name="Sort By Alphabets"
             orderList={SORT_LIST}
             orderBy="sortAlphabet"
           />
@@ -101,10 +107,18 @@ const VocabLab = (): React.JSX.Element => {
           <p>You don't have any vocabulary yet, create one.</p>
         </CardContent>
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 md:grid-cols-3">
           {vocabulary.rows.map((row) => (
             <VocabularyCard key={row.id} {...row} />
           ))}
+          {Boolean(vocabulary?.hasMore) && (
+            <Button
+              onClick={() => setLimit((prev) => prev + 10)}
+              className="col-span-full"
+            >
+              Load More
+            </Button>
+          )}
         </div>
       )}
     </Bounded>

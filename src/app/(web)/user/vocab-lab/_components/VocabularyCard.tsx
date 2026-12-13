@@ -8,6 +8,8 @@ import {
 } from '@/components/ui/card';
 import { cn } from 'cn';
 import type React from 'react';
+import { useDeleteVocabulary } from '../_hooks/useDeleteVocabulary';
+import { DeleteEntry } from '@/components/crud/DeleteEntry';
 
 type VocabularyCardProps = {
   className?: string;
@@ -19,6 +21,7 @@ type VocabularyCardProps = {
   isFeatured?: boolean;
   examples: string[];
   addedBy?: 'haru' | 'user';
+  id: string;
 };
 
 export const VocabularyCard = ({
@@ -31,7 +34,10 @@ export const VocabularyCard = ({
   isFeatured,
   addedBy,
   examples,
+  id,
 }: VocabularyCardProps): React.JSX.Element => {
+  const deleteAction = useDeleteVocabulary();
+
   return (
     <Card className={cn('dashboard-section', className)}>
       <CardHeader>
@@ -61,13 +67,17 @@ export const VocabularyCard = ({
         </div>
       </CardContent>
 
-      <CardFooter>
+      <CardFooter className="flex items-center justify-between">
         <p>
           <span className="text-fs-300">added by </span>
           <span className="text-accent">
             {addedBy === 'haru' ? 'Haru' : 'You'}
           </span>
         </p>
+
+        <div className="flex items-center gap-x-2">
+          <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
+        </div>
       </CardFooter>
     </Card>
   );
