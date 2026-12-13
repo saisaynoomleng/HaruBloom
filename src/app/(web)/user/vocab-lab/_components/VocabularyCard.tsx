@@ -2,6 +2,7 @@ import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
@@ -34,23 +35,22 @@ export const VocabularyCard = ({
   return (
     <Card className={cn('dashboard-section', className)}>
       <CardHeader>
-        <CardTitle className="font-header font-semibold">
-          <span>{name}</span>
-          {addedBy && <span>{addedBy === 'haru' ? 'Haru' : 'You'}</span>}
+        <CardTitle className="font-header font-semibold lowercase">
+          <p>{name}</p>
         </CardTitle>
         <CardDescription className="flex items-center gap-x-2 font-semibold">
-          <p>{phoneticInBurmese}</p>
           <p>{phoneticInEnglish}</p>
+          <p>{phoneticInBurmese}</p>
         </CardDescription>
       </CardHeader>
 
-      <CardContent>
-        <div className="grid gap-y-2 md:grid-cols-2 md:gap-x-2">
+      <CardContent className="flex flex-col gap-y-2">
+        <div className="space-y-2">
           <p>{definitionInEnglish}</p>
-          <p className="font-myanmar">{definitionInBurmese}</p>
+          <p className="font-myanmar text-fs-300">{definitionInBurmese}</p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-2">
           <p className="font-semibold">Examples</p>
 
           <ul className="flower-list">
@@ -60,6 +60,15 @@ export const VocabularyCard = ({
           </ul>
         </div>
       </CardContent>
+
+      <CardFooter>
+        <p>
+          <span className="text-fs-300">added by </span>
+          <span className="text-accent">
+            {addedBy === 'haru' ? 'Haru' : 'You'}
+          </span>
+        </p>
+      </CardFooter>
     </Card>
   );
 };

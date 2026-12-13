@@ -10,6 +10,11 @@ import { parseBoolean } from '@/lib/helper';
 import type { FilterList } from '@/lib/types';
 import { useSearchParams } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
+import { useGetAllVocabulary } from './_hooks/useGetAllVocabulary';
+import { VocabularySkeleton } from '@/components/shared/Skeletons';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { VocabularyCard } from './_components/VocabularyCard';
 
 const SORT_LIST: FilterList[] = [
   { title: 'A to Z', searchParams: 'asc' },
@@ -38,6 +43,13 @@ const VocabLab = (): React.JSX.Element => {
   useEffect(() => {
     setLimit(20);
   }, [sortDate, isFeatured, tagId, sortAlphabet]);
+
+  const {
+    data: vocabulary,
+    isPending,
+    isError,
+    refetch,
+  } = useGetAllVocabulary({ limit, sortAlphabet, sortDate, isFeatured, tagId });
 
   return (
     <Bounded as={'main'} size="md" isCentered spacing="sm">
@@ -72,6 +84,29 @@ const VocabLab = (): React.JSX.Element => {
           />
         </div>
       </div>
+
+      {isPending ? (
+        <VocabularySkeleton />
+      ) : isError ? (
+        <Card>
+          <CardContent>
+            <div className="flex flex-col items-center justify-center gap-y-4">
+              <p>Erorr loading Vocabulary.</p>
+              <Button onClick={() => refetch()}>Try again.</Button>
+            </div>
+          </CardContent>
+        </Card>
+      ) : vocabulary.rows.length === 0 ? (
+        <CardContent className="text-center">
+          <p>You don't have any vocabulary yet, create one.</p>
+        </CardContent>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2">
+          {vocabulary.rows.map((row) => (
+            <VocabularyCard key={row.id} {...row} />
+          ))}
+        </div>
+      )}
     </Bounded>
   );
 };
