@@ -2,6 +2,7 @@
 
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { FeatureMarker } from '@/components/features/FeatureMarker';
+import TagSelector from '@/components/features/TagSelector';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -10,11 +11,13 @@ import {
   CardHeader,
 } from '@/components/ui/card';
 import {
+  useAddTagToSummary,
   useDeleteSummary,
   useRemoveFeaturedSummary,
+  useRemoveTagFromSummary,
   useSetFeaturedSummary,
 } from '@/hooks/user/summaries.hook';
-import { formatDateUS, toTitleCase } from '@/lib/formatter';
+import { toTitleCase } from '@/lib/formatter';
 import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
@@ -40,6 +43,8 @@ export const SummaryCard = ({
   const removeFeaturedAction = useRemoveFeaturedSummary();
 
   const deleteAction = useDeleteSummary();
+  const addTagAction = useAddTagToSummary();
+  const removeTagAction = useRemoveTagFromSummary();
 
   return (
     <Card className={cn('dashboard-section', className)}>
@@ -64,6 +69,16 @@ export const SummaryCard = ({
         </Button>
 
         <div className="flex items-center gap-x-2">
+          <TagSelector
+            tagId={tagId}
+            addAction={async (tagId) =>
+              addTagAction.mutateAsync({ tagId, summaryId: id })
+            }
+            removeAction={async () =>
+              removeTagAction.mutateAsync({ summaryId: id })
+            }
+          />
+
           <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
         </div>
       </CardFooter>

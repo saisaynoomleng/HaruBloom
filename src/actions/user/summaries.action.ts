@@ -190,3 +190,103 @@ export const deleteSummary = async (id: string): Promise<ActionResponse> => {
     };
   }
 };
+
+export const addTagToSummary = async ({
+  summaryId,
+  tagId,
+}: {
+  summaryId: string;
+  tagId: string;
+}): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [addTag] = await db
+      .update(SummaryTable)
+      .set({
+        tagId,
+      })
+      .where(
+        and(eq(SummaryTable.userId, user.id), eq(SummaryTable.id, summaryId)),
+      )
+      .returning({ id: SummaryTable.id });
+
+    if (!addTag) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot add Bloomtag to the summary right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloomtag added to the summary.',
+    };
+  } catch (error) {
+    console.error('addTagToSummary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const removeTagFromSummary = async ({
+  summaryId,
+}: {
+  summaryId: string;
+}): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [removeTag] = await db
+      .update(SummaryTable)
+      .set({
+        tagId: null,
+      })
+      .where(
+        and(eq(SummaryTable.userId, user.id), eq(SummaryTable.id, summaryId)),
+      )
+      .returning({ id: SummaryTable.id });
+
+    if (!removeTag) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot remove Bloomtag from the summary right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Bloomtag added to the summary.',
+    };
+  } catch (error) {
+    console.error('removeTagFromSummary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
