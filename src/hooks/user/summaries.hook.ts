@@ -1,7 +1,11 @@
 'use client';
 
 import { createSummary } from '@/actions/sub-agents/summarize.action';
-import { getAllSummaries } from '@/actions/user/summaries.action';
+import {
+  getAllSummaries,
+  removeFeaturedSummary,
+  setFeaturedSummary,
+} from '@/actions/user/summaries.action';
 import type { GetAllSummariesQueryProps } from '@/db/query/summaries.query';
 import { queryKeys } from '@/lib/queryKeys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -43,6 +47,50 @@ export const useGetAllSummaries = ({
       if (!result.success) throw new Error(result.errorMessage);
 
       return result.data;
+    },
+  });
+};
+
+export const useSetFeaturedSummary = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: setFeaturedSummary,
+
+    onSuccess: async (result) => {
+      if (!result.success) throw new Error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.summaries.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      throw new Error('Something went wrong, try again later.');
+    },
+  });
+};
+
+export const useRemoveFeaturedSummary = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: removeFeaturedSummary,
+
+    onSuccess: async (result) => {
+      if (!result.success) throw new Error(result.errorMessage);
+
+      await queryClient.invalidateQueries({
+        queryKey: queryKeys.user.summaries.all,
+      });
+
+      return toast.success(result.message);
+    },
+
+    onError: () => {
+      throw new Error('Something went wrong, try again later.');
     },
   });
 };

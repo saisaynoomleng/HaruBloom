@@ -31,7 +31,6 @@ export const getAllSummariesQuery = async ({
       title: SummaryTable.title,
       overview: SummaryTable.overview,
       isFeatured: SummaryTable.isFeatured,
-      createdAt: SummaryTable.createdAt,
     })
     .from(SummaryTable)
     .where(where)

@@ -1,12 +1,15 @@
 'use server';
 
 import { SummarySchema, type SummaryResult } from '@/lib/data-access-schema';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
 import {
   getAllSummariesQuery,
   type GetAllSummariesQueryProps,
 } from '@/db/query/summaries.query';
+import db from '@/db';
+import { SummaryTable } from '@/db/schema';
+import { and, eq } from 'drizzle-orm';
 
 export const getAllSummaries = async ({
   isFeatured,
@@ -49,6 +52,98 @@ export const getAllSummaries = async ({
     };
   } catch (error) {
     console.error('getAllSummaries error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const setFeaturedSummary = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [setFeatured] = await db
+      .update(SummaryTable)
+      .set({
+        isFeatured: true,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(SummaryTable.userId, user.id), eq(SummaryTable.id, id)))
+      .returning({ id: SummaryTable.id });
+
+    if (!setFeatured) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot set this summary as fatured right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Summary set as featured successfully.',
+    };
+  } catch (error) {
+    console.error('setFeaturedSummary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const removeFeaturedSummary = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [setFeatured] = await db
+      .update(SummaryTable)
+      .set({
+        isFeatured: false,
+        updatedAt: new Date(),
+      })
+      .where(and(eq(SummaryTable.userId, user.id), eq(SummaryTable.id, id)))
+      .returning({ id: SummaryTable.id });
+
+    if (!setFeatured) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot remove this summary from fatured list right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Summary remove from featured list successfully.',
+    };
+  } catch (error) {
+    console.error('removeFeaturedSummary error', error);
 
     return {
       success: false,

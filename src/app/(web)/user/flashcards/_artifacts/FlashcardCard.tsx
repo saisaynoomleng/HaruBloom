@@ -1,7 +1,7 @@
 'use client';
 
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
-import { FeatureMarker } from '@/components/features/AddToFeaturedDocumentButton';
+import { FeatureMarker } from '@/components/features/FeatureMarker';
 import { Button } from '@/components/ui/button';
 import {
   useAddTagToFlashcard,
