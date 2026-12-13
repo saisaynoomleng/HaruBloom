@@ -33,7 +33,7 @@ export const UserDashboardHero = ({
       )}
     >
       <CardHeader>
-        <CardTitle className="font-header text-fs-500">
+        <CardTitle className="font-header text-fs-500 md:text-fs-600 first-letter:test-fs-600 first-letter:md:text-fs-700 first-letter:decoration-accent first-letter:underline">
           {toTitleCase(title)}
         </CardTitle>
         <CardDescription className="text-fs-500 md:text-fs-600">
@@ -42,18 +42,10 @@ export const UserDashboardHero = ({
       </CardHeader>
 
       <CardContent className="space-y-2">
-        <p className="flex items-center gap-x-1">
-          <span className="text-accent">
-            <TbFlowerFilled aria-hidden />
-          </span>
-          {body1}
-        </p>
-        <p className="flex items-center gap-x-1">
-          <span className="text-accent">
-            <TbFlowerFilled aria-hidden />
-          </span>
-          {body2}
-        </p>
+        <ul className="flower-list">
+          <li>{body1}</li>
+          <li>{body2}</li>
+        </ul>
       </CardContent>
     </Card>
   );
