@@ -79,7 +79,7 @@ const PERSONAL_LINKS: SidebarLinkProps[] = [
     icon: <GoTasklist aria-hidden />,
   },
   {
-    label: 'Vocab Labs',
+    label: 'Vocab Lab',
     href: '/user/vocab-lab',
     icon: <MdOutlineTextIncrease aria-hidden />,
   },
