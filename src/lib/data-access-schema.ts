@@ -83,7 +83,6 @@ export const SummarySchema = z.object({
       title: z.string(),
       overview: z.string(),
       isFeatured: z.boolean(),
-      createdAt: z.coerce.date(),
     }),
   ),
 });

@@ -1,6 +1,7 @@
 'use client';
 
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
+import { FeatureMarker } from '@/components/features/FeatureMarker';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -10,6 +11,10 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import {
+  useRemoveFeaturedSummary,
+  useSetFeaturedSummary,
+} from '@/hooks/user/summaries.hook';
 import { formatDateUS, toTitleCase } from '@/lib/formatter';
 import { cn } from 'cn';
 import Link from 'next/link';
@@ -22,7 +27,6 @@ type SummaryCardProps = {
   title: string;
   overview: string;
   isFeatured: boolean;
-  createdAt: Date;
 };
 
 export const SummaryCard = ({
@@ -32,12 +36,18 @@ export const SummaryCard = ({
   tagId,
   overview,
   isFeatured,
-  createdAt,
 }: SummaryCardProps): React.JSX.Element => {
+  const setFeaturedAction = useSetFeaturedSummary();
+  const removeFeaturedAction = useRemoveFeaturedSummary();
+
   return (
     <Card className={cn('dashboard-section', className)}>
-      <CardHeader>
-        <p>Created on {formatDateUS(createdAt)}</p>
+      <CardHeader className="flex justify-end">
+        <FeatureMarker
+          isFav={isFeatured}
+          addAction={async () => setFeaturedAction.mutateAsync(id)}
+          removeAction={async () => removeFeaturedAction.mutateAsync(id)}
+        />
       </CardHeader>
 
       <CardContent>
@@ -51,6 +61,8 @@ export const SummaryCard = ({
         <Button asChild className="shadow-none!">
           <Link href={`/user/summaries/${id}`}>Detail</Link>
         </Button>
+
+        <div className="flex items-center gap-x-2"></div>
       </CardFooter>
     </Card>
   );
