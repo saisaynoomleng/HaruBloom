@@ -10,6 +10,7 @@ import { getUserAuth } from '../auth.action';
 import db from '@/db';
 import { VocabularyTable } from '@/db/schema';
 import { and, eq } from 'drizzle-orm';
+import { string } from 'zod';
 
 export const getAllVocabulary = async ({
   limit,
@@ -191,6 +192,100 @@ export const removeTagFromVocabulary = async (
     };
   } catch (error) {
     console.error('removeTagFromVocabulary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later',
+    };
+  }
+};
+
+export const setFeaturedVocabulary = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [setFeatured] = await db
+      .update(VocabularyTable)
+      .set({
+        isFeatured: true,
+      })
+      .where(
+        and(eq(VocabularyTable.userId, user.id), eq(VocabularyTable.id, id)),
+      )
+      .returning({ id: VocabularyTable.id });
+
+    if (!setFeatured) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot set vocabulary to featured list right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Vocabulary add to featured list successfully.',
+    };
+  } catch (error) {
+    console.error('setFeaturedVocabulary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later',
+    };
+  }
+};
+
+export const removeFeaturedVocabulary = async (
+  id: string,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const [removeFeatured] = await db
+      .update(VocabularyTable)
+      .set({
+        isFeatured: false,
+      })
+      .where(
+        and(eq(VocabularyTable.userId, user.id), eq(VocabularyTable.id, id)),
+      )
+      .returning({ id: VocabularyTable.id });
+
+    if (!removeFeatured) {
+      return {
+        success: false,
+        errorMessage:
+          'Cannot remove vocabulary from featured list right now, try again later.',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Vocabulary add to featured list successfully.',
+    };
+  } catch (error) {
+    console.error('removeFeaturedVocabulary error', error);
 
     return {
       success: false,

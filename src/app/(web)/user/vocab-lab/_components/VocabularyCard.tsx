@@ -15,6 +15,11 @@ import {
   useRemoveTagFromVocabulary,
 } from '../_hooks/useVocabularyTagMutation';
 import TagSelector from '@/components/features/TagSelector';
+import {
+  useRemoveFeaturedVocabulary,
+  useSetFeaturedVocabulary,
+} from '../_hooks/useVocabularyFeaturedMutation';
+import { FeatureMarker } from '@/components/features/FeatureMarker';
 
 type VocabularyCardProps = {
   className?: string;
@@ -46,12 +51,19 @@ export const VocabularyCard = ({
   const deleteAction = useDeleteVocabulary();
   const addTagAction = useAddTagToVocabulary();
   const removeTagAction = useRemoveTagFromVocabulary();
+  const setFeaturedAction = useSetFeaturedVocabulary();
+  const removeFeaturedAction = useRemoveFeaturedVocabulary();
 
   return (
     <Card className={cn('dashboard-section', className)}>
       <CardHeader>
-        <CardTitle className="font-header font-semibold lowercase">
+        <CardTitle className="font-header flex items-center justify-between font-semibold lowercase">
           <p>{name}</p>
+          <FeatureMarker
+            isFav={Boolean(isFeatured)}
+            addAction={async () => setFeaturedAction.mutateAsync(id)}
+            removeAction={async () => removeFeaturedAction.mutateAsync(id)}
+          />
         </CardTitle>
         <CardDescription className="flex items-center gap-x-2 font-semibold">
           <p>{phoneticInEnglish}</p>
