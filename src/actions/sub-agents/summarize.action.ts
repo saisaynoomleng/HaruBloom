@@ -6,7 +6,11 @@ import { getUserAuth } from '../auth.action';
 import type { ActionResponse } from '@/lib/types';
 import * as z from 'zod';
 import db from '@/db';
-import { SummaryTable, VocabularyTable } from '@/db/schema';
+import {
+  SummaryTable,
+  SummaryVocabJoinTable,
+  VocabularyTable,
+} from '@/db/schema';
 import {
   convertToModelMessages,
   generateText,
@@ -15,6 +19,7 @@ import {
 } from 'ai';
 import { summarizeAgentPrompt } from '@/lib/ai/prompts/prompts';
 import { haru } from '@/lib/ai/agent-core';
+import { and, eq, inArray } from 'drizzle-orm';
 
 const CreateSummaryInputSchema = z.object({
   chatId: z.uuid(),
@@ -190,7 +195,7 @@ export const createSummary = async (
           updatedAt: new Date(),
         },
       })
-      .returning();
+      .returning({ id: SummaryTable.id });
 
     const vocabularyQuery =
       output.vocabulary.length > 0
@@ -208,13 +213,52 @@ export const createSummary = async (
                 addedBy: 'haru' as const,
               })),
             )
-            .returning()
             .onConflictDoNothing()
+            .returning({ id: VocabularyTable.id })
         : null;
 
-    vocabularyQuery
-      ? await db.batch([summaryQuery, vocabularyQuery])
-      : [await summaryQuery];
+    const [summaryResult] = await db.batch([
+      summaryQuery,
+      ...(vocabularyQuery ? [vocabularyQuery] : []),
+    ]);
+
+    const summary = summaryResult[0];
+
+    if (!summary) {
+      return {
+        success: false,
+        errorMessage: 'Cannot save summary right now, try again later.',
+      };
+    }
+
+    if (output.vocabulary.length > 0) {
+      const vocabulary = await db
+        .select({
+          id: VocabularyTable.id,
+        })
+        .from(VocabularyTable)
+        .where(
+          and(
+            eq(VocabularyTable.userId, user.id),
+            inArray(
+              VocabularyTable.name,
+              output.vocabulary.map((vocab) => vocab.name),
+            ),
+          ),
+        );
+
+      if (vocabulary.length > 0) {
+        await db
+          .insert(SummaryVocabJoinTable)
+          .values(
+            vocabulary.map((vocab) => ({
+              summaryId: summary.id,
+              vocabularyId: vocab.id,
+            })),
+          )
+          .onConflictDoNothing();
+      }
+    }
 
     return {
       success: true,

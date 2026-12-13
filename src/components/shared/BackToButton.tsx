@@ -5,7 +5,7 @@ import Link from 'next/link';
 
 const BackToButton = ({ label, href }: { label: string; href: string }) => {
   return (
-    <Button variant={'link'} className="group">
+    <Button variant={'link'} className="group" asChild>
       <Link href={href} className="flex items-center gap-x-1">
         <span>
           <FaArrowLeft
