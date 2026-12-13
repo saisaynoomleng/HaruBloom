@@ -1,6 +1,12 @@
 'use client';
 
-import { useGetSummaryDetail } from '@/hooks/user/summaries.hook';
+import {
+  useAddTagToSummary,
+  useGetSummaryDetail,
+  useRemoveFeaturedSummary,
+  useRemoveTagFromSummary,
+  useSetFeaturedSummary,
+} from '@/hooks/user/summaries.hook';
 import { notFound, useParams } from 'next/navigation';
 import React from 'react';
 import SummaryDetailSkeleton from '../_components/SummaryDetailSkeleton';
@@ -10,9 +16,17 @@ import { Card, CardContent } from '@/components/ui/card';
 import BackToButton from '@/components/shared/BackToButton';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { formatDateUS, replaceUnderscore, toTitleCase } from '@/lib/formatter';
+import TagSelector from '@/components/features/TagSelector';
+import { FeatureMarker } from '@/components/features/FeatureMarker';
+import Link from 'next/link';
 
 const SummaryDetailPage = (): React.JSX.Element => {
   const params = useParams<{ id: string }>();
+
+  const addTagAction = useAddTagToSummary();
+  const removeTagAction = useRemoveTagFromSummary();
+  const setFeatureAction = useSetFeaturedSummary();
+  const removeFeatureAction = useRemoveFeaturedSummary();
 
   const { id } = params;
 
@@ -63,9 +77,27 @@ const SummaryDetailPage = (): React.JSX.Element => {
     <Bounded as={'main'} size="md" isCentered spacing="sm">
       <BackToButton label="All Summaries" href="/user/summaries" />
 
-      <div className="space-y-2">
+      <div className="flex items-center justify-between">
         <SectionTitle as="h2">{title}</SectionTitle>
 
+        <FeatureMarker
+          isFav={isFeatured}
+          addAction={async () => setFeatureAction.mutateAsync(id)}
+          removeAction={async () => removeFeatureAction.mutateAsync(id)}
+          side="bottom"
+        />
+      </div>
+
+      <div className="flex items-center justify-between gap-x-2">
+        <TagSelector
+          tagId={tagId}
+          addAction={async (tagId) =>
+            addTagAction.mutateAsync({ tagId, summaryId: id })
+          }
+          removeAction={async () =>
+            removeTagAction.mutateAsync({ summaryId: id })
+          }
+        />
         <p className="decoration-accent underline underline-offset-4">
           {formatDateUS(createdAt)}
         </p>
@@ -123,20 +155,27 @@ const SummaryDetailPage = (): React.JSX.Element => {
                 key={vocabulary.id}
                 className="dashboard-section space-y-2 px-4 py-2"
               >
-                <div className="flex items-center gap-x-2">
+                <div className="flex items-baseline gap-x-2">
                   <p className="font-header font-semibold">{vocabulary.name}</p>
                   <p>{vocabulary.phoneticInEnglish}</p>
-                  <p className="font-myanmar">{vocabulary.phoneticInBurmese}</p>
+                  <p className="font-myanmar text-fs-300">
+                    {vocabulary.phoneticInBurmese}
+                  </p>
                 </div>
 
                 <p>{vocabulary.definitionInEnglish}</p>
-                <p>{vocabulary.definitionInBurmese}</p>
+                <p className="font-myanmar text-fs-300">
+                  {vocabulary.definitionInBurmese}
+                </p>
 
-                <ul className="flower-list">
-                  {vocabulary.examples.map((e, i) => (
-                    <li key={i}>{e}</li>
-                  ))}
-                </ul>
+                <div className="space-y-2">
+                  <p>Examples</p>
+                  <ul className="flower-list">
+                    {vocabulary.examples.map((e, i) => (
+                      <li key={i}>{e}</li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
@@ -163,7 +202,14 @@ const SummaryDetailPage = (): React.JSX.Element => {
             <ul className="flower-list">
               {furtherReadings.map((reading, i) => (
                 <li key={i} className="text-fs-400">
-                  {reading}
+                  <Link
+                    href={reading}
+                    className="decoration-accent block w-fit underline-offset-4 hover:underline"
+                    target="_blank"
+                    rel="nofollow noreferrer"
+                  >
+                    {reading}
+                  </Link>
                 </li>
               ))}
             </ul>

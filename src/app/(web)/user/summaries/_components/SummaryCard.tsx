@@ -47,7 +47,12 @@ export const SummaryCard = ({
   const removeTagAction = useRemoveTagFromSummary();
 
   return (
-    <Card className={cn('dashboard-section', className)}>
+    <Card
+      className={cn(
+        'dashboard-section flex flex-col justify-between',
+        className,
+      )}
+    >
       <CardHeader className="flex justify-end">
         <FeatureMarker
           isFav={isFeatured}

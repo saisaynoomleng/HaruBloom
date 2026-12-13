@@ -56,11 +56,16 @@ const UserSessionSummariesPage = (): React.JSX.Element => {
           <FilterByFilter
             name="Filter by Featured"
             filterList={FEATURED_LIST}
+            filterBy="isFeatured"
           />
           <ResetFilterButton />
         </div>
 
-        <OrderByFilter orderList={SORTBY_DATE_LIST} name="sort by date" />
+        <OrderByFilter
+          orderList={SORTBY_DATE_LIST}
+          name="sort by date"
+          orderBy="sortByDate"
+        />
       </div>
 
       <div className="">
