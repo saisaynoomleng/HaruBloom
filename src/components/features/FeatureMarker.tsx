@@ -9,6 +9,7 @@ type FeatureMarkerProps = {
   removeAction: () => Promise<ActionResponse>;
   isFav: boolean;
   tooltipContent?: string;
+  side?: 'top' | 'bottom' | 'left' | 'right';
 };
 
 export const FeatureMarker = ({
@@ -16,6 +17,7 @@ export const FeatureMarker = ({
   addAction,
   removeAction,
   tooltipContent = 'Set or Remove from Featured list.',
+  side = 'right',
 }: FeatureMarkerProps): React.JSX.Element => {
   return (
     <Tooltip>
@@ -35,7 +37,7 @@ export const FeatureMarker = ({
         )}
       </TooltipTrigger>
 
-      <TooltipContent side="right">
+      <TooltipContent side={side}>
         <p>{tooltipContent}</p>
       </TooltipContent>
     </Tooltip>
