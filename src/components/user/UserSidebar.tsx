@@ -65,7 +65,7 @@ const PERSONAL_LINKS: SidebarLinkProps[] = [
   },
   {
     label: 'Summaries',
-    href: '/user/session-summaries',
+    href: '/user/summaries',
     icon: <BsCardText aria-hidden />,
   },
   {
