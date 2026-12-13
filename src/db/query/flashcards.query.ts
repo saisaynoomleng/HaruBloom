@@ -2,11 +2,7 @@
 
 import { and, asc, desc, eq } from 'drizzle-orm';
 import db from '..';
-import {
-  FlashcardExampleTable,
-  FlashcardTable,
-  type InferSelectFlashcardTable,
-} from '../schema';
+import { FlashcardTable, type InferSelectFlashcardTable } from '../schema';
 
 export type GetAllFlashcardQueryProps = {
   userId: string;

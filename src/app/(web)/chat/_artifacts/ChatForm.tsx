@@ -1,5 +1,6 @@
 'use client';
 
+import { Loading } from '@/components/shared/Loading';
 import { Button } from '@/components/ui/button';
 import {
   InputGroup,
@@ -59,8 +60,9 @@ const ChatForm = ({
             <Button
               variant={'default'}
               onClick={() => summarizedAction.mutateAsync({ chatId })}
+              disabled={summarizedAction.isPending}
             >
-              Summarize Chat
+              {summarizedAction.isPending ? <Loading /> : 'Summarize Chat'}
             </Button>
           </InputGroupButton>
 

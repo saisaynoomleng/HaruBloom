@@ -69,3 +69,13 @@ export const FlashcardsSkeleton = (): React.JSX.Element => {
     </div>
   );
 };
+
+export const SummariesSkeleton = (): React.JSX.Element => {
+  return (
+    <div className="col-span-full grid gap-y-4 md:grid-cols-2 md:gap-x-4">
+      {Array.from({ length: 12 }, (_, i) => (
+        <Skeleton key={i} className="h-40 w-full" />
+      ))}
+    </div>
+  );
+};
