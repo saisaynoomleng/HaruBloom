@@ -33,7 +33,7 @@ const FEATURED_LIST: FilterList[] = [
 
 const VocabLab = (): React.JSX.Element => {
   const searchParams = useSearchParams();
-  const [limit, setLimit] = useState<number>(10);
+  const [limit, setLimit] = useState<number>(6);
 
   const sortAlphabet = searchParams.get('sortAlphabet') as 'desc' | 'asc';
   const sortDate = searchParams.get('sortDate') as 'asc' | 'desc';
@@ -41,7 +41,7 @@ const VocabLab = (): React.JSX.Element => {
   const tag = searchParams.get('tag') ?? '';
 
   useEffect(() => {
-    setLimit(10);
+    setLimit(6);
   }, [sortDate, isFeatured, tag, sortAlphabet]);
 
   const {
@@ -113,7 +113,7 @@ const VocabLab = (): React.JSX.Element => {
           ))}
           {Boolean(vocabulary?.hasMore) && (
             <Button
-              onClick={() => setLimit((prev) => prev + 10)}
+              onClick={() => setLimit((prev) => prev + 6)}
               className="col-span-full"
             >
               Load More
