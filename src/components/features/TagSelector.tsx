@@ -15,7 +15,7 @@ import {
 } from '../ui/dropdown-menu';
 import { Loading } from '../shared/Loading';
 import { IoClose } from 'react-icons/io5';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 
 type TagSelectorProps = {
   className?: string;
@@ -31,7 +31,6 @@ const TagSelector = ({
   removeAction,
 }: TagSelectorProps) => {
   const { data: tags, isLoading, isError } = useGetUserTags();
-  const router = useRouter();
 
   const hasTag = tags?.some((tag) => tag.id === tagId) ?? false;
   const currentTag = tags?.find((tag) => tag.id === tagId);
@@ -84,13 +83,11 @@ const TagSelector = ({
       <DropdownMenuContent>
         {!tags?.length ? (
           <DropdownMenuGroup>
-            <DropdownMenuLabel>You don't have any tags yet.</DropdownMenuLabel>
-            <DropdownMenuItem
-              onSelect={() => {
-                router.push('/user/bloomtags');
-              }}
-            >
-              Create Tag
+            <DropdownMenuLabel>You don't have any tag yet.</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+              <Button asChild>
+                <Link href={'/user/bloomtags'}>Create Tag</Link>
+              </Button>
             </DropdownMenuItem>
           </DropdownMenuGroup>
         ) : (
