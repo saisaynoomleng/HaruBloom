@@ -55,7 +55,12 @@ export const VocabularyCard = ({
   const removeFeaturedAction = useRemoveFeaturedVocabulary();
 
   return (
-    <Card className={cn('dashboard-section', className)}>
+    <Card
+      className={cn(
+        'dashboard-section flex flex-col justify-between',
+        className,
+      )}
+    >
       <CardHeader>
         <CardTitle className="font-header flex items-center justify-between font-semibold lowercase">
           <p>{name}</p>
