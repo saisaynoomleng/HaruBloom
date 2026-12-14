@@ -303,3 +303,28 @@ export const EditBloomTagFormSchema = CreateBloomTagFormSchema.extend({
   id: z.uuid(),
 });
 export type EditBloomTagFormInput = z.input<typeof EditBloomTagFormSchema>;
+
+/* ================================== */
+/* ====== User BloomTags Forms  ===== */
+/* ================================== */
+
+export const CreateVocabularyFormSchema = z.object({
+  name: z.string().min(1, { error: 'Vocabulary is required' }),
+  phoneticInEnglish: z
+    .string()
+    .min(1, { error: 'Phonetic in English is required.' }),
+  phoneticInBurmese: z
+    .string()
+    .min(1, { error: 'Phonetic in Burmese is required.' }),
+  definitionInEnglish: z
+    .string()
+    .min(1, { error: 'definition in English is required' }),
+  definitionInBurmese: z
+    .string()
+    .min(1, { error: 'definition in Burmese is required' }),
+  isFeatured: z.boolean().default(false),
+  examples: z.array(z.string()),
+});
+export type CreateVocabularyFormInput = z.input<
+  typeof CreateVocabularyFormSchema
+>;
