@@ -5,7 +5,9 @@ import type React from 'react';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 import { Button } from '../ui/button';
@@ -13,6 +15,7 @@ import { replaceDash, replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { twMerge } from 'cn';
 import { IoIosArrowDropdown } from 'react-icons/io';
+import Link from 'next/link';
 
 type TagFilterProps = {
   className?: string;
@@ -44,16 +47,22 @@ export const TagFilter = ({ className }: TagFilterProps): React.JSX.Element => {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>
-        {tags.length > 0
-          ? tags.map((tag) => (
-              <DropdownMenuItem
-                key={tag.id}
-                onClick={() => handleFilter(tag.id)}
-              >
-                {toTitleCase(replaceUnderscore(replaceDash(tag.name)))}
-              </DropdownMenuItem>
-            ))
-          : null}
+        {tags.length > 0 ? (
+          tags.map((tag) => (
+            <DropdownMenuItem key={tag.id} onClick={() => handleFilter(tag.id)}>
+              {toTitleCase(replaceUnderscore(replaceDash(tag.name)))}
+            </DropdownMenuItem>
+          ))
+        ) : (
+          <DropdownMenuGroup>
+            <DropdownMenuLabel>You don't have any tag yet.</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+              <Button asChild>
+                <Link href={'/user/bloomtags'}>Create Tag</Link>
+              </Button>
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
