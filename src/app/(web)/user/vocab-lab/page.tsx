@@ -15,6 +15,8 @@ import { VocabularySkeleton } from '@/components/shared/Skeletons';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { VocabularyCard } from './_components/VocabularyCard';
+import { useCreateVocabulary } from './_hooks/useCreateVocabulary';
+import { CreateVocabularyForm } from './_components/CreateVocabularyForm';
 
 const SORT_LIST: FilterList[] = [
   { title: 'A to Z', searchParams: 'asc' },
@@ -39,6 +41,8 @@ const VocabLab = (): React.JSX.Element => {
   const sortDate = searchParams.get('sortDate') as 'asc' | 'desc';
   const isFeatured = parseBoolean(searchParams.get('isFeatured'));
   const tag = searchParams.get('tag') ?? '';
+
+  const createAction = useCreateVocabulary();
 
   useEffect(() => {
     setLimit(6);
@@ -90,6 +94,10 @@ const VocabLab = (): React.JSX.Element => {
           />
         </div>
       </div>
+
+      <CreateVocabularyForm
+        action={async (data) => createAction.mutateAsync(data)}
+      />
 
       {isPending ? (
         <VocabularySkeleton />
