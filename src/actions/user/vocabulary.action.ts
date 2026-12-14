@@ -11,6 +11,10 @@ import db from '@/db';
 import { VocabularyTable } from '@/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { string } from 'zod';
+import {
+  CreateVocabularyFormSchema,
+  type CreateVocabularyFormInput,
+} from '@/lib/zod-schema';
 
 export const getAllVocabulary = async ({
   limit,
@@ -290,6 +294,78 @@ export const removeFeaturedVocabulary = async (
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later',
+    };
+  }
+};
+
+export const createVocabulary = async (
+  data: CreateVocabularyFormInput,
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = CreateVocabularyFormSchema.safeParse(data);
+
+    if (!result.success) {
+      console.error(result.error.issues[0].message);
+
+      return {
+        success: false,
+        errorMessage: 'Invalid response body',
+      };
+    }
+
+    const {
+      name,
+      phoneticInBurmese,
+      phoneticInEnglish,
+      definitionInBurmese,
+      definitionInEnglish,
+      isFeatured,
+      examples,
+    } = result.data;
+
+    const [createVocab] = await db
+      .insert(VocabularyTable)
+      .values({
+        userId: user.id,
+        name,
+        phoneticInBurmese,
+        phoneticInEnglish,
+        definitionInBurmese,
+        definitionInEnglish,
+        isFeatured,
+        examples,
+        addedBy: 'user',
+      })
+      .returning({ id: VocabularyTable.id });
+
+    if (!createVocab) {
+      return {
+        success: false,
+        errorMessage: 'Cannot create a vocabulary right now, try again later',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Vocabulary created successfully',
+    };
+  } catch (error) {
+    console.error('createVocabulary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
     };
   }
 };
