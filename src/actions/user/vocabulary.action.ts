@@ -12,8 +12,8 @@ import { VocabularyTable } from '@/db/schema';
 import { and, eq } from 'drizzle-orm';
 import { string } from 'zod';
 import {
-  CreateVocabularyFormSchema,
-  type CreateVocabularyFormInput,
+  VocabularyFormSchema,
+  type VocabularyFormInput,
 } from '@/lib/zod-schema';
 
 export const getAllVocabulary = async ({
@@ -299,7 +299,7 @@ export const removeFeaturedVocabulary = async (
 };
 
 export const createVocabulary = async (
-  data: CreateVocabularyFormInput,
+  data: VocabularyFormInput,
 ): Promise<ActionResponse> => {
   try {
     const authData = await getUserAuth();
@@ -313,7 +313,7 @@ export const createVocabulary = async (
 
     const { user } = authData;
 
-    const result = CreateVocabularyFormSchema.safeParse(data);
+    const result = VocabularyFormSchema.safeParse(data);
 
     if (!result.success) {
       console.error(result.error.issues[0].message);

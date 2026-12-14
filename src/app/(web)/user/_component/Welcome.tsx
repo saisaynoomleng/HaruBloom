@@ -102,7 +102,7 @@ export const DashboardWelcome = ({ username, className }: WelcomeProps) => {
         </CardTitle>
         <CardDescription>
           <p>
-            <span className="text-accent">{QUOTES[currentQuote].title}</span> —
+            <span className="font-medium">{QUOTES[currentQuote].title}</span> —
             <span className="italic">{QUOTES[currentQuote].author}</span>
           </p>
         </CardDescription>

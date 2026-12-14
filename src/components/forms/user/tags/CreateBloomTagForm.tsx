@@ -23,7 +23,7 @@ import { FormColorField } from '../../FormColorField';
 import { Field } from '@/components/ui/field';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { useState } from 'react';
-import CreateNewButton from '@/components/shared/CreateNewButton';
+import CreateEntryButton from '@/components/crud/CreateEntryButton';
 
 type CreateBloomTagFormProps = {
   className?: string;
@@ -52,7 +52,7 @@ export const CreateBloomTagForm = ({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <CreateNewButton label="New Bloom Tag" />
+      <CreateEntryButton label="New Bloom Tag" />
 
       <DialogContent>
         <form

@@ -14,7 +14,6 @@ import type { ActionResponse } from '@/lib/types';
 import {
   CreateTodoFormSchema,
   type CreateTodoFormInput,
-  type CreateTodoFormOutput,
 } from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type React from 'react';
@@ -27,6 +26,7 @@ import { FormDateField } from '../../FormDateField';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { twMerge } from 'cn';
 import { useState } from 'react';
+import CreateEntryButton from '@/components/crud/CreateEntryButton';
 
 type CreateTodoFormProps = {
   className?: string;
@@ -69,14 +69,7 @@ export const CreateTodoForm = ({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild className={twMerge(className)}>
-        <Button variant={'success'} className="group">
-          <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
-            <FaPlus aria-hidden />
-          </span>
-          <span>New list</span>
-        </Button>
-      </DialogTrigger>
+      <CreateEntryButton label="new list" />
 
       <DialogContent>
         <form

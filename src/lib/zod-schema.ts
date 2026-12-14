@@ -308,7 +308,7 @@ export type EditBloomTagFormInput = z.input<typeof EditBloomTagFormSchema>;
 /* ====== User BloomTags Forms  ===== */
 /* ================================== */
 
-export const CreateVocabularyFormSchema = z.object({
+export const VocabularyFormSchema = z.object({
   name: z.string().min(1, { error: 'Vocabulary is required' }),
   phoneticInEnglish: z
     .string()
@@ -325,6 +325,5 @@ export const CreateVocabularyFormSchema = z.object({
   isFeatured: z.boolean().default(false),
   examples: z.array(z.string()),
 });
-export type CreateVocabularyFormInput = z.input<
-  typeof CreateVocabularyFormSchema
->;
+export type VocabularyFormInput = z.input<typeof VocabularyFormSchema>;
+export type VocabularyFormOutput = z.output<typeof VocabularyFormSchema>;

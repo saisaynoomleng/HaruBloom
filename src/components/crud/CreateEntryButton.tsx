@@ -4,15 +4,15 @@ import { FaPlus } from 'react-icons/fa';
 import { clsx, twMerge } from 'cn';
 import { DialogTrigger } from '../ui/dialog';
 
-type CreateNewButtonProps = {
+type CreateEntryButtonProps = {
   className?: string;
   label: string;
 };
 
-const CreateNewButton = ({
+const CreateEntryButton = ({
   className,
   label,
-}: CreateNewButtonProps): React.JSX.Element => {
+}: CreateEntryButtonProps): React.JSX.Element => {
   return (
     <DialogTrigger asChild>
       <Button variant={'success'} className={twMerge(clsx('group', className))}>
@@ -25,4 +25,4 @@ const CreateNewButton = ({
   );
 };
 
-export default CreateNewButton;
+export default CreateEntryButton;
