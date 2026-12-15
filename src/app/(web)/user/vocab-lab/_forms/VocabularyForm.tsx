@@ -14,6 +14,7 @@ import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import type { VocabularyFormInput } from '@/lib/zod-schema';
 import { cn } from 'cn';
+import type React from 'react';
 import {
   Controller,
   useWatch,
@@ -27,6 +28,7 @@ type VocabularyFormProps = {
   onSubmit: SubmitHandler<VocabularyFormInput>;
   formLabel: string;
   submitLabel: string;
+  setOpen: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export const VocabularyForm = ({
@@ -35,6 +37,7 @@ export const VocabularyForm = ({
   onSubmit,
   formLabel,
   submitLabel,
+  setOpen,
 }: VocabularyFormProps) => {
   const { isSubmitting } = form.formState;
 
@@ -140,7 +143,9 @@ export const VocabularyForm = ({
         </Field>
 
         <Field orientation={'horizontal'}>
-          <SubmitButton isPending={isSubmitting}>{submitLabel}</SubmitButton>
+          <SubmitButton isPending={isSubmitting} onClick={() => setOpen(false)}>
+            {submitLabel}
+          </SubmitButton>
         </Field>
       </form>
     </DialogContent>

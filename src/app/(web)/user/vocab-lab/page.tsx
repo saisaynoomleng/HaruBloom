@@ -16,7 +16,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { VocabularyCard } from './_components/VocabularyCard';
 import { useCreateVocabulary } from './_hooks/useCreateVocabulary';
-import { CreateVocabularyForm } from './_components/CreateVocabularyForm';
+import { CreateVocabularyForm } from './_forms/CreateVocabularyForm';
 
 const SORT_LIST: FilterList[] = [
   { title: 'A to Z', searchParams: 'asc' },

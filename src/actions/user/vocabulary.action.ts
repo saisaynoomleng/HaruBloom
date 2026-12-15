@@ -369,3 +369,63 @@ export const createVocabulary = async (
     };
   }
 };
+
+export const editVocabulary = async (
+  data: VocabularyFormInput & { id: string },
+): Promise<ActionResponse> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = VocabularyFormSchema.safeParse(data);
+
+    if (!result.success) {
+      console.error(result.error.issues[0].message);
+
+      return {
+        success: false,
+        errorMessage: 'Invalid response body',
+      };
+    }
+
+    const [updateVocab] = await db
+      .update(VocabularyTable)
+      .set({
+        ...result.data,
+      })
+      .where(
+        and(
+          eq(VocabularyTable.userId, user.id),
+          eq(VocabularyTable.id, data.id),
+        ),
+      )
+      .returning({ id: VocabularyTable.id });
+
+    if (!updateVocab) {
+      return {
+        success: false,
+        errorMessage: 'Cannot edit a vocabulary right now, try again later',
+      };
+    }
+
+    return {
+      success: true,
+      message: 'Vocabulary edited successfully',
+    };
+  } catch (error) {
+    console.error('editVocabulary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
