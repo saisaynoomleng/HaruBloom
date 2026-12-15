@@ -25,7 +25,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import React, { useState } from 'react';
 import { VscSettingsGear } from 'react-icons/vsc';
 
-type ModeSelectorProps = {
+type ChatModeSelectorProps = {
   className?: string;
 };
 
@@ -43,9 +43,9 @@ const STYLE_LIST: FilterList[] = [
   { title: 'Strict', searchParams: 'strict' },
 ];
 
-export const ModeSelector = ({
+export const ChatModeSelector = ({
   className,
-}: ModeSelectorProps): React.JSX.Element => {
+}: ChatModeSelectorProps): React.JSX.Element => {
   const searchParams = useSearchParams();
   const router = useRouter();
 

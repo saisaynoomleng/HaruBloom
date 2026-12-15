@@ -35,7 +35,7 @@ import type { ChatMode } from '@/lib/types';
 import type { ChatUIMessage } from '@/lib/ai/types';
 import { ToolActivity } from './ToolActivity';
 import { StreamdownExternalLinkDialog } from '@/components/shared/StreamdownExternalLinkDialog';
-import { ModeSelector } from './ModeSelector';
+import { ChatModeSelector } from './ChatModeSelector';
 import { CurrentChatSetting } from './CurrentChatSetting';
 
 type ChatWindowProps = {
@@ -94,7 +94,7 @@ const ChatWindow = ({
       >
         <div className="flex min-w-full items-center justify-between gap-x-2 p-2">
           <CurrentChatSetting />
-          <ModeSelector />
+          <ChatModeSelector />
         </div>
 
         {messages.length === 0 ? (

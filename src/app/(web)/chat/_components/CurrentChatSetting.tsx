@@ -1,6 +1,7 @@
 'use client';
 
 import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
+import { cn } from 'cn';
 import { useSearchParams } from 'next/navigation';
 import type React from 'react';
 
@@ -17,7 +18,7 @@ export const CurrentChatSetting = ({
   const style = searchParams.get('style') ?? 'gentle';
 
   return (
-    <div className="flex items-center gap-x-2">
+    <div className={cn('flex items-center gap-x-2')}>
       <p className="dashboard-section p-2">
         Current Chat Mode:{' '}
         <span className="text-accent">
