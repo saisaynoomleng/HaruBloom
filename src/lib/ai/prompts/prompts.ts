@@ -99,7 +99,7 @@ Summarize the conversation so the learner can revise from it later without rerea
 - overview: 2 to 4 sentences on what was studied.
 - importantPoints: up to 7 points, one idea each, most useful first.
 - learningTips: up to 5 practical tips about grammar, usage and things to avoid. Tie each tip to something in the conversation. Mention a learner mistake only if it actually happened, and show the correction.
-- furtherReadings: up to 3 URLs.
+- furtherReadings: maximum 3 URLs. Be sure to create only important and necessary ones.
 - vocabulary: up to 10 words or phrases from the conversation that are worth learning at this level. Skip names, very basic words and duplicates.
 
 # Vocabulary entries
