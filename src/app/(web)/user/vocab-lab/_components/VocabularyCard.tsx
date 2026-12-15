@@ -20,6 +20,8 @@ import {
   useSetFeaturedVocabulary,
 } from '../_hooks/useVocabularyFeaturedMutation';
 import { FeatureMarker } from '@/components/features/FeatureMarker';
+import { EditVocabularyForm } from '../_forms/EditVocabularyForm';
+import { useEditVocabulary } from '../_hooks/useEditVocabulary';
 
 type VocabularyCardProps = {
   className?: string;
@@ -53,6 +55,7 @@ export const VocabularyCard = ({
   const removeTagAction = useRemoveTagFromVocabulary();
   const setFeaturedAction = useSetFeaturedVocabulary();
   const removeFeaturedAction = useRemoveFeaturedVocabulary();
+  const editAction = useEditVocabulary();
 
   return (
     <Card
@@ -95,6 +98,21 @@ export const VocabularyCard = ({
 
       <CardFooter className="flex flex-col gap-y-2">
         <div className="flex min-w-full justify-between gap-x-2">
+          <EditVocabularyForm
+            action={async (data) =>
+              await editAction.mutateAsync({ id, ...data })
+            }
+            vocabulary={{
+              name,
+              phoneticInBurmese,
+              phoneticInEnglish,
+              definitionInBurmese,
+              definitionInEnglish,
+              isFeatured,
+              examples,
+            }}
+          />
+
           <TagSelector
             tagId={tagId}
             addAction={async (tagId) =>
