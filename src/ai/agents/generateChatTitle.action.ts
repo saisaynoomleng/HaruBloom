@@ -6,7 +6,7 @@ import {
   openai,
   type OpenAILanguageModelResponsesOptions,
 } from '@ai-sdk/openai';
-import { GENERATE_TITLE_PROMPT } from '@/lib/ai/prompts/generate-title-prompt';
+import { GENERATE_TITLE_PROMPT } from '@/ai/prompts/generate-title-prompt';
 import { env } from '@/lib/env/server';
 
 export const generateChatTitle = async (

@@ -10,7 +10,7 @@ import {
   type ModelMessage,
   type ToolSet,
 } from 'ai';
-import { env } from '../env/server';
+import { env } from '../../lib/env/server';
 
 interface AgentArgs<TTools extends ToolSet = ToolSet> {
   instructions: string;

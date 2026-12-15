@@ -1,14 +1,14 @@
-import { generateChatTitle } from '@/actions/sub-agents/generateChatTitle.action';
+import { generateChatTitle } from '@/ai/agents/generateChatTitle.action';
 import type { InferInsertChatTable } from '@/db/schema';
-import { streamAgent } from '@/lib/ai/agent-core';
+import { streamAgent } from '@/ai/agents/agent-core';
 import {
   beginInTurn,
   completeAssistantMessage,
   ensureChatForUser,
   loadValidatedChatMessages,
   setChatTitleIfEmpty,
-} from '@/lib/ai/chat-store';
-import { SYSTEM_PROMPT } from '@/lib/ai/prompts/system-prompt';
+} from '@/ai/chat-store';
+import { SYSTEM_PROMPT } from '@/ai/prompts/system-prompt';
 import { HaruTools } from '@/lib/ai/tools';
 import { auth } from '@/lib/auth';
 import { env } from '@/lib/env/server';

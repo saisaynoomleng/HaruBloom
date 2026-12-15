@@ -32,7 +32,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/queryKeys';
 import { CreateFlashCardButton } from '@/components/user/CreateFlashcardButton';
 import type { ChatMode } from '@/lib/types';
-import type { ChatUIMessage } from '@/lib/ai/types';
+import type { ChatUIMessage } from '@/ai/types';
 import { ToolActivity } from './ToolActivity';
 import { StreamdownExternalLinkDialog } from '@/components/shared/StreamdownExternalLinkDialog';
 import { ChatModeSelector } from './ChatModeSelector';

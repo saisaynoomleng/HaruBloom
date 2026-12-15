@@ -1,7 +1,7 @@
 'use server';
 
 import type { ActionResponse } from '@/lib/types';
-import { getUserAuth } from '../auth.action';
+import { getUserAuth } from '../../actions/auth.action';
 import * as z from 'zod';
 import {
   createOpenAI,
@@ -15,9 +15,9 @@ import {
   FlashcardTable,
 } from '@/db/schema';
 import { generateText, Output, type UIMessage } from 'ai';
-import { flashcardAgentPrompt } from '@/lib/ai/prompts/prompts';
+import { flashcardAgentPrompt } from '@/ai/prompts/prompts';
 import { and, eq, inArray } from 'drizzle-orm';
-import { haru } from '@/lib/ai/agent-core';
+import { haru } from '@/ai/agents/agent-core';
 
 const FlashcardOutputSchema = z.object({
   question: z
