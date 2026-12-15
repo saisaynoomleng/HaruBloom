@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
       id: string;
       message: UIMessage;
       mode?: InferInsertChatTable['mode'];
-      style?: 'soft-breeze' | 'pruning-shears' | 'sunlight';
+      style?: InferInsertChatTable['style'];
     } = await req.json();
 
     const { id: chatId, message, mode, style } = body;
@@ -71,6 +71,7 @@ export async function POST(req: NextRequest) {
       userId: user.id,
       chatId,
       mode,
+      style,
     });
 
     if (!chat) {
