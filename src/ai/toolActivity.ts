@@ -3,11 +3,11 @@ export const TOOL_ACTIVITIES = {
     label: 'Finding resources',
     description: 'Looking for useful learning materials',
   },
-  dateTime: {
+  getDateTime: {
     label: 'Checking the date & time',
     description: 'Getting the current time',
   },
-  weather: {
+  getWeather: {
     label: 'Checking weather',
     description: 'Getting the current weather ',
   },

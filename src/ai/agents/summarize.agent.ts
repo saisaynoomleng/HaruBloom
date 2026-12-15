@@ -20,7 +20,6 @@ import {
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import { getUserAuth } from '../../actions/auth.action';
-import { webSearch } from '../tools/utilities/webSearch.tool';
 
 const CreateSummaryInputSchema = z.object({
   chatId: z.uuid(),
@@ -147,9 +146,6 @@ export const createSummary = async (
       model: haru(env.MODEL_TIER_2),
       instructions: summarizeAgentPrompt,
       messages: await convertToModelMessages(validateMessage),
-      tools: {
-        webSearch,
-      },
       output: Output.object({
         name: 'summarize_output',
         schema: CreateSummaryOutputSchema,
@@ -164,17 +160,10 @@ export const createSummary = async (
 
     const { output, sources } = result;
 
-    const furtherReadings = sources.flatMap((source) =>
-      source.type === 'source' && source.sourceType === 'url'
-        ? [source.url]
-        : [],
-    );
-
     const content = {
       title: output.title,
       overview: output.overview,
       importantPoints: output.importantPoints,
-      furtherReadings,
       learningTips: output.learningTips,
       mistakes: output.mistakes,
     };

@@ -38,6 +38,7 @@ import { CurrentChatSetting } from './CurrentChatSetting';
 import EmptyChat from './EmptyChat';
 import { ToolActivity } from './ToolActivity';
 import UserBubble from './UserBubble';
+import { Clock, type ClockProps } from '@/ai/components/Clock';
 
 type ChatWindowProps = {
   className?: string;
@@ -144,6 +145,19 @@ const ChatWindow = ({
                                     {part.text}
                                   </Streamdown>
                                 );
+
+                              case 'tool-getDateTime':
+                                if (
+                                  part.state === 'output-available' &&
+                                  part.output
+                                ) {
+                                  return (
+                                    <Clock
+                                      key={part.toolCallId}
+                                      dateTimeData={part.output as ClockProps}
+                                    />
+                                  );
+                                }
                             }
                           })}
 
