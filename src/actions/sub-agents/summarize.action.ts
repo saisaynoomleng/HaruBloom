@@ -20,6 +20,7 @@ import {
 import { summarizeAgentPrompt } from '@/lib/ai/prompts/prompts';
 import { haru } from '@/lib/ai/agent-core';
 import { and, eq, inArray } from 'drizzle-orm';
+import { webSearch } from '@/lib/ai/tools/utilities/webSearch.tool';
 
 const CreateSummaryInputSchema = z.object({
   chatId: z.uuid(),
@@ -147,10 +148,7 @@ export const createSummary = async (
       instructions: summarizeAgentPrompt,
       messages: await convertToModelMessages(validateMessage),
       tools: {
-        webSearch: haru.tools.webSearch({
-          externalWebAccess: true,
-          searchContextSize: 'low',
-        }),
+        webSearch,
       },
       output: Output.object({
         name: 'summarize_output',
