@@ -2,7 +2,7 @@ import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import { timestamps, vocabularyAddedBy } from './schema-helper';
 import { TagTable } from './tags.schema';
-import { sql } from 'drizzle-orm';
+import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
 
 export const VocabularyTable = t.pgTable(
   'vocabulary',
@@ -30,5 +30,13 @@ export const VocabularyTable = t.pgTable(
     t
       .uniqueIndex('vocabulary_userId_unique_idx')
       .on(table.userId, sql`lower(${table.name})`),
+    t.index('vocabulary_tagId_idx').on(table.tagId),
   ],
 );
+
+export type InferSelectVocabularyTable = InferSelectModel<
+  typeof VocabularyTable
+>;
+export type InferInsertVocabularyTable = InferInsertModel<
+  typeof VocabularyTable
+>;

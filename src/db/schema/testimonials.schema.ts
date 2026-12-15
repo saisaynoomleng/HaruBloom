@@ -1,6 +1,7 @@
 import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import { testimonialStatus, timestamps } from './schema-helper';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const TestimonialTable = t.pgTable(
   'testimonials',
@@ -17,3 +18,10 @@ export const TestimonialTable = t.pgTable(
   },
   (table) => [t.index('testimonial_userId_idx').on(table.userId)],
 );
+
+export type InferSelectTestimonialTable = InferSelectModel<
+  typeof TestimonialTable
+>;
+export type InferInsertTestimonialTable = InferInsertModel<
+  typeof TestimonialTable
+>;

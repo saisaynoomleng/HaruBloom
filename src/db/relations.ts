@@ -42,6 +42,16 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.UserTable.id,
       to: r.SummaryTable.userId,
     }),
+
+    cefr: r.one.CEFRTable({
+      from: r.UserTable.id,
+      to: r.CEFRTable.userId,
+    }),
+
+    learningProgress: r.one.UserLearningProgressTable({
+      from: r.UserTable.id,
+      to: r.UserLearningProgressTable.id,
+    }),
   },
 
   TagTable: {
@@ -130,11 +140,6 @@ export const relations = defineRelations(schema, (r) => ({
   },
 
   FlashcardTable: {
-    examples: r.many.FlashcardExampleTable({
-      from: r.FlashcardTable.id,
-      to: r.FlashcardExampleTable.flashcardId,
-    }),
-
     tag: r.one.TagTable({
       from: r.FlashcardTable.tagId,
       to: r.TagTable.id,
@@ -148,8 +153,10 @@ export const relations = defineRelations(schema, (r) => ({
     }),
 
     vocabulary: r.many.VocabularyTable({
-      from: r.SummaryTable.id.through(r.SummaryVocabJoinTable.summaryId),
-      to: r.VocabularyTable.id.through(r.SummaryVocabJoinTable.vocabularyId),
+      from: r.SummaryTable.id.through(r.SummaryVocabularyJoinTable.summaryId),
+      to: r.VocabularyTable.id.through(
+        r.SummaryVocabularyJoinTable.vocabularyId,
+      ),
     }),
   },
 

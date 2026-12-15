@@ -2,8 +2,8 @@ import * as t from 'drizzle-orm/pg-core';
 import { SummaryTable } from './summaries.schema';
 import { VocabularyTable } from './vocabulary.schema';
 
-export const SummaryVocabJoinTable = t.pgTable(
-  'summary_vocab',
+export const SummaryVocabularyJoinTable = t.pgTable(
+  'summary_vocabulary',
   {
     summaryId: t
       .uuid('summary_id')

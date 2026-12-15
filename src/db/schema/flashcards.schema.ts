@@ -1,8 +1,9 @@
 import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import {
+  chatMode,
+  chatStyle,
   flashcardDifficulty,
-  flashcardType,
   timestamps,
 } from './schema-helper';
 import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
@@ -24,8 +25,10 @@ export const FlashcardTable = t.pgTable(
     answer: t.text('answer').notNull(),
     isFeatured: t.boolean('is_featured').notNull().default(false),
     isArchived: t.boolean('is_archived').notNull().default(false),
-    type: flashcardType('type').notNull().default('free_conversation'),
+    mode: chatMode('mode').notNull().default('free_conversation'),
+    style: chatStyle('style').notNull().default('gentle'),
     difficulty: flashcardDifficulty('difficulty').notNull().default('beginner'),
+    examples: t.jsonb('examples').notNull().$type<string[]>(),
     explanation: t.text('explanation'),
     sourceChatId: t
       .uuid('source_chat_id')

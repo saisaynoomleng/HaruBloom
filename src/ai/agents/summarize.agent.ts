@@ -8,7 +8,7 @@ import * as z from 'zod';
 import db from '@/db';
 import {
   SummaryTable,
-  SummaryVocabJoinTable,
+  SummaryVocabularyJoinTable,
   VocabularyTable,
 } from '@/db/schema';
 import {
@@ -247,7 +247,7 @@ export const createSummary = async (
 
       if (vocabulary.length > 0) {
         await db
-          .insert(SummaryVocabJoinTable)
+          .insert(SummaryVocabularyJoinTable)
           .values(
             vocabulary.map((vocab) => ({
               summaryId: summary.id,

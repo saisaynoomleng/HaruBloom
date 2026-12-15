@@ -6,6 +6,7 @@ import {
   timestamps,
 } from './schema-helper';
 import type { UIMessage } from 'ai';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const ChatMessageTable = t.pgTable(
   'chat_messages',
@@ -30,3 +31,10 @@ export const ChatMessageTable = t.pgTable(
     t.primaryKey({ columns: [table.chatId, table.id] }),
   ],
 );
+
+export type InferSelectChatMessageTable = InferSelectModel<
+  typeof ChatMessageTable
+>;
+export type InferInsertChatMessageTable = InferInsertModel<
+  typeof ChatMessageTable
+>;
