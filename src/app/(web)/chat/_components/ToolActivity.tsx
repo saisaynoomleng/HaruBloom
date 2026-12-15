@@ -1,6 +1,18 @@
-import { Check, ChevronDown, Circle, Loader2 } from 'lucide-react';
 import { getToolActivity } from '@/ai/toolActivity';
 import type { ChatUIMessage } from '@/ai/types';
+import {
+  TraceCollapsible,
+  TraceCollapsibleContent,
+  TraceCollapsibleTrigger,
+  TraceIcon,
+  TraceLine,
+  TraceTitle,
+} from '@/components/ui/trace';
+import { GiEmptyHourglass } from 'react-icons/gi';
+import { CiCircleCheck } from 'react-icons/ci';
+import { MdOutlineErrorOutline } from 'react-icons/md';
+import { cn } from 'cn';
+import { Spinner } from '@/components/ui/spinner';
 
 type ToolActivityProps = {
   parts: ChatUIMessage['parts'];
@@ -34,28 +46,31 @@ export const ToolActivity = ({ parts }: ToolActivityProps) => {
   );
 
   return (
-    <details open={isRunning} className="group my-3">
-      <summary className="text-muted-foreground flex cursor-pointer list-none items-center gap-2 text-sm">
-        {isRunning ? (
-          <Loader2 className="size-4 animate-spin" />
-        ) : (
-          <Check className="size-4" />
-        )}
+    <TraceCollapsible defaultOpen={isRunning}>
+      <TraceCollapsibleTrigger>
+        <TraceLine status={isRunning ? 'running' : undefined}>
+          <TraceIcon>
+            <GiEmptyHourglass
+              aria-hidden
+              className={cn(isRunning ? 'animate-wiggle' : '')}
+            />
+          </TraceIcon>
+          <TraceTitle>{isRunning ? 'Haru is working' : 'Finished!'}</TraceTitle>
+        </TraceLine>
+      </TraceCollapsibleTrigger>
 
-        <span>{isRunning ? 'Haru is working' : 'Finished working'}</span>
-
-        <ChevronDown className="ml-auto size-4 transition-transform group-open:rotate-180" />
-      </summary>
-
-      <div className="mt-3 ml-2 space-y-3 border-l pl-4">
+      <TraceCollapsibleContent>
         {activities.map((activity) => (
-          <div key={activity.id} className="flex items-start gap-2">
+          <div key={activity.id} className="flex items-center gap-x-2">
             {activity.status === 'done' ? (
-              <Check className="text-muted-foreground mt-0.5 size-3.5" />
+              <CiCircleCheck
+                aria-hidden
+                className="text-brand-success size-5"
+              />
             ) : activity.status === 'error' ? (
-              <Circle className="text-destructive mt-0.5 size-3.5" />
+              <MdOutlineErrorOutline aria-hidden className="text-destructive" />
             ) : (
-              <Loader2 className="mt-0.5 size-3.5 animate-spin" />
+              <Spinner className="mt-0.5 size-3.5 animate-spin" />
             )}
 
             <div className="min-w-0">
@@ -66,7 +81,7 @@ export const ToolActivity = ({ parts }: ToolActivityProps) => {
             </div>
           </div>
         ))}
-      </div>
-    </details>
+      </TraceCollapsibleContent>
+    </TraceCollapsible>
   );
 };

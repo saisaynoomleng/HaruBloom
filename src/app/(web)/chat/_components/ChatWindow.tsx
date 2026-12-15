@@ -125,8 +125,14 @@ const ChatWindow = ({
                           <ToolActivity parts={message.parts} />
 
                           {message.parts.map((part, i) => {
+                            const toolCalled = message.parts.some((part) =>
+                              part.type.startsWith('tool-'),
+                            );
+
                             switch (part.type) {
                               case 'text':
+                                if (toolCalled) return null;
+
                                 return (
                                   <Streamdown
                                     key={`${message.id}-${i}`}
@@ -158,6 +164,8 @@ const ChatWindow = ({
                                     />
                                   );
                                 }
+
+                                return null;
                             }
                           })}
 
