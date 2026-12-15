@@ -29,7 +29,8 @@ export const CreateFlashCardButton = ({
 
   return (
     <Button
-      variant={'success'}
+      size={'sm'}
+      variant={'outline'}
       className={twMerge(clsx('', className))}
       onClick={handleCreate}
       disabled={isPending}
