@@ -9,6 +9,7 @@ import {
   setChatTitleIfEmpty,
 } from '@/lib/ai/chat-store';
 import { SYSTEM_PROMPT } from '@/lib/ai/prompts/system-prompt';
+import { HaruTools } from '@/lib/ai/tools';
 import { auth } from '@/lib/auth';
 import { env } from '@/lib/env/server';
 import { isUUID } from '@/lib/helper';
@@ -95,9 +96,10 @@ export async function POST(req: NextRequest) {
         });
 
     const result = streamAgent({
-      model: haru(env.MODEL_TIER_2),
+      modelId: env.MODEL_TIER_2,
       instructions: SYSTEM_PROMPT,
       messages: await convertToModelMessages(messages),
+      tools: HaruTools,
       maxSteps: 5,
       providerOptions: {
         strictJsonSchema: true,

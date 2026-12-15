@@ -32,18 +32,15 @@ import { useQueryClient } from '@tanstack/react-query';
 import { queryKeys } from '@/lib/queryKeys';
 import { CreateFlashCardButton } from '@/components/user/CreateFlashcardButton';
 import type { ChatMode } from '@/lib/types';
+import type { ChatUIMessage } from '@/lib/ai/types';
+import { ToolActivity } from './ToolActivity';
+import { StreamdownExternalLinkDialog } from '@/components/shared/StreamdownExternalLinkDialog';
 
 type ChatWindowProps = {
   className?: string;
   id: string;
   initialMessages: ChatUIMessage[];
 };
-
-type ChatMetadata = {
-  userMessageId?: string;
-};
-
-type ChatUIMessage = UIMessage<ChatMetadata>;
 
 const ChatWindow = ({
   className,
@@ -132,6 +129,8 @@ const ChatWindow = ({
                     >
                       <Message align="start">
                         <MessageContent>
+                          <ToolActivity parts={message.parts} />
+
                           {message.parts.map((part, i) => {
                             switch (part.type) {
                               case 'text':
@@ -141,6 +140,14 @@ const ChatWindow = ({
                                     isAnimating={haruThinking}
                                     className="md:text-fs-500"
                                     components={StreamdownComponents}
+                                    linkSafety={{
+                                      enabled: true,
+                                      renderModal: (props) => (
+                                        <StreamdownExternalLinkDialog
+                                          {...props}
+                                        />
+                                      ),
+                                    }}
                                   >
                                     {part.text}
                                   </Streamdown>

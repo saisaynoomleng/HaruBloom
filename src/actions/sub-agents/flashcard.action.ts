@@ -66,7 +66,6 @@ export const createFlashcard = async ({
   assistantMessageId,
 }: FlashcardInputType): Promise<ActionResponse> => {
   try {
-    console.log('user message id', userMessageId);
     const authData = await getUserAuth();
 
     if (!authData) {

@@ -13,7 +13,6 @@ import {
 import { env } from '../env/server';
 
 interface AgentArgs<TTools extends ToolSet = ToolSet> {
-  model: LanguageModel;
   instructions: string;
   messages: ModelMessage[];
   maxSteps?: number;
@@ -22,12 +21,13 @@ interface AgentArgs<TTools extends ToolSet = ToolSet> {
     temperature?: number;
   };
   tools?: TTools;
+  modelId: string;
 }
 
 export const haru = createOpenAI({ apiKey: env.OPENAI_API_KEY });
 
 export const runAgent = async ({
-  model,
+  modelId,
   instructions,
   messages,
   maxSteps = 5,
@@ -36,7 +36,7 @@ export const runAgent = async ({
   tools,
 }: AgentArgs) => {
   const result = await generateText({
-    model,
+    model: haru(modelId),
     instructions,
     messages,
     tools,
@@ -79,20 +79,20 @@ export const runAgent = async ({
 // };
 
 export const streamAgent = ({
-  model,
   instructions,
   messages,
-  maxSteps,
+  maxSteps = 5,
   providerOptions,
   metadata,
   tools,
+  modelId,
 }: AgentArgs) => {
   return streamText({
-    model,
+    model: haru(modelId),
     instructions,
     messages,
     tools,
-    stopWhen: stepCountIs((maxSteps = 5)),
+    stopWhen: stepCountIs(maxSteps),
     providerOptions: {
       openai: {
         ...providerOptions,
