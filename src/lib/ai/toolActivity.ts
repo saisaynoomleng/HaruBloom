@@ -1,0 +1,36 @@
+export const TOOL_ACTIVITIES = {
+  webSearch: {
+    label: 'Finding resources',
+    description: 'Looking for useful learning materials',
+  },
+  dateTime: {
+    label: 'Checking the date & time',
+    description: 'Getting the current time',
+  },
+  weather: {
+    label: 'Checking weather',
+    description: 'Getting the current weather ',
+  },
+} as const satisfies Record<
+  string,
+  {
+    label: string;
+    description: string;
+  }
+>;
+
+export type ToolName = keyof typeof TOOL_ACTIVITIES;
+export type ToolActivity = (typeof TOOL_ACTIVITIES)[ToolName];
+
+export const getToolActivity = (
+  name: string,
+): ToolActivity | { label: string; description: string } => {
+  if (name in TOOL_ACTIVITIES) {
+    return TOOL_ACTIVITIES[name as ToolName];
+  }
+
+  return {
+    label: 'Working on your request',
+    description: 'Haru is processing your request',
+  };
+};

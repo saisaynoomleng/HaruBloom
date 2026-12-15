@@ -8,6 +8,7 @@ import {
 } from '@/db/schema';
 import { TypeValidationError, validateUIMessages, type UIMessage } from 'ai';
 import { and, eq, gt, sql } from 'drizzle-orm';
+import type { ChatUIMessage } from './types';
 
 export const ensureChatForUser = async ({
   chatId,
@@ -182,7 +183,7 @@ export const loadValidatedChatMessages = async ({
   chatId,
 }: {
   chatId: string;
-}): Promise<UIMessage[]> => {
+}): Promise<UIMessage[] | ChatUIMessage[]> => {
   const messages = await loadChatMessages({ chatId });
 
   if (messages.length === 0) return [];
