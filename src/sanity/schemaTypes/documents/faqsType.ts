@@ -1,6 +1,6 @@
-import { toTitleCase } from '@/lib/formatter';
 import { CiCircleQuestion } from 'react-icons/ci';
 import { defineField, defineType } from 'sanity';
+import { toTitleCase } from '@/lib/formatter';
 
 export const faqsType = defineType({
   name: 'faqs',

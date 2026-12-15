@@ -1,10 +1,10 @@
-import type { CallToAction, Media } from '@/lib/types';
-import type React from 'react';
-import { Card, CardContent, CardFooter } from '../ui/card';
-import Image from 'next/image';
 import { clsx, twMerge } from 'cn';
+import Image from 'next/image';
 import Link from 'next/link';
+import type React from 'react';
+import type { CallToAction, Media } from '@/lib/types';
 import { Button } from '../ui/button';
+import { Card, CardContent, CardFooter } from '../ui/card';
 
 type StepCardProps = {
   className?: string;

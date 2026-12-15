@@ -1,7 +1,7 @@
 import 'dotenv/config';
-import { env } from '@/lib/env/client';
 import type React from 'react';
-import { Section, Img, Hr } from 'react-email';
+import { Hr, Img, Section } from 'react-email';
+import { env } from '@/lib/env/client';
 
 export const LogoEmail = (): React.JSX.Element => {
   return (

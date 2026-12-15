@@ -1,10 +1,11 @@
 import { clsx, twMerge } from 'cn';
-import type React from 'react';
-import { Button } from '../ui/button';
-import Link from 'next/link';
 import Image from 'next/image';
-import { NewsletterForm } from '../forms/NewsletterForm';
+import Link from 'next/link';
+import type React from 'react';
 import { handleNewsletterForm } from '@/actions/handleNewsletterForm';
+import { NewsletterForm } from '../forms/NewsletterForm';
+import { Button } from '../ui/button';
+import { Bounded } from './Bounded';
 
 type ComingSoonProps = {
   className?: string;
@@ -14,7 +15,8 @@ export const ComingSoon = ({
   className,
 }: ComingSoonProps): React.JSX.Element => {
   return (
-    <div
+    <Bounded
+      as={'main'}
       className={twMerge(
         clsx(
           'flex min-h-dvh flex-col items-center justify-center gap-y-4 text-center',
@@ -41,6 +43,6 @@ export const ComingSoon = ({
           sizes="(max-width: 400px) 64vw"
         />
       </div>
-    </div>
+    </Bounded>
   );
 };

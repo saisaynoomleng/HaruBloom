@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { TestimonialCard } from '@/components/shared/TestimonialCard';
 import { expect } from 'storybook/test';
+import { TestimonialCard } from '@/components/shared/TestimonialCard';
 
 const meta: Meta<typeof TestimonialCard> = {
   title: 'Components/Shared/TestimonialCard',

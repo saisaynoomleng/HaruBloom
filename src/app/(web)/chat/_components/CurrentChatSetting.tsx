@@ -1,9 +1,9 @@
 'use client';
 
-import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import { cn } from 'cn';
 import { useSearchParams } from 'next/navigation';
 import type React from 'react';
+import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
 
 type CurrentChatSettingProps = {
   className?: string;

@@ -1,17 +1,17 @@
 'use server';
 
-import type { ActionResponse } from '@/lib/types';
-import {
-  ReportIssueFormSchema,
-  type ReportIssueFormInput,
-} from '@/lib/zod-schema';
-import { getUserAuth } from '../auth.action';
+import { SendEmailCommand } from '@aws-sdk/client-ses';
+import { renderReportIssueEmail } from '@/components/emails/templates/ReportIssueEmail';
 import db from '@/db';
 import { ReportIssueTable } from '@/db/schema';
-import { renderReportIssueEmail } from '@/components/emails/templates/ReportIssueEmail';
 import { emailClient } from '@/lib/email-client';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { env } from '@/lib/env/server';
+import type { ActionResponse } from '@/lib/types';
+import {
+  type ReportIssueFormInput,
+  ReportIssueFormSchema,
+} from '@/lib/zod-schema';
+import { getUserAuth } from '../auth.action';
 
 export const createReportIssue = async (
   data: ReportIssueFormInput,

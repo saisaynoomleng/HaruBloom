@@ -1,8 +1,8 @@
 import { QueryProvider } from '@/components/QueryProvider';
+import { UserSessionContextProvider } from '@/components/UserSessionContextProvider';
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { UserSidebar } from '@/components/user/UserSidebar';
-import { UserSessionContextProvider } from '@/components/UserSessionContextProvider';
 
 const UserLayout = ({ children }: Readonly<{ children: React.ReactNode }>) => {
   return (

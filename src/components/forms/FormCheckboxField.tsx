@@ -1,12 +1,12 @@
 'use client';
 
-import type React from 'react';
-import { useId, type ComponentPropsWithoutRef } from 'react';
-import type { Path, FieldValues, Control } from 'react-hook-form';
-import { Controller } from 'react-hook-form';
-import { Field, FieldError, FieldLabel } from '../ui/field';
-import { Checkbox } from '../ui/checkbox';
 import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { type ComponentPropsWithoutRef, useId } from 'react';
+import type { Control, FieldValues, Path } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
+import { Checkbox } from '../ui/checkbox';
+import { Field, FieldError, FieldLabel } from '../ui/field';
 
 type FormCheckboxFieldProps<T extends FieldValues> = {
   name: Path<T>;

@@ -1,5 +1,12 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { type SubmitHandler, useForm, useWatch } from 'react-hook-form';
+import { FaInfoCircle } from 'react-icons/fa';
+import { PasswordChecker } from '@/components/shared/PasswordChecker';
+import { SubmitButton } from '@/components/shared/SubmitButton';
 import {
   Card,
   CardContent,
@@ -7,19 +14,12 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import {
-  ChangePasswordFormSchema,
-  type ChangePasswordFormInput,
-} from '@/lib/zod-schema';
-import { zodResolver } from '@hookform/resolvers/zod';
-import type React from 'react';
-import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
-import { FormTextField } from '../../FormTextField';
-import { clsx, twMerge } from 'cn';
 import { Field } from '@/components/ui/field';
-import { SubmitButton } from '@/components/shared/SubmitButton';
-import { FaInfoCircle } from 'react-icons/fa';
-import { PasswordChecker } from '@/components/shared/PasswordChecker';
+import {
+  type ChangePasswordFormInput,
+  ChangePasswordFormSchema,
+} from '@/lib/zod-schema';
+import { FormTextField } from '../../FormTextField';
 
 type ChangePasswordFormProps = {
   className?: string;

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { FeatureRequestForm } from '@/components/forms/user/FeatureRequestForm';
 import { expect, fn, screen } from 'storybook/test';
+import { FeatureRequestForm } from '@/components/forms/user/FeatureRequestForm';
 
 const meta: Meta<typeof FeatureRequestForm> = {
   title: 'Forms/User/FeatureRequest',

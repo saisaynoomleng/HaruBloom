@@ -1,5 +1,5 @@
-import { defineField, defineType } from 'sanity';
 import { TbCategory } from 'react-icons/tb';
+import { defineField, defineType } from 'sanity';
 
 export const categoryType = defineType({
   name: 'category',

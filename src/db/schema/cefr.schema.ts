@@ -1,7 +1,7 @@
-import * as t from 'drizzle-orm/pg-core';
-import { UserTable } from './users.schema';
-import { cefrLevel, timestamps } from './schema-helper';
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
+import * as t from 'drizzle-orm/pg-core';
+import { cefrLevel, timestamps } from './schema-helper';
+import { UserTable } from './users.schema';
 
 export const CEFRTable = t.pgTable('cefr', {
   id: t.uuid('id').primaryKey().notNull().defaultRandom(),

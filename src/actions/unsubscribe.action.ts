@@ -1,8 +1,8 @@
 'use server';
 
+import { eq } from 'drizzle-orm';
 import db from '@/db';
 import { NewsletterTable } from '@/db/schema';
-import { eq } from 'drizzle-orm';
 
 export const handleUnsubscribeEmail = async (
   initialFormState: { success: boolean; message: string },

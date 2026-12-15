@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { ChangePasswordForm } from '@/components/forms/user/profile/ChangePasswordForm';
 import { expect, fn, screen } from 'storybook/test';
+import { ChangePasswordForm } from '@/components/forms/user/profile/ChangePasswordForm';
 
 const meta: Meta<typeof ChangePasswordForm> = {
   title: 'Forms/User/ChangePassword',

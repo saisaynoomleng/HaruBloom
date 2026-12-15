@@ -1,5 +1,7 @@
 'use client';
 
+import { useParams, useSearchParams } from 'next/navigation';
+import type React from 'react';
 import { CreateTodoForm } from '@/components/forms/user/todos/CreateTodoForm';
 import BackToButton from '@/components/shared/BackToButton';
 import { Bounded } from '@/components/shared/Bounded';
@@ -25,8 +27,6 @@ import {
   useMarkUncompleteTodo,
 } from '@/hooks/user/todos.hook';
 import type { FilterByFilterList, FilterList } from '@/lib/types';
-import { useParams, useSearchParams } from 'next/navigation';
-import React from 'react';
 
 const TodoListsPage = (): React.JSX.Element => {
   const params = useParams<{ id: string }>();

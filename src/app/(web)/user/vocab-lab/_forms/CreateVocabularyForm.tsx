@@ -1,5 +1,10 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import { cn } from 'cn';
+import type React from 'react';
+import { useState } from 'react';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import CreateEntryButton from '@/components/crud/CreateEntryButton';
 import { Dialog } from '@/components/ui/dialog';
 import type { ActionResponse } from '@/lib/types';
@@ -7,12 +12,7 @@ import {
   type VocabularyFormInput,
   VocabularyFormSchema,
 } from '@/lib/zod-schema';
-import { zodResolver } from '@hookform/resolvers/zod';
-import type React from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
 import { VocabularyForm } from './VocabularyForm';
-import { cn } from 'cn';
-import { useState } from 'react';
 
 type CreateVocabularyFormProps = {
   className?: string;

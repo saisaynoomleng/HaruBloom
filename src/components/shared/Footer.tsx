@@ -1,13 +1,13 @@
+import { clsx, twMerge } from 'cn';
+import Link from 'next/link';
+import type React from 'react';
+import { handleAdjustCookieConsent } from '@/actions/handleConsentCookie';
+import { handleNewsletterForm } from '@/actions/handleNewsletterForm';
 import { sanityFetch } from '@/sanity/lib/live';
 import { FOOTER_QUERY } from '@/sanity/lib/queries';
-import { clsx, twMerge } from 'cn';
-import type React from 'react';
-import { Logo } from './Logo';
-import Link from 'next/link';
-import { Button } from '../ui/button';
-import { handleAdjustCookieConsent } from '@/actions/handleConsentCookie';
 import { NewsletterForm } from '../forms/NewsletterForm';
-import { handleNewsletterForm } from '@/actions/handleNewsletterForm';
+import { Button } from '../ui/button';
+import { Logo } from './Logo';
 
 type FooterProps = {
   className?: string;

@@ -1,15 +1,20 @@
 'use client';
 
-import {
-  CheckVerificationFormSchema,
-  RequestPasswordResetFormSchema,
-  ResetPasswordFormSchema,
-  type CheckVerificationFormInput,
-  type RequestPasswordResetFormInput,
-  type ResetPasswordFormInput,
-} from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
+import { clsx } from 'cn';
+import { useEffect, useState } from 'react';
+import { type SubmitHandler, useForm, useWatch } from 'react-hook-form';
+import { SlRefresh } from 'react-icons/sl';
+import {
+  type CheckVerificationFormInput,
+  CheckVerificationFormSchema,
+  type RequestPasswordResetFormInput,
+  RequestPasswordResetFormSchema,
+  type ResetPasswordFormInput,
+  ResetPasswordFormSchema,
+} from '@/lib/zod-schema';
+import { PasswordChecker } from '../shared/PasswordChecker';
+import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,
   CardContent,
@@ -17,14 +22,9 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import { useEffect, useState } from 'react';
-import { FormTextField } from './FormTextField';
-import { SubmitButton } from '../shared/SubmitButton';
 import { Field, FieldSeparator } from '../ui/field';
 import { FormOTPField } from './FormOTPField';
-import { SlRefresh } from 'react-icons/sl';
-import { clsx } from 'cn';
-import { PasswordChecker } from '../shared/PasswordChecker';
+import { FormTextField } from './FormTextField';
 
 type ForgetPasswordFormProps = {
   requestPasswordResetAction: (

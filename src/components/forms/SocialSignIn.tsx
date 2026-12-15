@@ -1,9 +1,9 @@
 'use client';
 
-import type { SocialProviders } from '@/lib/types';
-import type React from 'react';
-import { Button } from '../ui/button';
 import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import type { SocialProviders } from '@/lib/types';
+import { Button } from '../ui/button';
 
 type SocialSignInProps = {
   className?: string;

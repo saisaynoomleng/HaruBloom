@@ -1,9 +1,9 @@
 import type React from 'react';
-import { Body, Text, Preview, render, Tailwind, Section } from 'react-email';
-import tailwindConfig from '../tailwind.config';
-import { EmailHeader } from '../EmailHeader';
+import { Body, Preview, render, Section, Tailwind, Text } from 'react-email';
 import { EmailBody } from '../EmailBody';
 import { EmailFooter } from '../EmailFooter';
+import { EmailHeader } from '../EmailHeader';
+import tailwindConfig from '../tailwind.config';
 
 type ReportIssueEmailProps = {
   name: string;

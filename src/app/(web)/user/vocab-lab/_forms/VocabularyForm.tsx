@@ -1,5 +1,13 @@
 'use client';
 
+import { cn } from 'cn';
+import type React from 'react';
+import {
+  Controller,
+  type SubmitHandler,
+  type UseFormReturn,
+  useWatch,
+} from 'react-hook-form';
 import { FormCheckboxField } from '@/components/forms/FormCheckboxField';
 import { FormTextareaField } from '@/components/forms/FormTextareaField';
 import { FormTextField } from '@/components/forms/FormTextField';
@@ -13,14 +21,6 @@ import {
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import type { VocabularyFormInput } from '@/lib/zod-schema';
-import { cn } from 'cn';
-import type React from 'react';
-import {
-  Controller,
-  useWatch,
-  type SubmitHandler,
-  type UseFormReturn,
-} from 'react-hook-form';
 
 type VocabularyFormProps = {
   className?: string;

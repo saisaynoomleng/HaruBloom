@@ -1,12 +1,12 @@
-import type { ALL_BLOGS_QUERY_RESULT } from '@/sanity/lib/types';
-import type React from 'react';
 import { clsx, twMerge } from 'cn';
 import Image from 'next/image';
-import { urlFor } from '@/sanity/lib/image';
-import { formatDateUS } from '@/lib/formatter';
-import { Button } from '../ui/button';
 import Link from 'next/link';
+import type React from 'react';
 import { BsArrowUpRight } from 'react-icons/bs';
+import { formatDateUS } from '@/lib/formatter';
+import { urlFor } from '@/sanity/lib/image';
+import type { ALL_BLOGS_QUERY_RESULT } from '@/sanity/lib/types';
+import { Button } from '../ui/button';
 
 type BlogCardProps = {
   className?: string;

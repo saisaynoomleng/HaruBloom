@@ -1,6 +1,6 @@
-import type { ALL_FAQS_QUERY_RESULT } from '@/sanity/lib/types';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
+import type { ALL_FAQS_QUERY_RESULT } from '@/sanity/lib/types';
 import {
   Accordion,
   AccordionContent,

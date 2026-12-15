@@ -1,14 +1,14 @@
-import type React from 'react';
-import { Bounded } from '../shared/Bounded';
-import { SectionTitle } from '../shared/SectionTitle';
 import Image from 'next/image';
-import { IoIosStar } from 'react-icons/io';
-import { FaRegChartBar } from 'react-icons/fa';
-import { GoCreditCard } from 'react-icons/go';
-import { LuClock } from 'react-icons/lu';
+import type React from 'react';
 import { BsChatLeftText } from 'react-icons/bs';
 import { CiTextAlignJustify } from 'react-icons/ci';
+import { FaRegChartBar } from 'react-icons/fa';
+import { GoCreditCard } from 'react-icons/go';
+import { IoIosStar } from 'react-icons/io';
+import { LuClock } from 'react-icons/lu';
 import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
+import { Bounded } from '../shared/Bounded';
+import { SectionTitle } from '../shared/SectionTitle';
 
 type UserFeatures = {
   icon: React.ReactNode;

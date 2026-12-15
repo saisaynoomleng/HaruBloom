@@ -1,9 +1,9 @@
+import type { Metadata } from 'next';
+import React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { ComingSoon } from '@/components/shared/ComingSoon';
 import { sanityFetch } from '@/sanity/lib/live';
 import { TESTIMONIAL_PAGE_QUERY } from '@/sanity/lib/queries';
-import type { Metadata } from 'next';
-import React from 'react';
 
 const getData = async () => {
   const { data } = await sanityFetch({

@@ -1,14 +1,16 @@
 'use client';
 
-import type { ActionResponseWithData } from '@/lib/types';
-import {
-  NewsletterFormSchema,
-  type NewsletterFormInput,
-} from '@/lib/zod-schema';
-import type React from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { type SubmitHandler, useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import type { ActionResponseWithData } from '@/lib/types';
+import {
+  type NewsletterFormInput,
+  NewsletterFormSchema,
+} from '@/lib/zod-schema';
+import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,
   CardContent,
@@ -16,10 +18,8 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import { FormTextField } from './FormTextField';
 import { Field } from '../ui/field';
-import { SubmitButton } from '../shared/SubmitButton';
-import { toast } from 'sonner';
+import { FormTextField } from './FormTextField';
 
 type NewsletterFormProps = {
   className?: string;

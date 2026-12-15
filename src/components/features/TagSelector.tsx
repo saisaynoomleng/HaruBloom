@@ -1,9 +1,11 @@
 'use client';
 
+import Link from 'next/link';
+import { AiOutlineTags } from 'react-icons/ai';
+import { IoClose } from 'react-icons/io5';
 import { useGetUserTags } from '@/hooks/user/bloomtags.hook';
 import type { ActionResponse } from '@/lib/types';
-import { AiOutlineTags } from 'react-icons/ai';
-
+import { Loading } from '../shared/Loading';
 import { Button } from '../ui/button';
 import {
   DropdownMenu,
@@ -13,9 +15,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { Loading } from '../shared/Loading';
-import { IoClose } from 'react-icons/io5';
-import Link from 'next/link';
 
 type TagSelectorProps = {
   className?: string;

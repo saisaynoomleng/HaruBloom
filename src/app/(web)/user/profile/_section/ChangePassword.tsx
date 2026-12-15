@@ -1,10 +1,10 @@
 'use client';
 
+import type React from 'react';
+import { toast } from 'sonner';
 import { ChangePasswordForm } from '@/components/forms/user/profile/ChangePasswordForm';
 import { authClient } from '@/lib/auth-client';
 import type { ChangePasswordFormInput } from '@/lib/zod-schema';
-import type React from 'react';
-import { toast } from 'sonner';
 
 export const UserProfileChangePassword = (): React.JSX.Element => {
   const handleChangeAction = async (data: ChangePasswordFormInput) => {

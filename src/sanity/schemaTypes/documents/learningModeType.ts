@@ -1,6 +1,6 @@
-import { toTitleCase } from '@/lib/formatter';
 import { LucideBookOpen } from 'lucide-react';
 import { defineField, defineType } from 'sanity';
+import { toTitleCase } from '@/lib/formatter';
 
 export const learningModeType = defineType({
   name: 'learningMode',

@@ -1,16 +1,15 @@
 'use client';
 
-import type React from 'react';
-import { Bounded } from '../shared/Bounded';
-import Image from 'next/image';
-import { Button } from '../ui/button';
-import Link from 'next/link';
-import { HomeHeroSVG } from '../shared/MainHero';
-
+import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { DrawSVGPlugin, SplitText } from 'gsap/all';
-import { useGSAP } from '@gsap/react';
+import Image from 'next/image';
+import Link from 'next/link';
+import type React from 'react';
 import { useRef } from 'react';
+import { Bounded } from '../shared/Bounded';
+import { HomeHeroSVG } from '../shared/MainHero';
+import { Button } from '../ui/button';
 
 gsap.registerPlugin(DrawSVGPlugin, SplitText);
 

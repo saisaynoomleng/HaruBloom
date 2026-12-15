@@ -1,9 +1,9 @@
-import { urlFor } from '@/sanity/lib/image';
-import type { PortableTextComponents } from 'next-sanity';
 import Image from 'next/image';
 import Link from 'next/link';
-import { SectionTitle } from './SectionTitle';
+import type { PortableTextComponents } from 'next-sanity';
 import { TbFlowerFilled } from 'react-icons/tb';
+import { urlFor } from '@/sanity/lib/image';
+import { SectionTitle } from './SectionTitle';
 
 export const SanityPortableText: PortableTextComponents = {
   types: {

@@ -1,8 +1,12 @@
 'use client';
 
-import type { FilterByFilterList } from '@/lib/types';
+import { twMerge } from 'cn';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type React from 'react';
+import { IoIosArrowDropdown } from 'react-icons/io';
+import { toTitleCase } from '@/lib/formatter';
+import type { FilterByFilterList } from '@/lib/types';
+import { Button } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,10 +14,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { Button } from '../ui/button';
-import { toTitleCase } from '@/lib/formatter';
-import { IoIosArrowDropdown } from 'react-icons/io';
-import { twMerge } from 'cn';
 
 type FilterByFilterProps = {
   name?: string;

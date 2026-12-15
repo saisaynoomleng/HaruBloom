@@ -1,9 +1,9 @@
 'use server';
 
+import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { renderActivationEmail } from '@/components/emails/templates/ActivationEmail';
 import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 
 type ActivationEmailProps = {
   name: string;

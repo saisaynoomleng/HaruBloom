@@ -1,9 +1,9 @@
 'use client';
 
+import { useQuery } from '@tanstack/react-query';
 import { getAllVocabulary } from '@/actions/user/vocabulary.action';
 import type { GetAllVocabularyQueryProps } from '@/db/query/vocabulary.query';
 import { queryKeys } from '@/lib/queryKeys';
-import { useQuery } from '@tanstack/react-query';
 
 export const useGetAllVocabulary = ({
   limit,

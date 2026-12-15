@@ -1,13 +1,13 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import type React from 'react';
+import { toast } from 'sonner';
 import { SignInForm } from '@/components/forms/SignInForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { authClient } from '@/lib/auth-client';
 import type { SocialProviders } from '@/lib/types';
 import type { SignInFormInput } from '@/lib/zod-schema';
-import { useRouter } from 'next/navigation';
-import React from 'react';
-import { toast } from 'sonner';
 
 const SignInPage = (): React.JSX.Element => {
   const router = useRouter();

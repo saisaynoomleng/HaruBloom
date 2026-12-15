@@ -1,3 +1,6 @@
+import type { UIMessage } from 'ai';
+import Image from 'next/image';
+import type React from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Bubble, BubbleContent } from '@/components/ui/bubble';
 import {
@@ -7,9 +10,6 @@ import {
 } from '@/components/ui/message';
 import { MessageScrollerItem } from '@/components/ui/message-scroller';
 import { authClient } from '@/lib/auth-client';
-import type { UIMessage } from 'ai';
-import React from 'react';
-import Image from 'next/image';
 
 type UserBubbleProps = {
   id: string;

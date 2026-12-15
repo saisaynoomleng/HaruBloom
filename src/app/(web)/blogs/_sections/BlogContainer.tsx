@@ -1,8 +1,8 @@
+import { clsx, twMerge } from 'cn';
+import type React from 'react';
 import { BlogCard } from '@/components/shared/BlogCard';
 import { Bounded } from '@/components/shared/Bounded';
 import type { BLOG_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
-import { clsx, twMerge } from 'cn';
-import React from 'react';
 
 type BlogContainerProps = {
   className?: string;

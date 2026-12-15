@@ -1,11 +1,11 @@
 'use client';
 
+import { clsx, twMerge } from 'cn';
+import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { authClient } from '@/lib/auth-client';
 import type { SocialProviders } from '@/lib/types';
-import { clsx, twMerge } from 'cn';
-import { useEffect, useState } from 'react';
 
 type Link = {
   label: string;

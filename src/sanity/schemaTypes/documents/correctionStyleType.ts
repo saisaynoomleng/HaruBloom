@@ -1,6 +1,6 @@
-import { toTitleCase } from '@/lib/formatter';
 import { GiHealthCapsule } from 'react-icons/gi';
 import { defineField, defineType } from 'sanity';
+import { toTitleCase } from '@/lib/formatter';
 
 export const correctionStyleType = defineType({
   name: 'correctionStyle',

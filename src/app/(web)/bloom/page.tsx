@@ -1,11 +1,11 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { sanityFetch } from '@/sanity/lib/live';
 import { BLOOM_PAGE_QUERY } from '@/sanity/lib/queries';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import React from 'react';
-import { BloomHero } from './_sections/Hero';
 import { BloomChatForm } from './_sections/ChatForm';
+import { BloomHero } from './_sections/Hero';
 import { BloomModeExplanation } from './_sections/ModeExplanation';
 
 const getData = async () => {

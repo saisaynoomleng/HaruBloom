@@ -1,10 +1,10 @@
 'use server';
 
+import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { renderWelcomeEmail } from '@/components/emails/templates/WelcomeEmail';
 import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
 import { toTitleCase } from '@/lib/formatter';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 
 export const welcomeEmail = async ({
   name,

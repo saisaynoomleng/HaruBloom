@@ -1,8 +1,8 @@
-import type { Media } from '@/lib/types';
-import type React from 'react';
 import { clsx, twMerge } from 'cn';
 import Image from 'next/image';
+import type React from 'react';
 import { toTitleCase } from '@/lib/formatter';
+import type { Media } from '@/lib/types';
 
 type TestimonialCardProps = {
   className?: string;

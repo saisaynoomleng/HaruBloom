@@ -1,18 +1,16 @@
 import type React from 'react';
 import {
-  Html,
-  Tailwind,
-  Section,
   Body,
-  Preview,
-  Text,
-  Row,
   Column,
-  render,
   Heading,
+  Html,
+  Preview,
+  Row,
+  render,
+  Section,
+  Tailwind,
+  Text,
 } from 'react-email';
-import tailwindConfig from '../tailwind.config';
-import { EmailHeader } from '../EmailHeader';
 import {
   formatDateUS,
   formatPriceInUSD,
@@ -20,6 +18,8 @@ import {
 } from '@/lib/formatter';
 import { EmailBody } from '../EmailBody';
 import { EmailFooter } from '../EmailFooter';
+import { EmailHeader } from '../EmailHeader';
+import tailwindConfig from '../tailwind.config';
 
 type Plan = 'basic' | 'pro';
 

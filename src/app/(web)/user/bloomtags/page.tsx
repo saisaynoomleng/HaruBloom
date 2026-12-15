@@ -1,5 +1,9 @@
 'use client';
 
+import { useSearchParams } from 'next/navigation';
+import type React from 'react';
+import { useEffect, useState } from 'react';
+import { FaTrashAlt } from 'react-icons/fa';
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { CreateBloomTagForm } from '@/components/forms/user/tags/CreateBloomTagForm';
 import { EditBloomTagForm } from '@/components/forms/user/tags/EditBloomTagForm';
@@ -19,9 +23,6 @@ import {
 import { env } from '@/lib/env/client';
 import { formatDateUS } from '@/lib/formatter';
 import type { FilterList } from '@/lib/types';
-import { useSearchParams } from 'next/navigation';
-import React, { useEffect, useState } from 'react';
-import { FaTrashAlt } from 'react-icons/fa';
 
 const BloomTagsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();

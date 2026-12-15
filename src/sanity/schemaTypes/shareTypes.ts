@@ -1,4 +1,3 @@
-import { toTitleCase } from '@/lib/formatter';
 import {
   CiCircleQuestion,
   CiFacebook,
@@ -8,6 +7,7 @@ import {
 } from 'react-icons/ci';
 import { FaTable } from 'react-icons/fa';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { toTitleCase } from '@/lib/formatter';
 
 export const imageWithAlt = defineType({
   name: 'imageWithAlt',

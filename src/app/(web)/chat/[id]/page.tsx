@@ -1,9 +1,9 @@
-import { Bounded } from '@/components/shared/Bounded';
-import React from 'react';
-import ChatWindow from '../_components/ChatWindow';
-import { isUUID } from '@/lib/helper';
+import type React from 'react';
 import { loadValidatedChatMessages } from '@/ai/chat-store';
 import type { ChatUIMessage } from '@/ai/types';
+import { Bounded } from '@/components/shared/Bounded';
+import { isUUID } from '@/lib/helper';
+import ChatWindow from '../_components/ChatWindow';
 
 const ChatPage = async ({
   params,

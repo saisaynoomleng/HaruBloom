@@ -1,6 +1,6 @@
+import { Check, ChevronDown, Circle, Loader2 } from 'lucide-react';
 import { getToolActivity } from '@/ai/toolActivity';
 import type { ChatUIMessage } from '@/ai/types';
-import { Check, ChevronDown, Circle, Loader2 } from 'lucide-react';
 
 type ToolActivityProps = {
   parts: ChatUIMessage['parts'];

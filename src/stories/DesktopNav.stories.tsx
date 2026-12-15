@@ -1,7 +1,7 @@
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { DesktopNav } from '@/components/shared/MainNav';
 import { mockNavLinks } from '@/lib/data/storybookMockData';
 import type { HEADER_QUERY_RESULT } from '@/sanity/lib/types';
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 const meta: Meta<typeof DesktopNav> = {
   title: 'Components/Shared/DesktopNav',

@@ -9,11 +9,11 @@ import {
   Tailwind,
   Text,
 } from 'react-email';
-import tailwindConfig from '../tailwind.config';
-import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
-import { EmailLinkButton } from '../EmailLinkButton';
 import { EmailFooter } from '../EmailFooter';
+import { EmailHeader } from '../EmailHeader';
+import { EmailLinkButton } from '../EmailLinkButton';
+import tailwindConfig from '../tailwind.config';
 
 type ContactEmailProps = {
   name: string;

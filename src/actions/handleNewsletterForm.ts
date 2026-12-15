@@ -1,5 +1,6 @@
 'use server';
 
+import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { renderNewsletterEmail } from '@/components/emails/templates/NewsletterEmail';
 import db from '@/db';
 import { NewsletterTable } from '@/db/schema';
@@ -7,10 +8,9 @@ import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
 import type { ActionResponseWithData } from '@/lib/types';
 import {
-  NewsletterFormSchema,
   type NewsletterFormInput,
+  NewsletterFormSchema,
 } from '@/lib/zod-schema';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 
 export const handleNewsletterForm = async (
   data: NewsletterFormInput,

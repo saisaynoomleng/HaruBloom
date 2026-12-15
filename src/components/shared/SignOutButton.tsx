@@ -1,10 +1,10 @@
 'use client';
 
-import type React from 'react';
-import { Button } from '../ui/button';
-import { authClient } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
+import type React from 'react';
 import { toast } from 'sonner';
+import { authClient } from '@/lib/auth-client';
+import { Button } from '../ui/button';
 
 export const SignOutButton = (): React.JSX.Element => {
   const router = useRouter();

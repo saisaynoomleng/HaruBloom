@@ -1,7 +1,7 @@
-import { usernameRules } from '@/lib/helper';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { IoCheckmark, IoClose } from 'react-icons/io5';
+import { usernameRules } from '@/lib/helper';
 
 type UsernameCheckerProps = {
   className?: string;

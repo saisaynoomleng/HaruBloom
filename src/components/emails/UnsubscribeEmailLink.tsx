@@ -1,6 +1,6 @@
-import { env } from '@/lib/env/client';
 import type React from 'react';
-import { Link, Container, Section, Hr } from 'react-email';
+import { Container, Hr, Link, Section } from 'react-email';
+import { env } from '@/lib/env/client';
 
 export const UnsubscribeEmailLink = ({
   email,

@@ -1,7 +1,12 @@
 'use client';
 
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { FilterByFilter } from '@/components/shared/FilterByFilter';
+import { Loading } from '@/components/shared/Loading';
 import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
 import { FlashcardsSkeleton } from '@/components/shared/Skeletons';
@@ -9,13 +14,9 @@ import { TagFilter } from '@/components/shared/TagFilter';
 import { Button } from '@/components/ui/button';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import { useGetAllFlashcards } from '@/hooks/user/flashcard.hook';
-import type { ChatDifficulty, FilterList } from '@/lib/types';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import React, { useEffect, useState } from 'react';
-import { FlashcardCard } from './_artifacts/FlashcardCard';
-import { Loading } from '@/components/shared/Loading';
 import { parseBoolean } from '@/lib/helper';
+import type { ChatDifficulty, FilterList } from '@/lib/types';
+import { FlashcardCard } from './_artifacts/FlashcardCard';
 
 const DIFFICULTY_LIST: FilterList[] = [
   { title: 'Beginner', searchParams: 'beginner' },

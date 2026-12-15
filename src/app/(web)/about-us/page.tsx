@@ -1,14 +1,14 @@
-import { Bounded } from '@/components/shared/Bounded';
-import { sanityFetch } from '@/sanity/lib/live';
-import { ABOUT_PAGE_QUERY } from '@/sanity/lib/queries';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import React from 'react';
-import { Hero } from './_sections/Hero';
-import { Features } from './_sections/Features';
-import { SectionTitle } from '@/components/shared/SectionTitle';
-import { ContactUsForm } from '@/components/forms/ContactUsForm';
+import type React from 'react';
 import { handleContactUsForm } from '@/actions/handleContactUsForm';
+import { ContactUsForm } from '@/components/forms/ContactUsForm';
+import { Bounded } from '@/components/shared/Bounded';
+import { SectionTitle } from '@/components/shared/SectionTitle';
+import { sanityFetch } from '@/sanity/lib/live';
+import { ABOUT_PAGE_QUERY } from '@/sanity/lib/queries';
+import { Features } from './_sections/Features';
+import { Hero } from './_sections/Hero';
 
 const getData = async () => {
   const { data } = await sanityFetch({

@@ -1,9 +1,15 @@
 'use client';
 
-import type { HEADER_QUERY_RESULT } from '@/sanity/lib/types';
 import { clsx, twMerge } from 'cn';
+import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type React from 'react';
+import { useState } from 'react';
+import { IoIosArrowDropdown } from 'react-icons/io';
+import { authClient } from '@/lib/auth-client';
+import type { HEADER_QUERY_RESULT } from '@/sanity/lib/types';
+import { Button } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,14 +19,8 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { IoIosArrowDropdown } from 'react-icons/io';
-import { useState } from 'react';
-import { Logo } from './Logo';
 import { Separator } from '../ui/separator';
-import { Button } from '../ui/button';
-import { usePathname } from 'next/navigation';
-import Image from 'next/image';
-import { authClient } from '@/lib/auth-client';
+import { Logo } from './Logo';
 import { UserProfileButton } from './UserProfileButton';
 
 type MainNavProps = {

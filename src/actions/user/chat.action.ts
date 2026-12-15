@@ -1,5 +1,12 @@
 'use server';
 
+import { and, eq } from 'drizzle-orm';
+import db from '@/db';
+import {
+  getAllChatsQuery,
+  getAllChatsQueryForUserPage,
+} from '@/db/query/chats.query';
+import { ChatTable } from '@/db/schema';
 import {
   ChatsSchema,
   ChatsSchemaForPage,
@@ -8,13 +15,6 @@ import {
 } from '@/lib/data-access-schema';
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import { getUserAuth } from '../auth.action';
-import {
-  getAllChatsQuery,
-  getAllChatsQueryForUserPage,
-} from '@/db/query/chats.query';
-import db from '@/db';
-import { ChatTable } from '@/db/schema';
-import { and, eq } from 'drizzle-orm';
 
 export const getAllChats = async (): Promise<
   ActionResponseWithData<ChatsSchemaResult>

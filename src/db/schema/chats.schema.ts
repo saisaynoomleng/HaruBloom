@@ -1,8 +1,8 @@
+import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { UserTable } from './users.schema';
 import { cefrLevel, chatMode, chatStyle, timestamps } from './schema-helper';
-import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
 import { TagTable } from './tags.schema';
+import { UserTable } from './users.schema';
 
 export const ChatTable = t.pgTable(
   'chats',

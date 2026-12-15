@@ -1,19 +1,19 @@
 'use client';
 
-import { createFlashcard } from '@/ai/agents/flashcard.agent';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import {
   addTagToFlashcard,
   deleteFlashcard,
+  type GetAllFlashCardProps,
   getAllFlashcard,
   getFlashcardDetail,
   removeFeaturedFlashcard,
   removeTagFromFlashcard,
   setFeaturedFlashcard,
-  type GetAllFlashCardProps,
 } from '@/actions/user/flashcard.action';
+import { createFlashcard } from '@/ai/agents/flashcard.agent';
 import { queryKeys } from '@/lib/queryKeys';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 
 export const useCreateFlashcard = () => {
   const queryClient = useQueryClient();

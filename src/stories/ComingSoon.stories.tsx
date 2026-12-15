@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { ComingSoon } from '@/components/shared/ComingSoon';
 import { expect } from 'storybook/test';
+import { ComingSoon } from '@/components/shared/ComingSoon';
 
 const meta: Meta<typeof ComingSoon> = {
   title: 'Components/Shared/ComingSoon',

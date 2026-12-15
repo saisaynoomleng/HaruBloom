@@ -1,9 +1,9 @@
+import Image from 'next/image';
 import type React from 'react';
+import { GoCheckbox } from 'react-icons/go';
+import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
 import { Bounded } from '../shared/Bounded';
 import { SectionTitle } from '../shared/SectionTitle';
-import { GoCheckbox } from 'react-icons/go';
-import Image from 'next/image';
-import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
 
 const TOPICS = [
   'Everyday conversations',

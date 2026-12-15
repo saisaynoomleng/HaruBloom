@@ -1,7 +1,7 @@
-import React from 'react';
-import { Button } from '../ui/button';
-import { FaArrowLeft } from 'react-icons/fa';
 import Link from 'next/link';
+import React from 'react';
+import { FaArrowLeft } from 'react-icons/fa';
+import { Button } from '../ui/button';
 
 const BackToButton = ({ label, href }: { label: string; href: string }) => {
   return (

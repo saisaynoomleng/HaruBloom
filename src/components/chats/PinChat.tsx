@@ -1,9 +1,9 @@
 'use client';
 
-import { Button } from '../ui/button';
-import { VscPinned } from 'react-icons/vsc';
 import { clsx, twMerge } from 'cn';
+import { VscPinned } from 'react-icons/vsc';
 import { usePinChat } from '@/hooks/user/chats.hook';
+import { Button } from '../ui/button';
 
 type PinChatProps = {
   chatId: string;

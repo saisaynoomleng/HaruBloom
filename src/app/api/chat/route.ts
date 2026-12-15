@@ -1,18 +1,3 @@
-import { generateChatTitle } from '@/ai/agents/generateChatTitle.action';
-import type { InferInsertChatTable } from '@/db/schema';
-import { streamAgent } from '@/ai/agents/agent-core';
-import {
-  beginInTurn,
-  completeAssistantMessage,
-  ensureChatForUser,
-  loadValidatedChatMessages,
-  setChatTitleIfEmpty,
-} from '@/ai/chat-store';
-import { SYSTEM_PROMPT } from '@/ai/prompts/system-prompt';
-import { HaruTools } from '@/lib/ai/tools';
-import { auth } from '@/lib/auth';
-import { env } from '@/lib/env/server';
-import { isUUID } from '@/lib/helper';
 import { createOpenAI } from '@ai-sdk/openai';
 import {
   convertToModelMessages,
@@ -21,11 +6,26 @@ import {
   NoObjectGeneratedError,
   NoOutputGeneratedError,
   toUIMessageStream,
-  validateUIMessages,
   type UIMessage,
+  validateUIMessages,
 } from 'ai';
 import { headers } from 'next/headers';
-import { NextResponse, type NextRequest } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
+import { streamAgent } from '@/ai/agents/agent-core';
+import { generateChatTitle } from '@/ai/agents/generateChatTitle.action';
+import {
+  beginInTurn,
+  completeAssistantMessage,
+  ensureChatForUser,
+  loadValidatedChatMessages,
+  setChatTitleIfEmpty,
+} from '@/ai/chat-store';
+import { SYSTEM_PROMPT } from '@/ai/prompts/system-prompt';
+import type { InferInsertChatTable } from '@/db/schema';
+import { HaruTools } from '@/lib/ai/tools';
+import { auth } from '@/lib/auth';
+import { env } from '@/lib/env/server';
+import { isUUID } from '@/lib/helper';
 
 export const maxDuration = 60;
 

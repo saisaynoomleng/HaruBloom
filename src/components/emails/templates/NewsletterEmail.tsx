@@ -9,12 +9,12 @@ import {
   Tailwind,
   Text,
 } from 'react-email';
-import tailwindConfig from '../tailwind.config';
+import { EmailBody } from '../EmailBody';
+import { EmailFooter } from '../EmailFooter';
 import { EmailHeader } from '../EmailHeader';
 import { EmailLinkButton } from '../EmailLinkButton';
-import { EmailBody } from '../EmailBody';
+import tailwindConfig from '../tailwind.config';
 import { UnsubscribeEmailLink } from '../UnsubscribeEmailLink';
-import { EmailFooter } from '../EmailFooter';
 
 const NewsletterEmail = ({ email }: { email: string }): React.JSX.Element => {
   return (

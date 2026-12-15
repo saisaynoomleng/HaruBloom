@@ -1,5 +1,8 @@
 'use client';
 
+import { twMerge } from 'cn';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { IoIosArrowDropdown } from 'react-icons/io';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -7,10 +10,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { twMerge } from 'cn';
-import { usePathname, useSearchParams } from 'next/navigation';
-import { useRouter } from 'next/navigation';
-import { IoIosArrowDropdown } from 'react-icons/io';
 
 export const SortFilter = ({ className }: { className?: string }) => {
   const searchParams = useSearchParams();

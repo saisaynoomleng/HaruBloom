@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import {
   Archivo,
+  Noto_Serif_Myanmar,
   Patrick_Hand,
   Patrick_Hand_SC,
-  Noto_Serif_Myanmar,
 } from 'next/font/google';
 import './globals.css';
+import { Toaster } from 'sonner';
 import { cn } from '@/lib/utils';
 import { SanityLive } from '@/sanity/lib/live';
-import { Toaster } from 'sonner';
 
 const archivo = Archivo({
   subsets: ['latin'],

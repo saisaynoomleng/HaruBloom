@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { handleContactUsForm } from '@/actions/handleContactUsForm';
 import { AnimateSlideIn } from '@/components/animations';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
@@ -12,7 +13,6 @@ import { HomeUserFeatures } from '@/components/home-sections/UserFeatures';
 import { Bounded } from '@/components/shared/Bounded';
 import { sanityFetch } from '@/sanity/lib/live';
 import { HOME_PAGE_QUERY } from '@/sanity/lib/queries';
-import { notFound } from 'next/navigation';
 
 export default async function Home() {
   const { data } = await sanityFetch({

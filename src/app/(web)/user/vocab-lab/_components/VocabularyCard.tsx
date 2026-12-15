@@ -1,3 +1,8 @@
+import { cn } from 'cn';
+import type React from 'react';
+import { DeleteEntry } from '@/components/crud/DeleteEntry';
+import { FeatureMarker } from '@/components/features/FeatureMarker';
+import TagSelector from '@/components/features/TagSelector';
 import {
   Card,
   CardContent,
@@ -6,22 +11,17 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { cn } from 'cn';
-import type React from 'react';
+import { EditVocabularyForm } from '../_forms/EditVocabularyForm';
 import { useDeleteVocabulary } from '../_hooks/useDeleteVocabulary';
-import { DeleteEntry } from '@/components/crud/DeleteEntry';
-import {
-  useAddTagToVocabulary,
-  useRemoveTagFromVocabulary,
-} from '../_hooks/useVocabularyTagMutation';
-import TagSelector from '@/components/features/TagSelector';
+import { useEditVocabulary } from '../_hooks/useEditVocabulary';
 import {
   useRemoveFeaturedVocabulary,
   useSetFeaturedVocabulary,
 } from '../_hooks/useVocabularyFeaturedMutation';
-import { FeatureMarker } from '@/components/features/FeatureMarker';
-import { EditVocabularyForm } from '../_forms/EditVocabularyForm';
-import { useEditVocabulary } from '../_hooks/useEditVocabulary';
+import {
+  useAddTagToVocabulary,
+  useRemoveTagFromVocabulary,
+} from '../_hooks/useVocabularyTagMutation';
 
 type VocabularyCardProps = {
   className?: string;

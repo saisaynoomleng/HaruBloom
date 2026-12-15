@@ -1,5 +1,7 @@
 'use client';
 
+import { cn } from 'cn';
+import { useEffect, useState } from 'react';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import {
   Card,
@@ -8,8 +10,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { toTitleCase } from '@/lib/formatter';
-import { cn } from 'cn';
-import { useEffect, useState } from 'react';
 
 type Quote = {
   title: string;

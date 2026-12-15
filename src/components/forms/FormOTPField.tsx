@@ -1,18 +1,18 @@
 'use client';
 
-import type React from 'react';
-import type { Path, FieldValues, Control } from 'react-hook-form';
-import { Controller } from 'react-hook-form';
-import { Field, FieldLabel, FieldDescription, FieldError } from '../ui/field';
-import { useId } from 'react';
 import { clsx, twMerge } from 'cn';
+import { REGEXP_ONLY_DIGITS } from 'input-otp';
+import type React from 'react';
+import { useId } from 'react';
+import type { Control, FieldValues, Path } from 'react-hook-form';
+import { Controller } from 'react-hook-form';
+import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field';
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
 } from '../ui/input-otp';
-import { REGEXP_ONLY_DIGITS } from 'input-otp';
 
 type FormOTPFieldProps<T extends FieldValues> = {
   name: Path<T>;

@@ -1,6 +1,6 @@
 import type React from 'react';
-import { Skeleton } from '../ui/skeleton';
 import { SidebarMenuItem } from '../ui/sidebar';
+import { Skeleton } from '../ui/skeleton';
 
 export const BloomlistSkeleton = (): React.JSX.Element => {
   return (

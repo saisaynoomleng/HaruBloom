@@ -1,13 +1,13 @@
+import { clsx, twMerge } from 'cn';
+import Image from 'next/image';
+import Link from 'next/link';
+import React from 'react';
+import { IoInformationCircle } from 'react-icons/io5';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { StepCard } from '@/components/shared/StepCard';
-import type { BLOOM_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
-import React from 'react';
-import Image from 'next/image';
-import { IoInformationCircle } from 'react-icons/io5';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
-import { clsx, twMerge } from 'cn';
+import type { BLOOM_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
 
 type BloomHeroProps = {
   className?: string;

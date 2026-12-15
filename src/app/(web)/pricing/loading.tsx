@@ -1,6 +1,6 @@
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { Skeleton } from '@/components/ui/skeleton';
-import React from 'react';
 
 const Loading = (): React.JSX.Element => {
   return (

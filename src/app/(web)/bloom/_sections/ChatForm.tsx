@@ -1,11 +1,11 @@
+import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { IoInformationCircle } from 'react-icons/io5';
 import { Bounded } from '@/components/shared/Bounded';
 import { ModeCard } from '@/components/shared/ModeCard';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { Button } from '@/components/ui/button';
 import type { BLOOM_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
-import { clsx, twMerge } from 'cn';
-import type React from 'react';
-import { IoInformationCircle } from 'react-icons/io5';
 
 type BloomChatForm = {
   className?: string;

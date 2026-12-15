@@ -1,7 +1,8 @@
-import React from 'react';
+import type React from 'react';
+import { ComingSoon } from '@/components/shared/ComingSoon';
 
-const UsagePage = () => {
-  return <div>UserBillingPage</div>;
+const UsagePage = (): React.JSX.Element => {
+  return <ComingSoon />;
 };
 
 export default UsagePage;

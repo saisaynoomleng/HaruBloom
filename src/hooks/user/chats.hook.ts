@@ -1,5 +1,7 @@
 'use client';
 
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import {
   deleteChat,
   getAllChats,
@@ -8,8 +10,6 @@ import {
   unPinChat,
 } from '@/actions/user/chat.action';
 import { queryKeys } from '@/lib/queryKeys';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 
 export const useGetAllChats = () => {
   return useQuery({

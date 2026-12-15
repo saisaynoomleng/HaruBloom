@@ -1,4 +1,4 @@
-import type { StructureResolver } from 'sanity/structure';
+import { LucideBookOpen } from 'lucide-react';
 
 import {
   CiCircleQuestion,
@@ -6,11 +6,11 @@ import {
   CiSettings,
   CiTextAlignJustify,
 } from 'react-icons/ci';
-import { GrSteps } from 'react-icons/gr';
-import { LucideBookOpen } from 'lucide-react';
-import { GiHealthCapsule } from 'react-icons/gi';
-import { TbCategory } from 'react-icons/tb';
 import { FaRegNewspaper } from 'react-icons/fa';
+import { GiHealthCapsule } from 'react-icons/gi';
+import { GrSteps } from 'react-icons/gr';
+import { TbCategory } from 'react-icons/tb';
+import type { StructureResolver } from 'sanity/structure';
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
 export const structure: StructureResolver = (S) =>

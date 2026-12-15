@@ -1,5 +1,9 @@
 'use client';
 
+import { clsx, twMerge } from 'cn';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import type React from 'react';
+import { IoIosArrowDropdown } from 'react-icons/io';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -8,10 +12,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import type { BLOG_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
-import { clsx, twMerge } from 'cn';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import React from 'react';
-import { IoIosArrowDropdown } from 'react-icons/io';
 
 type CategoryFilterProps = {
   className?: string;

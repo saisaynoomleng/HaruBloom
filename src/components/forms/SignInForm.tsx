@@ -1,9 +1,13 @@
 'use client';
 
-import { SignInFormSchema, type SignInFormInput } from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { clsx, twMerge } from 'cn';
+import Link from 'next/link';
 import type React from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
+import type { SocialProviders } from '@/lib/types';
+import { type SignInFormInput, SignInFormSchema } from '@/lib/zod-schema';
+import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,
   CardContent,
@@ -12,14 +16,10 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import { clsx, twMerge } from 'cn';
-import { FormTextField } from './FormTextField';
-import Link from 'next/link';
 import { Field, FieldSeparator } from '../ui/field';
-import { SubmitButton } from '../shared/SubmitButton';
-import { SocialSignIn } from './SocialSignIn';
-import type { SocialProviders } from '@/lib/types';
 import { FormCheckboxField } from './FormCheckboxField';
+import { FormTextField } from './FormTextField';
+import { SocialSignIn } from './SocialSignIn';
 
 type SignInFormProps = {
   className?: string;

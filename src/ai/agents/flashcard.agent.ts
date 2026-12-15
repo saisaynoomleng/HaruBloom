@@ -1,23 +1,19 @@
 'use server';
 
-import type { ActionResponse } from '@/lib/types';
-import { getUserAuth } from '../../actions/auth.action';
-import * as z from 'zod';
 import {
   createOpenAI,
   type OpenAILanguageModelResponsesOptions,
 } from '@ai-sdk/openai';
-import { env } from '@/lib/env/server';
-import db from '@/db';
-import {
-  ChatMessageTable,
-  FlashcardExampleTable,
-  FlashcardTable,
-} from '@/db/schema';
 import { generateText, Output, type UIMessage } from 'ai';
-import { flashcardAgentPrompt } from '@/ai/prompts/prompts';
 import { and, eq, inArray } from 'drizzle-orm';
+import * as z from 'zod';
 import { haru } from '@/ai/agents/agent-core';
+import { flashcardAgentPrompt } from '@/ai/prompts/prompts';
+import db from '@/db';
+import { ChatMessageTable, FlashcardTable } from '@/db/schema';
+import { env } from '@/lib/env/server';
+import type { ActionResponse } from '@/lib/types';
+import { getUserAuth } from '../../actions/auth.action';
 
 const FlashcardOutputSchema = z.object({
   question: z
@@ -187,21 +183,15 @@ export const createFlashcard = async ({
         userId: user.id,
         question: output.question,
         answer: output.answer,
-        type: input.mode,
+        mode: input.mode,
         difficulty: output.difficulty,
         explanation: output.explanation,
+        examples: output.examples,
         sourceChatId: input.chatId,
         sourceAssistantMessageId: input.assistantMessageId,
         sourceUserMessageId: input.userMessageId,
       })
       .returning({ id: FlashcardTable.id });
-
-    await db.insert(FlashcardExampleTable).values(
-      output.examples.map((example) => ({
-        flashcardId: flashcard.id,
-        text: example,
-      })),
-    );
 
     return {
       success: true,

@@ -1,12 +1,12 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
 import { handleContactUsForm } from '@/actions/handleContactUsForm';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { sanityFetch } from '@/sanity/lib/live';
 import { CONTACT_US_PAGE_QUERY } from '@/sanity/lib/queries';
-import type { Metadata } from 'next';
-import Image from 'next/image';
-import Link from 'next/link';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { data: seo } = await sanityFetch({
