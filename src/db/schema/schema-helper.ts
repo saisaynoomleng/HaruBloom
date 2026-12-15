@@ -85,6 +85,13 @@ export const chatMode = t.pgEnum('chat_mode', [
   'grammar',
   'role_play',
   'test_prep',
+  'vocabulary',
+]);
+
+export const chatStyle = t.pgEnum('chat_style', [
+  'gentle',
+  'detailed',
+  'strict',
 ]);
 
 export const chatLevel = t.pgEnum('chat_level', [

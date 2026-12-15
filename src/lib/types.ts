@@ -1,4 +1,7 @@
-import type { InferSelectFlashcardTable } from '@/db/schema';
+import type {
+  InferSelectChatTable,
+  InferSelectFlashcardTable,
+} from '@/db/schema';
 
 export interface Media {
   src: string;
@@ -56,11 +59,10 @@ export type FilterList = {
 };
 export type FilterByFilterList = FilterList;
 
-export type ChatMode =
-  'free_conversation' | 'grammar' | 'role_play' | 'test_prep' | 'vocabulary';
+export type ChatMode = InferSelectChatTable['mode'];
 
-export type ChatStyle = 'gentle' | 'detailed' | 'strict';
+export type ChatStyle = InferSelectChatTable['style'];
 
 export type ChatDifficulty = InferSelectFlashcardTable['difficulty'];
 
-export type CEFRLevel = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
+export type CEFRLevel = InferSelectChatTable['level'];

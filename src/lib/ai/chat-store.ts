@@ -10,17 +10,21 @@ import { TypeValidationError, validateUIMessages, type UIMessage } from 'ai';
 import { and, eq, gt, sql } from 'drizzle-orm';
 import type { ChatUIMessage } from './types';
 
+type EnsureChatForUserProps = {
+  chatId: string;
+  userId: string;
+  mode?: InferInsertChatTable['mode'];
+  level?: InferInsertChatTable['level'];
+  style?: InferInsertChatTable['style'];
+};
+
 export const ensureChatForUser = async ({
   chatId,
   userId,
   mode,
   level,
-}: {
-  chatId: string;
-  userId: string;
-  mode?: InferInsertChatTable['mode'];
-  level?: InferInsertChatTable['level'];
-}) => {
+  style,
+}: EnsureChatForUserProps) => {
   await db
     .insert(ChatTable)
     .values({
@@ -29,6 +33,7 @@ export const ensureChatForUser = async ({
       title: '',
       mode: mode ?? 'free_conversation',
       level: level ?? 'a1',
+      style: style ?? 'gentle',
     })
     .onConflictDoNothing({ target: ChatTable.id });
 

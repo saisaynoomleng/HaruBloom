@@ -63,7 +63,7 @@ const ChatWindow = ({
       transport: new DefaultChatTransport({
         api: '/api/chat',
         prepareSendMessagesRequest({ id, messages }) {
-          return { body: { id, message: messages.at(-1), mode } };
+          return { body: { id, message: messages.at(-1), mode, style } };
         },
       }),
       onFinish: async () => {
