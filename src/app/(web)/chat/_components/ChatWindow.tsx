@@ -35,6 +35,7 @@ import type { ChatMode } from '@/lib/types';
 import type { ChatUIMessage } from '@/lib/ai/types';
 import { ToolActivity } from './ToolActivity';
 import { StreamdownExternalLinkDialog } from '@/components/shared/StreamdownExternalLinkDialog';
+import { ModeSelector } from './ModeSelector';
 
 type ChatWindowProps = {
   className?: string;
@@ -90,21 +91,7 @@ const ChatWindow = ({
           clsx('relative flex h-full min-h-0 flex-col gap-y-2', className),
         )}
       >
-        <div className="flex items-center justify-center gap-x-4 md:gap-x-6">
-          <p className="dashboard-section rounded-lg px-4 py-2">
-            Mode:{' '}
-            <span className="text-accent font-semibold">
-              {toTitleCase(replaceUnderscore(mode))}
-            </span>
-          </p>
-
-          <p className="dashboard-section rounded-lg px-4 py-2">
-            Style:{' '}
-            <span className="text-accent font-semibold">
-              {toTitleCase(replaceUnderscore(style))}
-            </span>
-          </p>
-        </div>
+        <ModeSelector />
 
         {messages.length === 0 ? (
           <EmptyChat />
