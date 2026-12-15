@@ -38,11 +38,11 @@ export const Clock = ({
         ))}
       </div>
 
-      <p>
-        <span className="text-fs-700 md:text-fs-800">
+      <p className="tabular-nums">
+        <span className="text-fs-800 md:text-fs-900">
           {hour}:{minute}{' '}
         </span>
-        <span>{period}</span>
+        <span className="text-fs-500 md:text-fs-600">{period}</span>
       </p>
 
       <div className="flex items-center justify-between">

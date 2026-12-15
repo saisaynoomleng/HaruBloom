@@ -29,7 +29,6 @@ import {
   MessageScrollerViewport,
 } from '@/components/ui/message-scroller';
 import { CreateFlashCardButton } from '@/components/user/CreateFlashcardButton';
-import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import { queryKeys } from '@/lib/queryKeys';
 import type { ChatMode } from '@/lib/types';
 import ChatForm from './ChatForm';
@@ -169,7 +168,7 @@ const ChatWindow = ({
                             }
                           })}
 
-                          <MessageFooter>
+                          <MessageFooter className="flex items-center gap-x-1">
                             {error && (
                               <p className="text-destructive">
                                 Oh no! An error occurred.
