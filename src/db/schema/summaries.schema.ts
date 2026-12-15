@@ -22,7 +22,6 @@ export const SummaryTable = t.pgTable(
     title: t.text('title').notNull(),
     overview: t.text('overview').notNull(),
     importantPoints: t.jsonb('important_points').notNull().$type<string[]>(),
-    furtherReadings: t.jsonb('further_readings').$type<string[]>(),
     learningTips: t.jsonb('learning_tips').$type<string[]>().notNull(),
     mistakes: t
       .jsonb('mistakes')
