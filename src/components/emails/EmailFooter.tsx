@@ -1,5 +1,5 @@
+import { Column, Hr, Img, Link, Row, Section, Text } from 'react-email';
 import { env } from '@/lib/env/client';
-import { Text, Section, Hr, Row, Column, Link, Img } from 'react-email';
 
 const PEOPLE_URL =
   'https://cdn.sanity.io/images/7gsg8qpu/production/f3a4cd486e6133a242c1e194cc5c6c517ed24065-1344x260.svg';

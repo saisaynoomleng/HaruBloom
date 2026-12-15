@@ -1,3 +1,8 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { PortableText } from 'next-sanity';
+import type React from 'react';
 import { BlogCard } from '@/components/shared/BlogCard';
 import { Bounded } from '@/components/shared/Bounded';
 import { SanityPortableText } from '@/components/shared/SanityPortableText';
@@ -7,11 +12,6 @@ import type { PageParamsProps } from '@/lib/types';
 import { urlFor } from '@/sanity/lib/image';
 import { sanityFetch } from '@/sanity/lib/live';
 import { ALL_BLOGS_QUERY, BLOG_QUERY } from '@/sanity/lib/queries';
-import type { Metadata } from 'next';
-import { PortableText } from 'next-sanity';
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
-import React from 'react';
 
 const getData = async ({ params }: PageParamsProps) => {
   const { data } = await sanityFetch({

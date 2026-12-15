@@ -1,10 +1,10 @@
+import Image from 'next/image';
 import React from 'react';
+import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
+import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
 import { Bounded } from '../shared/Bounded';
 import { SectionTitle } from '../shared/SectionTitle';
-import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
 import { StepCard } from '../shared/StepCard';
-import Image from 'next/image';
-import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
 
 const STEPS = [];
 

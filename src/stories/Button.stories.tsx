@@ -1,5 +1,5 @@
-import { Button } from '@/components/ui/button';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Button } from '@/components/ui/button';
 
 const meta: Meta<typeof Button> = {
   title: 'Components/Shared/Button',

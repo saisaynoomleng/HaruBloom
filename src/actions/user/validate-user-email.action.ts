@@ -1,11 +1,11 @@
 'use server';
 
+import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { renderValidationEmail } from '@/components/emails/templates/ValidationEmail';
 import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
 import { toTitleCase } from '@/lib/formatter';
 import type { ActionResponse } from '@/lib/types';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 
 type Purpose = 'email-verification' | 'change-email' | 'forget-password';
 type validateUserEmailProps = {

@@ -1,11 +1,11 @@
+import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { UserTable } from './users.schema';
 import {
   featureRequestCategory,
   featureRequestStatus,
   timestamps,
 } from './schema-helper';
-import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
+import { UserTable } from './users.schema';
 
 export const FeatureRequestTable = t.pgTable(
   'feature_requests',

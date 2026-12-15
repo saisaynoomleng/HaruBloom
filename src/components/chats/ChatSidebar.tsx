@@ -1,6 +1,9 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useGetAllChats } from '@/hooks/user/chats.hook';
+import { ChatHistorySkeleton } from '../shared/Skeletons';
 import { Button } from '../ui/button';
 import {
   Sidebar,
@@ -16,9 +19,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '../ui/sidebar';
-import { useGetAllChats } from '@/hooks/user/chats.hook';
-import { ChatHistorySkeleton } from '../shared/Skeletons';
-import { usePathname } from 'next/navigation';
 import { PinChat } from './PinChat';
 import { UnPinChat } from './UnPinChat';
 

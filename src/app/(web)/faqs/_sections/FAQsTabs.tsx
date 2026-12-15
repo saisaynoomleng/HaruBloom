@@ -1,10 +1,10 @@
 'use client';
 
+import { clsx } from 'cn';
+import { useState } from 'react';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { Button } from '@/components/ui/button';
 import type { FAQS_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
-import { clsx } from 'cn';
-import { useState } from 'react';
 
 type FAQsTabsProps = {
   className?: string;

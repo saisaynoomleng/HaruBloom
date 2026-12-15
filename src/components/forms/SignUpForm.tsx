@@ -1,10 +1,15 @@
 'use client';
 
-import type { SocialProviders } from '@/lib/types';
-import { SignUpFormSchema, type SignUpFormInput } from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { clsx, twMerge } from 'cn';
+import Link from 'next/link';
 import type React from 'react';
-import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
+import { type SubmitHandler, useForm, useWatch } from 'react-hook-form';
+import type { SocialProviders } from '@/lib/types';
+import { type SignUpFormInput, SignUpFormSchema } from '@/lib/zod-schema';
+import { PasswordChecker } from '../shared/PasswordChecker';
+import { SubmitButton } from '../shared/SubmitButton';
+import { UsernameChecker } from '../shared/UsernameChecker';
 import {
   Card,
   CardContent,
@@ -13,14 +18,9 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import { clsx, twMerge } from 'cn';
-import { FormTextField } from './FormTextField';
 import { Field, FieldSeparator } from '../ui/field';
-import { SubmitButton } from '../shared/SubmitButton';
+import { FormTextField } from './FormTextField';
 import { SocialSignIn } from './SocialSignIn';
-import Link from 'next/link';
-import { UsernameChecker } from '../shared/UsernameChecker';
-import { PasswordChecker } from '../shared/PasswordChecker';
 
 type SignUpFormProps = {
   className?: string;

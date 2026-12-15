@@ -1,6 +1,6 @@
-import type { ChatMode, ChatStyle } from '@/lib/types';
 import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
+import type { ChatMode, ChatStyle } from '@/lib/types';
 
 const ChatPage = async ({
   searchParams,

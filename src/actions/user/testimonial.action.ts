@@ -1,17 +1,17 @@
 'use server';
 
-import type { ActionResponseWithData } from '@/lib/types';
-import {
-  TestimonialFormSchema,
-  type TestimonialFormInput,
-} from '@/lib/zod-schema';
-import { getUserAuth } from '../auth.action';
+import { SendEmailCommand } from '@aws-sdk/client-ses';
+import { renderTestimonialEmail } from '@/components/emails/templates/TestimonialEmail';
 import db from '@/db';
 import { TestimonialTable } from '@/db/schema';
-import { renderTestimonialEmail } from '@/components/emails/templates/TestimonialEmail';
 import { emailClient } from '@/lib/email-client';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { env } from '@/lib/env/server';
+import type { ActionResponseWithData } from '@/lib/types';
+import {
+  type TestimonialFormInput,
+  TestimonialFormSchema,
+} from '@/lib/zod-schema';
+import { getUserAuth } from '../auth.action';
 
 export const createUserTestimonial = async (
   data: TestimonialFormInput,

@@ -1,12 +1,12 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
+import { sleep } from '@/lib/helper';
 import { sanityFetch } from '@/sanity/lib/live';
 import { FAQS_PAGE_QUERY } from '@/sanity/lib/queries';
-import type { Metadata } from 'next';
-import React from 'react';
 import { FAQsTabs } from './_sections/FAQsTabs';
-import { notFound } from 'next/navigation';
-import { sleep } from '@/lib/helper';
 
 const getData = async () => {
   const { data } = await sanityFetch({

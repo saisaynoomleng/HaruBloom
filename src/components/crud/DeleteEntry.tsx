@@ -1,6 +1,8 @@
-import type { ActionResponse } from '@/lib/types';
+import { clsx, twMerge } from 'cn';
 import type React from 'react';
-import { Button } from '../ui/button';
+import { FaRegTrashCan } from 'react-icons/fa6';
+import { env } from '@/lib/env/client';
+import type { ActionResponse } from '@/lib/types';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -12,9 +14,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from '../ui/alert-dialog';
-import { FaRegTrashCan } from 'react-icons/fa6';
-import { clsx, twMerge } from 'cn';
-import { env } from '@/lib/env/client';
+import { Button } from '../ui/button';
 
 type DeleteEntryProps = {
   className?: string;

@@ -1,4 +1,4 @@
-import { defaultComponents, type Components } from 'streamdown';
+import { type Components, defaultComponents } from 'streamdown';
 
 const DefaultH1 = defaultComponents.h1;
 const DefaultH2 = defaultComponents.h2;

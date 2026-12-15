@@ -1,7 +1,7 @@
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
 import { timestamps } from './schema-helper';
 import { UserTable } from './users.schema';
-import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const TagTable = t.pgTable(
   'tags',

@@ -1,14 +1,14 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import type React from 'react';
+import { toast } from 'sonner';
 import { ChangeEmailForm } from '@/components/forms/user/profile/ChangeEmailForm';
 import { authClient } from '@/lib/auth-client';
 import type {
   ChangeEmailFormInput,
   RequestChangeEmailFormInput,
 } from '@/lib/zod-schema';
-import { useRouter } from 'next/navigation';
-import type React from 'react';
-import { toast } from 'sonner';
 
 export const UserProfileChangeEmail = ({
   oldEmail,

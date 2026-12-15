@@ -1,4 +1,12 @@
-import { type SchemaTypeDefinition } from 'sanity';
+import type { SchemaTypeDefinition } from 'sanity';
+import { blogType } from './documents/blogType';
+import { categoryType } from './documents/categoryType';
+import { correctionStyleType } from './documents/correctionStyleType';
+import { faqsType } from './documents/faqsType';
+import { learningModeType } from './documents/learningModeType';
+import { marketingStepType } from './documents/marketingStepType';
+import { pageType } from './documents/pageType';
+import { pricing } from './documents/pricingType';
 import {
   blockContent,
   faq,
@@ -11,14 +19,6 @@ import {
   step,
 } from './shareTypes';
 import { siteSettingType } from './singleton/siteSettingType';
-import { pricing } from './documents/pricingType';
-import { pageType } from './documents/pageType';
-import { faqsType } from './documents/faqsType';
-import { marketingStepType } from './documents/marketingStepType';
-import { learningModeType } from './documents/learningModeType';
-import { correctionStyleType } from './documents/correctionStyleType';
-import { categoryType } from './documents/categoryType';
-import { blogType } from './documents/blogType';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [

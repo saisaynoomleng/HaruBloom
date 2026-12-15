@@ -1,10 +1,10 @@
 'use client';
 
+import type React from 'react';
 import { ReportIssueForm } from '@/components/forms/user/ReportIssueForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import { useCreateReportIssue } from '@/hooks/user/report-issues.hook';
-import React from 'react';
 
 const UserReportIssuesPage = (): React.JSX.Element => {
   const createReportAction = useCreateReportIssue();

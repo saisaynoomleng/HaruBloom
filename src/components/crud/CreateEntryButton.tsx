@@ -1,7 +1,7 @@
-import React from 'react';
-import { Button } from '../ui/button';
-import { FaPlus } from 'react-icons/fa';
 import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { FaPlus } from 'react-icons/fa';
+import { Button } from '../ui/button';
 import { DialogTrigger } from '../ui/dialog';
 
 type CreateEntryButtonProps = {

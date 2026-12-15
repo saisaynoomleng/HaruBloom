@@ -1,12 +1,12 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PortableText } from 'next-sanity';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { SanityPortableText } from '@/components/shared/SanityPortableText';
 import type { PageParamsProps } from '@/lib/types';
 import { sanityFetch } from '@/sanity/lib/live';
 import { ALL_COMPANY_PAGES, COMPANY_PAGE_QUERY } from '@/sanity/lib/queries';
-import type { Metadata } from 'next';
-import { PortableText } from 'next-sanity';
-import { notFound } from 'next/navigation';
-import React from 'react';
 
 const getPageData = async ({ params }: PageParamsProps) => {
   const { data } = await sanityFetch({

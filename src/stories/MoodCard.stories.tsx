@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect } from 'storybook/test';
 import { ModeCard } from '@/components/shared/ModeCard';
 import { mockLearningModeCard } from '@/lib/data/storybookMockData';
-import { expect } from 'storybook/test';
 
 const meta: Meta<typeof ModeCard> = {
   title: 'Components/Shared/ModeCard',

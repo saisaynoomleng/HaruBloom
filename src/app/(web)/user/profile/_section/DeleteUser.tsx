@@ -1,10 +1,10 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import type React from 'react';
 import { DeleteUserForm } from '@/components/forms/user/profile/DeleteUserForm';
 import { authClient } from '@/lib/auth-client';
 import { env } from '@/lib/env/client';
-import { useRouter } from 'next/navigation';
-import type React from 'react';
 
 export const UserProfileDeleteUser = (): React.JSX.Element => {
   const router = useRouter();

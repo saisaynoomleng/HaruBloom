@@ -1,10 +1,10 @@
 'use client';
 
+import { useParams } from 'next/navigation';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { Card, CardContent } from '@/components/ui/card';
 import { useGetFlashcardDetail } from '@/hooks/user/flashcard.hook';
-import { useParams } from 'next/navigation';
-import React from 'react';
 
 const FlashcardDetail = (): React.JSX.Element => {
   const params = useParams<{ id: string }>();

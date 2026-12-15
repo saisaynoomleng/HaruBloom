@@ -1,17 +1,17 @@
 'use server';
 
-import type { ActionResponseWithData } from '@/lib/types';
-import {
-  FeatureRequestFormSchema,
-  type FeatureRequestFormInput,
-} from '@/lib/zod-schema';
-import { getUserAuth } from '../auth.action';
+import { SendEmailCommand } from '@aws-sdk/client-ses';
+import { renderFeatureRequestEmail } from '@/components/emails/templates/FeatureRequestEmail';
 import db from '@/db';
 import { FeatureRequestTable } from '@/db/schema';
-import { renderFeatureRequestEmail } from '@/components/emails/templates/FeatureRequestEmail';
 import { emailClient } from '@/lib/email-client';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { env } from '@/lib/env/server';
+import type { ActionResponseWithData } from '@/lib/types';
+import {
+  type FeatureRequestFormInput,
+  FeatureRequestFormSchema,
+} from '@/lib/zod-schema';
+import { getUserAuth } from '../auth.action';
 
 export const createFeatureRequest = async (
   data: FeatureRequestFormInput,

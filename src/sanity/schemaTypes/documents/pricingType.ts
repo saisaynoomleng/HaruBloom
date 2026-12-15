@@ -1,6 +1,6 @@
-import { formatPriceInUSD, toTitleCase } from '@/lib/formatter';
 import { CiMoneyBill } from 'react-icons/ci';
 import { defineField, defineType } from 'sanity';
+import { formatPriceInUSD, toTitleCase } from '@/lib/formatter';
 
 export const pricing = defineType({
   name: 'pricing',

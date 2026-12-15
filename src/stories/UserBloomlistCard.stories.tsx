@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { UserBloomlistCard } from '@/components/user/UserBloomlistCard';
 import { expect, fn, screen } from 'storybook/test';
+import { UserBloomlistCard } from '@/components/user/UserBloomlistCard';
 import { mockUUID } from '@/lib/data/storybookMockData';
 
 const meta: Meta<typeof UserBloomlistCard> = {

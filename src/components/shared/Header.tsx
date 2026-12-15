@@ -1,9 +1,9 @@
-import { sanityFetch } from '@/sanity/lib/live';
-import { HEADER_QUERY } from '@/sanity/lib/queries';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
-import { DesktopNav, MobileNav } from './MainNav';
+import { sanityFetch } from '@/sanity/lib/live';
+import { HEADER_QUERY } from '@/sanity/lib/queries';
 import type { HEADER_QUERY_RESULT } from '@/sanity/lib/types';
+import { DesktopNav, MobileNav } from './MainNav';
 
 type HeaderProps = {
   className?: string;

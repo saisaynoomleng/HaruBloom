@@ -1,22 +1,22 @@
 'use client';
 
+import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { useId } from 'react';
 import {
-  type Path,
-  type FieldValues,
   type Control,
   Controller,
+  type FieldValues,
+  type Path,
 } from 'react-hook-form';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field';
 import {
   Select,
-  SelectValue,
-  SelectTrigger,
   SelectContent,
   SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from '../ui/select';
-import { clsx, twMerge } from 'cn';
 
 type FormSelectFieldProps<T extends FieldValues> = {
   name: Path<T>;

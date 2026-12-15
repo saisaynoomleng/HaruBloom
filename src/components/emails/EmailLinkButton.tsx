@@ -1,6 +1,6 @@
-import type { CallToAction } from '@/lib/types';
 import { clsx, twMerge } from 'cn';
 import { Button } from 'react-email';
+import type { CallToAction } from '@/lib/types';
 
 export const EmailLinkButton = ({
   label,

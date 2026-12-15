@@ -1,6 +1,7 @@
 'use client';
 
-import { createSummary } from '@/ai/agents/summarize.agent';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { toast } from 'sonner';
 import {
   addTagToSummary,
   deleteSummary,
@@ -10,10 +11,9 @@ import {
   removeTagFromSummary,
   setFeaturedSummary,
 } from '@/actions/user/summaries.action';
+import { createSummary } from '@/ai/agents/summarize.agent';
 import type { GetAllSummariesQueryProps } from '@/db/query/summaries.query';
 import { queryKeys } from '@/lib/queryKeys';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
 
 export const useCreateSummary = () => {
   const queryClient = useQueryClient();

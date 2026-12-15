@@ -1,7 +1,7 @@
+import { cookies } from 'next/headers';
 import { CookieBanner } from '@/components/shared/CookieBanner';
 import { Footer } from '@/components/shared/Footer';
 import { Header } from '@/components/shared/Header';
-import { cookies } from 'next/headers';
 
 export const WebLayout = async ({ children }: LayoutProps<'/'>) => {
   const cookieHeader = await cookies();

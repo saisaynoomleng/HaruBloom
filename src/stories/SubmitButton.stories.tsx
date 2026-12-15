@@ -1,6 +1,6 @@
-import { SubmitButton } from '@/components/shared/SubmitButton';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
+import { SubmitButton } from '@/components/shared/SubmitButton';
 
 const meta: Meta<typeof SubmitButton> = {
   title: 'Components/Shared/SubmitButton',

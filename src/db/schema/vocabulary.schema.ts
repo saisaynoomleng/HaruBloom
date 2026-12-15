@@ -1,8 +1,8 @@
+import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { UserTable } from './users.schema';
 import { timestamps, vocabularyAddedBy } from './schema-helper';
 import { TagTable } from './tags.schema';
-import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
+import { UserTable } from './users.schema';
 
 export const VocabularyTable = t.pgTable(
   'vocabulary',

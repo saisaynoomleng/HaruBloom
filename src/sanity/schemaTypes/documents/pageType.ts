@@ -1,6 +1,6 @@
-import { toTitleCase } from '@/lib/formatter';
 import { CiTextAlignJustify } from 'react-icons/ci';
 import { defineField, defineType } from 'sanity';
+import { toTitleCase } from '@/lib/formatter';
 
 export const pageType = defineType({
   name: 'page',

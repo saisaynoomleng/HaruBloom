@@ -1,7 +1,25 @@
 'use client';
 
-import React, { useState } from 'react';
 import { useChat } from '@ai-sdk/react';
+import { useQueryClient } from '@tanstack/react-query';
+import { DefaultChatTransport, type UIMessage } from 'ai';
+import { clsx, twMerge } from 'cn';
+import { useSearchParams } from 'next/navigation';
+import type React from 'react';
+import { useState } from 'react';
+import { BsArrowClockwise } from 'react-icons/bs';
+import { IoStop } from 'react-icons/io5';
+import { Streamdown } from 'streamdown';
+import type { ChatUIMessage } from '@/ai/types';
+import { Loading } from '@/components/shared/Loading';
+import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
+import { StreamdownExternalLinkDialog } from '@/components/shared/StreamdownExternalLinkDialog';
+import { Button } from '@/components/ui/button';
+import {
+  Message,
+  MessageContent,
+  MessageFooter,
+} from '@/components/ui/message';
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -10,33 +28,16 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from '@/components/ui/message-scroller';
-import { clsx, twMerge } from 'cn';
-import { useSearchParams } from 'next/navigation';
-import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
-import EmptyChat from './EmptyChat';
-import ChatForm from './ChatForm';
-import { Loading } from '@/components/shared/Loading';
-import { Button } from '@/components/ui/button';
-import { IoStop } from 'react-icons/io5';
-import UserBubble from './UserBubble';
-import {
-  Message,
-  MessageContent,
-  MessageFooter,
-} from '@/components/ui/message';
-import { Streamdown } from 'streamdown';
-import { BsArrowClockwise } from 'react-icons/bs';
-import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
-import { DefaultChatTransport, type UIMessage } from 'ai';
-import { useQueryClient } from '@tanstack/react-query';
-import { queryKeys } from '@/lib/queryKeys';
 import { CreateFlashCardButton } from '@/components/user/CreateFlashcardButton';
+import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
+import { queryKeys } from '@/lib/queryKeys';
 import type { ChatMode } from '@/lib/types';
-import type { ChatUIMessage } from '@/ai/types';
-import { ToolActivity } from './ToolActivity';
-import { StreamdownExternalLinkDialog } from '@/components/shared/StreamdownExternalLinkDialog';
+import ChatForm from './ChatForm';
 import { ChatModeSelector } from './ChatModeSelector';
 import { CurrentChatSetting } from './CurrentChatSetting';
+import EmptyChat from './EmptyChat';
+import { ToolActivity } from './ToolActivity';
+import UserBubble from './UserBubble';
 
 type ChatWindowProps = {
   className?: string;

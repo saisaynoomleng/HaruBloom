@@ -1,11 +1,9 @@
-import { Bounded } from '@/components/shared/Bounded';
-import { PricingCard } from '@/components/shared/PricingCard';
-import { SectionTitle } from '@/components/shared/SectionTitle';
-import { sanityFetch } from '@/sanity/lib/live';
-import { PRICING_PAGE_QUERY } from '@/sanity/lib/queries';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import React from 'react';
+import type React from 'react';
+import { ComingSoon } from '@/components/shared/ComingSoon';
+import { sanityFetch } from '@/sanity/lib/live';
+import { PRICING_PAGE_QUERY } from '@/sanity/lib/queries';
 
 const getData = async () => {
   const { data } = await sanityFetch({
@@ -33,29 +31,31 @@ const PricingPage = async (): Promise<React.JSX.Element> => {
 
   const { pricings } = data;
 
-  return (
-    <Bounded as="main" size="md" isCentered spacing="lg">
-      <div className="flex flex-col gap-y-4 text-center md:gap-y-6">
-        <SectionTitle as="h1" size="md" className="text-secondary">
-          Simple Pricing
-        </SectionTitle>
+  return <ComingSoon />;
 
-        <div className="text-center">
-          <p>Plant the seed for free.</p>
-          <p>
-            Chat with Haru every day on the Free plan. Need more conversations
-            as you grow? Basic and Pro are coming soon.
-          </p>
-        </div>
-      </div>
+  // return (
+  //   <Bounded as="main" size="md" isCentered spacing="lg">
+  //     <div className="flex flex-col gap-y-4 text-center md:gap-y-6">
+  //       <SectionTitle as="h1" size="md" className="text-secondary">
+  //         Simple Pricing
+  //       </SectionTitle>
 
-      <div className="flex flex-col gap-y-4 md:flex-row md:justify-between md:gap-x-6">
-        {pricings.map((p) => (
-          <PricingCard pricing={p} key={p._id} />
-        ))}
-      </div>
-    </Bounded>
-  );
+  //       <div className="text-center">
+  //         <p>Plant the seed for free.</p>
+  //         <p>
+  //           Chat with Haru every day on the Free plan. Need more conversations
+  //           as you grow? Basic and Pro are coming soon.
+  //         </p>
+  //       </div>
+  //     </div>
+
+  //     <div className="flex flex-col gap-y-4 md:flex-row md:justify-between md:gap-x-6">
+  //       {pricings.map((p) => (
+  //         <PricingCard pricing={p} key={p._id} />
+  //       ))}
+  //     </div>
+  //   </Bounded>
+  // );
 };
 
 export default PricingPage;

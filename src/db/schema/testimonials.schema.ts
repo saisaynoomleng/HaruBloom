@@ -1,7 +1,7 @@
-import * as t from 'drizzle-orm/pg-core';
-import { UserTable } from './users.schema';
-import { testimonialStatus, timestamps } from './schema-helper';
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
+import * as t from 'drizzle-orm/pg-core';
+import { testimonialStatus, timestamps } from './schema-helper';
+import { UserTable } from './users.schema';
 
 export const TestimonialTable = t.pgTable(
   'testimonials',

@@ -1,6 +1,6 @@
-import { CookieBanner } from '@/components/shared/CookieBanner';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
+import { CookieBanner } from '@/components/shared/CookieBanner';
 
 const meta: Meta<typeof CookieBanner> = {
   title: 'Components/Shared/CookieBanner',

@@ -1,5 +1,6 @@
 'use server';
 
+import { SendEmailCommand } from '@aws-sdk/client-ses';
 import { renderContactEmail } from '@/components/emails/templates/ContactEmail';
 import db from '@/db';
 import { ContactTable } from '@/db/schema';
@@ -7,11 +8,10 @@ import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
 import type { ActionResponseWithData } from '@/lib/types';
 import {
-  ContactUsFormSchema,
   type ContactUsFormInput,
   type ContactUsFormOutput,
+  ContactUsFormSchema,
 } from '@/lib/zod-schema';
-import { SendEmailCommand } from '@aws-sdk/client-ses';
 
 export const handleContactUsForm = async (
   data: ContactUsFormInput,

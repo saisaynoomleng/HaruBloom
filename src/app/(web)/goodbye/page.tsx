@@ -1,7 +1,7 @@
+import Image from 'next/image';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
-import Image from 'next/image';
-import React from 'react';
 
 const GoodbyePage = (): React.JSX.Element => {
   return (

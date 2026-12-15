@@ -1,5 +1,5 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
 import { CiSettings } from 'react-icons/ci';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const siteSettingType = defineType({
   name: 'siteSetting',

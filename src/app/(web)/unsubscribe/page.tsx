@@ -1,13 +1,14 @@
 'use client';
 
+import Form from 'next/form';
+import Image from 'next/image';
+import { useSearchParams } from 'next/navigation';
+import type React from 'react';
+import { useActionState } from 'react';
 import { handleUnsubscribeEmail } from '@/actions/unsubscribe.action';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
-import Image from 'next/image';
-import React, { useActionState } from 'react';
-import Form from 'next/form';
 import { SubmitButton } from '@/components/shared/SubmitButton';
-import { useSearchParams } from 'next/navigation';
 
 const initialFormState = {
   success: false,

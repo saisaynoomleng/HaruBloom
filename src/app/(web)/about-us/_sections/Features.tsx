@@ -1,6 +1,6 @@
+import { GoCheckbox } from 'react-icons/go';
 import { Textbox } from '@/components/shared/Textbox';
 import type { ABOUT_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
-import { GoCheckbox } from 'react-icons/go';
 
 const ALL_FEATURES = [
   'Talk at your level. Haru adapts to your CEFR level, so it’s never too easy or too hard.',

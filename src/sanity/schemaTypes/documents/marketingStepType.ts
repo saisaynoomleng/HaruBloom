@@ -1,5 +1,5 @@
-import { defineField, defineType } from 'sanity';
 import { GrSteps } from 'react-icons/gr';
+import { defineField, defineType } from 'sanity';
 import { toTitleCase } from '@/lib/formatter';
 
 export const marketingStepType = defineType({

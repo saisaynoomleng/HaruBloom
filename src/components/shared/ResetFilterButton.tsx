@@ -1,8 +1,8 @@
 'use client';
 
+import { clsx, twMerge } from 'cn';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '../ui/button';
-import { clsx, twMerge } from 'cn';
 
 export const ResetFilterButton = ({ className }: { className?: string }) => {
   const hasSearchParams = useSearchParams().size > 0;

@@ -1,7 +1,7 @@
-import { passwordRules } from '@/lib/helper';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { IoCheckmark, IoClose } from 'react-icons/io5';
+import { passwordRules } from '@/lib/helper';
 
 type PasswordCheckerProps = {
   className?: string;

@@ -1,6 +1,6 @@
+import type React from 'react';
 import { Container } from 'react-email';
 import { LogoEmail } from './LogoEmail';
-import type React from 'react';
 
 export const EmailBody = ({ children }: { children: React.ReactNode }) => {
   return (

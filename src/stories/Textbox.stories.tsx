@@ -1,6 +1,6 @@
-import { Textbox } from '@/components/shared/Textbox';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
+import { Textbox } from '@/components/shared/Textbox';
 
 const meta: Meta<typeof Textbox> = {
   title: 'Components/Shared/TypeBox',

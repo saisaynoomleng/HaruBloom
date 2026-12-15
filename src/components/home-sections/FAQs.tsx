@@ -1,9 +1,9 @@
-import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
 import type React from 'react';
-import { Bounded } from '../shared/Bounded';
-import { SectionTitle } from '../shared/SectionTitle';
-import { FAQAccordion } from '../shared/FAQAccordion';
+import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
 import { AnimateSlideIn } from '../animations';
+import { Bounded } from '../shared/Bounded';
+import { FAQAccordion } from '../shared/FAQAccordion';
+import { SectionTitle } from '../shared/SectionTitle';
 
 type HomeFAQsProps = {
   faqs: NonNullable<HOME_PAGE_QUERY_RESULT>['faqs'];

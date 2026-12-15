@@ -1,9 +1,9 @@
-import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
 import type React from 'react';
-import { Bounded } from '../shared/Bounded';
-import { SectionTitle } from '../shared/SectionTitle';
-import { PricingCard } from '../shared/PricingCard';
+import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
 import { AnimateSlideIn, AnimateSlideInGroup } from '../animations';
+import { Bounded } from '../shared/Bounded';
+import { PricingCard } from '../shared/PricingCard';
+import { SectionTitle } from '../shared/SectionTitle';
 
 type HomePricingProps = {
   pricing: NonNullable<HOME_PAGE_QUERY_RESULT>['pricing'];

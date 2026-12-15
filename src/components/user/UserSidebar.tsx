@@ -1,6 +1,22 @@
 'use client';
 
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type React from 'react';
+import { AiOutlineTags } from 'react-icons/ai';
+import { BsCardText, BsChatLeftHeart, BsChatLeftQuote } from 'react-icons/bs';
+import { CiViewList } from 'react-icons/ci';
+import { FaRegUserCircle } from 'react-icons/fa';
+import { GoTasklist } from 'react-icons/go';
+import { HiOutlineDocumentCurrencyDollar } from 'react-icons/hi2';
+import { IoCashOutline, IoTrophyOutline } from 'react-icons/io5';
+import { LuChartColumnStacked } from 'react-icons/lu';
+import { MdOutlineDashboard, MdOutlineTextIncrease } from 'react-icons/md';
+import { TbCards } from 'react-icons/tb';
+import { VscChatSparkleError } from 'react-icons/vsc';
+import { SignOutButton } from '../shared/SignOutButton';
+import { useUserSessionContext } from '../UserSessionContextProvider';
 import {
   Sidebar,
   SidebarContent,
@@ -13,23 +29,6 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '../ui/sidebar';
-import { useUserSessionContext } from '../UserSessionContextProvider';
-import Image from 'next/image';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { SignOutButton } from '../shared/SignOutButton';
-
-import { MdOutlineDashboard, MdOutlineTextIncrease } from 'react-icons/md';
-import { FaRegUserCircle } from 'react-icons/fa';
-import { TbCards } from 'react-icons/tb';
-import { CiViewList } from 'react-icons/ci';
-import { BsCardText, BsChatLeftHeart, BsChatLeftQuote } from 'react-icons/bs';
-import { IoCashOutline, IoTrophyOutline } from 'react-icons/io5';
-import { GoTasklist } from 'react-icons/go';
-import { LuChartColumnStacked } from 'react-icons/lu';
-import { VscChatSparkleError } from 'react-icons/vsc';
-import { HiOutlineDocumentCurrencyDollar } from 'react-icons/hi2';
-import { AiOutlineTags } from 'react-icons/ai';
 
 type SidebarLinkProps = {
   label: string;

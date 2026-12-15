@@ -1,17 +1,17 @@
 import {
   Body,
-  Html,
-  render,
-  Tailwind,
-  Preview,
-  Section,
-  Text,
   Heading,
+  Html,
+  Preview,
+  render,
+  Section,
+  Tailwind,
+  Text,
 } from 'react-email';
-import tailwindConfig from '../tailwind.config';
-import { EmailHeader } from '../EmailHeader';
 import { EmailBody } from '../EmailBody';
 import { EmailFooter } from '../EmailFooter';
+import { EmailHeader } from '../EmailHeader';
+import tailwindConfig from '../tailwind.config';
 
 type Purpose = 'email-verification' | 'change-email' | 'forget-password';
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { NewsletterForm } from '@/components/forms/NewsletterForm';
 import { expect, fn } from 'storybook/test';
+import { NewsletterForm } from '@/components/forms/NewsletterForm';
 
 const meta: Meta<typeof NewsletterForm> = {
   title: 'Forms/Shared/NewslettersForm',

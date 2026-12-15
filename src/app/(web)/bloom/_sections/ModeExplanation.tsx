@@ -1,10 +1,10 @@
+import { clsx, twMerge } from 'cn';
+import Image from 'next/image';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { ModeCard } from '@/components/shared/ModeCard';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import type { BLOOM_PAGE_QUERY_RESULT } from '@/sanity/lib/types';
-import { clsx, twMerge } from 'cn';
-import Image from 'next/image';
-import type React from 'react';
 
 type BloomModeExplanationProps = {
   className?: string;

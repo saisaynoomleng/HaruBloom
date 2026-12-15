@@ -8,11 +8,11 @@ import {
   Tailwind,
   Text,
 } from 'react-email';
-import tailwindConfig from '../tailwind.config';
-import { EmailHeader } from '../EmailHeader';
-import { EmailBody } from '../EmailBody';
 import { toTitleCase } from '@/lib/formatter';
+import { EmailBody } from '../EmailBody';
 import { EmailFooter } from '../EmailFooter';
+import { EmailHeader } from '../EmailHeader';
+import tailwindConfig from '../tailwind.config';
 
 type FeatureRequestEmailProps = {
   name: string;

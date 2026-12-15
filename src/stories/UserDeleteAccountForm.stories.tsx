@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { DeleteUserForm } from '@/components/forms/user/profile/DeleteUserForm';
 import { expect, fn, screen } from 'storybook/test';
+import { DeleteUserForm } from '@/components/forms/user/profile/DeleteUserForm';
 
 const meta: Meta<typeof DeleteUserForm> = {
   title: 'Forms/User/DeleteUser',

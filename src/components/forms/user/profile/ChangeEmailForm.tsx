@@ -1,22 +1,22 @@
 'use client';
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  ChangeEmailFormSchema,
-  RequestEmailChangeFormSchema,
-  type ChangeEmailFormInput,
-  type RequestChangeEmailFormInput,
-} from '@/lib/zod-schema';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
-import { FormTextField } from '../../FormTextField';
-import { Field } from '@/components/ui/field';
-import { SubmitButton } from '@/components/shared/SubmitButton';
-import { FormOTPField } from '../../FormOTPField';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import { SlRefresh } from 'react-icons/sl';
+import { SubmitButton } from '@/components/shared/SubmitButton';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field } from '@/components/ui/field';
+import {
+  type ChangeEmailFormInput,
+  ChangeEmailFormSchema,
+  type RequestChangeEmailFormInput,
+  RequestEmailChangeFormSchema,
+} from '@/lib/zod-schema';
+import { FormOTPField } from '../../FormOTPField';
+import { FormTextField } from '../../FormTextField';
 
 type ChangeEmailFormProps = {
   className?: string;

@@ -1,5 +1,9 @@
-import type { ALL_PRICING_QUERY_RESULT } from '@/sanity/lib/types';
+import { clsx, twMerge } from 'cn';
+import Link from 'next/link';
 import type React from 'react';
+import { formatPriceInUSD, toTitleCase } from '@/lib/formatter';
+import type { ALL_PRICING_QUERY_RESULT } from '@/sanity/lib/types';
+import { Button } from '../ui/button';
 import {
   Card,
   CardContent,
@@ -8,11 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import { clsx, twMerge } from 'cn';
-import { formatPriceInUSD, toTitleCase } from '@/lib/formatter';
 import { Separator } from '../ui/separator';
-import { Button } from '../ui/button';
-import Link from 'next/link';
 
 type PricingCardProps = {
   className?: string;

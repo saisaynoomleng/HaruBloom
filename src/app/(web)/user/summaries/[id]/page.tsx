@@ -1,5 +1,15 @@
 'use client';
 
+import Link from 'next/link';
+import { notFound, useParams } from 'next/navigation';
+import type React from 'react';
+import { FeatureMarker } from '@/components/features/FeatureMarker';
+import TagSelector from '@/components/features/TagSelector';
+import BackToButton from '@/components/shared/BackToButton';
+import { Bounded } from '@/components/shared/Bounded';
+import { SectionTitle } from '@/components/shared/SectionTitle';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   useAddTagToSummary,
   useGetSummaryDetail,
@@ -7,18 +17,8 @@ import {
   useRemoveTagFromSummary,
   useSetFeaturedSummary,
 } from '@/hooks/user/summaries.hook';
-import { notFound, useParams } from 'next/navigation';
-import React from 'react';
-import SummaryDetailSkeleton from '../_components/SummaryDetailSkeleton';
-import { Bounded } from '@/components/shared/Bounded';
-import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import BackToButton from '@/components/shared/BackToButton';
-import { SectionTitle } from '@/components/shared/SectionTitle';
 import { formatDateUS, replaceUnderscore, toTitleCase } from '@/lib/formatter';
-import TagSelector from '@/components/features/TagSelector';
-import { FeatureMarker } from '@/components/features/FeatureMarker';
-import Link from 'next/link';
+import SummaryDetailSkeleton from '../_components/SummaryDetailSkeleton';
 
 const SummaryDetailPage = (): React.JSX.Element => {
   const params = useParams<{ id: string }>();

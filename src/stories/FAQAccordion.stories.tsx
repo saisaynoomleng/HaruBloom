@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { mockBlogCard, mockFAQAccordion } from '@/lib/data/storybookMockData';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
+import { mockBlogCard, mockFAQAccordion } from '@/lib/data/storybookMockData';
 
 const meta: Meta<typeof FAQAccordion> = {
   title: 'Components/Shared/FAQAccordion',
@@ -46,7 +46,6 @@ export const Default: Story = {
   //     const title = canvas.getByTestId(/title/i);
   //     const image = canvas.getByRole('img');
   //     const link = canvas.getByRole('link');
-
   //     await expect(category).toBeInTheDocument();
   //     await expect(title).toBeInTheDocument();
   //     await expect(minRead).toBeInTheDocument();

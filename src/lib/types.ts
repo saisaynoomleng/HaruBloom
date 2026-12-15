@@ -30,7 +30,8 @@ export type ActionResponseWithData<T> =
   | { success: false; errorMessage: string; field?: keyof T; data?: T };
 
 export type ActionResponse =
-  { success: true; message: string } | { success: false; errorMessage: string };
+  | { success: true; message: string }
+  | { success: false; errorMessage: string };
 
 export type SocialProviders = 'google' | 'facebook' | 'linkedin';
 

@@ -1,3 +1,6 @@
+import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import { IoMdChatbubbles } from 'react-icons/io';
 import {
   Empty,
   EmptyDescription,
@@ -5,9 +8,6 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/ui/empty';
-import { clsx, twMerge } from 'cn';
-import React from 'react';
-import { IoMdChatbubbles } from 'react-icons/io';
 
 type EmptyChatProps = {
   className?: string;

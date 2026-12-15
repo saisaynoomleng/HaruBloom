@@ -1,6 +1,6 @@
-import { Logo } from '@/components/shared/Logo';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
+import { Logo } from '@/components/shared/Logo';
 
 const meta: Meta<typeof Logo> = {
   title: 'Components/Shared/Logo',

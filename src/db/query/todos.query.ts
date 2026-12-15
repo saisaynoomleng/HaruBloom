@@ -2,7 +2,7 @@
 
 import { and, asc, desc, eq } from 'drizzle-orm';
 import db from '..';
-import { TodoTable, type InferSelectTodoTable } from '../schema';
+import { type InferSelectTodoTable, TodoTable } from '../schema';
 
 type Priority = InferSelectTodoTable['priority'];
 

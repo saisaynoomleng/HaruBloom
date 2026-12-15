@@ -1,8 +1,8 @@
 'use client';
 
+import type React from 'react';
 import { FeatureRequestForm } from '@/components/forms/user/FeatureRequestForm';
 import { useCreateFeatureRequest } from '@/hooks/user/feature-requests.hook';
-import type React from 'react';
 
 type UserFeatureRequestFormProps = {
   className?: string;

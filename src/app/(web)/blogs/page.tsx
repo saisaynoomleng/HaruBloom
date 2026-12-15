@@ -1,12 +1,12 @@
-import { Bounded } from '@/components/shared/Bounded';
+import type { Metadata } from 'next';
 import Image from 'next/image';
-import { CategoryFilter } from './_sections/CategoryFilter';
+import { notFound } from 'next/navigation';
+import { Bounded } from '@/components/shared/Bounded';
 import { sanityFetch } from '@/sanity/lib/live';
 import { BLOG_PAGE_QUERY } from '@/sanity/lib/queries';
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { SortFilter } from './_sections/SortFilter';
 import BlogContainer from './_sections/BlogContainer';
+import { CategoryFilter } from './_sections/CategoryFilter';
+import { SortFilter } from './_sections/SortFilter';
 
 type SearchParamsProps = {
   searchParams: Promise<{ sort?: string; category?: string }>;

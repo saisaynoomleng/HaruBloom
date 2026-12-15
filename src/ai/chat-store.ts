@@ -1,13 +1,13 @@
 'server-only';
 
+import { TypeValidationError, type UIMessage, validateUIMessages } from 'ai';
+import { and, eq, gt, sql } from 'drizzle-orm';
 import db from '@/db';
 import {
   ChatMessageTable,
   ChatTable,
   type InferInsertChatTable,
 } from '@/db/schema';
-import { TypeValidationError, validateUIMessages, type UIMessage } from 'ai';
-import { and, eq, gt, sql } from 'drizzle-orm';
 import type { ChatUIMessage } from './types';
 
 type EnsureChatForUserProps = {

@@ -1,9 +1,9 @@
 'use client';
 
-import { authClient } from '@/lib/auth-client';
 import { useRouter } from 'next/navigation';
-
-import React, { createContext, useContext, useEffect } from 'react';
+import type React from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import { authClient } from '@/lib/auth-client';
 
 type SessionContext = {
   session: NonNullable<ReturnType<typeof authClient.useSession>['data']>;

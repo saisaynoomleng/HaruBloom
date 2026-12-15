@@ -1,8 +1,8 @@
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
-import { SectionTitle } from '../shared/SectionTitle';
-import { toTitleCase } from '@/lib/formatter';
 import { TbFlowerFilled } from 'react-icons/tb';
+import { toTitleCase } from '@/lib/formatter';
+import { SectionTitle } from '../shared/SectionTitle';
 import {
   Card,
   CardContent,

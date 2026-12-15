@@ -1,8 +1,8 @@
 'use client';
 
 import { clsx, twMerge } from 'cn';
-import { useUnPinChat } from '@/hooks/user/chats.hook';
 import { TbPinnedOff } from 'react-icons/tb';
+import { useUnPinChat } from '@/hooks/user/chats.hook';
 
 type UnPinChatProps = {
   chatId: string;

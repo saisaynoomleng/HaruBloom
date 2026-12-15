@@ -1,6 +1,6 @@
-import { Bounded } from '@/components/shared/Bounded';
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
+import { Bounded } from '@/components/shared/Bounded';
 
 const meta: Meta<typeof Bounded> = {
   title: 'Components/Shared/Bounded',

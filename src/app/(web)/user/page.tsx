@@ -1,8 +1,8 @@
 'use client';
 
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { useUserSessionContext } from '@/components/UserSessionContextProvider';
-import React from 'react';
 import { DashboardWelcome } from './_component/Welcome';
 
 const UserDashboard = (): React.JSX.Element => {

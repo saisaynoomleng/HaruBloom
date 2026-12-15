@@ -1,15 +1,15 @@
 'use client';
 
+import { twMerge } from 'cn';
 import type React from 'react';
-import { useId, type ComponentPropsWithoutRef } from 'react';
+import { type ComponentPropsWithoutRef, useId } from 'react';
 import {
-  Controller,
   type Control,
+  Controller,
   type FieldValues,
   type Path,
 } from 'react-hook-form';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field';
-import { twMerge } from 'cn';
 import { Input } from '../ui/input';
 
 type FormColorFieldProps<T extends FieldValues> = {

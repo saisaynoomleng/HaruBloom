@@ -1,7 +1,7 @@
+import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 import { Button } from '../ui/button';
-import { clsx, twMerge } from 'cn';
 import { Loading } from './Loading';
 
 type SubmitButton = {

@@ -1,8 +1,8 @@
 'use client';
 
-import { authClient } from '@/lib/auth-client';
-import Link from 'next/link';
 import Image from 'next/image';
+import Link from 'next/link';
+import { authClient } from '@/lib/auth-client';
 
 export const UserProfileButton = () => {
   const { data: session } = authClient.useSession();

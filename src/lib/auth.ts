@@ -1,15 +1,15 @@
 import { betterAuth } from 'better-auth';
-import { env } from './env/server';
-import { admin as adminPlugin, emailOTP, username } from 'better-auth/plugins';
-import { nextCookies } from 'better-auth/next-js';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { nextCookies } from 'better-auth/next-js';
+import { admin as adminPlugin, emailOTP, username } from 'better-auth/plugins';
+import { activationEmail } from '@/actions/user/activation-email.action';
+import { validateUserEmail } from '@/actions/user/validate-user-email.action';
 import db from '@/db';
 import { AccountTable, UserTable } from '@/db/schema';
 import { VerificationTable } from '@/db/schema/verification.schema';
-import { redisSecondaryStorage } from './redis';
-import { validateUserEmail } from '@/actions/user/validate-user-email.action';
-import { activationEmail } from '@/actions/user/activation-email.action';
 import { accessControl, admin, superadmin, user } from './access-control';
+import { env } from './env/server';
+import { redisSecondaryStorage } from './redis';
 
 export const auth = betterAuth({
   plugins: [

@@ -1,5 +1,8 @@
 'use client';
 
+import { cn } from 'cn';
+import Link from 'next/link';
+import type React from 'react';
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { FeatureMarker } from '@/components/features/FeatureMarker';
 import TagSelector from '@/components/features/TagSelector';
@@ -18,9 +21,6 @@ import {
   useSetFeaturedSummary,
 } from '@/hooks/user/summaries.hook';
 import { toTitleCase } from '@/lib/formatter';
-import { cn } from 'cn';
-import Link from 'next/link';
-import type React from 'react';
 
 type SummaryCardProps = {
   className?: string;

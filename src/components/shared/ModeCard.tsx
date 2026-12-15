@@ -1,8 +1,8 @@
-import type { ALL_LEARNING_MODES_QUERY_RESULT } from '@/sanity/lib/types';
-import type React from 'react';
 import { clsx, twMerge } from 'cn';
 import Image from 'next/image';
+import type React from 'react';
 import { urlFor } from '@/sanity/lib/image';
+import type { ALL_LEARNING_MODES_QUERY_RESULT } from '@/sanity/lib/types';
 
 type ModeCardProps = {
   className?: string;

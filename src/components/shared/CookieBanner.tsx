@@ -1,6 +1,14 @@
 'use client';
 
+import { clsx, twMerge } from 'cn';
+import Link from 'next/link';
 import type React from 'react';
+import { FaInfoCircle } from 'react-icons/fa';
+import {
+  handleAllConsentCookie,
+  handleOnlyEssentialsConsentCookie,
+} from '@/actions/handleConsentCookie';
+import { Button } from '../ui/button';
 import {
   Card,
   CardDescription,
@@ -8,15 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from '../ui/card';
-import { Button } from '../ui/button';
-import Link from 'next/link';
-import { clsx, twMerge } from 'cn';
 import { Separator } from '../ui/separator';
-import {
-  handleAllConsentCookie,
-  handleOnlyEssentialsConsentCookie,
-} from '@/actions/handleConsentCookie';
-import { FaInfoCircle } from 'react-icons/fa';
 
 type CookieBannerProps = {
   className?: string;

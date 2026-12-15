@@ -1,9 +1,9 @@
 'use client';
 
-import { editVocabulary } from '@/actions/user/vocabulary.action';
-import { queryKeys } from '@/lib/queryKeys';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { editVocabulary } from '@/actions/user/vocabulary.action';
+import { queryKeys } from '@/lib/queryKeys';
 
 export const useEditVocabulary = () => {
   const queryClient = useQueryClient();

@@ -1,7 +1,13 @@
 'use client';
 
-import { useGetUserTags } from '@/hooks/user/bloomtags.hook';
+import { twMerge } from 'cn';
+import Link from 'next/link';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type React from 'react';
+import { IoIosArrowDropdown } from 'react-icons/io';
+import { useGetUserTags } from '@/hooks/user/bloomtags.hook';
+import { replaceDash, replaceUnderscore, toTitleCase } from '@/lib/formatter';
+import { Button } from '../ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,12 +16,6 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
-import { Button } from '../ui/button';
-import { replaceDash, replaceUnderscore, toTitleCase } from '@/lib/formatter';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { twMerge } from 'cn';
-import { IoIosArrowDropdown } from 'react-icons/io';
-import Link from 'next/link';
 
 type TagFilterProps = {
   className?: string;

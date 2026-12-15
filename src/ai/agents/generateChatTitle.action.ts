@@ -1,11 +1,10 @@
 'use server';
 
-import { generateText, type UIMessage } from 'ai';
-
 import {
-  openai,
   type OpenAILanguageModelResponsesOptions,
+  openai,
 } from '@ai-sdk/openai';
+import { generateText, type UIMessage } from 'ai';
 import { GENERATE_TITLE_PROMPT } from '@/ai/prompts/generate-title-prompt';
 import { env } from '@/lib/env/server';
 

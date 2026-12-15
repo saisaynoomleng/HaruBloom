@@ -1,11 +1,11 @@
 'use client';
 
-import type { FlashcardInputType } from '@/ai/agents/flashcard.agent';
-import type React from 'react';
-import { Button } from '../ui/button';
-import { useCreateFlashcard } from '@/hooks/user/flashcard.hook';
 import { clsx, twMerge } from 'cn';
+import type React from 'react';
+import type { FlashcardInputType } from '@/ai/agents/flashcard.agent';
+import { useCreateFlashcard } from '@/hooks/user/flashcard.hook';
 import { Loading } from '../shared/Loading';
+import { Button } from '../ui/button';
 
 type CreateFlashCardButtonProps = FlashcardInputType & { className?: string };
 

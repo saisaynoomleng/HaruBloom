@@ -1,19 +1,19 @@
 import {
   Body,
-  Html,
-  render,
-  Tailwind,
-  Preview,
-  Section,
-  Text,
   Heading,
+  Html,
+  Preview,
+  render,
+  Section,
+  Tailwind,
+  Text,
 } from 'react-email';
-import tailwindConfig from '../tailwind.config';
-import { EmailHeader } from '../EmailHeader';
+import { toTitleCase } from '@/lib/formatter';
 import { EmailBody } from '../EmailBody';
 import { EmailFooter } from '../EmailFooter';
-import { toTitleCase } from '@/lib/formatter';
+import { EmailHeader } from '../EmailHeader';
 import { EmailLinkButton } from '../EmailLinkButton';
+import tailwindConfig from '../tailwind.config';
 
 type ActivationEmailProps = {
   name: string;

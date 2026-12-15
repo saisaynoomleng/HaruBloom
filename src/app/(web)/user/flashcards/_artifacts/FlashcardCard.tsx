@@ -1,7 +1,12 @@
 'use client';
 
+import { clsx, twMerge } from 'cn';
+import Link from 'next/link';
+import type React from 'react';
+import { useState } from 'react';
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { FeatureMarker } from '@/components/features/FeatureMarker';
+import TagSelector from '@/components/features/TagSelector';
 import { Button } from '@/components/ui/button';
 import {
   useAddTagToFlashcard,
@@ -12,11 +17,6 @@ import {
 } from '@/hooks/user/flashcard.hook';
 import { formatDateUS, toTitleCase } from '@/lib/formatter';
 import type { ChatDifficulty } from '@/lib/types';
-import { clsx, twMerge } from 'cn';
-import Link from 'next/link';
-import type React from 'react';
-import { useState } from 'react';
-import TagSelector from '@/components/features/TagSelector';
 
 type FlashcardCardProps = {
   className?: string;

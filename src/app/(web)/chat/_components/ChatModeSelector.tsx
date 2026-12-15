@@ -1,15 +1,20 @@
 'use client';
 
+import { cn } from 'cn';
+import { useRouter, useSearchParams } from 'next/navigation';
+import type React from 'react';
+import { useState } from 'react';
+import { VscSettingsGear } from 'react-icons/vsc';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
+  DialogClose,
   DialogContent,
   DialogDescription,
   DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DialogClose,
 } from '@/components/ui/dialog';
 import { Field, FieldLabel } from '@/components/ui/field';
 import {
@@ -20,10 +25,6 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import type { ChatMode, ChatStyle, FilterList } from '@/lib/types';
-import { cn } from 'cn';
-import { useRouter, useSearchParams } from 'next/navigation';
-import React, { useState } from 'react';
-import { VscSettingsGear } from 'react-icons/vsc';
 
 type ChatModeSelectorProps = {
   className?: string;

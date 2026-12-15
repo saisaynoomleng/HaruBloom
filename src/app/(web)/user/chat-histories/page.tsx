@@ -1,5 +1,9 @@
 'use client';
 
+import { clsx } from 'cn';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import type React from 'react';
 import { PinChat } from '@/components/chats/PinChat';
 import { UnPinChat } from '@/components/chats/UnPinChat';
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
@@ -13,10 +17,6 @@ import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import { useDeleteChat, useGetAllChatsForPage } from '@/hooks/user/chats.hook';
 import { formatDateUS, replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import type { FilterByFilterList, FilterList } from '@/lib/types';
-import { clsx } from 'cn';
-import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import React from 'react';
 
 const ChatHistoriesPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();

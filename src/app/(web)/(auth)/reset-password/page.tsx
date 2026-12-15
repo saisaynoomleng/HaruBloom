@@ -1,5 +1,8 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import type React from 'react';
+import { toast } from 'sonner';
 import { ForgetPasswordForm } from '@/components/forms/ForgetPasswordForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { authClient } from '@/lib/auth-client';
@@ -8,9 +11,6 @@ import type {
   RequestPasswordResetFormInput,
   ResetPasswordFormInput,
 } from '@/lib/zod-schema';
-import { useRouter } from 'next/navigation';
-import React from 'react';
-import { toast } from 'sonner';
 
 const ResetPasswordPage = (): React.JSX.Element => {
   const router = useRouter();

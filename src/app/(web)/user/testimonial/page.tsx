@@ -1,10 +1,10 @@
 'use client';
 
+import type React from 'react';
 import { TestimonialForm } from '@/components/forms/user/TestimonialForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import { useCreateTestimonial } from '@/hooks/user/testimonial.hook';
-import React from 'react';
 
 const TestimonialPage = (): React.JSX.Element => {
   const createAction = useCreateTestimonial();

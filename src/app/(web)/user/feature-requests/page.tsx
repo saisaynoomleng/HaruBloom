@@ -1,6 +1,6 @@
+import React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import React from 'react';
 import { UserFeatureRequestForm } from './_section/Form';
 
 const UserFeatureRequestsPage = () => {

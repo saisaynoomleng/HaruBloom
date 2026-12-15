@@ -1,9 +1,9 @@
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { UserTable } from './users.schema';
 import { ChatTable } from './chats.schema';
 import { timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
-import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
+import { UserTable } from './users.schema';
 
 export const SummaryTable = t.pgTable(
   'summaries',

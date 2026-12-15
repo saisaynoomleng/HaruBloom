@@ -1,5 +1,6 @@
 import { clsx, twMerge } from 'cn';
-import React, { type ComponentPropsWithoutRef } from 'react';
+import type React from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
 
 type BoundedProps<T extends React.ElementType> = {
   as?: T;

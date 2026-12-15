@@ -1,14 +1,14 @@
+import { Copy, ExternalLink } from 'lucide-react';
+import { toast } from 'sonner';
 import type { LinkSafetyModalProps } from 'streamdown';
+import { Button } from '@/components/ui/button';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogDescription,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
-import { ExternalLink, Copy } from 'lucide-react';
-import { toast } from 'sonner';
 
 export function StreamdownExternalLinkDialog({
   url,

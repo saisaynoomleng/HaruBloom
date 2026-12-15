@@ -1,8 +1,8 @@
 import type React from 'react';
-import { Button } from '../ui/button';
 import { FaHeart, FaRegHeart } from 'react-icons/fa6';
 import type { ActionResponse } from '@/lib/types';
-import { TooltipTrigger, Tooltip, TooltipContent } from '../ui/tooltip';
+import { Button } from '../ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
 
 type FeatureMarkerProps = {
   addAction: () => Promise<ActionResponse>;

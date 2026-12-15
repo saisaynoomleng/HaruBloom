@@ -1,23 +1,23 @@
-import { isImageTooLarge } from '@/lib/formatter';
-import { ALLOW_IMAGE_TYPES } from '@/lib/helper';
 import { clsx, twMerge } from 'cn';
+import Image from 'next/image';
 import React, {
+  type ComponentPropsWithoutRef,
   useEffect,
   useId,
   useState,
-  type ComponentPropsWithoutRef,
 } from 'react';
 import {
-  Controller,
   type Control,
+  Controller,
   type FieldValues,
   type Path,
   type UseFormSetError,
 } from 'react-hook-form';
-import { Input } from '../ui/input';
-import Image from 'next/image';
 import { FiEdit } from 'react-icons/fi';
+import { isImageTooLarge } from '@/lib/formatter';
+import { ALLOW_IMAGE_TYPES } from '@/lib/helper';
 import { Field, FieldLabel } from '../ui/field';
+import { Input } from '../ui/input';
 
 type FormImageInputFieldProps<T extends FieldValues> = {
   className?: string;

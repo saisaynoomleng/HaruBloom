@@ -1,5 +1,5 @@
-import { defineField, defineType } from 'sanity';
 import { FaRegNewspaper } from 'react-icons/fa';
+import { defineField, defineType } from 'sanity';
 import { formatDateUS, toTitleCase } from '@/lib/formatter';
 
 export const blogType = defineType({

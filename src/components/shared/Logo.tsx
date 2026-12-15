@@ -1,7 +1,7 @@
 import { clsx, twMerge } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
+import type React from 'react';
 
 type Logo = {
   className?: string;
