@@ -1,5 +1,6 @@
 import * as t from 'drizzle-orm/pg-core';
 import { contactStatus, contactTopic, timestamps } from './schema-helper';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const ContactTable = t.pgTable('contacts', {
   id: t.uuid('id').primaryKey().defaultRandom(),
@@ -11,3 +12,6 @@ export const ContactTable = t.pgTable('contacts', {
   status: contactStatus('status').notNull().default('new'),
   ...timestamps,
 });
+
+export type InferSelectContactTable = InferSelectModel<typeof ContactTable>;
+export type InferInsertContactTable = InferInsertModel<typeof ContactTable>;

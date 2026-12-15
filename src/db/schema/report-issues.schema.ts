@@ -5,7 +5,7 @@ import {
   reportIssueStatus,
   timestamps,
 } from './schema-helper';
-import { sql } from 'drizzle-orm';
+import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
 
 export const ReportIssueTable = t.pgTable(
   'report_issues',
@@ -31,3 +31,10 @@ export const ReportIssueTable = t.pgTable(
       .where(sql`${table.status} = 'critical'`),
   ],
 );
+
+export type InferSelectReportIssueTable = InferSelectModel<
+  typeof ReportIssueTable
+>;
+export type InferInsertReportIssueTable = InferInsertModel<
+  typeof ReportIssueTable
+>;

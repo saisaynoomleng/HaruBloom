@@ -23,9 +23,7 @@ export const contactStatus = t.pgEnum('contact_status', [
 
 export const contactTopic = t.pgEnum('contact_topic', [
   'general_question',
-  'bug',
   'billing',
-  'feature_request',
   'partnership',
   'other',
 ]);
@@ -94,15 +92,6 @@ export const chatStyle = t.pgEnum('chat_style', [
   'strict',
 ]);
 
-export const chatLevel = t.pgEnum('chat_level', [
-  'a1',
-  'a2',
-  'b1',
-  'b2',
-  'c1',
-  'c2',
-]);
-
 export const chatMessageRole = t.pgEnum('chat_message_role', [
   'system',
   'user',
@@ -114,14 +103,6 @@ export const chatMessageStatus = t.pgEnum('chat_message_status', [
   'streaming',
 ]);
 
-export const flashcardType = t.pgEnum('flashcard_type', [
-  'free_conversation',
-  'grammar',
-  'role_play',
-  'vocabulary',
-  'test_prep',
-]);
-
 export const flashcardDifficulty = t.pgEnum('flashcard_difficulty', [
   'beginner',
   'intermediate',
@@ -131,4 +112,13 @@ export const flashcardDifficulty = t.pgEnum('flashcard_difficulty', [
 export const vocabularyAddedBy = t.pgEnum('vocabulary_added_by', [
   'haru',
   'user',
+]);
+
+export const cefrLevel = t.pgEnum('cefr_level', [
+  'a1',
+  'a2',
+  'b1',
+  'b2',
+  'c1',
+  'c2',
 ]);

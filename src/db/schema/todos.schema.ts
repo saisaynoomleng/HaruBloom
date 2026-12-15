@@ -1,7 +1,7 @@
 import * as t from 'drizzle-orm/pg-core';
 import { taskPriority, taskStatus, timestamps } from './schema-helper';
 import { BloomlistTable } from './bloomlist.schema';
-import type { InferSelectModel } from 'drizzle-orm';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const TodoTable = t.pgTable(
   'todos',
@@ -25,3 +25,4 @@ export const TodoTable = t.pgTable(
 );
 
 export type InferSelectTodoTable = InferSelectModel<typeof TodoTable>;
+export type InferInsertTodoTable = InferInsertModel<typeof TodoTable>;

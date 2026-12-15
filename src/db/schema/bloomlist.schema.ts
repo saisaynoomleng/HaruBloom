@@ -2,6 +2,7 @@ import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
 import { timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const BloomlistTable = t.pgTable(
   'bloomlists',
@@ -19,3 +20,6 @@ export const BloomlistTable = t.pgTable(
   },
   (table) => [t.index('todoList_userId_idx').on(table.userId)],
 );
+
+export type InferSelectBloomlistTable = InferSelectModel<typeof BloomlistTable>;
+export type InferInsertBloomlistTable = InferInsertModel<typeof BloomlistTable>;

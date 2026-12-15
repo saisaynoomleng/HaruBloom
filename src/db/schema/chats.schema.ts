@@ -1,7 +1,7 @@
 import * as t from 'drizzle-orm/pg-core';
 import { UserTable } from './users.schema';
-import { chatLevel, chatMode, chatStyle, timestamps } from './schema-helper';
-import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
+import { cefrLevel, chatMode, chatStyle, timestamps } from './schema-helper';
+import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
 import { TagTable } from './tags.schema';
 
 export const ChatTable = t.pgTable(
@@ -18,13 +18,18 @@ export const ChatTable = t.pgTable(
     title: t.text('title').notNull(),
     mode: chatMode('mode').notNull().default('free_conversation'),
     style: chatStyle('style').notNull().default('gentle'),
-    level: chatLevel('level').notNull().default('a1'),
+    level: cefrLevel('level').notNull().default('a1'),
     isPinned: t.boolean('is_pinned').notNull().default(false),
+    isFeatured: t.boolean('is_featured').notNull().default(false),
     ...timestamps,
   },
   (table) => [
     t.index('chat_userId_updatedAt_idx').on(table.userId, table.updatedAt),
     t.index('chat_tagId_idx').on(table.tagId),
+    t
+      .index('chat_userId_featured_idx')
+      .on(table.userId)
+      .where(sql`${table.isFeatured} IS TRUE`),
   ],
 );
 

@@ -5,7 +5,7 @@ import {
   featureRequestStatus,
   timestamps,
 } from './schema-helper';
-import { sql } from 'drizzle-orm';
+import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
 
 export const FeatureRequestTable = t.pgTable(
   'feature_requests',
@@ -30,3 +30,10 @@ export const FeatureRequestTable = t.pgTable(
     t.index('featureRequest_createdAt_id').on(table.status, table.createdAt),
   ],
 );
+
+export type InferSelectFeatrueRequestTable = InferSelectModel<
+  typeof FeatureRequestTable
+>;
+export type InferInsertFeatureRequestTable = InferInsertModel<
+  typeof FeatureRequestTable
+>;

@@ -3,6 +3,7 @@ import { UserTable } from './users.schema';
 import { ChatTable } from './chats.schema';
 import { timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const SummaryTable = t.pgTable(
   'summaries',
@@ -43,5 +44,9 @@ export const SummaryTable = t.pgTable(
   (table) => [
     t.index('summary_userId_idx').on(table.userId),
     t.unique('summary_sourceChatId_unique').on(table.sourceChatId),
+    t.index('summary_tagId_idx').on(table.tagId),
   ],
 );
+
+export type InferSelectSummaryTable = InferSelectModel<typeof SummaryTable>;
+export type InferInsertSummaryTable = InferInsertModel<typeof SummaryTable>;
