@@ -22,7 +22,7 @@ import {
 import type { ChatMode, ChatStyle, FilterList } from '@/lib/types';
 import { cn } from 'cn';
 import { useRouter, useSearchParams } from 'next/navigation';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { VscSettingsGear } from 'react-icons/vsc';
 
 type ModeSelectorProps = {
@@ -43,7 +43,9 @@ const STYLE_LIST: FilterList[] = [
   { title: 'Strict', searchParams: 'strict' },
 ];
 
-export const ModeSelector = ({ className }: ModeSelectorProps) => {
+export const ModeSelector = ({
+  className,
+}: ModeSelectorProps): React.JSX.Element => {
   const searchParams = useSearchParams();
   const router = useRouter();
 
@@ -72,7 +74,7 @@ export const ModeSelector = ({ className }: ModeSelectorProps) => {
             <span>
               <VscSettingsGear />
             </span>
-            <span>Setting</span>
+            <span>Chat Settings</span>
           </Button>
         </DialogTrigger>
 
@@ -131,7 +133,11 @@ export const ModeSelector = ({ className }: ModeSelectorProps) => {
             </Field>
 
             <DialogFooter>
-              <DialogClose>Close</DialogClose>
+              <DialogClose asChild>
+                <Button type="button" variant={'outline'}>
+                  Close
+                </Button>
+              </DialogClose>
               <Button>Change Setting</Button>
             </DialogFooter>
           </form>
