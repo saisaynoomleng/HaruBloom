@@ -1,6 +1,6 @@
 'use client';
 
-import type { FlashcardInputType } from '@/actions/sub-agents/flashcard.action';
+import type { FlashcardInputType } from '@/ai/agents/flashcard.agent';
 import type React from 'react';
 import { Button } from '../ui/button';
 import { useCreateFlashcard } from '@/hooks/user/flashcard.hook';

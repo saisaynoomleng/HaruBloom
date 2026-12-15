@@ -1,6 +1,6 @@
 'use client';
 
-import { createFlashcard } from '@/actions/sub-agents/flashcard.action';
+import { createFlashcard } from '@/ai/agents/flashcard.agent';
 import {
   addTagToFlashcard,
   deleteFlashcard,

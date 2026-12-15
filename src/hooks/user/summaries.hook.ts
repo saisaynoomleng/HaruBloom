@@ -1,6 +1,6 @@
 'use client';
 
-import { createSummary } from '@/actions/sub-agents/summarize.action';
+import { createSummary } from '@/ai/agents/summarize.agent';
 import {
   addTagToSummary,
   deleteSummary,

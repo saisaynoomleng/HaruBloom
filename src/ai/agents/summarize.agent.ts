@@ -2,7 +2,7 @@
 
 import { env } from '@/lib/env/server';
 import { type OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
-import { getUserAuth } from '../auth.action';
+import { getUserAuth } from '../../actions/auth.action';
 import type { ActionResponse } from '@/lib/types';
 import * as z from 'zod';
 import db from '@/db';
@@ -17,10 +17,10 @@ import {
   Output,
   validateUIMessages,
 } from 'ai';
-import { summarizeAgentPrompt } from '@/lib/ai/prompts/prompts';
-import { haru } from '@/lib/ai/agent-core';
+import { summarizeAgentPrompt } from '@/ai/prompts/prompts';
+import { haru } from '@/ai/agents/agent-core';
 import { and, eq, inArray } from 'drizzle-orm';
-import { webSearch } from '@/lib/ai/tools/utilities/webSearch.tool';
+import { webSearch } from '../tools/utilities/webSearch.tool';
 
 const CreateSummaryInputSchema = z.object({
   chatId: z.uuid(),

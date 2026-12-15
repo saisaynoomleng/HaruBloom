@@ -1,5 +1,5 @@
-import { getToolActivity } from '@/lib/ai/toolActivity';
-import type { ChatUIMessage } from '@/lib/ai/types';
+import { getToolActivity } from '@/ai/toolActivity';
+import type { ChatUIMessage } from '@/ai/types';
 import { Check, ChevronDown, Circle, Loader2 } from 'lucide-react';
 
 type ToolActivityProps = {
