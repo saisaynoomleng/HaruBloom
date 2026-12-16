@@ -4,9 +4,9 @@ import ContactEmail from '@/components/emails/templates/ContactEmail';
 import db from '@/db';
 import { ContactTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
+import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
 import { type ContactUsFormInput, ContactUsFormSchema } from '@/lib/zod-schema';
-import { resend } from '@/lib/resend';
 
 export const createContactUs = async (
   data: ContactUsFormInput,

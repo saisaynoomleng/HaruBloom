@@ -158,7 +158,7 @@ export const createSummary = async (
       },
     });
 
-    const { output, sources } = result;
+    const { output } = result;
 
     const content = {
       title: output.title,

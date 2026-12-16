@@ -4,7 +4,6 @@ import {
 } from '@ai-sdk/openai';
 import {
   generateText,
-  type LanguageModel,
   type ModelMessage,
   stepCountIs,
   streamText,

@@ -4,13 +4,13 @@ import TestimonialEmail from '@/components/emails/templates/TestimonialEmail';
 import db from '@/db';
 import { TestimonialTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
+import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
 import {
   type TestimonialFormInput,
   TestimonialFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
-import { resend } from '@/lib/resend';
 
 export const createUserTestimonial = async (
   data: TestimonialFormInput,

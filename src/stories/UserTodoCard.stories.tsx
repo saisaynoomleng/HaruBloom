@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { not } from 'drizzle-orm';
-import { expect, fn, screen } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import { UserTodoCard } from '@/components/user/UserTodoCard';
 import { mockUUID } from '@/lib/data/storybookMockData';
 

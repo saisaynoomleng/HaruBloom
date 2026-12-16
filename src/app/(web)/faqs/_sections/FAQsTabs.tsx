@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx } from 'cn';
+import { clsx, cn } from 'cn';
 import { useState } from 'react';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
 import { Button } from '@/components/ui/button';
@@ -19,11 +19,11 @@ export const FAQsTabs = ({ className, faqs }: FAQsTabsProps) => {
   const currentFAQ = faqs[currentTab];
 
   return (
-    <div className="grid gap-6 md:grid-cols-[400px_1fr]">
+    <div className={cn('grid gap-6 md:grid-cols-[400px_1fr]', className)}>
       <div className="flex flex-col gap-y-2">
         {faqs.map((faq, i) => (
           <Button
-            key={i}
+            key={faq._id}
             onClick={() => setCurrentTab(i)}
             variant="outline"
             className={clsx(currentTab === i && 'bg-primary accent-shadow')}

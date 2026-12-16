@@ -4,8 +4,8 @@ import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { sanityFetch } from '@/sanity/lib/live';
 import { BLOOM_PAGE_QUERY } from '@/sanity/lib/queries';
-import { Journey } from './_sections/Journey';
 import { BloomHero } from './_sections/Hero';
+import { Journey } from './_sections/Journey';
 import { ModeExplanation } from './_sections/ModeExplanation';
 
 const getData = async () => {

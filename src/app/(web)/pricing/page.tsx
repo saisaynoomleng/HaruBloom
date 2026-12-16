@@ -29,7 +29,7 @@ const PricingPage = async (): Promise<React.JSX.Element> => {
 
   if (!data) return notFound();
 
-  const { pricings } = data;
+  // const { pricings } = data;
 
   return <ComingSoon />;
 

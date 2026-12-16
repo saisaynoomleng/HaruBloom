@@ -1,16 +1,16 @@
 'use server';
 
+import FeatureRequestEmail from '@/components/emails/templates/FeatureRequestEmail';
 import db from '@/db';
 import { FeatureRequestTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
+import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
 import {
   type FeatureRequestFormInput,
   FeatureRequestFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
-import FeatureRequestEmail from '@/components/emails/templates/FeatureRequestEmail';
-import { resend } from '@/lib/resend';
 
 export const createFeatureRequest = async (
   data: FeatureRequestFormInput,
@@ -84,7 +84,7 @@ export const createFeatureRequest = async (
         };
       }
     } catch (error) {
-      console.error(`createFeatureRequest email error`);
+      console.error(`createFeatureRequest email error`, error);
 
       return {
         success: false,

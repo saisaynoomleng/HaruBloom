@@ -1,7 +1,7 @@
-import React from 'react';
+import { ComingSoon } from '@/components/shared/ComingSoon';
 
 const CheckoutSuccessPage = () => {
-  return <div>CheckoutSuccessPage</div>;
+  return <ComingSoon />;
 };
 
 export default CheckoutSuccessPage;

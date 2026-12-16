@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, fn, screen } from 'storybook/test';
+import { expect, fn } from 'storybook/test';
 import { ReportIssueForm } from '@/components/forms/user/ReportIssueForm';
 
 const meta: Meta<typeof ReportIssueForm> = {

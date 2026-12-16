@@ -1,5 +1,10 @@
+import { cn } from 'cn';
+import { CiCircleCheck } from 'react-icons/ci';
+import { GiEmptyHourglass } from 'react-icons/gi';
+import { MdOutlineErrorOutline } from 'react-icons/md';
 import { getToolActivity } from '@/ai/toolActivity';
 import type { ChatUIMessage } from '@/ai/types';
+import { Spinner } from '@/components/ui/spinner';
 import {
   TraceCollapsible,
   TraceCollapsibleContent,
@@ -8,11 +13,6 @@ import {
   TraceLine,
   TraceTitle,
 } from '@/components/ui/trace';
-import { GiEmptyHourglass } from 'react-icons/gi';
-import { CiCircleCheck } from 'react-icons/ci';
-import { MdOutlineErrorOutline } from 'react-icons/md';
-import { cn } from 'cn';
-import { Spinner } from '@/components/ui/spinner';
 
 type ToolActivityProps = {
   parts: ChatUIMessage['parts'];

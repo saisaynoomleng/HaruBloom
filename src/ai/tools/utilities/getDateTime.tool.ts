@@ -1,6 +1,6 @@
-import { getLocation } from '@/ai/actions/getLocation.action';
 import { tool } from 'ai';
 import * as z from 'zod';
+import { getLocation } from '@/ai/actions/getLocation.action';
 
 const dateTimeSchema = z.object({
   city: z

@@ -1,7 +1,6 @@
 'use server';
 
 import { and, eq } from 'drizzle-orm';
-import { string } from 'zod';
 import db from '@/db';
 import {
   type GetAllVocabularyQueryProps,
@@ -58,6 +57,8 @@ export const getAllVocabulary = async ({
       data: result,
     };
   } catch (error) {
+    console.error('getAllVocabulary error', error);
+
     return {
       success: false,
       errorMessage: 'Something went wrong, try again later.',

@@ -5,7 +5,7 @@ import db from '@/db';
 import { NewsletterTable } from '@/db/schema';
 
 export const handleUnsubscribeEmail = async (
-  initialFormState: { success: boolean; message: string },
+  _initialFormState: { success: boolean; message: string },
   formData: FormData,
 ): Promise<{ success: boolean; message: string }> => {
   try {

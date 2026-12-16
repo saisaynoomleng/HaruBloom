@@ -102,8 +102,11 @@ export const ChatModeSelector = ({
                 </SelectTrigger>
 
                 <SelectContent>
-                  {MODE_LIST.map((list, i) => (
-                    <SelectItem key={i} value={list.searchParams}>
+                  {MODE_LIST.map((list) => (
+                    <SelectItem
+                      key={list.searchParams}
+                      value={list.searchParams}
+                    >
                       {list.title}
                     </SelectItem>
                   ))}
@@ -124,8 +127,11 @@ export const ChatModeSelector = ({
                 </SelectTrigger>
 
                 <SelectContent>
-                  {STYLE_LIST.map((list, i) => (
-                    <SelectItem key={i} value={list.searchParams}>
+                  {STYLE_LIST.map((list) => (
+                    <SelectItem
+                      key={list.searchParams}
+                      value={list.searchParams}
+                    >
                       {list.title}
                     </SelectItem>
                   ))}

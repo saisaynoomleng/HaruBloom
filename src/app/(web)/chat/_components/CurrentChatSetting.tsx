@@ -18,7 +18,7 @@ export const CurrentChatSetting = ({
   const style = searchParams.get('style') ?? 'gentle';
 
   return (
-    <div className={cn('flex items-center gap-x-2')}>
+    <div className={cn('flex items-center gap-x-2', className)}>
       <p className="dashboard-section p-2">
         Current Chat Mode:{' '}
         <span className="text-accent">
