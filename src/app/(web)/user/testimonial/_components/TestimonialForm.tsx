@@ -7,19 +7,17 @@ import { type SubmitHandler, useForm } from 'react-hook-form';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse } from '@/lib/types';
 import {
   type TestimonialFormInput,
   TestimonialFormSchema,
 } from '@/lib/zod-schema';
-import { FormTextareaField } from '../FormTextareaField';
-import { FormTextField } from '../FormTextField';
+import { FormTextField } from '@/components/forms/FormTextField';
+import { FormTextareaField } from '@/components/forms/FormTextareaField';
 
 type TestimonialFormProps = {
   className?: string;
-  action: (
-    data: TestimonialFormInput,
-  ) => Promise<ActionResponseWithData<TestimonialFormInput>>;
+  action: (data: TestimonialFormInput) => Promise<ActionResponse>;
 };
 
 export const TestimonialForm = ({

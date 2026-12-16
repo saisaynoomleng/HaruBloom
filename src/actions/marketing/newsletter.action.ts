@@ -62,7 +62,7 @@ export const createNewsletter = async (
 
         return {
           success: false,
-          errorMessage: 'Something went wrong, try again later.',
+          errorMessage: 'Invalid form data',
         };
       }
     } catch (error) {

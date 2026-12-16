@@ -30,14 +30,14 @@ export const createUserTestimonial = async (
     const result = TestimonialFormSchema.safeParse(data);
 
     if (!result.success) {
-      const error = result.error.issues[0];
+      console.error(
+        'createUserTestimonial form error',
+        result.error.issues[0].message,
+      );
 
       return {
         success: false,
         errorMessage: 'Invalid form data',
-        ...(error.path && {
-          field: error.path.join('.') as keyof TestimonialFormInput,
-        }),
       };
     }
 

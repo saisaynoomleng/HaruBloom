@@ -64,7 +64,7 @@ export const createContactUs = async (
 
         return {
           success: false,
-          errorMessage: 'Something went wrong, try again later.',
+          errorMessage: 'Invalid form data',
         };
       }
     } catch (error) {

@@ -45,6 +45,11 @@ export const env = createEnv({
     SUPPORT_EMAIL: z.email({ error: 'Must be a valid email address' }),
     REPLY_TO_EMAIL: z.email({ error: 'Must be a valid email address' }),
     NOREPLY_EMAIL: z.email({ error: 'Must be a valid email address' }),
+
+    BLOB_STORE_ID: z.string().min(1, { error: 'Blob store id is required' }),
+    BLOB_READ_WRITE_TOKEN: z
+      .string()
+      .min(1, { error: 'Blog read write token is required' }),
   },
   runtimeEnv: {
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
@@ -72,6 +77,9 @@ export const env = createEnv({
     SUPPORT_EMAIL: process.env.SUPPORT_EMAIL,
     REPLY_TO_EMAIL: process.env.REPLY_TO_EMAIL,
     NOREPLY_EMAIL: process.env.NOREPLY_EMAIL,
+
+    BLOB_STORE_ID: process.env.BLOB_STORE_ID,
+    BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
   },
   skipValidation: !!process.env.SKIP_VALIDATION,
 });

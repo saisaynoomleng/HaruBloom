@@ -7,7 +7,7 @@ import { type SubmitHandler, useForm } from 'react-hook-form';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse } from '@/lib/types';
 import {
   type ReportIssueFormInput,
   ReportIssueFormSchema,
@@ -18,9 +18,7 @@ import { FormTextField } from '../FormTextField';
 
 type ReportIssueFormProps = {
   className?: string;
-  action: (
-    data: ReportIssueFormInput,
-  ) => Promise<ActionResponseWithData<ReportIssueFormInput>>;
+  action: (data: ReportIssueFormInput) => Promise<ActionResponse>;
 };
 
 type Category = {
