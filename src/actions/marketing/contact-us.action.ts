@@ -6,26 +6,24 @@ import db from '@/db';
 import { ContactTable } from '@/db/schema';
 import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
-import type { ActionResponseWithData } from '@/lib/types';
-import {
-  type ContactUsFormInput,
-  type ContactUsFormOutput,
-  ContactUsFormSchema,
-} from '@/lib/zod-schema';
+import type { ActionResponse } from '@/lib/types';
+import { type ContactUsFormInput, ContactUsFormSchema } from '@/lib/zod-schema';
 
-export const handleContactUsForm = async (
+export const createContactUs = async (
   data: ContactUsFormInput,
-): Promise<ActionResponseWithData<ContactUsFormOutput>> => {
+): Promise<ActionResponse> => {
   try {
     const result = ContactUsFormSchema.safeParse(data);
 
     if (!result.success) {
+      console.error(
+        'createContactUs form data error',
+        result.error.issues[0].message,
+      );
+
       return {
         success: false,
-        errorMessage: 'Something went wrong, try again later.',
-        field: result.error?.issues[0]?.path.join(
-          '.',
-        ) as keyof ContactUsFormInput,
+        errorMessage: 'Invalid request body.',
       };
     }
 
@@ -39,6 +37,7 @@ export const handleContactUsForm = async (
         topic,
         subject,
         message,
+        status: 'new',
       })
       .returning({ email: ContactTable.email, name: ContactTable.name });
 

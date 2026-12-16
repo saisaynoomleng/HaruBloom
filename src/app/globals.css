@@ -218,11 +218,11 @@
 }
 
 @utility form-title {
-  @apply font-header! md:text-fs-500! font-bold;
+  @apply font-header md:text-fs-500 font-bold;
 }
 
 @utility form-card {
-  @apply accent-shadow! rounded-lg border-2;
+  @apply accent-shadow rounded-lg border-2;
 }
 
 @utility dashboard-section {

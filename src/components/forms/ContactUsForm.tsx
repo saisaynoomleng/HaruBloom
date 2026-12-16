@@ -5,12 +5,8 @@ import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import type { ActionResponseWithData } from '@/lib/types';
-import {
-  type ContactUsFormInput,
-  type ContactUsFormOutput,
-  ContactUsFormSchema,
-} from '@/lib/zod-schema';
+import type { ActionResponse } from '@/lib/types';
+import { type ContactUsFormInput, ContactUsFormSchema } from '@/lib/zod-schema';
 import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,
@@ -26,9 +22,7 @@ import { FormTextField } from './FormTextField';
 
 type ContactUsFormProps = {
   className?: string;
-  action: (
-    data: ContactUsFormInput,
-  ) => Promise<ActionResponseWithData<ContactUsFormOutput>>;
+  action: (data: ContactUsFormInput) => Promise<ActionResponse>;
 };
 
 const SELECT_LISTS = [
@@ -61,11 +55,7 @@ export const ContactUsForm = ({
     const result = await action(data);
 
     if (!result.success) {
-      toast.error(result.errorMessage);
-
-      return form.setError(result.field as keyof ContactUsFormInput, {
-        message: result.errorMessage,
-      });
+      return toast.error(result.errorMessage);
     }
 
     toast.success(result.message);

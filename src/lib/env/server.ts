@@ -49,9 +49,6 @@ export const env = createEnv({
       .min(1, { error: 'AWS  access key ID is required' }),
     AWS_REGION: z.string().min(1, { error: 'AWS region is required' }),
 
-    S3_BUCKET: z.string().min(1, { error: 'S3 Bucket name is required' }),
-    S3_PUBLIC_URL: z.url({ error: 'S3 Public URL must be a public URL' }),
-
     CONTACT_EMAIL: z.email({ error: 'Must be a valid email address' }),
     SUPPORT_EMAIL: z.email({ error: 'Must be a valid email address' }),
     REPLY_TO_EMAIL: z.email({ error: 'Must be a valid email address' }),
@@ -82,9 +79,6 @@ export const env = createEnv({
     AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
     AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
     AWS_REGION: process.env.AWS_REGION,
-
-    S3_BUCKET: process.env.S3_BUCKET,
-    S3_PUBLIC_URL: process.env.S3_PUBLIC_URL,
 
     CONTACT_EMAIL: process.env.CONTACT_EMAIL,
     SUPPORT_EMAIL: process.env.SUPPORT_EMAIL,

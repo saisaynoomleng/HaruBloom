@@ -2,7 +2,7 @@ import { clsx, twMerge } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
-import { handleNewsletterForm } from '@/actions/handleNewsletterForm';
+import { createNewsletter } from '@/actions/marketing/newsletter.action';
 import { NewsletterForm } from '../forms/NewsletterForm';
 import { Button } from '../ui/button';
 import { Bounded } from './Bounded';
@@ -32,7 +32,7 @@ export const ComingSoon = ({
         <Link href="/">Go to Home!</Link>
       </Button>
 
-      <NewsletterForm action={handleNewsletterForm} className="md:w-100" />
+      <NewsletterForm action={createNewsletter} className="md:w-100" />
 
       <div className="relative aspect-square h-100 w-100">
         <Image

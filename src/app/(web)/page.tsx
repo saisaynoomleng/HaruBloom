@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { handleContactUsForm } from '@/actions/handleContactUsForm';
+import { createContactUs } from '@/actions/marketing/contact-us.action';
 import { AnimateSlideIn } from '@/components/animations';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
 import { HomeFAQs } from '@/components/home-sections/FAQs';
@@ -7,7 +7,7 @@ import { HomeFeatures } from '@/components/home-sections/Features';
 import { HomeHero } from '@/components/home-sections/Hero';
 import { HomeLanguageBanner } from '@/components/home-sections/LanguageBanner';
 import { HomeMarketingText } from '@/components/home-sections/MarketingText';
-import { HomePricing } from '@/components/home-sections/Pricing';
+// import { HomePricing } from '@/components/home-sections/Pricing';
 import { HomeSetupStep } from '@/components/home-sections/SetupStep';
 import { HomeUserFeatures } from '@/components/home-sections/UserFeatures';
 import { Bounded } from '@/components/shared/Bounded';
@@ -23,7 +23,7 @@ export default async function Home() {
 
   if (!data) return notFound();
 
-  const { pricing, step, faqs } = data;
+  const { step, faqs } = data;
 
   return (
     <Bounded as="main" isCentered size="md" spacing="lg">
@@ -33,11 +33,12 @@ export default async function Home() {
       <HomeSetupStep step={step} />
       <HomeFeatures />
       <HomeUserFeatures />
-      <HomePricing pricing={pricing} />
+      {/* add pricing in v2 */}
+      {/* <HomePricing pricing={pricing} /> */}
       <HomeFAQs faqs={faqs} />
 
       <AnimateSlideIn direction="bottom">
-        <ContactUsForm action={handleContactUsForm} />
+        <ContactUsForm action={createContactUs} />
       </AnimateSlideIn>
     </Bounded>
   );

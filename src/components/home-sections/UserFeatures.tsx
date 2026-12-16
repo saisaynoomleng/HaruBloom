@@ -68,10 +68,10 @@ export const HomeUserFeatures = (): React.JSX.Element => {
 
         <AnimateSlideInGroup
           direction="top"
-          className="flex-1 space-y-2 self-center"
+          className="flex-1 space-y-4 self-center"
         >
           {USER_FEATURES.map((f, i) => (
-            <div key={i} className="flex items-center gap-x-4">
+            <div key={i} className="flex items-start gap-x-4">
               <span className="accent-shadow rounded-sm border p-1">
                 {f.icon}
               </span>

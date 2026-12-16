@@ -5,7 +5,7 @@ import { clsx, twMerge } from 'cn';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse } from '@/lib/types';
 import {
   type NewsletterFormInput,
   NewsletterFormSchema,
@@ -23,9 +23,7 @@ import { FormTextField } from './FormTextField';
 
 type NewsletterFormProps = {
   className?: string;
-  action: (
-    data: NewsletterFormInput,
-  ) => Promise<ActionResponseWithData<NewsletterFormInput>>;
+  action: (data: NewsletterFormInput) => Promise<ActionResponse>;
 };
 
 export const NewsletterForm = ({
@@ -45,11 +43,7 @@ export const NewsletterForm = ({
     const result = await action(data);
 
     if (!result.success) {
-      toast.error(result.errorMessage);
-
-      return form.setError(result.field as keyof NewsletterFormInput, {
-        message: result.errorMessage,
-      });
+      return toast.error(result.errorMessage);
     }
 
     toast.success(result.message);
