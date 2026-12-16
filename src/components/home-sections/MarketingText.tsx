@@ -38,6 +38,7 @@ export const HomeMarketingText = (): React.JSX.Element => {
       });
 
       tl.to(split.chars, {
+        autoAlpha: 1,
         opacity: 1,
         stagger: {
           each: 0.4,

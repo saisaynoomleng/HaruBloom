@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { handleContactUsForm } from '@/actions/handleContactUsForm';
+import { createContactUs } from '@/actions/marketing/contact-us.action';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
@@ -40,7 +40,7 @@ const ContactUsPage = () => {
         </p>
       </div>
 
-      <ContactUsForm action={handleContactUsForm} />
+      <ContactUsForm action={createContactUs} />
 
       <div className="flex flex-col gap-y-4 md:gap-y-6">
         <div className="space-y-2">

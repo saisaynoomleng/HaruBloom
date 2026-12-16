@@ -6,8 +6,6 @@ import { Bounded } from '../shared/Bounded';
 import { SectionTitle } from '../shared/SectionTitle';
 import { StepCard } from '../shared/StepCard';
 
-const STEPS = [];
-
 type HomeSetupStepProps = {
   step: NonNullable<HOME_PAGE_QUERY_RESULT>['step'];
 };

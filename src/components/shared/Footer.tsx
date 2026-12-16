@@ -2,7 +2,7 @@ import { clsx, twMerge } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { handleAdjustCookieConsent } from '@/actions/handleConsentCookie';
-import { handleNewsletterForm } from '@/actions/handleNewsletterForm';
+import { createNewsletter } from '@/actions/marketing/newsletter.action';
 import { sanityFetch } from '@/sanity/lib/live';
 import { FOOTER_QUERY } from '@/sanity/lib/queries';
 import { NewsletterForm } from '../forms/NewsletterForm';
@@ -50,7 +50,10 @@ export const Footer = async ({
               ))}
           </div>
 
-          <NewsletterForm action={handleNewsletterForm} className="flex-1" />
+          <NewsletterForm
+            action={createNewsletter}
+            className="bg-background text-foreground flex-1"
+          />
         </div>
 
         <div className="grid gap-y-4 md:grid-cols-2 md:gap-x-6 lg:grid-cols-4">

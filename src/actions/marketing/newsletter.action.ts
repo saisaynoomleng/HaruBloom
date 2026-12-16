@@ -6,25 +6,27 @@ import db from '@/db';
 import { NewsletterTable } from '@/db/schema';
 import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse } from '@/lib/types';
 import {
   type NewsletterFormInput,
   NewsletterFormSchema,
 } from '@/lib/zod-schema';
 
-export const handleNewsletterForm = async (
+export const createNewsletter = async (
   data: NewsletterFormInput,
-): Promise<ActionResponseWithData<NewsletterFormInput>> => {
+): Promise<ActionResponse> => {
   try {
     const result = NewsletterFormSchema.safeParse(data);
 
     if (!result.success) {
+      console.error(
+        'createNewsletter form data error',
+        result.error.issues[0].message,
+      );
+
       return {
         success: false,
-        errorMessage: 'Something went wrong, try again later.',
-        field: result.error.issues[0].path.join(
-          '.',
-        ) as keyof NewsletterFormInput,
+        errorMessage: 'Invalid request body.',
       };
     }
 

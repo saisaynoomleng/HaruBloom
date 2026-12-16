@@ -59,9 +59,8 @@ export const HomeFeatures = (): React.JSX.Element => {
             src={'/home-page/topics.svg'}
             alt="phone chat interface"
             width={400}
-            height={600}
+            height={400}
             priority
-            className="mx-auto w-full"
           />
         </AnimateSlideIn>
       </div>
@@ -72,7 +71,7 @@ export const HomeFeatures = (): React.JSX.Element => {
             src={'/home-page/fixes.svg'}
             alt="phone chat interface"
             width={400}
-            height={600}
+            height={400}
             priority
             className="mx-auto min-w-full"
           />

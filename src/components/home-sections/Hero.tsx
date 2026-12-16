@@ -38,7 +38,6 @@ export const HomeHero = (): React.JSX.Element => {
       const paths = svg.querySelectorAll(':scope > path');
       const split = SplitText.create(textContainer, {
         type: 'chars',
-        // mask: 'chars',
         smartWrap: true,
       });
       const buttons = buttonContainer.querySelectorAll('a');

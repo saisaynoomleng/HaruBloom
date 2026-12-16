@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type React from 'react';
-import { handleContactUsForm } from '@/actions/handleContactUsForm';
+import { createContactUs } from '@/actions/marketing/contact-us.action';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
@@ -78,7 +78,7 @@ const AboutUsPage = async (): Promise<React.JSX.Element> => {
         </p>
       </div>
 
-      <ContactUsForm action={handleContactUsForm} />
+      <ContactUsForm action={createContactUs} />
     </Bounded>
   );
 };

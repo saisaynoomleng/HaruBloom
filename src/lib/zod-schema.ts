@@ -47,14 +47,7 @@ export type NewsletterFormInput = z.input<typeof NewsletterFormSchema>;
 export const ContactUsFormSchema = z.object({
   name: z.string().min(1, { error: 'Name is required' }),
   email: EmailSchema,
-  topic: z.enum([
-    'general_question',
-    'bug',
-    'billing',
-    'feature_request',
-    'partnership',
-    'other',
-  ]),
+  topic: z.enum(['general_question', 'billing', 'partnership', 'other']),
   subject: z.string().min(1, { error: 'Subject is required' }),
   message: z
     .string()
