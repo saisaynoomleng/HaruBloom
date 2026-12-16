@@ -15,7 +15,7 @@ type BloomChatForm = {
   >;
 };
 
-export const BloomChatForm = ({
+export const Journey = ({
   className,
   data,
 }: BloomChatForm): React.JSX.Element | null => {
@@ -48,11 +48,7 @@ export const BloomChatForm = ({
 
         <div className="flex flex-col gap-x-4 gap-y-2 md:flex-row md:justify-around">
           {learningModes.map((mode) => (
-            <ModeCard
-              key={mode._id}
-              detail={mode}
-              className="hover:bg-accent/20 flex-1"
-            />
+            <ModeCard key={mode._id} detail={mode} className="flex-1" />
           ))}
         </div>
       </div>
@@ -62,11 +58,7 @@ export const BloomChatForm = ({
 
         <div className="flex flex-col gap-x-4 gap-y-2 md:flex-row md:justify-around">
           {correctionStyles.map((style) => (
-            <ModeCard
-              key={style._id}
-              detail={style}
-              className="hover:bg-accent/20 flex-1"
-            />
+            <ModeCard key={style._id} detail={style} className="flex-1" />
           ))}
         </div>
       </div>

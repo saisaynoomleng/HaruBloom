@@ -47,7 +47,7 @@ export const FormTextareaField = <T extends FieldValues>({
   maxLength,
   name,
   control,
-  withMaxLength,
+  withMaxLength = true,
   ...props
 }: FormTextareaFieldProps<T>): React.JSX.Element => {
   const id = useId();

@@ -4,9 +4,9 @@ import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { sanityFetch } from '@/sanity/lib/live';
 import { BLOOM_PAGE_QUERY } from '@/sanity/lib/queries';
-import { BloomChatForm } from './_sections/ChatForm';
+import { Journey } from './_sections/Journey';
 import { BloomHero } from './_sections/Hero';
-import { BloomModeExplanation } from './_sections/ModeExplanation';
+import { ModeExplanation } from './_sections/ModeExplanation';
 
 const getData = async () => {
   const { data } = await sanityFetch({
@@ -37,8 +37,8 @@ const BloomPage = async (): Promise<React.JSX.Element> => {
   return (
     <Bounded as={'main'} size="md" isCentered spacing="lg">
       <BloomHero steps={steps} />
-      <BloomChatForm data={{ learningModes, correctionStyles }} />
-      <BloomModeExplanation data={{ learningModes, correctionStyles }} />
+      <Journey data={{ learningModes, correctionStyles }} />
+      <ModeExplanation data={{ learningModes, correctionStyles }} />
     </Bounded>
   );
 };
