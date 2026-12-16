@@ -31,13 +31,11 @@ export const createFeatureRequest = async (
 
     if (!result.success) {
       const error = result.error.issues[0];
+      console.error('createFeatureRequest form error', error);
 
       return {
         success: false,
         errorMessage: 'Invalid form data',
-        ...(error.path && {
-          field: error.path.join('.') as keyof FeatureRequestFormInput,
-        }),
       };
     }
 

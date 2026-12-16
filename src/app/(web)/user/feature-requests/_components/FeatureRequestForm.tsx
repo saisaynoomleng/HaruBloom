@@ -13,20 +13,18 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse } from '@/lib/types';
 import {
   type FeatureRequestFormInput,
   FeatureRequestFormSchema,
 } from '@/lib/zod-schema';
-import { FormSelectField } from '../FormSelectField';
-import { FormTextareaField } from '../FormTextareaField';
-import { FormTextField } from '../FormTextField';
+import { FormTextField } from '@/components/forms/FormTextField';
+import { FormSelectField } from '@/components/forms/FormSelectField';
+import { FormTextareaField } from '@/components/forms/FormTextareaField';
 
 type FeatureRequestFormProps = {
   className?: string;
-  action: (
-    data: FeatureRequestFormInput,
-  ) => Promise<ActionResponseWithData<FeatureRequestFormInput>>;
+  action: (data: FeatureRequestFormInput) => Promise<ActionResponse>;
 };
 
 type Category = {

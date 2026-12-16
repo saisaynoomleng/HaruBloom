@@ -1,9 +1,13 @@
-import React from 'react';
+'use client';
+
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { UserFeatureRequestForm } from './_section/Form';
+import { useCreateFeatureRequest } from './_hooks/userCreateFeatureRequest.hook';
+import { FeatureRequestForm } from './_components/FeatureRequestForm';
 
 const UserFeatureRequestsPage = () => {
+  const createAction = useCreateFeatureRequest();
+
   return (
     <Bounded as={'main'} spacing="lg">
       <UserDashboardHero
@@ -13,7 +17,9 @@ const UserFeatureRequestsPage = () => {
         body2={`Tell us what you'd like to see, how it would help you, and what would make your experience better. Your ideas help guide the future of Harubloom.`}
       />
 
-      <UserFeatureRequestForm />
+      <FeatureRequestForm
+        action={async (data) => createAction.mutateAsync(data)}
+      />
     </Bounded>
   );
 };
