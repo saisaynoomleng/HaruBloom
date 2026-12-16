@@ -1,16 +1,15 @@
 'use server';
 
-import { SendEmailCommand } from '@aws-sdk/client-ses';
-import { renderNewsletterEmail } from '@/components/emails/templates/NewsletterEmail';
+import NewsletterEmail from '@/components/emails/templates/NewsletterEmail';
 import db from '@/db';
 import { NewsletterTable } from '@/db/schema';
-import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import {
   type NewsletterFormInput,
   NewsletterFormSchema,
 } from '@/lib/zod-schema';
+import { resend } from '@/lib/resend';
 
 export const createNewsletter = async (
   data: NewsletterFormInput,
@@ -48,37 +47,30 @@ export const createNewsletter = async (
     }
 
     try {
-      const html = await renderNewsletterEmail({ email: subscribe.email });
+      const html = NewsletterEmail({ email });
 
-      await emailClient.send(
-        new SendEmailCommand({
-          Source: env.NOREPLY_EMAIL,
+      const { data, error } = await resend.emails.send({
+        from: `HaruBloom <${env.SUPPORT_EMAIL}>`,
+        to: [email],
+        replyTo: env.REPLY_TO_EMAIL,
+        subject: `You're in! Welcome to HaruBloom Newsletter`,
+        react: html,
+      });
 
-          Destination: {
-            ToAddresses: [subscribe.email],
-          },
+      if (error) {
+        console.error('newsletterEmail error', error);
 
-          Message: {
-            Subject: {
-              Data: `You're in! Welcome to the HaruBloom newsletter`,
-              Charset: 'utf-8',
-            },
-
-            Body: {
-              Html: {
-                Data: html,
-                Charset: 'utf-8',
-              },
-            },
-          },
-        }),
-      );
+        return {
+          success: false,
+          errorMessage: 'Something went wrong, try again later.',
+        };
+      }
     } catch (error) {
-      console.error('Newsletter email error', error);
+      console.error('Resend error', error);
 
       return {
         success: false,
-        errorMessage: 'Failed to sent an email.',
+        errorMessage: 'Something went wrong, try again later.',
       };
     }
 

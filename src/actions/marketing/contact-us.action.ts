@@ -1,13 +1,12 @@
 'use server';
 
-import { SendEmailCommand } from '@aws-sdk/client-ses';
-import { renderContactEmail } from '@/components/emails/templates/ContactEmail';
+import ContactEmail from '@/components/emails/templates/ContactEmail';
 import db from '@/db';
 import { ContactTable } from '@/db/schema';
-import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import { type ContactUsFormInput, ContactUsFormSchema } from '@/lib/zod-schema';
+import { resend } from '@/lib/resend';
 
 export const createContactUs = async (
   data: ContactUsFormInput,
@@ -50,42 +49,30 @@ export const createContactUs = async (
     }
 
     try {
-      const html = await renderContactEmail({
-        email: contact.email,
-        name: contact.name,
+      const html = ContactEmail({ name, email });
+
+      const { data, error } = await resend.emails.send({
+        from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
+        to: [email],
+        replyTo: env.REPLY_TO_EMAIL,
+        subject: `We got your message`,
+        react: html,
       });
 
-      await emailClient.send(
-        new SendEmailCommand({
-          Source: env.CONTACT_EMAIL,
+      if (error) {
+        console.error('contactUs Resend error', error);
 
-          Destination: {
-            ToAddresses: [contact.email],
-          },
-
-          ReplyToAddresses: [env.REPLY_TO_EMAIL],
-
-          Message: {
-            Subject: {
-              Data: 'We got your message',
-              Charset: 'utf-8',
-            },
-
-            Body: {
-              Html: {
-                Data: html,
-                Charset: 'utf-8',
-              },
-            },
-          },
-        }),
-      );
+        return {
+          success: false,
+          errorMessage: 'Something went wrong, try again later.',
+        };
+      }
     } catch (error) {
       console.error('Contact form email error', error);
 
       return {
         success: false,
-        errorMessage: 'Failed to send an email.',
+        errorMessage: 'Something went wrong, try again later.',
       };
     }
 

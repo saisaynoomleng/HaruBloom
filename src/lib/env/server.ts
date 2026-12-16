@@ -41,15 +41,7 @@ export const env = createEnv({
       .string()
       .min(1, { error: 'Google Client secret is requried' }),
 
-    AWS_SECRET_ACCESS_KEY: z
-      .string()
-      .min(1, { error: 'AWS secret access key is required' }),
-    AWS_ACCESS_KEY_ID: z
-      .string()
-      .min(1, { error: 'AWS  access key ID is required' }),
-    AWS_REGION: z.string().min(1, { error: 'AWS region is required' }),
-
-    CONTACT_EMAIL: z.email({ error: 'Must be a valid email address' }),
+    RESEND_API_KEY: z.string().min(1, { error: 'Resend API Key is required' }),
     SUPPORT_EMAIL: z.email({ error: 'Must be a valid email address' }),
     REPLY_TO_EMAIL: z.email({ error: 'Must be a valid email address' }),
     NOREPLY_EMAIL: z.email({ error: 'Must be a valid email address' }),
@@ -76,11 +68,7 @@ export const env = createEnv({
     GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
 
-    AWS_SECRET_ACCESS_KEY: process.env.AWS_SECRET_ACCESS_KEY,
-    AWS_ACCESS_KEY_ID: process.env.AWS_ACCESS_KEY_ID,
-    AWS_REGION: process.env.AWS_REGION,
-
-    CONTACT_EMAIL: process.env.CONTACT_EMAIL,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
     SUPPORT_EMAIL: process.env.SUPPORT_EMAIL,
     REPLY_TO_EMAIL: process.env.REPLY_TO_EMAIL,
     NOREPLY_EMAIL: process.env.NOREPLY_EMAIL,
