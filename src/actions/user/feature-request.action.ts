@@ -1,21 +1,20 @@
 'use server';
 
-import { SendEmailCommand } from '@aws-sdk/client-ses';
-import { renderFeatureRequestEmail } from '@/components/emails/templates/FeatureRequestEmail';
 import db from '@/db';
 import { FeatureRequestTable } from '@/db/schema';
-import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse } from '@/lib/types';
 import {
   type FeatureRequestFormInput,
   FeatureRequestFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
+import FeatureRequestEmail from '@/components/emails/templates/FeatureRequestEmail';
+import { resend } from '@/lib/resend';
 
 export const createFeatureRequest = async (
   data: FeatureRequestFormInput,
-): Promise<ActionResponseWithData<FeatureRequestFormInput>> => {
+): Promise<ActionResponse> => {
   try {
     const authData = await getUserAuth();
 
@@ -64,34 +63,26 @@ export const createFeatureRequest = async (
     }
 
     try {
-      const html = await renderFeatureRequestEmail({
+      const html = FeatureRequestEmail({
         name: user.username ?? user.name,
         title: feature.title,
       });
 
-      await emailClient.send(
-        new SendEmailCommand({
-          Source: env.NOREPLY_EMAIL,
+      const { error } = await resend.emails.send({
+        from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
+        to: [user.email],
+        subject: `Thanks for your idea!`,
+        react: html,
+      });
 
-          Destination: {
-            ToAddresses: [user.email],
-          },
+      if (error) {
+        console.error(`featureRequest Resend error`, error);
 
-          Message: {
-            Subject: {
-              Data: `Thanks for your idea!`,
-              Charset: 'utf-8',
-            },
-
-            Body: {
-              Html: {
-                Data: html,
-                Charset: 'utf-8',
-              },
-            },
-          },
-        }),
-      );
+        return {
+          success: false,
+          errorMessage: 'Something went wrong, try again later.',
+        };
+      }
     } catch (error) {
       console.error(`createFeatureRequest email error`);
 

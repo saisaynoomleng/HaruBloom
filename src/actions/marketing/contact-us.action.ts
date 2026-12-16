@@ -51,7 +51,7 @@ export const createContactUs = async (
     try {
       const html = ContactEmail({ name, email });
 
-      const { data, error } = await resend.emails.send({
+      const { error } = await resend.emails.send({
         from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
         to: [email],
         replyTo: env.REPLY_TO_EMAIL,

@@ -49,7 +49,7 @@ export const createNewsletter = async (
     try {
       const html = NewsletterEmail({ email });
 
-      const { data, error } = await resend.emails.send({
+      const { error } = await resend.emails.send({
         from: `HaruBloom <${env.SUPPORT_EMAIL}>`,
         to: [email],
         replyTo: env.REPLY_TO_EMAIL,

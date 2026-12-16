@@ -1,21 +1,20 @@
 'use server';
 
-import { SendEmailCommand } from '@aws-sdk/client-ses';
-import { renderTestimonialEmail } from '@/components/emails/templates/TestimonialEmail';
+import TestimonialEmail from '@/components/emails/templates/TestimonialEmail';
 import db from '@/db';
 import { TestimonialTable } from '@/db/schema';
-import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
-import type { ActionResponseWithData } from '@/lib/types';
+import type { ActionResponse } from '@/lib/types';
 import {
   type TestimonialFormInput,
   TestimonialFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
+import { resend } from '@/lib/resend';
 
 export const createUserTestimonial = async (
   data: TestimonialFormInput,
-): Promise<ActionResponseWithData<TestimonialFormInput>> => {
+): Promise<ActionResponse> => {
   try {
     const authData = await getUserAuth();
 
@@ -62,33 +61,25 @@ export const createUserTestimonial = async (
     }
 
     try {
-      const html = await renderTestimonialEmail({
+      const html = TestimonialEmail({
         name: user.username ?? user.name,
       });
 
-      await emailClient.send(
-        new SendEmailCommand({
-          Source: env.NOREPLY_EMAIL,
+      const { error } = await resend.emails.send({
+        from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
+        to: [user.email],
+        subject: `Thank you for sharing your story`,
+        react: html,
+      });
 
-          Destination: {
-            ToAddresses: [user.email],
-          },
+      if (error) {
+        console.error(`createUserTestimonial Resend error`, error);
 
-          Message: {
-            Subject: {
-              Data: `Thank you for sharing your story`,
-              Charset: 'utf-8',
-            },
-
-            Body: {
-              Html: {
-                Data: html,
-                Charset: 'utf-8',
-              },
-            },
-          },
-        }),
-      );
+        return {
+          success: false,
+          errorMessage: 'Something went wrong, try again later.',
+        };
+      }
     } catch (error) {
       console.error(`createUserTestimonial email error`, error);
 
