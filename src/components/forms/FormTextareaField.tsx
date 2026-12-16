@@ -74,7 +74,7 @@ export const FormTextareaField = <T extends FieldValues>({
             {withMaxLength && (
               <InputGroupAddon align="block-end">
                 <p className="tabular-nums">
-                  {field.value.length} / {maxLength}
+                  {String(field.value ?? '').length} / {maxLength}
                 </p>
               </InputGroupAddon>
             )}

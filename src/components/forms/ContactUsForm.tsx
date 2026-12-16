@@ -27,9 +27,7 @@ type ContactUsFormProps = {
 
 const SELECT_LISTS = [
   { label: 'General Question', value: 'general_question' },
-  { label: 'Technical issue or Bug', value: 'bug' },
   { label: 'Account or Billing', value: 'billing' },
-  { label: 'Feedback or Feature Request', value: 'feature_request' },
   { label: 'Partnership or business inquiry', value: 'partnership' },
   { label: 'Other', value: 'other' },
 ];
