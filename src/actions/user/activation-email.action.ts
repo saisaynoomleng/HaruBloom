@@ -1,9 +1,9 @@
 'use server';
 
-import { SendEmailCommand } from '@aws-sdk/client-ses';
-import { renderActivationEmail } from '@/components/emails/templates/ActivationEmail';
-import { emailClient } from '@/lib/email-client';
+import ActivationEmail from '@/components/emails/templates/ActivationEmail';
 import { env } from '@/lib/env/server';
+import { resend } from '@/lib/resend';
+import type { ActionResponse } from '@/lib/types';
 
 type ActivationEmailProps = {
   name: string;
@@ -17,30 +17,36 @@ export const activationEmail = async ({
   url,
   expireAt = 15,
   email,
-}: ActivationEmailProps) => {
-  const html = await renderActivationEmail({ name, url, expireAt });
+}: ActivationEmailProps): Promise<ActionResponse> => {
+  try {
+    const html = ActivationEmail({ name, url, expireAt });
 
-  await emailClient.send(
-    new SendEmailCommand({
-      Source: env.NOREPLY_EMAIL,
+    const { error } = await resend.emails.send({
+      from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
+      to: [email],
+      subject: 'Verify you email with HaruBloom',
+      react: html,
+    });
 
-      Destination: {
-        ToAddresses: [email],
-      },
+    if (error) {
+      console.error('userActivationEmail Resend Error', error);
 
-      Message: {
-        Subject: {
-          Data: 'Verify you email with HaruBloom',
-          Charset: 'utf-8',
-        },
+      return {
+        success: false,
+        errorMessage: 'Something went wrong, try again later.',
+      };
+    }
 
-        Body: {
-          Html: {
-            Data: html,
-            Charset: 'utf-8',
-          },
-        },
-      },
-    }),
-  );
+    return {
+      success: true,
+      message: 'Activation email sent!',
+    };
+  } catch (error) {
+    console.error('activationEmail error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
 };

@@ -1,10 +1,9 @@
 'use server';
 
-import { SendEmailCommand } from '@aws-sdk/client-ses';
-import { renderValidationEmail } from '@/components/emails/templates/ValidationEmail';
-import { emailClient } from '@/lib/email-client';
+import ValidationEmail from '@/components/emails/templates/ValidationEmail';
 import { env } from '@/lib/env/server';
 import { toTitleCase } from '@/lib/formatter';
+import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
 
 type Purpose = 'email-verification' | 'change-email' | 'forget-password';
@@ -26,31 +25,23 @@ export const validateUserEmail = async ({
   purpose,
 }: validateUserEmailProps): Promise<ActionResponse> => {
   try {
-    const html = await renderValidationEmail({ expiresAt: 15, otp, purpose });
+    const html = ValidationEmail({ expiresAt: 15, otp, purpose });
 
-    await emailClient.send(
-      new SendEmailCommand({
-        Source: env.NOREPLY_EMAIL,
+    const { error } = await resend.emails.send({
+      from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
+      to: [email],
+      subject: `${toTitleCase(purposeText[purpose])}`,
+      react: html,
+    });
 
-        Destination: {
-          ToAddresses: [email],
-        },
+    if (error) {
+      console.error('userValidationEmail Resend error', error);
 
-        Message: {
-          Subject: {
-            Data: `${toTitleCase(purposeText[purpose])}`,
-            Charset: 'utf-8',
-          },
-
-          Body: {
-            Html: {
-              Data: html,
-              Charset: 'utf-8',
-            },
-          },
-        },
-      }),
-    );
+      return {
+        success: false,
+        errorMessage: 'Something went wrong, try again later.',
+      };
+    }
 
     return {
       success: true,
