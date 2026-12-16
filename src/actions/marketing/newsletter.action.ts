@@ -4,12 +4,12 @@ import NewsletterEmail from '@/components/emails/templates/NewsletterEmail';
 import db from '@/db';
 import { NewsletterTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
+import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
 import {
   type NewsletterFormInput,
   NewsletterFormSchema,
 } from '@/lib/zod-schema';
-import { resend } from '@/lib/resend';
 
 export const createNewsletter = async (
   data: NewsletterFormInput,

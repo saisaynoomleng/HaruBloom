@@ -2,7 +2,7 @@
 
 import { useChat } from '@ai-sdk/react';
 import { useQueryClient } from '@tanstack/react-query';
-import { DefaultChatTransport, type UIMessage } from 'ai';
+import { DefaultChatTransport } from 'ai';
 import { clsx, twMerge } from 'cn';
 import { useSearchParams } from 'next/navigation';
 import type React from 'react';
@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { BsArrowClockwise } from 'react-icons/bs';
 import { IoStop } from 'react-icons/io5';
 import { Streamdown } from 'streamdown';
+import { Clock, type ClockProps } from '@/ai/components/Clock';
 import type { ChatUIMessage } from '@/ai/types';
 import { Loading } from '@/components/shared/Loading';
 import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
@@ -37,7 +38,6 @@ import { CurrentChatSetting } from './CurrentChatSetting';
 import EmptyChat from './EmptyChat';
 import { ToolActivity } from './ToolActivity';
 import UserBubble from './UserBubble';
-import { Clock, type ClockProps } from '@/ai/components/Clock';
 
 type ChatWindowProps = {
   className?: string;
@@ -164,6 +164,9 @@ const ChatWindow = ({
                                   );
                                 }
 
+                                return null;
+
+                              default:
                                 return null;
                             }
                           })}

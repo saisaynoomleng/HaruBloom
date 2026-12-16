@@ -12,7 +12,6 @@ import {
   type UpdateUserInfoFormInput,
   UpdateUserInfoFormSchema,
 } from '@/lib/zod-schema';
-import { FormImageInputField } from '../../FormImageInputField';
 import { FormTextField } from '../../FormTextField';
 
 type UpdateUserInfoFormProps = {

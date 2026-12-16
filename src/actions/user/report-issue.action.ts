@@ -4,13 +4,13 @@ import ReportIssueEmail from '@/components/emails/templates/ReportIssueEmail';
 import db from '@/db';
 import { ReportIssueTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
+import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
 import {
   type ReportIssueFormInput,
   ReportIssueFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
-import { resend } from '@/lib/resend';
 
 export const createReportIssue = async (
   data: ReportIssueFormInput,

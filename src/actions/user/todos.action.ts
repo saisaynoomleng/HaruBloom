@@ -11,10 +11,8 @@ import {
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   type CreateTodoFormInput,
-  type CreateTodoFormOutput,
   CreateTodoFormSchema,
   type EditTodoFormInput,
-  type EditTodoFormOutput,
   EditTodoFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';

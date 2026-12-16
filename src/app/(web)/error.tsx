@@ -6,7 +6,7 @@ import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { Button } from '@/components/ui/button';
 
-export default function Error({
+export default function GlobalError({
   error,
   retry,
 }: {

@@ -1,5 +1,4 @@
 import { clsx, twMerge } from 'cn';
-import Image from 'next/image';
 import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { ModeCard } from '@/components/shared/ModeCard';

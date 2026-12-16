@@ -1,9 +1,6 @@
 'use server';
 
-import {
-  createOpenAI,
-  type OpenAILanguageModelResponsesOptions,
-} from '@ai-sdk/openai';
+import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
 import { generateText, Output, type UIMessage } from 'ai';
 import { and, eq, inArray } from 'drizzle-orm';
 import * as z from 'zod';
@@ -192,6 +189,13 @@ export const createFlashcard = async ({
         sourceUserMessageId: input.userMessageId,
       })
       .returning({ id: FlashcardTable.id });
+
+    if (!flashcard) {
+      return {
+        success: false,
+        errorMessage: 'Cannot create Flashcard right now, try again later.',
+      };
+    }
 
     return {
       success: true,

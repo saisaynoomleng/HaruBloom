@@ -1,8 +1,8 @@
 'use server';
 
+import * as z from 'zod';
 import { env } from '@/lib/env/server';
 import type { ActionResponseWithData } from '@/lib/types';
-import * as z from 'zod';
 
 const LocationSchema = z.object({
   name: z.string(),

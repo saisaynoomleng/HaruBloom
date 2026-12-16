@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn } from 'storybook/test';
 import { UpdateUserInfoForm } from '@/components/forms/user/profile/UpdateUserInfoForm';
-import { mockImageUrl } from '@/lib/data/storybookMockData';
 
 const meta: Meta<typeof UpdateUserInfoForm> = {
   title: 'Forms/User/UpdateUserInfo',

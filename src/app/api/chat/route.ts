@@ -21,11 +21,11 @@ import {
   setChatTitleIfEmpty,
 } from '@/ai/chat-store';
 import { SYSTEM_PROMPT } from '@/ai/prompts/system-prompt';
+import { HaruTools } from '@/ai/tools';
 import type { InferInsertChatTable } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { env } from '@/lib/env/server';
 import { isUUID } from '@/lib/helper';
-import { HaruTools } from '@/ai/tools';
 
 export const maxDuration = 60;
 

@@ -27,7 +27,7 @@ export const Features = (
               const isLast = i === page.levels.total - 1;
 
               return (
-                <span key={i} className="uppercase">
+                <span key={level} className="uppercase">
                   {level}
                   {isLast ? '' : ', '}
                 </span>
@@ -43,7 +43,7 @@ export const Features = (
               const isLast = i === page.styles.total - 1;
 
               return (
-                <span key={i} className="capitalize">
+                <span key={level} className="capitalize">
                   {level}
                   {isLast ? '' : ', '}
                 </span>
@@ -59,7 +59,7 @@ export const Features = (
               const isLast = i === page.languages.total - 1;
 
               return (
-                <span key={i} className="capitalize">
+                <span key={level} className="capitalize">
                   {level}
                   {isLast ? '' : ', '}
                 </span>
@@ -75,7 +75,7 @@ export const Features = (
               const isLast = i === page.mode.total - 1;
 
               return (
-                <span key={i} className="capitalize">
+                <span key={level} className="capitalize">
                   {level}
                   {isLast ? '' : ', '}
                 </span>
@@ -86,8 +86,8 @@ export const Features = (
       </div>
 
       <ul className="flex flex-col gap-y-2">
-        {ALL_FEATURES.map((feature, i) => (
-          <li key={i} className="flex items-center gap-x-2">
+        {ALL_FEATURES.map((feature) => (
+          <li key={feature} className="flex items-center gap-x-2">
             <span>
               <GoCheckbox aria-hidden className="text-brand-success" />
             </span>
