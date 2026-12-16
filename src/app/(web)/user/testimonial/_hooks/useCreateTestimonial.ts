@@ -13,14 +13,14 @@ export const useCreateTestimonial = () => {
 
     onSuccess: async (result) => {
       if (!result.success) {
-        return toast.error(result.errorMessage);
+        throw new Error(result.errorMessage);
       }
-
-      toast.success(result.message);
 
       await queryClient.invalidateQueries({
         queryKey: queryKeys.user.testimonials.all,
       });
+
+      toast.success(result.message);
     },
 
     onError: async () => {
