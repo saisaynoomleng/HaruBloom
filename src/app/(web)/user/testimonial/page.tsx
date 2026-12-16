@@ -3,7 +3,7 @@
 import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { useCreateTestimonial } from './_hooks/useCreateTestimonial';
+import { useCreateTestimonial } from './_hooks/useCreateTestimonial.hook';
 import { TestimonialForm } from './_components/TestimonialForm';
 
 const TestimonialPage = (): React.JSX.Element => {
