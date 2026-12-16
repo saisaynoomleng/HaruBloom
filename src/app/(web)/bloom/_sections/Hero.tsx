@@ -79,7 +79,8 @@ export const BloomHero = ({
           </span>
           <span>
             Your mode and correction style are locked once a chat starts. Want
-            to change them? Exit the chat and start a new one.
+            to change them? Change the setting on the top right menu, and it'll
+            start with new Mode and Style.
           </span>
         </p>
 

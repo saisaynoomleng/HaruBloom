@@ -14,7 +14,7 @@ type BloomModeExplanationProps = {
   >;
 };
 
-export const BloomModeExplanation = ({
+export const ModeExplanation = ({
   className,
   data,
 }: BloomModeExplanationProps): React.JSX.Element | null => {
@@ -23,22 +23,9 @@ export const BloomModeExplanation = ({
   const { learningModes, correctionStyles } = data;
 
   return (
-    <Bounded className={twMerge(clsx('max-md:px-0!', className))} spacing="md">
-      <div className="flex flex-col items-center justify-center gap-y-4 md:gap-y-6">
-        <p className="text-fs-500 md:text-fs-600">Upcoming Features</p>
-        <div className="overflow-hidden">
-          <Image
-            src={'/update-features.svg'}
-            alt=""
-            width={1200}
-            height={600}
-            loading="lazy"
-          />
-        </div>
-      </div>
-
+    <Bounded className={twMerge(clsx('max-md:px-0!', className))} spacing="lg">
       <div className="space-y-4 md:space-y-6" id="modes">
-        <div className="space-y-2 text-center">
+        <div className="space-y-4 text-center md:space-y-6">
           <SectionTitle as="h2">Choose How You Want To Grow</SectionTitle>
           <p>
             Every mode is a different way to practice with Haru. Pick the one
@@ -59,7 +46,7 @@ export const BloomModeExplanation = ({
       </div>
 
       <div className="space-y-4 md:space-y-6" id="corrections">
-        <div className="space-y-2 text-center">
+        <div className="space-y-4 text-center md:space-y-6">
           <SectionTitle as="h2">Choose How You Want To Grow</SectionTitle>
           <p>
             Every mode is a different way to practice with Haru. Pick the one

@@ -6,20 +6,20 @@ import type { ALL_LEARNING_MODES_QUERY_RESULT } from '@/sanity/lib/types';
 
 type ModeCardProps = {
   className?: string;
-  type?: 'form' | 'desc';
+  type?: 'image' | 'desc';
   detail: NonNullable<ALL_LEARNING_MODES_QUERY_RESULT>[number];
 };
 
 export const ModeCard = ({
   className,
   detail,
-  type = 'form',
+  type = 'image',
 }: ModeCardProps): React.JSX.Element | null => {
   if (!detail) return null;
 
   const { title, excerpt, features, body, imageAlt, imageUrl } = detail;
 
-  return type === 'form' ? (
+  return type === 'image' ? (
     <div
       className={twMerge(
         clsx(
@@ -52,7 +52,10 @@ export const ModeCard = ({
   ) : (
     <div
       className={twMerge(
-        clsx('flex flex-col gap-y-2 rounded-lg border-2 p-4', className),
+        clsx(
+          'accent-shadow flex flex-col gap-y-2 rounded-lg border-2 p-4',
+          className,
+        ),
       )}
     >
       <p className="font-header text-fs-500 font-semibold uppercase">{title}</p>
@@ -61,7 +64,11 @@ export const ModeCard = ({
       </p>
       <ul className="list-inside list-disc">
         {features?.map((feature) => (
-          <li key={feature} data-testid="feature">
+          <li
+            key={feature}
+            data-testid="feature"
+            className="marker:text-accent"
+          >
             {feature}
           </li>
         ))}
