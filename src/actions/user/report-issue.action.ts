@@ -1,10 +1,8 @@
 'use server';
 
-import { SendEmailCommand } from '@aws-sdk/client-ses';
-import { renderReportIssueEmail } from '@/components/emails/templates/ReportIssueEmail';
+import ReportIssueEmail from '@/components/emails/templates/ReportIssueEmail';
 import db from '@/db';
 import { ReportIssueTable } from '@/db/schema';
-import { emailClient } from '@/lib/email-client';
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import {
@@ -12,6 +10,7 @@ import {
   ReportIssueFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
+import { resend } from '@/lib/resend';
 
 export const createReportIssue = async (
   data: ReportIssueFormInput,
@@ -61,35 +60,27 @@ export const createReportIssue = async (
     }
 
     try {
-      const html = await renderReportIssueEmail({
+      const html = ReportIssueEmail({
         name: user.username ?? user.name,
         email: user.email,
         title,
       });
 
-      await emailClient.send(
-        new SendEmailCommand({
-          Source: env.NOREPLY_EMAIL,
+      const { error } = await resend.emails.send({
+        from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
+        to: [user.email],
+        subject: `We got your report`,
+        react: html,
+      });
 
-          Destination: {
-            ToAddresses: [user.email],
-          },
+      if (error) {
+        console.error('reportIssue Resend error', error);
 
-          Message: {
-            Subject: {
-              Data: `We got your report`,
-              Charset: 'utf-8',
-            },
-
-            Body: {
-              Html: {
-                Data: html,
-                Charset: 'utf-8',
-              },
-            },
-          },
-        }),
-      );
+        return {
+          success: false,
+          errorMessage: 'Something went wrong, try again later.',
+        };
+      }
     } catch (error) {
       console.error('userCreateReportIssue error', error);
     }
