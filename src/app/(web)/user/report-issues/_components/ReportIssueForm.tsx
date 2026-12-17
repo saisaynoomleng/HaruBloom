@@ -12,9 +12,9 @@ import {
   type ReportIssueFormInput,
   ReportIssueFormSchema,
 } from '@/lib/zod-schema';
-import { FormSelectField } from '../FormSelectField';
-import { FormTextareaField } from '../FormTextareaField';
-import { FormTextField } from '../FormTextField';
+import { FormTextField } from '@/components/forms/FormTextField';
+import { FormSelectField } from '@/components/forms/FormSelectField';
+import { FormTextareaField } from '@/components/forms/FormTextareaField';
 
 type ReportIssueFormProps = {
   className?: string;

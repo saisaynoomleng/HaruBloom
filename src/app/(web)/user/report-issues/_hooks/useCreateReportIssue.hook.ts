@@ -13,7 +13,7 @@ export const useCreateReportIssue = () => {
 
     onSuccess: async (result) => {
       if (!result.success) {
-        return toast.error(result.errorMessage);
+        throw new Error(result.errorMessage);
       }
 
       await queryClient.invalidateQueries({

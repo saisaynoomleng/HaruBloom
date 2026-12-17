@@ -1,13 +1,13 @@
 'use client';
 
 import type React from 'react';
-import { ReportIssueForm } from '@/components/forms/user/ReportIssueForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { useCreateReportIssue } from '@/hooks/user/report-issues.hook';
+import { useCreateReportIssue } from './_hooks/useCreateReportIssue.hook';
+import { ReportIssueForm } from './_components/ReportIssueForm';
 
 const UserReportIssuesPage = (): React.JSX.Element => {
-  const createReportAction = useCreateReportIssue();
+  const createAction = useCreateReportIssue();
 
   return (
     <Bounded as={'main'} spacing="lg">
@@ -19,7 +19,7 @@ const UserReportIssuesPage = (): React.JSX.Element => {
       />
 
       <ReportIssueForm
-        action={async (input) => await createReportAction.mutateAsync(input)}
+        action={async (input) => await createAction.mutateAsync(input)}
       />
     </Bounded>
   );
