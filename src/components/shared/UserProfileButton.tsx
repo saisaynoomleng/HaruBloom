@@ -26,7 +26,7 @@ export const UserProfileButton = () => {
         height={50}
         loading="lazy"
         unoptimized={isPlacehold}
-        className="rounded-full border-2"
+        className="aspect-square min-w-full rounded-full border-2"
       />
     </Link>
   );

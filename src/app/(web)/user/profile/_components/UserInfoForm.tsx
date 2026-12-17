@@ -8,37 +8,37 @@ import { type SubmitHandler, useForm } from 'react-hook-form';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
-import {
-  type UpdateUserInfoFormInput,
-  UpdateUserInfoFormSchema,
-} from '@/lib/zod-schema';
-import { FormTextField } from '../../FormTextField';
+import { type UserInfoFormInput, UserInfoFormSchema } from '@/lib/zod-schema';
+import { FormTextField } from '@/components/forms/FormTextField';
+import { FormImageInputField } from '@/components/forms/FormImageInputField';
+import type { ActionResponse } from '@/lib/types';
 
-type UpdateUserInfoFormProps = {
+type UserInfoFormProps = {
   className?: string;
-  action: (data: UpdateUserInfoFormInput) => Promise<void>;
-  userInfo: UpdateUserInfoFormInput;
+  action: (data: UserInfoFormInput) => Promise<ActionResponse>;
+  userInfo: UserInfoFormInput;
 };
 
-export const UpdateUserInfoForm = ({
+export const UserInfoForm = ({
   action,
   className,
   userInfo,
-}: UpdateUserInfoFormProps): React.JSX.Element => {
+}: UserInfoFormProps): React.JSX.Element => {
   const defaults = useMemo(
     () => ({
       name: userInfo.name ?? '',
       username: userInfo.username ?? '',
+      imageUrl: userInfo.imageUrl,
     }),
-    [userInfo.name, userInfo.username],
+    [userInfo.name, userInfo.username, userInfo.imageUrl],
   );
 
-  const form = useForm<UpdateUserInfoFormInput>({
-    resolver: zodResolver(UpdateUserInfoFormSchema),
+  const form = useForm<UserInfoFormInput>({
+    resolver: zodResolver(UserInfoFormSchema),
     defaultValues: defaults,
   });
 
-  const onSubmit: SubmitHandler<UpdateUserInfoFormInput> = async (data) => {
+  const onSubmit: SubmitHandler<UserInfoFormInput> = async (data) => {
     await action(data);
   };
 
@@ -61,13 +61,13 @@ export const UpdateUserInfoForm = ({
           noValidate
           onSubmit={form.handleSubmit(onSubmit)}
         >
-          {/* <FormImageInputField
-            name="imageUrl"
+          <FormImageInputField
+            name="image"
             control={form.control}
             label="Update Profile"
             defaultPreview={userInfo.imageUrl ?? ''}
             useAs="profile"
-          /> */}
+          />
 
           <div className="flex flex-col gap-y-4 md:gap-y-6">
             <FormTextField

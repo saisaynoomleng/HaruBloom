@@ -1,10 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn } from 'storybook/test';
-import { UpdateUserInfoForm } from '@/components/forms/user/profile/UpdateUserInfoForm';
+import { UserInfoForm } from './UserInfoForm';
+import { mockImageUrl } from '@/lib/data/storybookMockData';
 
-const meta: Meta<typeof UpdateUserInfoForm> = {
-  title: 'Forms/User/UpdateUserInfo',
-  component: UpdateUserInfoForm,
+const meta: Meta<typeof UserInfoForm> = {
+  title: 'Forms/User/UserInfo',
+  component: UserInfoForm,
   tags: ['autodocs'],
   parameters: {
     layout: 'centered',
@@ -22,7 +23,7 @@ const meta: Meta<typeof UpdateUserInfoForm> = {
     userInfo: {
       name: 'Sai',
       username: 'saileng',
-      // imageUrl: mockImageUrl,
+      imageUrl: mockImageUrl,
     },
   },
   argTypes: {
@@ -65,6 +66,7 @@ export const Default: Story = {
     await expect(args.action).toHaveBeenCalledWith({
       name: 'john doe',
       username: 'superjohn',
+      imageUrl: mockImageUrl,
     });
   },
 };
