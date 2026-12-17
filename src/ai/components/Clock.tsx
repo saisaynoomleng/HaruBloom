@@ -1,3 +1,4 @@
+import { toTitleCase } from '@/lib/formatter';
 import { cn } from 'cn';
 import type React from 'react';
 
@@ -47,7 +48,7 @@ export const Clock = ({
 
       <div className="flex items-center justify-between">
         <p>
-          {name} ({timezone})
+          {toTitleCase(name)} ({toTitleCase(timezone)})
         </p>
         <p>
           {month} {day}, {year}

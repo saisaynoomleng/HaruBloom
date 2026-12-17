@@ -1,6 +1,6 @@
 import { tool } from 'ai';
 import * as z from 'zod';
-import { getLocation } from '@/ai/actions/getLocation.action';
+import { getLocation } from '@/ai/services/getLocation.action';
 
 const dateTimeSchema = z.object({
   city: z
@@ -39,7 +39,7 @@ export const getDateTime = tool({
       hour: '2-digit',
       minute: '2-digit',
       hour12: true,
-      timeZoneName: 'short',
+      timeZoneName: 'long',
     }).formatToParts(now);
 
     const getPart = (type: Intl.DateTimeFormatPartTypes) => {

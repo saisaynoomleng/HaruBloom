@@ -4,13 +4,13 @@ import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
 import { generateText, Output, type UIMessage } from 'ai';
 import { and, eq, inArray } from 'drizzle-orm';
 import * as z from 'zod';
-import { haru } from '@/ai/agents/agent-core';
-import { flashcardAgentPrompt } from '@/ai/prompts/prompts';
+import { openai } from '@/ai/agents/agent-core';
 import db from '@/db';
 import { ChatMessageTable, FlashcardTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import { getUserAuth } from '../../actions/auth.action';
+import { flashcardAgentPrompt } from './haru/prompt';
 
 const FlashcardOutputSchema = z.object({
   question: z
@@ -151,7 +151,7 @@ export const createFlashcard = async ({
     }
 
     const { output } = await generateText({
-      model: haru(env.MODEL_TIER_2),
+      model: openai(env.MODEL_TIER_2),
       instructions: flashcardAgentPrompt,
       prompt: `
       Create English learning flashcard.

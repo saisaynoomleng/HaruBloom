@@ -1,6 +1,4 @@
-import { createOpenAI } from '@ai-sdk/openai';
 import {
-  convertToModelMessages,
   createIdGenerator,
   createUIMessageStreamResponse,
   NoObjectGeneratedError,
@@ -11,7 +9,6 @@ import {
 } from 'ai';
 import { headers } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
-import { streamAgent } from '@/ai/agents/agent-core';
 import { generateChatTitle } from '@/ai/agents/generateChatTitle.action';
 import {
   beginInTurn,
@@ -20,16 +17,12 @@ import {
   loadValidatedChatMessages,
   setChatTitleIfEmpty,
 } from '@/ai/chat-store';
-import { SYSTEM_PROMPT } from '@/ai/prompts/system-prompt';
-import { HaruTools } from '@/ai/tools';
 import type { InferInsertChatTable } from '@/db/schema';
 import { auth } from '@/lib/auth';
-import { env } from '@/lib/env/server';
 import { isUUID } from '@/lib/helper';
+import { Haru } from '@/ai/agents/haru/haru.agent';
 
 export const maxDuration = 60;
-
-const haru = createOpenAI({ apiKey: env.OPENAI_API_KEY });
 
 export async function POST(req: NextRequest) {
   try {
@@ -96,17 +89,7 @@ export async function POST(req: NextRequest) {
           return null;
         });
 
-    const result = streamAgent({
-      modelId: env.MODEL_TIER_2,
-      instructions: SYSTEM_PROMPT,
-      messages: await convertToModelMessages(messages),
-      tools: HaruTools,
-      maxSteps: 5,
-      providerOptions: {
-        strictJsonSchema: true,
-        includeWebSearchSources: true,
-      },
-    });
+    const result = await Haru({ messages });
 
     result.consumeStream();
 
