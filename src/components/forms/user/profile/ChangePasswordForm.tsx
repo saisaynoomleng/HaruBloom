@@ -3,9 +3,8 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { clsx, twMerge } from 'cn';
 import type React from 'react';
-import { type SubmitHandler, useForm, useWatch } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import { FaInfoCircle } from 'react-icons/fa';
-import { PasswordChecker } from '@/components/shared/PasswordChecker';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import {
   Card,
@@ -41,8 +40,6 @@ export const ChangePasswordForm = ({
 
   const { isSubmitting } = form.formState;
 
-  const password = useWatch({ control: form.control, name: 'newPassword' });
-
   const onSubmit: SubmitHandler<ChangePasswordFormInput> = async (data) => {
     await action(data);
     form.reset();
@@ -66,13 +63,13 @@ export const ChangePasswordForm = ({
               <FaInfoCircle aria-hidden />
             </span>
             If you signed in with Google or Facebook, you may not have a
-            password yet. To set one, go to the sign-in page and select Forgot
-            password?
+            password yet. To set one, go to the sign-in page and select
+            <span className="text-accent">Forgot password</span>
           </p>
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="grid md:grid-cols-2 md:gap-x-6">
+      <CardContent>
         <form
           noValidate
           className="generic-form"
@@ -96,8 +93,6 @@ export const ChangePasswordForm = ({
             <SubmitButton isPending={isSubmitting}>Save Changes</SubmitButton>
           </Field>
         </form>
-
-        <PasswordChecker password={password} />
       </CardContent>
     </Card>
   );

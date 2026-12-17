@@ -24,6 +24,7 @@ const UserProfilePage = () => {
         }}
         action={async (data) => await updateUserInfo(data)}
       />
+
       <UserProfileChangeEmail oldEmail={session.user.email} />
       <UserProfileChangePassword />
       <AccountLinkingForm />
