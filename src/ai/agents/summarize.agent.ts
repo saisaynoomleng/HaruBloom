@@ -9,8 +9,7 @@ import {
 } from 'ai';
 import { and, eq, inArray } from 'drizzle-orm';
 import * as z from 'zod';
-import { haru } from '@/ai/agents/agent-core';
-import { summarizeAgentPrompt } from '@/ai/prompts/prompts';
+import { openai } from '@/ai/agents/agent-core';
 import db from '@/db';
 import {
   SummaryTable,
@@ -20,6 +19,7 @@ import {
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import { getUserAuth } from '../../actions/auth.action';
+import { summarizeAgentPrompt } from './haru/prompt';
 
 const CreateSummaryInputSchema = z.object({
   chatId: z.uuid(),
@@ -143,7 +143,7 @@ export const createSummary = async (
     });
 
     const result = await generateText({
-      model: haru(env.MODEL_TIER_2),
+      model: openai(env.MODEL_TIER_2),
       instructions: summarizeAgentPrompt,
       messages: await convertToModelMessages(validateMessage),
       output: Output.object({

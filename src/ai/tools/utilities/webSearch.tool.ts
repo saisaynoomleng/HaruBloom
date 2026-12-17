@@ -1,6 +1,6 @@
-import { haru } from '../../agents/agent-core';
+import { openai } from '../../agents/agent-core';
 
-export const webSearch = haru.tools.webSearch({
+export const webSearch = openai.tools.webSearch({
   externalWebAccess: true,
   searchContextSize: 'low',
   userLocation: {
