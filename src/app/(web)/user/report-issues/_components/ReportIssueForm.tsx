@@ -15,6 +15,7 @@ import {
 import { FormTextField } from '@/components/forms/FormTextField';
 import { FormSelectField } from '@/components/forms/FormSelectField';
 import { FormTextareaField } from '@/components/forms/FormTextareaField';
+import { FormImageInputField } from '@/components/forms/FormImageInputField';
 
 type ReportIssueFormProps = {
   className?: string;
@@ -36,6 +37,7 @@ export const ReportIssueForm = ({
       title: '',
       body: '',
       category: 'other',
+      image: null,
     },
   });
 
@@ -69,11 +71,12 @@ export const ReportIssueForm = ({
           noValidate
           className="generic-form"
           onSubmit={form.handleSubmit(onSubmit)}
+          encType="multipart/form-data"
         >
           <FormTextField
             name="title"
             label="Title"
-            placeholder="Add a pronunciation feature"
+            placeholder="Summarize button is not working"
             control={form.control}
             type="text"
           />
@@ -91,6 +94,14 @@ export const ReportIssueForm = ({
             maxLength={10000}
             label="Description"
             control={form.control}
+          />
+
+          <FormImageInputField
+            name="image"
+            control={form.control}
+            label="Upload an image"
+            useAs="upload"
+            description="A screenshot can help us understand what's going wrong and fix it faster."
           />
 
           <Field orientation={'horizontal'}>

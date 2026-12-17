@@ -11,6 +11,7 @@ import {
   ReportIssueFormSchema,
 } from '@/lib/zod-schema';
 import { getUserAuth } from '../auth.action';
+import { handleImageUpload } from '../image-upload.action';
 
 export const createReportIssue = async (
   data: ReportIssueFormInput,
@@ -38,16 +39,32 @@ export const createReportIssue = async (
       };
     }
 
-    const { title, category, body } = result.data;
+    const { title, category, body, image } = result.data;
+
+    let imageUrl: string | null = null;
+
+    if (image) {
+      const uploadResult = await handleImageUpload(image);
+
+      if (!uploadResult.success) {
+        return {
+          success: false,
+          errorMessage: uploadResult.errorMessage,
+        };
+      }
+
+      imageUrl = uploadResult.url;
+    }
 
     const [issue] = await db
       .insert(ReportIssueTable)
       .values({
         userId: user.id,
-        usernameSnapshot: user.username ?? '',
+        usernameSnapshot: user.username ?? user.name,
         title,
         category,
         body,
+        imageUrl,
         status: 'new',
       })
       .returning();
