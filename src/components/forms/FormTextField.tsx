@@ -61,18 +61,29 @@ export const FormTextField = <T extends FieldValues>({
           data-invalid={fieldState.invalid}
           className={twMerge(clsx(className))}
         >
-          <div className={cn(name === 'password' && 'flex justify-between')}>
+          <div
+            className={cn(
+              name === 'password' ||
+                (name === 'newPassword' && 'flex justify-between'),
+            )}
+          >
             <FieldLabel htmlFor={id}>{label}</FieldLabel>
             <Tooltip>
               <TooltipTrigger
-                className={cn(name === 'password' ? 'block' : 'hidden')}
+                className={cn(
+                  name === 'password' || name === 'newPassword'
+                    ? 'block'
+                    : 'hidden',
+                )}
               >
                 <IoMdInformationCircle aria-hidden className="text-accent" />
               </TooltipTrigger>
 
               <TooltipContent
                 className={cn(
-                  name === 'password' ? 'flex flex-col gap-y-2' : 'hidden',
+                  name === 'password' || name === 'newPassword'
+                    ? 'flex flex-col gap-y-2'
+                    : 'hidden',
                 )}
               >
                 {passwordRules.map((rule) => (

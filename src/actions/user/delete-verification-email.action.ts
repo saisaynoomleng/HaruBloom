@@ -1,54 +1,50 @@
-// 'use server';
+'use server';
 
-// import { renderDeleteuserVerificationEmail } from '@/components/emails/templates/DeleteUserVerificationEmail';
-// import { emailClient } from '@/lib/email-client';
-// import { env } from '@/lib/env/server';
-// import { SendEmailCommand } from '@aws-sdk/client-ses';
-// import { getUserAuth } from '../auth.action';
-// import { auth } from '@/lib/auth';
+import DeleteUserVerificationEmail from '@/components/emails/templates/DeleteUserVerificationEmail';
+import { env } from '@/lib/env/server';
+import { resend } from '@/lib/resend';
+import type { ActionResponse } from '@/lib/types';
 
-// export const deleteUserVerificationEmail = async () => {
-//   try {
-//     const authData = await getUserAuth();
+type DeleteUserVerificationEmailProps = {
+  name: string;
+  url: string;
+  expireAt?: number;
+  email: string;
+};
 
-//     if (!authData?.session) {
-//       return;
-//     }
+export const deleteUserVerificationEmail = async ({
+  name,
+  url,
+  expireAt = 15,
+  email,
+}: DeleteUserVerificationEmailProps): Promise<ActionResponse> => {
+  try {
+    const html = DeleteUserVerificationEmail({ name, url, expireAt });
 
-//     const { user } = authData;
+    const { error } = await resend.emails.send({
+      from: `HaruBloom <${env.NOREPLY_EMAIL}>`,
+      to: [email],
+      subject: 'Confirm your account deletion',
+      react: html,
+    });
 
-//     const token = await auth.api.generateToken();
+    if (error) {
+      return {
+        success: false,
+        errorMessage: 'Email was not sent',
+      };
+    }
 
-//   } catch (error) {
-//     console.error('deleteUserVerificationEmail error', error);
-//   }
-// };
+    return {
+      success: true,
+      message: 'Account deleted successfully',
+    };
+  } catch (error) {
+    console.error('deleteUserVerificationEmail error', error);
 
-// // const html = await renderDeleteuserVerificationEmail({
-// //   name,
-// //   url,
-// //   expireAt,
-// // });
-// // await emailClient.send(
-// //   new SendEmailCommand({
-// //     Source: env.NOREPLY_EMAIL,
-
-// //     Destination: {
-// //       ToAddresses: [email],
-// //     },
-
-// //     Message: {
-// //       Subject: {
-// //         Data: `Confirm your account deletion`,
-// //         Charset: 'utf-8',
-// //       },
-
-// //       Body: {
-// //         Html: {
-// //           Data: html,
-// //           Charset: 'utf-8s',
-// //         },
-// //       },
-// //     },
-// //   }),
-// // );
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};

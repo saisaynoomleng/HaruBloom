@@ -12,16 +12,11 @@ type Link = {
   provider: SocialProviders;
 };
 
-const LINKS: Link[] = [
-  { label: 'Google', provider: 'google' },
-  // { label: 'Facebook', provider: 'facebook' },
-  // { label: 'LinkedIn', provider: 'linkedin' },
-];
+const LINKS: Link[] = [{ label: 'Google', provider: 'google' }];
 
 interface Account {
   id: string;
   providerId: string;
-  provider: string;
   createdAt: Date;
 }
 
@@ -41,13 +36,11 @@ export const AccountLinkingForm = ({ className }: { className?: string }) => {
   const handleLinking = async (provider: SocialProviders) => {
     await authClient.linkSocial({
       provider,
-      callbackURL: '/account/callback', // Required
     });
   };
 
   const handleUnlink = async (accountId: string) => {
     await authClient.unlinkAccount({ accountId });
-    // Refresh the list
     const result = await authClient.listAccounts();
     if (result.data) {
       setAccounts(result.data);
@@ -66,7 +59,6 @@ export const AccountLinkingForm = ({ className }: { className?: string }) => {
         <CardTitle className="form-title"> Account linking </CardTitle>{' '}
       </CardHeader>
       <CardContent>
-        {' '}
         {LINKS.map((link) => {
           const linked = isLinked(link.provider);
           const account = getAccount(link.provider);
