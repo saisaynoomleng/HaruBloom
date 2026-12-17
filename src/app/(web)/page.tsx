@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { createContactUs } from '@/actions/marketing/contact-us.action';
+import { createContactUs } from '@/actions/marketing/contacts.action';
 import { AnimateSlideIn } from '@/components/animations';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
 import { HomeFAQs } from '@/components/home-sections/FAQs';

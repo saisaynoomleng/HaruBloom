@@ -6,7 +6,7 @@ import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import type { ActionResponse } from '@/lib/types';
-import { type ContactUsFormInput, ContactUsFormSchema } from '@/lib/zod-schema';
+import { type ContactsFormInput, ContactsFormSchema } from '@/lib/zod-schema';
 import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,
@@ -22,7 +22,7 @@ import { FormTextField } from './FormTextField';
 
 type ContactUsFormProps = {
   className?: string;
-  action: (data: ContactUsFormInput) => Promise<ActionResponse>;
+  action: (data: ContactsFormInput) => Promise<ActionResponse>;
 };
 
 const SELECT_LISTS = [
@@ -36,8 +36,8 @@ export const ContactUsForm = ({
   className,
   action,
 }: ContactUsFormProps): React.JSX.Element => {
-  const form = useForm<ContactUsFormInput>({
-    resolver: zodResolver(ContactUsFormSchema),
+  const form = useForm<ContactsFormInput>({
+    resolver: zodResolver(ContactsFormSchema),
     defaultValues: {
       name: '',
       email: '',
@@ -49,7 +49,7 @@ export const ContactUsForm = ({
 
   const { isSubmitting } = form.formState;
 
-  const onSubmit: SubmitHandler<ContactUsFormInput> = async (data) => {
+  const onSubmit: SubmitHandler<ContactsFormInput> = async (data) => {
     const result = await action(data);
 
     if (!result.success) {

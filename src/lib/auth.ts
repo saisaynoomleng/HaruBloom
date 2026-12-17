@@ -1,7 +1,12 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
 import { nextCookies } from 'better-auth/next-js';
-import { admin as adminPlugin, emailOTP, username } from 'better-auth/plugins';
+import {
+  admin as adminPlugin,
+  emailOTP,
+  username,
+  haveIBeenPwned,
+} from 'better-auth/plugins';
 import { activationEmail } from '@/actions/user/activation-email.action';
 import { validateUserEmail } from '@/actions/user/validate-user-email.action';
 import db from '@/db';
@@ -20,6 +25,11 @@ export const auth = betterAuth({
         user,
         superadmin,
       },
+    }),
+    haveIBeenPwned({
+      enabled: true,
+      customPasswordCompromisedMessage:
+        'Your password has been compromised. Please choose a different password that is more secure.',
     }),
     username(),
     emailOTP({

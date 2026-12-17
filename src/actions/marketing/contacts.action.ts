@@ -6,13 +6,13 @@ import { ContactTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
 import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
-import { type ContactUsFormInput, ContactUsFormSchema } from '@/lib/zod-schema';
+import { type ContactsFormInput, ContactsFormSchema } from '@/lib/zod-schema';
 
 export const createContactUs = async (
-  data: ContactUsFormInput,
+  data: ContactsFormInput,
 ): Promise<ActionResponse> => {
   try {
-    const result = ContactUsFormSchema.safeParse(data);
+    const result = ContactsFormSchema.safeParse(data);
 
     if (!result.success) {
       console.error(
@@ -64,7 +64,7 @@ export const createContactUs = async (
 
         return {
           success: false,
-          errorMessage: 'Invalid form data',
+          errorMessage: 'Email was not sent',
         };
       }
     } catch (error) {

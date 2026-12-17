@@ -7,6 +7,7 @@ import '@fontsource-variable/archivo';
 import '@fontsource/noto-serif-myanmar';
 
 import { Toaster } from '../src/components/ui/sonner';
+import { TooltipProvider } from '../src/components/ui/tooltip';
 
 import './font.css';
 
@@ -32,10 +33,10 @@ const preview: Preview = {
   },
   decorators: [
     (Story) => (
-      <>
+      <TooltipProvider>
         <Story />
         <Toaster richColors duration={3000} />
-      </>
+      </TooltipProvider>
     ),
   ],
 };

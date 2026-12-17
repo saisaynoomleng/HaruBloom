@@ -2,7 +2,7 @@ import { clsx, twMerge } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { handleAdjustCookieConsent } from '@/actions/handleConsentCookie';
-import { createNewsletter } from '@/actions/marketing/newsletter.action';
+import { createNewsletter } from '@/actions/marketing/newsletters.action';
 import { sanityFetch } from '@/sanity/lib/live';
 import { FOOTER_QUERY } from '@/sanity/lib/queries';
 import { NewsletterForm } from '../forms/NewsletterForm';

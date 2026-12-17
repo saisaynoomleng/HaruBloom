@@ -7,7 +7,7 @@ const meta: Meta<typeof SignUpForm> = {
   component: SignUpForm,
   tags: ['autodocs'],
   parameters: {
-    layout: 'fullscreen',
+    layout: 'centered',
     docs: {
       description: {
         component: 'User Sign up form',
@@ -18,6 +18,7 @@ const meta: Meta<typeof SignUpForm> = {
   args: {
     action: fn(),
     socialSignInAction: fn(),
+    className: 'min-w-150',
   },
 
   argTypes: {
@@ -67,11 +68,21 @@ export const Default: Story = {
 
 export const Invalid: Story = {
   play: async ({ canvas, userEvent }) => {
+    const name = canvas.getByLabelText(/full name/i);
+    const username = canvas.getByLabelText(/what should we call you?/i);
+    const email = canvas.getByLabelText(/email/i);
+    const password = canvas.getByTestId(/password/i);
+    const confirmPassword = canvas.getByLabelText(/confirm password/i);
     const signUp = canvas.getByRole('button', { name: /sign up/i });
 
     await expect(signUp).toBeInTheDocument();
 
     await userEvent.click(signUp);
+    await expect(name).toHaveAttribute('aria-invalid', 'true');
+    await expect(username).toHaveAttribute('aria-invalid', 'true');
+    await expect(email).toHaveAttribute('aria-invalid', 'true');
+    await expect(password).toHaveAttribute('aria-invalid', 'true');
+    await expect(confirmPassword).toHaveAttribute('aria-invalid', 'true');
   },
 };
 
