@@ -242,7 +242,6 @@ export const ReportIssueFormSchema = z.object({
     'ui_and_design',
     'other',
   ]),
-  imageUrl: z.url().nullable().optional(),
   image: z.instanceof(File).optional().nullable(),
 });
 export type ReportIssueFormInput = z.input<typeof ReportIssueFormSchema>;
