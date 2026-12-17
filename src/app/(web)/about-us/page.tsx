@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import type React from 'react';
-import { createContactUs } from '@/actions/marketing/contact-us.action';
+import { createContactUs } from '@/actions/marketing/contacts.action';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';

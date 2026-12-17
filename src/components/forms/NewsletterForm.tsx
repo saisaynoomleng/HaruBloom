@@ -47,7 +47,7 @@ export const NewsletterForm = ({
     }
 
     toast.success(result.message);
-    form.reset();
+    return form.reset();
   };
 
   return (

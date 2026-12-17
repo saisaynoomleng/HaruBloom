@@ -44,7 +44,7 @@ export const NewsletterFormSchema = z.object({
 });
 export type NewsletterFormInput = z.input<typeof NewsletterFormSchema>;
 
-export const ContactUsFormSchema = z.object({
+export const ContactsFormSchema = z.object({
   name: z.string().min(1, { error: 'Name is required' }),
   email: EmailSchema,
   topic: z.enum(['general_question', 'billing', 'partnership', 'other']),
@@ -54,8 +54,7 @@ export const ContactUsFormSchema = z.object({
     .min(10, { error: 'Message must have at least 10 characters' })
     .max(3000, { error: 'Message cannot exceeds 3000 characters' }),
 });
-export type ContactUsFormInput = z.input<typeof ContactUsFormSchema>;
-export type ContactUsFormOutput = z.output<typeof ContactUsFormSchema>;
+export type ContactsFormInput = z.input<typeof ContactsFormSchema>;
 
 export const SignInFormSchema = z.object({
   username: z.string().min(1, { error: 'Username is requried' }),

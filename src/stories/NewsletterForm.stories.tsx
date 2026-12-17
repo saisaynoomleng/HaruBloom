@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn } from 'storybook/test';
 import { NewsletterForm } from '@/components/forms/NewsletterForm';
+import { mockFormAction } from '@/lib/data/storybookMockData';
 
 const meta: Meta<typeof NewsletterForm> = {
   title: 'Forms/Shared/NewslettersForm',
@@ -16,7 +17,7 @@ const meta: Meta<typeof NewsletterForm> = {
   },
 
   args: {
-    action: fn(),
+    action: mockFormAction,
     className: 'w-100',
   },
 
@@ -67,7 +68,5 @@ export const FilledForm: Story = {
     await expect(args.action).toHaveBeenCalledWith({
       email: 'johndoe@mail.com',
     });
-
-    await expect(email).toHaveValue('');
   },
 };

@@ -44,7 +44,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    const email = canvas.getByLabelText(/email/i);
+    const username = canvas.getByLabelText(/username/i);
     const password = canvas.getByLabelText(/password/i);
     const signIn = canvas.getByRole('button', { name: /sign in/i });
     const link = canvas.getByRole('link', {
@@ -55,7 +55,7 @@ export const Default: Story = {
     });
     const checkbox = canvas.getByLabelText(/remember me/i);
 
-    await expect(email).toBeInTheDocument();
+    await expect(username).toBeInTheDocument();
     await expect(password).toBeInTheDocument();
     await expect(signIn).toBeInTheDocument();
     await expect(link).toBeInTheDocument();
@@ -69,37 +69,41 @@ export const Default: Story = {
 export const Invalid: Story = {
   play: async ({ canvas, userEvent }) => {
     const signIn = canvas.getByRole('button', { name: /sign in/i });
+    const username = canvas.getByLabelText(/username/i);
+    const password = canvas.getByLabelText(/password/i);
 
     await expect(signIn).toBeInTheDocument();
 
     await userEvent.click(signIn);
+    await expect(username).toHaveAttribute('aria-invalid', 'true');
+    await expect(password).toHaveAttribute('aria-invalid', 'true');
   },
 };
 
 export const FilledForm: Story = {
   play: async ({ canvas, userEvent, args }) => {
-    const email = canvas.getByLabelText(/email/i);
+    const username = canvas.getByLabelText(/username/i);
     const password = canvas.getByLabelText(/password/i);
     const signIn = canvas.getByRole('button', { name: /sign in/i });
     const checkbox = canvas.getByLabelText(/remember me/i);
 
-    await expect(email).toBeInTheDocument();
+    await expect(username).toBeInTheDocument();
     await expect(password).toBeInTheDocument();
     await expect(signIn).toBeInTheDocument();
     await expect(checkbox).toBeInTheDocument();
 
-    await userEvent.type(email, 'johndoe@mail.com');
+    await userEvent.type(username, 'johndoe');
     await userEvent.type(password, 'secret12345');
     await userEvent.click(checkbox);
     await userEvent.click(signIn);
 
     await expect(args.action).toHaveBeenCalledWith({
-      email: 'johndoe@mail.com',
+      username: 'johndoe',
       password: 'secret12345',
       remember: true,
     });
 
-    await expect(email).toHaveValue('');
+    await expect(username).toHaveValue('');
     await expect(password).toHaveValue('');
   },
 };

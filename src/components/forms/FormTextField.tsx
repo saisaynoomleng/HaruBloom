@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { clsx, cn, twMerge } from 'cn';
 import type React from 'react';
 import { type ComponentPropsWithoutRef, useId } from 'react';
 import {
@@ -11,6 +11,9 @@ import {
 } from 'react-hook-form';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field';
 import { Input } from '../ui/input';
+import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
+import { IoMdInformationCircle } from 'react-icons/io';
+import { passwordRules } from '@/lib/helper';
 
 type FormTextFieldProps<T extends FieldValues> = {
   name: Path<T>;
@@ -58,7 +61,28 @@ export const FormTextField = <T extends FieldValues>({
           data-invalid={fieldState.invalid}
           className={twMerge(clsx(className))}
         >
-          <FieldLabel htmlFor={id}>{label}</FieldLabel>
+          <div className={cn(name === 'password' && 'flex justify-between')}>
+            <FieldLabel htmlFor={id}>{label}</FieldLabel>
+            <Tooltip>
+              <TooltipTrigger
+                className={cn(name === 'password' ? 'block' : 'hidden')}
+              >
+                <IoMdInformationCircle aria-hidden className="text-accent" />
+              </TooltipTrigger>
+
+              <TooltipContent
+                className={cn(
+                  name === 'password' ? 'flex flex-col gap-y-2' : 'hidden',
+                )}
+              >
+                {passwordRules.map((rule) => (
+                  <p key={rule.id} className="text-fs-400">
+                    {rule.label}
+                  </p>
+                ))}
+              </TooltipContent>
+            </Tooltip>
+          </div>
           {description && <FieldDescription>{description}</FieldDescription>}
 
           <Input

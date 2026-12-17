@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn, screen } from 'storybook/test';
 import { FeatureRequestForm } from './FeatureRequestForm';
+import { mockFormAction } from '@/lib/data/storybookMockData';
 
 const meta: Meta<typeof FeatureRequestForm> = {
   title: 'Forms/User/FeatureRequest',
@@ -17,8 +18,8 @@ const meta: Meta<typeof FeatureRequestForm> = {
   },
 
   args: {
-    className: 'min-w-200',
-    action: fn(),
+    className: 'w-200',
+    action: mockFormAction,
   },
 
   argTypes: {

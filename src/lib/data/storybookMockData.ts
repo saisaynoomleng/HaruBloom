@@ -1,3 +1,5 @@
+import { fn } from 'storybook/test';
+
 export const mockNavLinks = [
   {
     _key: 'e6b0627568a1',
@@ -180,3 +182,8 @@ export const mockFAQAccordion = {
 export const mockUUID = 'd59bbc2c-7354-4e2b-b952-4054d21f063c';
 export const mockImageUrl =
   'https://cdn.sanity.io/images/7gsg8qpu/production/4b41ee3157bded5803517e7b84172cdf2ef18245-1200x800.jpg';
+
+export const mockFormAction = fn(async () => ({
+  success: true as const,
+  message: 'form submitted',
+}));

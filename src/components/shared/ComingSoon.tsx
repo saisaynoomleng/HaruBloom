@@ -2,7 +2,7 @@ import { clsx, twMerge } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
-import { createNewsletter } from '@/actions/marketing/newsletter.action';
+import { createNewsletter } from '@/actions/marketing/newsletters.action';
 import { NewsletterForm } from '../forms/NewsletterForm';
 import { Button } from '../ui/button';
 import { Bounded } from './Bounded';

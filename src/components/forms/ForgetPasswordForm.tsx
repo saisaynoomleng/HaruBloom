@@ -13,7 +13,6 @@ import {
   type ResetPasswordFormInput,
   ResetPasswordFormSchema,
 } from '@/lib/zod-schema';
-import { PasswordChecker } from '../shared/PasswordChecker';
 import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,
@@ -114,11 +113,6 @@ export const ForgetPasswordForm = ({
   const email = useWatch({
     name: 'email',
     control: RequestPasswordResetForm.control,
-  });
-
-  const password = useWatch({
-    name: 'password',
-    control: ResetPasswordForm.control,
   });
 
   const handleResendRequest = async () => {
@@ -259,8 +253,6 @@ export const ForgetPasswordForm = ({
             />
 
             <FieldSeparator />
-
-            <PasswordChecker password={password} />
 
             <FieldSeparator />
 

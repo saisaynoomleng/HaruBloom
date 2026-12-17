@@ -4,12 +4,10 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { clsx, twMerge } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
-import { type SubmitHandler, useForm, useWatch } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import type { SocialProviders } from '@/lib/types';
 import { type SignUpFormInput, SignUpFormSchema } from '@/lib/zod-schema';
-import { PasswordChecker } from '../shared/PasswordChecker';
 import { SubmitButton } from '../shared/SubmitButton';
-import { UsernameChecker } from '../shared/UsernameChecker';
 import {
   Card,
   CardContent,
@@ -45,8 +43,6 @@ export const SignUpForm = ({
   });
 
   const { isSubmitting } = form.formState;
-  const username = useWatch({ name: 'username', control: form.control });
-  const password = useWatch({ name: 'password', control: form.control });
 
   const onSubmit: SubmitHandler<SignUpFormInput> = async (data) => {
     await action(data);
@@ -63,7 +59,7 @@ export const SignUpForm = ({
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="grid gap-y-4 md:grid-cols-2 md:justify-between md:gap-x-8">
+      <CardContent>
         <form
           noValidate
           className="generic-form"
@@ -120,24 +116,6 @@ export const SignUpForm = ({
 
           <SocialSignIn action={socialSignInAction} />
         </form>
-
-        <div className="hidden flex-col justify-between gap-y-4 md:flex md:gap-y-6">
-          <div className="space-y-4">
-            <p className="font-header text-fs-500 font-semibold">
-              Username Rules
-            </p>
-
-            <UsernameChecker username={username} />
-          </div>
-
-          <div className="space-y-4">
-            <p className="font-header text-fs-500 font-semibold">
-              Password Rules
-            </p>
-
-            <PasswordChecker password={password} />
-          </div>
-        </div>
       </CardContent>
 
       <CardFooter>

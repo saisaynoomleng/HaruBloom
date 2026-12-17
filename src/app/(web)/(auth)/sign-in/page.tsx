@@ -18,6 +18,7 @@ const SignInPage = (): React.JSX.Element => {
         username: data.username,
         password: data.password,
         rememberMe: data.remember,
+        callbackURL: '/user',
       },
       {
         onSuccess: () => {
@@ -34,6 +35,7 @@ const SignInPage = (): React.JSX.Element => {
     await authClient.signIn.social(
       {
         provider: strategy,
+        callbackURL: '/user',
       },
       {
         onSuccess: () => {

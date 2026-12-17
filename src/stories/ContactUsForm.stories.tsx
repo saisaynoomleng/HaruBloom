@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect, fn, screen } from 'storybook/test';
 import { ContactUsForm } from '@/components/forms/ContactUsForm';
+import { mockFormAction } from '@/lib/data/storybookMockData';
 
 const meta: Meta<typeof ContactUsForm> = {
   title: 'Forms/Shared/ContactUsForm',
@@ -16,7 +17,7 @@ const meta: Meta<typeof ContactUsForm> = {
   },
 
   args: {
-    action: fn(),
+    action: mockFormAction,
     className: 'w-100',
   },
 

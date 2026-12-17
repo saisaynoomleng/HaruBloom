@@ -9,6 +9,7 @@ import './globals.css';
 import { Toaster } from 'sonner';
 import { cn } from '@/lib/utils';
 import { SanityLive } from '@/sanity/lib/live';
+import { TooltipProvider } from '@/components/ui/tooltip';
 
 const archivo = Archivo({
   subsets: ['latin'],
@@ -57,7 +58,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       data-scroll-behavior="smooth"
     >
       <body>
-        {children}
+        <TooltipProvider>{children}</TooltipProvider>
 
         <SanityLive />
         <Toaster richColors closeButton position="top-center" duration={3000} />
