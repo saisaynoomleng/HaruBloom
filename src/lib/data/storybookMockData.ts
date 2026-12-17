@@ -187,3 +187,7 @@ export const mockFormAction = fn(async () => ({
   success: true as const,
   message: 'form submitted',
 }));
+
+export const mockImageUpload = new File(['image'], 'image.svg', {
+  type: 'image/svg',
+});

@@ -101,11 +101,8 @@ export const getFormattedYear = (input: Date | string): string => {
  * @param maxSize number
  * @returns boolean
  */
-export const isImageTooLarge = (size: number, maxSize = 1): boolean => {
-  if (size > maxSize * 1024 * 1024) return true;
-
-  return false;
-};
+export const isImageTooLarge = (size: number, maxSize = 1): boolean =>
+  size > maxSize * 1024 * 1024;
 
 /**
  * Extract image extension from the image file

@@ -1,9 +1,10 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import React, {
   type ComponentPropsWithoutRef,
   useEffect,
   useId,
+  useRef,
   useState,
 } from 'react';
 import {
@@ -11,20 +12,28 @@ import {
   Controller,
   type FieldValues,
   type Path,
+  type UseFormClearErrors,
   type UseFormSetError,
 } from 'react-hook-form';
-import { FiEdit } from 'react-icons/fi';
+import { FiEdit, FiX } from 'react-icons/fi';
+import { GoFileMedia } from 'react-icons/go';
+
 import { isImageTooLarge } from '@/lib/formatter';
 import { ALLOW_IMAGE_TYPES } from '@/lib/helper';
-import { Field, FieldLabel } from '../ui/field';
+
+import { Field, FieldDescription, FieldLabel } from '../ui/field';
 import { Input } from '../ui/input';
+import { Attachment, AttachmentGroup, AttachmentMedia } from '../ui/attachment';
 
 type FormImageInputFieldProps<T extends FieldValues> = {
   className?: string;
   name: Path<T>;
   control: Control<T>;
+
   useAs?: 'profile' | 'upload';
   setError?: UseFormSetError<T>;
+  clearErrors?: UseFormClearErrors<T>;
+
   label: string;
   description?: string;
   defaultPreview?: string;
@@ -47,13 +56,15 @@ export const FormImageInputField = <T extends FieldValues>({
   name,
   useAs = 'upload',
   setError,
+  clearErrors,
   defaultPreview,
   description,
   label,
   ...inputProps
 }: FormImageInputFieldProps<T>) => {
   const id = useId();
-  const [preview, setPreview] = useState<string>('');
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [preview, setPreview] = useState<string | null>(null);
 
   useEffect(() => {
     return () => {
@@ -70,6 +81,7 @@ export const FormImageInputField = <T extends FieldValues>({
       render={({ field, fieldState }) => {
         const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
           const file = e.target.files?.[0];
+
           if (!file) return;
 
           const reject = (message: string) => {
@@ -82,8 +94,10 @@ export const FormImageInputField = <T extends FieldValues>({
           }
 
           if (isImageTooLarge(file.size, 1)) {
-            return reject('Image size cannot exceeds 1MB.');
+            return reject('Image must be smaller than 1 MB.');
           }
+
+          clearErrors?.(name);
 
           const previewUrl = URL.createObjectURL(file);
 
@@ -91,46 +105,137 @@ export const FormImageInputField = <T extends FieldValues>({
           field.onChange(file);
         };
 
+        const handleRemove = () => {
+          setPreview(null);
+          field.onChange(null);
+
+          if (inputRef.current) {
+            inputRef.current.value = '';
+          }
+
+          clearErrors?.(name);
+        };
+
         const src = preview || defaultPreview;
 
-        return useAs === 'profile' ? (
-          <div className={twMerge(clsx('relative size-24', className))}>
-            <Input
-              {...inputProps}
-              id={id}
-              type="file"
-              accept="image/*"
-              name={field.name}
-              onBlur={field.onBlur}
-              onChange={handleChange}
-              aria-invalid={fieldState.invalid}
-              className="sr-only"
-            />
+        const fileInput = (
+          <Input
+            {...inputProps}
+            ref={inputRef}
+            id={id}
+            type="file"
+            accept={ALLOW_IMAGE_TYPES.join(',')}
+            name={field.name}
+            onBlur={field.onBlur}
+            onChange={handleChange}
+            aria-invalid={fieldState.invalid}
+            className="sr-only"
+          />
+        );
 
-            {src ? (
-              <Image
-                src={src}
-                alt="Profile preview"
-                width={96}
-                height={96}
-                unoptimized
-                className="bg-muted size-24 rounded-full"
-              />
-            ) : (
-              <div className="bg-muted size-24 rounded-full" />
-            )}
+        if (useAs === 'profile') {
+          return (
+            <div className={cn('relative size-24', className)}>
+              {fileInput}
 
+              {src ? (
+                <Image
+                  src={src}
+                  alt="Profile preview"
+                  width={96}
+                  height={96}
+                  unoptimized
+                  className="bg-muted size-24 rounded-full object-cover"
+                />
+              ) : (
+                <div className="bg-muted size-24 rounded-full" />
+              )}
+
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel htmlFor={id}>{label}</FieldLabel>
+              </Field>
+
+              <div className="absolute -right-1 -bottom-1 flex gap-1">
+                <button
+                  type="button"
+                  onClick={() => inputRef.current?.click()}
+                  className="bg-background rounded-full border p-2"
+                  aria-label="Edit image"
+                >
+                  <FiEdit aria-hidden />
+                </button>
+
+                {src && (
+                  <button
+                    type="button"
+                    onClick={handleRemove}
+                    className="bg-background rounded-full border p-2"
+                    aria-label="Remove image"
+                  >
+                    <FiX aria-hidden />
+                  </button>
+                )}
+              </div>
+
+              {fieldState.error && (
+                <p className="text-destructive text-sm">
+                  {fieldState.error.message}
+                </p>
+              )}
+            </div>
+          );
+        }
+
+        return (
+          <div className={cn('flex flex-col', className)}>
             <Field data-invalid={fieldState.invalid}>
-              <FieldLabel htmlFor={id}>{label}</FieldLabel>
-            </Field>
+              {fileInput}
 
-            <button type="button">
-              <FiEdit aria-hidden />
-              <span className="sr-only">Edit image</span>
-            </button>
+              <FieldLabel htmlFor={id}>{label}</FieldLabel>
+
+              {description && (
+                <FieldDescription>{description}</FieldDescription>
+              )}
+
+              <AttachmentGroup className="flex w-full max-w-sm">
+                <Attachment
+                  onClick={() => inputRef.current?.click()}
+                  className="h-40 rounded-lg border-2"
+                >
+                  {src ? (
+                    <AttachmentMedia variant="image" className="mx-auto w-30">
+                      <img
+                        src={src}
+                        alt="Selected image preview"
+                        className=""
+                      />
+                    </AttachmentMedia>
+                  ) : (
+                    <AttachmentMedia variant="icon" className="mx-auto">
+                      <GoFileMedia aria-hidden />
+                    </AttachmentMedia>
+                  )}
+                </Attachment>
+              </AttachmentGroup>
+
+              {src && (
+                <button
+                  type="button"
+                  onClick={handleRemove}
+                  className="text-muted-foreground hover:text-destructive flex items-center gap-1 text-sm"
+                >
+                  <FiX aria-hidden />
+                  Remove image
+                </button>
+              )}
+
+              {fieldState.error && (
+                <p className="text-destructive text-sm">
+                  {fieldState.error.message}
+                </p>
+              )}
+            </Field>
           </div>
-        ) : (
-          <div></div>
         );
       }}
     />
