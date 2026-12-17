@@ -150,7 +150,7 @@ export const UserSidebar = (): React.JSX.Element | null => {
                 alt="user profile photo"
                 width={75}
                 height={75}
-                className="mx-auto rounded-full"
+                className="mx-auto aspect-square min-w-full rounded-full"
                 loading="lazy"
                 unoptimized={isPlacehold}
               />

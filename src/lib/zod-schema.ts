@@ -157,13 +157,13 @@ export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;
 /* ================================== */
 /* ======== User Info Forms  ======== */
 /* ================================== */
-export const UpdateUserInfoFormSchema = z.object({
+export const UserInfoFormSchema = z.object({
   name: z.string(),
   username: z.string(),
-  // imageUrl: z.url().optional().nullable(),
-  // image: z.instanceof(File).optional().nullable(),
+  image: z.instanceof(File).optional().nullable(),
+  imageUrl: z.string().nullable().optional(),
 });
-export type UpdateUserInfoFormInput = z.input<typeof UpdateUserInfoFormSchema>;
+export type UserInfoFormInput = z.input<typeof UserInfoFormSchema>;
 
 export const RequestEmailChangeFormSchema = z
   .object({

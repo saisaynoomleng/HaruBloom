@@ -23,7 +23,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'lh3.googleusercontent.com' },
       {
         protocol: 'https',
-        hostname: 'store_G3EoDDVA762V4XW6.public.blob.vercel-storage.com/**',
+        hostname: 'g3eoddva762v4xw6.public.blob.vercel-storage.com/**',
       },
     ],
   },
