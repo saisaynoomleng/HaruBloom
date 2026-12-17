@@ -73,16 +73,9 @@ export const getFlashcardDetailQuery = async ({
       isFeatured: true,
       difficulty: true,
       createdAt: true,
-      type: true,
+      mode: true,
       explanation: true,
-    },
-    with: {
-      examples: {
-        columns: {
-          id: true,
-          text: true,
-        },
-      },
+      examples: true,
     },
     where: { id: flashcardId, userId },
   });

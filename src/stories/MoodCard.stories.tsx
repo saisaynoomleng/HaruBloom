@@ -18,7 +18,7 @@ const meta: Meta<typeof ModeCard> = {
 
   args: {
     className: 'w-100',
-    type: 'form',
+    type: 'image',
     detail: mockLearningModeCard,
   },
 

@@ -62,7 +62,6 @@ const SummaryDetailPage = (): React.JSX.Element => {
     title,
     overview,
     importantPoints,
-    furtherReadings,
     learningTips,
     mistakes,
     isFeatured,
@@ -186,36 +185,14 @@ const SummaryDetailPage = (): React.JSX.Element => {
         <CardContent className="space-y-4">
           <SectionTitle as="h3">Learning tips</SectionTitle>
           <ul className="flower-list">
-            {learningTips.map((tip, i) => (
-              <li key={i} className="text-fs-400">
+            {learningTips.map((tip) => (
+              <li key={tip} className="text-fs-400">
                 {tip}
               </li>
             ))}
           </ul>
         </CardContent>
       </Card>
-
-      {furtherReadings && furtherReadings.length > 0 && (
-        <Card className="dashboard-section">
-          <CardContent className="space-y-4">
-            <SectionTitle as="h3">Further Readings</SectionTitle>
-            <ul className="flower-list">
-              {furtherReadings.map((reading, i) => (
-                <li key={i} className="text-fs-400">
-                  <Link
-                    href={reading}
-                    className="decoration-accent block w-fit underline-offset-4 hover:underline"
-                    target="_blank"
-                    rel="nofollow noreferrer"
-                  >
-                    {reading}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </CardContent>
-        </Card>
-      )}
     </Bounded>
   );
 };

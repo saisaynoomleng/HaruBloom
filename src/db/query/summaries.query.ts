@@ -62,7 +62,6 @@ export const getSummaryDetailQuery = async ({
       title: true,
       overview: true,
       importantPoints: true,
-      furtherReadings: true,
       learningTips: true,
       mistakes: true,
       isFeatured: true,
