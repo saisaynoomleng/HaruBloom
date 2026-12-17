@@ -1,8 +1,52 @@
 import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { timestamps, vocabularyAddedBy } from './schema-helper';
+import { timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
 import { UserTable } from './users.schema';
+import * as z from 'zod';
+import { createInsertSchema, createSelectSchema } from 'drizzle-orm/zod';
+
+const addedBy = t.pgEnum('vocabulary_added_by', ['haru', 'user']);
+
+const partOfSpeechValues = [
+  'noun',
+  'pronoun',
+  'verb',
+  'adjective',
+  'adverb',
+  'preposition',
+  'conjunction',
+  'interjection',
+] as const;
+
+const countabilityValues = [
+  'countable',
+  'uncountable',
+  'both',
+  'not_applicable',
+];
+
+const partOfSpeech = t.pgEnum('vocabulary_part_of_speech', partOfSpeechValues);
+
+const DefinitionSchema = z.object({
+  context: z.string(),
+  english: z.string(),
+  burmese: z.string(),
+  countability: z.enum(countabilityValues).nullable(),
+});
+type Definition = z.infer<typeof DefinitionSchema>;
+
+const ExampleSchema = z.object({
+  english: z.string(),
+  burmese: z.string(),
+});
+type Example = z.infer<typeof ExampleSchema>;
+
+const WordFamilySchema = z.object({
+  name: z.string(),
+  partOfSpeech: z.enum(partOfSpeechValues),
+});
+type WordFamily = z.infer<typeof WordFamilySchema>;
 
 export const VocabularyTable = t.pgTable(
   'vocabulary',
@@ -16,13 +60,22 @@ export const VocabularyTable = t.pgTable(
       .uuid('tag_id')
       .references(() => TagTable.id, { onDelete: 'set null' }),
     name: t.varchar('name', { length: 255 }).notNull(),
-    phoneticInEnglish: t.text('phonetic_in_english').notNull(),
-    phoneticInBurmese: t.text('phonetic_in_burmese').notNull(),
-    definitionInEnglish: t.text('definition_in_english').notNull(),
-    definitionInBurmese: t.text('definition_in_burmese').notNull(),
+    partOfSpeech: partOfSpeech('part_of_speech').notNull(),
+    phoneticInEnglish: t.text('phonetic_in_english'),
+    phoneticInBurmese: t.text('phonetic_in_burmese'),
+    definitions: t
+      .jsonb('definitions')
+      .$type<Definition[]>()
+      .notNull()
+      .default(sql`'[]'::jsonb`),
+    usages: t.jsonb('usages').$type<string[]>().notNull(),
+    examples: t.jsonb('examples').$type<Example[]>().notNull(),
+    wordFamilies: t.jsonb('word_families').$type<WordFamily[]>(),
+    collocations: t.jsonb('collocations').$type<string[]>(),
+    synonyms: t.jsonb('synonyms').$type<string[]>(),
+    antonyms: t.jsonb('antonyms').$type<string[]>(),
     isFeatured: t.boolean('is_featured').notNull().default(false),
-    examples: t.jsonb('examples').$type<string[]>().notNull(),
-    addedBy: vocabularyAddedBy('added_by').notNull(),
+    addedBy: addedBy('added_by').notNull(),
     ...timestamps,
   },
   (table) => [
@@ -40,3 +93,23 @@ export type InferSelectVocabularyTable = InferSelectModel<
 export type InferInsertVocabularyTable = InferInsertModel<
   typeof VocabularyTable
 >;
+
+export const CreateVocabularySchema = createInsertSchema(VocabularyTable, {
+  definitions: z.array(DefinitionSchema),
+  usages: z.array(z.string()),
+  examples: z.array(ExampleSchema),
+  wordFamilies: z.array(WordFamilySchema),
+  collocations: z.array(z.string()),
+  synonyms: z.array(z.string()),
+  antonyms: z.array(z.string()),
+});
+
+export const SelectVocabularySchema = createSelectSchema(VocabularyTable, {
+  definitions: z.array(DefinitionSchema),
+  usages: z.array(z.string()),
+  examples: z.array(ExampleSchema),
+  wordFamilies: z.array(WordFamilySchema),
+  collocations: z.array(z.string()),
+  synonyms: z.array(z.string()),
+  antonyms: z.array(z.string()),
+});
