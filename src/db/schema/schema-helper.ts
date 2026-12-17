@@ -109,11 +109,6 @@ export const flashcardDifficulty = t.pgEnum('flashcard_difficulty', [
   'advanced',
 ]);
 
-export const vocabularyAddedBy = t.pgEnum('vocabulary_added_by', [
-  'haru',
-  'user',
-]);
-
 export const cefrLevel = t.pgEnum('cefr_level', [
   'a1',
   'a2',
@@ -122,3 +117,5 @@ export const cefrLevel = t.pgEnum('cefr_level', [
   'c1',
   'c2',
 ]);
+
+// ---- Vocabulary -------//
