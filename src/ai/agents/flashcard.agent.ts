@@ -10,7 +10,7 @@ import { ChatMessageTable, FlashcardTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import { getUserAuth } from '../../actions/auth.action';
-import { flashcardAgentPrompt } from './haru/prompt';
+import { flashcardAgentPrompt } from '../prompts/flashcard.prompts';
 
 const FlashcardOutputSchema = z.object({
   question: z

@@ -9,7 +9,7 @@ import {
 } from 'ai';
 import { headers } from 'next/headers';
 import { type NextRequest, NextResponse } from 'next/server';
-import { generateChatTitle } from '@/ai/agents/generateChatTitle.action';
+import { generateChatTitle } from '@/ai/agents/generateChatTitle.agent';
 import {
   beginInTurn,
   completeAssistantMessage,
@@ -20,7 +20,7 @@ import {
 import type { InferInsertChatTable } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { isUUID } from '@/lib/helper';
-import { Haru } from '@/ai/agents/haru/haru.agent';
+import { Haru } from '@/ai/agents/haru.agent';
 
 export const maxDuration = 60;
 

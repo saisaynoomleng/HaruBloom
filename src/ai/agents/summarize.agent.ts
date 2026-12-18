@@ -11,15 +11,11 @@ import { and, eq, inArray } from 'drizzle-orm';
 import * as z from 'zod';
 import { openai } from '@/ai/agents/agent-core';
 import db from '@/db';
-import {
-  SummaryTable,
-  SummaryVocabularyJoinTable,
-  VocabularyTable,
-} from '@/db/schema';
+import { SummaryTable, VocabularyTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import { getUserAuth } from '../../actions/auth.action';
-import { summarizeAgentPrompt } from './haru/prompt';
+import { summarizeAgentPrompt } from '../prompts/summarize.prompts';
 
 const CreateSummaryInputSchema = z.object({
   chatId: z.uuid(),

@@ -196,15 +196,4 @@ export const generateVocabularyInput = z.object({
       'The word the learner want to generate the definition, phonetic, examples for',
     ),
 });
-
-export const suggestVocabularyInput = z.object({});
-export const suggestVocabularyOutput = z.object({});
-
-export const generateVocabularyExamplesInput = z.object({});
-export const generateVocabularyExamplesOutput = z.object({});
-
-export const translateVocabularyInput = z.object({});
-export const translateVocabularyOutput = z.object({});
-
-export const compareVocabularyInput = z.object({});
-export const compareVocabularyOutput = z.object({});
+('server-only');
