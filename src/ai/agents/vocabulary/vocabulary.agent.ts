@@ -1,7 +1,7 @@
 import { stepCountIs, ToolLoopAgent } from 'ai';
 import { env } from '@/lib/env/server';
 import { openai } from '../agent-core';
-import { prompt } from './vocabulary.prompt';
+import { systemPrompt } from './vocabulary.prompts';
 import {
   compareVocabulary,
   generateVocabulary,
@@ -12,7 +12,7 @@ import {
 
 export const VocabularyCoach = new ToolLoopAgent({
   model: openai(env.MODEL_TIER_2),
-  instructions: prompt,
+  instructions: systemPrompt,
   tools: {
     generateVocabulary,
     suggestVocabulary,

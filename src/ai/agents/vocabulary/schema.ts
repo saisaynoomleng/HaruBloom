@@ -1,4 +1,10 @@
-import { countabilityValues, partOfSpeechValues } from '@/db/schema';
+import {
+  cefrValues,
+  countabilityValues,
+  difficultyValues,
+  frequencyValues,
+  partOfSpeechValues,
+} from '@/db/schema';
 import * as z from 'zod';
 
 export const generateVocabularyOutput = z.object({
@@ -165,9 +171,31 @@ export const generateVocabularyOutput = z.object({
           Vocabulary: impliation
           synonyms: explicit`,
     ),
+  level: z
+    .enum(cefrValues)
+    .describe(
+      'The CEFR proficiency level (A1–C2) most appropriate for learning and using this vocabulary.',
+    ),
+  difficulty: z
+    .enum(difficultyValues)
+    .describe(
+      'The relative learning difficulty of this vocabulary for an English learner.',
+    ),
+  frequency: z
+    .enum(frequencyValues)
+    .describe(
+      'How frequently this vocabulary is used in everyday English and real-world communication.',
+    ),
 });
+export type GenerateVocabularyResult = z.infer<typeof generateVocabularyOutput>;
 
-export const generateVocabularyInput = z.object({});
+export const generateVocabularyInput = z.object({
+  word: z
+    .string()
+    .describe(
+      'The word the learner want to generate the definition, phonetic, examples for',
+    ),
+});
 
 export const suggestVocabularyInput = z.object({});
 export const suggestVocabularyOutput = z.object({});

@@ -103,19 +103,14 @@ export const chatMessageStatus = t.pgEnum('chat_message_status', [
   'streaming',
 ]);
 
-export const flashcardDifficulty = t.pgEnum('flashcard_difficulty', [
+export const cefrValues = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const;
+export const cefrLevel = t.pgEnum('cefr_level', cefrValues);
+
+export const difficultyValues = [
   'beginner',
   'intermediate',
   'advanced',
-]);
-
-export const cefrLevel = t.pgEnum('cefr_level', [
-  'a1',
-  'a2',
-  'b1',
-  'b2',
-  'c1',
-  'c2',
-]);
+] as const;
+export const difficulty = t.pgEnum('difficulty', difficultyValues);
 
 // ---- Vocabulary -------//
