@@ -6,9 +6,9 @@ import { UserTable } from './users.schema';
 import * as z from 'zod';
 import { createInsertSchema, createSelectSchema } from 'drizzle-orm/zod';
 
-const addedBy = t.pgEnum('vocabulary_added_by', ['haru', 'user']);
+export const addedBy = t.pgEnum('vocabulary_added_by', ['haru', 'user']);
 
-const partOfSpeechValues = [
+export const partOfSpeechValues = [
   'noun',
   'pronoun',
   'verb',
@@ -19,14 +19,17 @@ const partOfSpeechValues = [
   'interjection',
 ] as const;
 
-const countabilityValues = [
+export const countabilityValues = [
   'countable',
   'uncountable',
   'both',
   'not_applicable',
 ];
 
-const partOfSpeech = t.pgEnum('vocabulary_part_of_speech', partOfSpeechValues);
+export const partOfSpeech = t.pgEnum(
+  'vocabulary_part_of_speech',
+  partOfSpeechValues,
+);
 
 const DefinitionSchema = z.object({
   context: z.string(),
@@ -60,9 +63,10 @@ export const VocabularyTable = t.pgTable(
       .uuid('tag_id')
       .references(() => TagTable.id, { onDelete: 'set null' }),
     name: t.varchar('name', { length: 255 }).notNull(),
+    contexts: t.json('contexts').$type<string[]>().notNull(),
     partOfSpeech: partOfSpeech('part_of_speech').notNull(),
-    phoneticInEnglish: t.text('phonetic_in_english'),
-    phoneticInBurmese: t.text('phonetic_in_burmese'),
+    phoneticInEnglish: t.text('phonetic_in_english').notNull(),
+    phoneticInBurmese: t.text('phonetic_in_burmese').notNull(),
     definitions: t
       .jsonb('definitions')
       .$type<Definition[]>()

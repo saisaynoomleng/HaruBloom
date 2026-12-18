@@ -184,39 +184,39 @@ export const createSummary = async (
       })
       .returning({ id: SummaryTable.id });
 
-    const vocabularyQuery =
-      output.vocabulary.length > 0
-        ? db
-            .insert(VocabularyTable)
-            .values(
-              output.vocabulary.map((vocab) => ({
-                userId: user.id,
-                name: vocab.name,
-                phoneticInEnglish: vocab.phoneticInEnglish,
-                phoneticInBurmese: vocab.phoneticInBurmese,
-                definitionInEnglish: vocab.definitionInEnglish,
-                definitionInBurmese: vocab.definitionInBurmese,
-                examples: vocab.examples,
-                addedBy: 'haru' as const,
-              })),
-            )
-            .onConflictDoNothing()
-            .returning({ id: VocabularyTable.id })
-        : null;
+    // const vocabularyQuery =
+    //   output.vocabulary.length > 0
+    //     ? db
+    //         .insert(VocabularyTable)
+    //         .values(
+    //           output.vocabulary.map((vocab) => ({
+    //             userId: user.id,
+    //             name: vocab.name,
+    //             phoneticInEnglish: vocab.phoneticInEnglish,
+    //             phoneticInBurmese: vocab.phoneticInBurmese,
+    //             definitionInEnglish: vocab.definitionInEnglish,
+    //             definitionInBurmese: vocab.definitionInBurmese,
+    //             examples: vocab.examples,
+    //             addedBy: 'haru' as const,
+    //           })),
+    //         )
+    //         .onConflictDoNothing()
+    //         .returning({ id: VocabularyTable.id })
+    //     : null;
 
-    const [summaryResult] = await db.batch([
-      summaryQuery,
-      ...(vocabularyQuery ? [vocabularyQuery] : []),
-    ]);
+    // const [summaryResult] = await db.batch([
+    //   summaryQuery,
+    //   ...(vocabularyQuery ? [vocabularyQuery] : []),
+    // ]);
 
-    const summary = summaryResult[0];
+    // const summary = summaryResult[0];
 
-    if (!summary) {
-      return {
-        success: false,
-        errorMessage: 'Cannot save summary right now, try again later.',
-      };
-    }
+    // if (!summary) {
+    //   return {
+    //     success: false,
+    //     errorMessage: 'Cannot save summary right now, try again later.',
+    //   };
+    // }
 
     if (output.vocabulary.length > 0) {
       const vocabulary = await db
@@ -234,17 +234,17 @@ export const createSummary = async (
           ),
         );
 
-      if (vocabulary.length > 0) {
-        await db
-          .insert(SummaryVocabularyJoinTable)
-          .values(
-            vocabulary.map((vocab) => ({
-              summaryId: summary.id,
-              vocabularyId: vocab.id,
-            })),
-          )
-          .onConflictDoNothing();
-      }
+      // if (vocabulary.length > 0) {
+      //   await db
+      //     .insert(SummaryVocabularyJoinTable)
+      //     .values(
+      //       vocabulary.map((vocab) => ({
+      //         summaryId: summary.id,
+      //         vocabularyId: vocab.id,
+      //       })),
+      //     )
+      //     .onConflictDoNothing();
+      // }
     }
 
     return {
