@@ -14,7 +14,6 @@ export * from './flashcards.schema';
 export * from './newsletters.schema';
 export * from './report-issues.schema';
 export * from './summaries.schema';
-export * from './summary-vocab.schema';
 export * from './tags.schema';
 export * from './testimonials.schema';
 export * from './todos.schema';

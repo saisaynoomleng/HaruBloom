@@ -1,6 +1,6 @@
 import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { timestamps } from './schema-helper';
+import { cefrLevel, difficulty, timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
 import { UserTable } from './users.schema';
 import * as z from 'zod';
@@ -51,6 +51,9 @@ const WordFamilySchema = z.object({
 });
 type WordFamily = z.infer<typeof WordFamilySchema>;
 
+export const frequencyValues = ['common', 'uncommon', 'rare'] as const;
+const frequency = t.pgEnum('vocabulary_frequency', frequencyValues);
+
 export const VocabularyTable = t.pgTable(
   'vocabulary',
   {
@@ -67,6 +70,8 @@ export const VocabularyTable = t.pgTable(
     partOfSpeech: partOfSpeech('part_of_speech').notNull(),
     phoneticInEnglish: t.text('phonetic_in_english').notNull(),
     phoneticInBurmese: t.text('phonetic_in_burmese').notNull(),
+    level: cefrLevel('level').notNull().default('a1'),
+    difficulty: difficulty('difficulty').notNull().default('beginner'),
     definitions: t
       .jsonb('definitions')
       .$type<Definition[]>()
@@ -78,6 +83,7 @@ export const VocabularyTable = t.pgTable(
     collocations: t.jsonb('collocations').$type<string[]>(),
     synonyms: t.jsonb('synonyms').$type<string[]>(),
     antonyms: t.jsonb('antonyms').$type<string[]>(),
+    frequency: frequency('frequency').notNull().default('common'),
     isFeatured: t.boolean('is_featured').notNull().default(false),
     addedBy: addedBy('added_by').notNull(),
     ...timestamps,

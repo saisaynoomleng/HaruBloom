@@ -151,13 +151,6 @@ export const relations = defineRelations(schema, (r) => ({
       from: r.SummaryTable.userId,
       to: r.UserTable.id,
     }),
-
-    vocabulary: r.many.VocabularyTable({
-      from: r.SummaryTable.id.through(r.SummaryVocabularyJoinTable.summaryId),
-      to: r.VocabularyTable.id.through(
-        r.SummaryVocabularyJoinTable.vocabularyId,
-      ),
-    }),
   },
 
   VocabularyTable: {

@@ -38,6 +38,8 @@ import { CurrentChatSetting } from './CurrentChatSetting';
 import EmptyChat from './EmptyChat';
 import { ToolActivity } from './ToolActivity';
 import UserBubble from './UserBubble';
+import { DisplayGeneratedVocabulary } from '@/ai/components/VocabularyCoach/DisplayGeneratedVocabulary';
+import type { GenerateVocabularyResult } from '@/ai/agents/vocabulary/schema';
 
 type ChatWindowProps = {
   className?: string;
@@ -164,7 +166,18 @@ const ChatWindow = ({
                                   );
                                 }
 
-                                return null;
+                              case 'tool-generateVocabulary':
+                                if (
+                                  part.state === 'output-available' &&
+                                  part.output
+                                ) {
+                                  return (
+                                    <DisplayGeneratedVocabulary
+                                      key={part.toolCallId}
+                                      {...(part.output as GenerateVocabularyResult)}
+                                    />
+                                  );
+                                }
 
                               default:
                                 return null;
