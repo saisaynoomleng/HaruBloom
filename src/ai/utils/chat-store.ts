@@ -8,7 +8,7 @@ import {
   ChatTable,
   type InferInsertChatTable,
 } from '@/db/schema';
-import type { ChatUIMessage } from './types';
+import type { ChatUIMessage } from '../types';
 
 type EnsureChatForUserProps = {
   chatId: string;

@@ -1,4 +1,4 @@
-import type { GenerateVocabularyResult } from '@/ai/agents/vocabulary/schema';
+import type { GenerateVocabularyResult } from '@/ai/schemas/vocabulary.schema';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -11,6 +11,7 @@ import {
 import { Separator } from '@/components/ui/separator';
 import { cn } from 'cn';
 import type React from 'react';
+import { IoMdFlower } from 'react-icons/io';
 
 export const DisplayGeneratedVocabulary = (
   props: GenerateVocabularyResult,
@@ -28,7 +29,7 @@ export const DisplayGeneratedVocabulary = (
   } = props;
 
   return (
-    <Card className={cn('dashboard-section text-foreground ml-4 max-w-md')}>
+    <Card className={cn('dashboard-section text-foreground text-fs-400 mx-4')}>
       <CardHeader>
         <CardTitle className="flex items-center gap-x-1 lowercase">
           <p className="font-semibold">{name}</p>
@@ -53,21 +54,40 @@ export const DisplayGeneratedVocabulary = (
         <Separator orientation="horizontal" />
 
         <div className="flower-list flex flex-col gap-y-2">
+          <p className="font-semibold">Definitions</p>
           {definitions.map((def) => (
-            <ul className="flower-list space-y-2 border p-2" key={def.burmese}>
-              <li>{def.context}</li>
-              <li>{def.english}</li>
-              <li>{def.burmese}</li>
-              <li>{def.countability}</li>
-            </ul>
+            <div className="space-y-2" key={def.burmese}>
+              <p className="flex items-center gap-x-2">
+                <span>
+                  <IoMdFlower aria-hidden className="text-accent" />
+                </span>
+                <span>{def.context}</span>
+                <span className="text-foreground/80">[{def.countability}]</span>
+              </p>
+              <div className="border-accent ml-2 space-y-2 border-l pl-4">
+                <p className="text-fs-500">{def.english}</p>
+                <p className="font-myanmar">{def.burmese}</p>
+              </div>
+            </div>
           ))}
         </div>
 
-        <div className="flex flex-col gap-y-2">
+        <Separator orientation="horizontal" />
+
+        <div className="flower-list flex flex-col gap-y-2">
+          <p className="font-semibold">Examples</p>
           {examples.map((eg) => (
             <div className="space-y-2" key={eg.burmese}>
-              <p>{eg.english}</p>
-              <p>{eg.burmese}</p>
+              <p className="flex items-center gap-x-2">
+                <span>
+                  <IoMdFlower aria-hidden className="text-accent" />
+                </span>
+              </p>
+
+              <div className="border-accent ml-2 space-y-2 border-l pl-4">
+                <p className="text-fs-500">{eg.english}</p>
+                <p className="font-myanmar">{eg.burmese}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -75,7 +95,6 @@ export const DisplayGeneratedVocabulary = (
 
       <CardFooter>
         <Button variant={'success'}>Save to Vocab Lab</Button>
-        <Button variant={'outline'}>Not now</Button>
       </CardFooter>
     </Card>
   );

@@ -1,5 +1,5 @@
 import type React from 'react';
-import { loadValidatedChatMessages } from '@/ai/chat-store';
+import { loadValidatedChatMessages } from '@/ai/utils/chat-store';
 import type { ChatUIMessage } from '@/ai/types';
 import { Bounded } from '@/components/shared/Bounded';
 import { isUUID } from '@/lib/helper';
