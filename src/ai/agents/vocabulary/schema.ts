@@ -1,0 +1,182 @@
+import { countabilityValues, partOfSpeechValues } from '@/db/schema';
+import * as z from 'zod';
+
+export const generateVocabularyOutput = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(1)
+    .describe(`The base vocabulary word in its canonical form.`),
+  contexts: z
+    .array(
+      z.string().describe(
+        `Contextual explanations of the vocabulary in Burmese.
+     `,
+      ),
+    )
+    .describe(
+      `Array of min length of 1 and max length of 5 of contextual explanations in Burmese
+      For eg:
+        Vocabulary: implication
+        Contexts: 
+          - နောက်ဆက်တွဲ အကျိုးသက်ရောက်မှု 
+          - သွယ်၀ိုက်ဆိုလိုချက် 
+          - ပါ၀င်ပတ်သက်ကြောင်းညွှန်ပြခြင်း`,
+    )
+    .min(1)
+    .max(5),
+  partOfSpeech: z
+    .enum(partOfSpeechValues)
+    .describe(
+      'a group of words that share the same grammatical function and properties in a sentence. For eg. noun, verbs, adjective, etc.',
+    ),
+  phoneticInEnglish: z
+    .string()
+    .describe(
+      'The standard IPA (International Phonetic Alphabet) transcription of the vocabulary pronunciation. Example: /ˈæp.əl/ for "apple", /ˈbjuː.tɪ.fəl/ for "beautiful".',
+    ),
+  phoneticInBurmese: z
+    .string()
+    .describe(
+      `A simplified pronunciation guide written using the learner’s native language script (Burmese for Burmese learners). It should approximate how the English word sounds, making it easy for non-English speakers to pronounce. Example: "apple" → "အဲပ်-ပလ်", "beautiful" → "ဗျူး-တီ-ဖုလ်".`,
+    ),
+  definitions: z
+    .array(
+      z.object({
+        context: z.string().describe(
+          `A short label describing the particular meaning or situation.
+            For eg:
+              Vocabulary: implication
+              context: Possible future effect`,
+        ),
+        english: z.string()
+          .describe(`A clear English definition of this particular meaning.
+            For eg:
+              Vocabulary: implication
+              english: a possible future effect or result of an action, event, decision etc`),
+        burmese: z.string()
+          .describe(`An accurate Burmese translation or explanation of this meaning.
+          For eg:
+            Vocabulary: implication
+            burmese: လုပ်ရပ်တစ်ခု သို့မဟုတ် ဆုံးဖြတ်ချက်တစ်ခုကြောင့် ဖြစ်လာနိုင်သော အကျိုးဆက်။`),
+        countability: z
+          .enum(countabilityValues)
+          .describe(
+            `countablilty of the nouns, 
+          For eg:
+            Vocabulary: implication
+            countabilty: 'countable'`,
+          )
+          .nullable(),
+      }),
+    )
+    .describe(
+      'array of min length of 1 and max length of 5 of the different vocabulary definitions or meanings',
+    )
+    .min(1)
+    .max(5),
+  usages: z
+    .array(z.string().describe('usage of the vocabulary'))
+    .min(1)
+    .max(5)
+    .describe(
+      `array of min length of 1 and max length of 5 of usages for the particular vocabulary.
+        For eg:
+          Vocabulary: implication
+          usages:
+            - implications of something
+            - implications for somebody/something
+            - consider/discuss/examine the implications`,
+    ),
+  examples: z
+    .array(
+      z.object({
+        english: z.string().describe(`Example of the vocabulary in English.
+          For eg:
+            Vocabulary: implication
+            english: This election has profound implications for the future of U.S. democracy.`),
+        burmese: z.string().describe(`Example of the vocabulary in Burmese. 
+          For eg:
+            Vocabulary: implication
+            burmese: ဒီ‌ရွေးကောက်ပွဲဟာ အမေရိကန် ဒီမိုက‌ရေစီရဲ့ အနာဂတ်အတွက် နက်ရှိုင်းတဲ့ အကျိုးသက်ရောက်မှုတွေရှိတယ်`),
+      }),
+    )
+    .min(1)
+    .max(5)
+    .describe(
+      'array of min length of 1 and max length of 5 of vocabluary examples pair in both English and Burmese',
+    ),
+  wordFamilies: z
+    .array(
+      z.object({
+        name: z.string().describe(
+          `The actual word family
+              For eg:
+                Vocabulary: implication
+                name: imply`,
+        ),
+        partOfSpeech: z
+          .enum(partOfSpeechValues)
+          .describe(
+            'a group of words that share the same grammatical function and properties in a sentence. For eg. noun, verbs, adjective, etc.',
+          ),
+      }),
+    )
+    .max(5)
+    .describe('array of max length of 5 of vocabulary families'),
+  collocations: z
+    .array(
+      z.string().describe(`Collocation of the vocabulary.
+      For eg:
+        Vocabulary: implication
+        collocation: constitutional implications`),
+    )
+    .describe(
+      `array of min length of 1 and max length of 6 of collocations of the vocabulary.
+        For eg:
+          Vocabulary: implication
+          collocations: 
+            - profound implications
+            - far-reaching implications
+            - constitutional implications
+            - possible implications`,
+    )
+    .min(1)
+    .max(6),
+  synonyms: z
+    .array(z.string().describe('synonym of the vocabulary'))
+    .max(5)
+    .describe(
+      `array of max length of 5 of synonyms of the vocabulary.
+        For eg:
+          Vocabulary: impliation
+          synonyms: 
+            - consequence 
+            - remification 
+            - suggestion 
+            - insinuation`,
+    ),
+  antonyms: z
+    .array(z.string().describe('antonym of the vocabulary'))
+    .max(5)
+    .describe(
+      `array of max length of 5 of antonyms of the vocabulary.
+        For eg:
+          Vocabulary: impliation
+          synonyms: explicit`,
+    ),
+});
+
+export const generateVocabularyInput = z.object({});
+
+export const suggestVocabularyInput = z.object({});
+export const suggestVocabularyOutput = z.object({});
+
+export const generateVocabularyExamplesInput = z.object({});
+export const generateVocabularyExamplesOutput = z.object({});
+
+export const translateVocabularyInput = z.object({});
+export const translateVocabularyOutput = z.object({});
+
+export const compareVocabularyInput = z.object({});
+export const compareVocabularyOutput = z.object({});
