@@ -2,7 +2,7 @@ import { cn } from 'cn';
 import { CiCircleCheck } from 'react-icons/ci';
 import { GiEmptyHourglass } from 'react-icons/gi';
 import { MdOutlineErrorOutline } from 'react-icons/md';
-import { getToolActivity } from '@/ai/toolActivity';
+import { getToolActivity } from '@/ai/utils/toolActivity';
 import type { ChatUIMessage } from '@/ai/types';
 import { Spinner } from '@/components/ui/spinner';
 import {

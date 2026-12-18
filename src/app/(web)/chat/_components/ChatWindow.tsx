@@ -33,13 +33,11 @@ import { CreateFlashCardButton } from '@/components/user/CreateFlashcardButton';
 import { queryKeys } from '@/lib/queryKeys';
 import type { ChatMode } from '@/lib/types';
 import ChatForm from './ChatForm';
-import { ChatModeSelector } from './ChatModeSelector';
-import { CurrentChatSetting } from './CurrentChatSetting';
 import EmptyChat from './EmptyChat';
 import { ToolActivity } from './ToolActivity';
 import UserBubble from './UserBubble';
 import { DisplayGeneratedVocabulary } from '@/ai/components/VocabularyCoach/DisplayGeneratedVocabulary';
-import type { GenerateVocabularyResult } from '@/ai/agents/vocabulary/schema';
+import type { GenerateVocabularyResult } from '@/ai/schemas/vocabulary.schema';
 
 type ChatWindowProps = {
   className?: string;
@@ -95,16 +93,11 @@ const ChatWindow = ({
           clsx('relative flex h-full min-h-0 flex-col gap-y-2', className),
         )}
       >
-        <div className="flex min-w-full items-center justify-between gap-x-2 p-2">
-          <CurrentChatSetting />
-          <ChatModeSelector />
-        </div>
-
         {messages.length === 0 ? (
           <EmptyChat />
         ) : (
           <MessageScroller className="min-h-0 flex-1">
-            <MessageScrollerViewport className="h-full overflow-y-auto overscroll-contain">
+            <MessageScrollerViewport className="h-full overflow-y-auto overscroll-contain pb-4">
               <MessageScrollerContent aria-busy={haruThinking}>
                 {messages.map((message) => {
                   if (message.role === 'user')

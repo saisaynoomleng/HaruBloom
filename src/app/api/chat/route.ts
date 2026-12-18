@@ -16,7 +16,7 @@ import {
   ensureChatForUser,
   loadValidatedChatMessages,
   setChatTitleIfEmpty,
-} from '@/ai/chat-store';
+} from '@/ai/utils/chat-store';
 import type { InferInsertChatTable } from '@/db/schema';
 import { auth } from '@/lib/auth';
 import { isUUID } from '@/lib/helper';
