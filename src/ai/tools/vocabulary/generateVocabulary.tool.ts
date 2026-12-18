@@ -1,17 +1,11 @@
-'server-only';
-
 import { generateText, Output, tool } from 'ai';
+import { env } from '@/lib/env/server';
+import { openai } from '@/ai/agents/agent-core';
+import { generateVocabularyPrompt } from '@/ai/prompts/vocabulary.prompts';
 import {
-  compareVocabularyInput,
-  generateVocabularyExamplesInput,
   generateVocabularyInput,
   generateVocabularyOutput,
-  suggestVocabularyInput,
-  translateVocabularyInput,
-} from './schema';
-import { openai } from '../agent-core';
-import { env } from '@/lib/env/server';
-import { generateVocabularyPrompt } from './vocabulary.prompts';
+} from '@/ai/schemas/vocabulary.schema';
 
 export const generateVocabulary = tool({
   description: `
@@ -40,25 +34,4 @@ export const generateVocabulary = tool({
 
     return result.output;
   },
-});
-
-export const suggestVocabulary = tool({
-  description: 'suggest vocabulary with questions, answers and examples',
-  inputSchema: suggestVocabularyInput,
-  execute: async () => {},
-});
-
-export const generateVocabularyExamples = tool({
-  description: 'provide examples for a particular vocabulary',
-  inputSchema: generateVocabularyExamplesInput,
-});
-
-export const translateVocabulary = tool({
-  description: 'translate vocabulary to the prefferred language.',
-  inputSchema: translateVocabularyInput,
-});
-
-export const compareVocabulary = tool({
-  description: 'compare different vocabulary',
-  inputSchema: compareVocabularyInput,
 });
