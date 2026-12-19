@@ -4,7 +4,7 @@ import { openai } from '@/ai/agents/agent-core';
 import { generateVocabularyPrompt } from '@/ai/prompts/vocabulary.prompts';
 import {
   generateVocabularyInput,
-  generateVocabularyOutput,
+  GenerateVocabularyOutput,
 } from '@/ai/schemas/vocabulary.schema';
 
 export const generateVocabulary = tool({
@@ -28,7 +28,7 @@ export const generateVocabulary = tool({
       instructions: generateVocabularyPrompt,
       output: Output.object({
         name: 'generate_vocabulary',
-        schema: generateVocabularyOutput,
+        schema: GenerateVocabularyOutput,
       }),
     });
 
