@@ -7,7 +7,7 @@ import {
 } from '@/db/schema';
 import * as z from 'zod';
 
-export const generateVocabularyOutput = z.object({
+export const GenerateVocabularyOutput = z.object({
   name: z
     .string()
     .trim()
@@ -187,7 +187,7 @@ export const generateVocabularyOutput = z.object({
       'How frequently this vocabulary is used in everyday English and real-world communication.',
     ),
 });
-export type GenerateVocabularyResult = z.infer<typeof generateVocabularyOutput>;
+export type GenerateVocabularyResult = z.infer<typeof GenerateVocabularyOutput>;
 
 export const generateVocabularyInput = z.object({
   word: z

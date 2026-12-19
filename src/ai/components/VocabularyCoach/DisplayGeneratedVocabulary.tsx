@@ -1,3 +1,6 @@
+'use client';
+
+import { useSaveVocabulary } from '@/ai/hooks/useSaveVocabulary.hook';
 import type { GenerateVocabularyResult } from '@/ai/schemas/vocabulary.schema';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,9 +17,9 @@ import type React from 'react';
 import { IoMdFlower } from 'react-icons/io';
 
 export const DisplayGeneratedVocabulary = (
-  props: GenerateVocabularyResult,
+  data: GenerateVocabularyResult,
 ): React.JSX.Element => {
-  console.dir(props, { depth: null });
+  const saveAction = useSaveVocabulary();
 
   const {
     name,
@@ -26,7 +29,7 @@ export const DisplayGeneratedVocabulary = (
     phoneticInEnglish,
     definitions,
     examples,
-  } = props;
+  } = data;
 
   return (
     <Card className={cn('dashboard-section text-foreground text-fs-400 mx-4')}>
@@ -62,7 +65,14 @@ export const DisplayGeneratedVocabulary = (
                   <IoMdFlower aria-hidden className="text-accent" />
                 </span>
                 <span>{def.context}</span>
-                <span className="text-foreground/80">[{def.countability}]</span>
+                <span
+                  className={cn(
+                    'text-foreground/80',
+                    def.countability === 'not_applicable' && 'hidden',
+                  )}
+                >
+                  [{def.countability}]
+                </span>
               </p>
               <div className="border-accent ml-2 space-y-2 border-l pl-4">
                 <p className="text-fs-500">{def.english}</p>
@@ -94,7 +104,12 @@ export const DisplayGeneratedVocabulary = (
       </CardContent>
 
       <CardFooter>
-        <Button variant={'success'}>Save to Vocab Lab</Button>
+        <Button
+          variant={'success'}
+          onClick={async () => await saveAction.mutateAsync(data)}
+        >
+          Save to Vocab Lab
+        </Button>
       </CardFooter>
     </Card>
   );
