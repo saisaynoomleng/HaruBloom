@@ -14,7 +14,7 @@ import {
   CreateTodoFormSchema,
   type EditTodoFormInput,
   EditTodoFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
 
 type GetTodosProps = {

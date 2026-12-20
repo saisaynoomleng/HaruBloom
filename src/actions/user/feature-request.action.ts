@@ -9,7 +9,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type FeatureRequestFormInput,
   FeatureRequestFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
 
 export const createFeatureRequest = async (

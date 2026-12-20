@@ -7,7 +7,7 @@ import { SignInForm } from '@/components/forms/SignInForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { authClient } from '@/lib/auth-client';
 import type { SocialProviders } from '@/lib/types';
-import type { SignInFormInput } from '@/lib/zod-schema';
+import type { SignInFormInput } from '@/lib/validations.schema';
 
 const SignInPage = (): React.JSX.Element => {
   const router = useRouter();

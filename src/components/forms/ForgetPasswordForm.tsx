@@ -12,7 +12,7 @@ import {
   RequestPasswordResetFormSchema,
   type ResetPasswordFormInput,
   ResetPasswordFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,

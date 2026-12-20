@@ -18,7 +18,7 @@ import {
   CreateBloomlistFormSchema,
   type EditBloomlistFormInput,
   EditBloomlistFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
 
 export const getBloomlists = async (

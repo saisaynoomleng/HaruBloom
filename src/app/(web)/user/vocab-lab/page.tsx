@@ -96,9 +96,9 @@ const VocabLab = (): React.JSX.Element => {
         </div>
       </div>
 
-      <CreateVocabularyForm
+      {/* <CreateVocabularyForm
         action={async (data) => createAction.mutateAsync(data)}
-      />
+      /> */}
 
       {isPending ? (
         <VocabularySkeleton />

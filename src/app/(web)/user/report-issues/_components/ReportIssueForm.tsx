@@ -11,7 +11,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type ReportIssueFormInput,
   ReportIssueFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormTextField } from '@/components/forms/FormTextField';
 import { FormSelectField } from '@/components/forms/FormSelectField';
 import { FormTextareaField } from '@/components/forms/FormTextareaField';

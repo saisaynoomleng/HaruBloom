@@ -79,8 +79,8 @@ export const VocabularyCard = ({
         </CardDescription>
       </CardHeader>
 
-      <CardContent className="flex flex-col gap-y-2">
-        <ul className="flower-list">
+      <CardContent>
+        <ul className="flower-list flex flex-col gap-y-2">
           {contexts.map((context) => (
             <li key={context} className="font-myanmar">
               {context}
@@ -101,7 +101,7 @@ export const VocabularyCard = ({
               phoneticInEnglish,
 
               isFeatured,
-              examples,
+            examples,
             }}
           /> */}
 
@@ -109,18 +109,20 @@ export const VocabularyCard = ({
             <Link href={`/user/vocab-lab/${id}`}>Detail</Link>
           </Button>
 
-          <TagSelector
-            tagId={tagId}
-            addAction={async (tagId) =>
-              addTagAction.mutateAsync({
-                tagId,
-                id,
-              })
-            }
-            removeAction={async () => removeTagAction.mutateAsync(id)}
-          />
+          <div className="flex gap-x-2">
+            <TagSelector
+              tagId={tagId}
+              addAction={async (tagId) =>
+                addTagAction.mutateAsync({
+                  tagId,
+                  id,
+                })
+              }
+              removeAction={async () => removeTagAction.mutateAsync(id)}
+            />
 
-          <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
+            <DeleteEntry action={async () => deleteAction.mutateAsync(id)} />
+          </div>
         </div>
 
         <p className="self-end">

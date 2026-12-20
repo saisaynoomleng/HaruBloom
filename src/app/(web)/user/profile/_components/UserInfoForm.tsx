@@ -8,7 +8,10 @@ import { type SubmitHandler, useForm } from 'react-hook-form';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
-import { type UserInfoFormInput, UserInfoFormSchema } from '@/lib/zod-schema';
+import {
+  type UserInfoFormInput,
+  UserInfoFormSchema,
+} from '@/lib/validations.schema';
 import { FormTextField } from '@/components/forms/FormTextField';
 import { FormImageInputField } from '@/components/forms/FormImageInputField';
 import type { ActionResponse } from '@/lib/types';

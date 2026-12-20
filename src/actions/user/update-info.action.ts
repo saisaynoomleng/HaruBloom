@@ -1,7 +1,10 @@
 'use server';
 
 import type { ActionResponse } from '@/lib/types';
-import { UserInfoFormSchema, type UserInfoFormInput } from '@/lib/zod-schema';
+import {
+  UserInfoFormSchema,
+  type UserInfoFormInput,
+} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
 import { auth } from '@/lib/auth';
 import { handleImageUpload } from '../image-upload.action';

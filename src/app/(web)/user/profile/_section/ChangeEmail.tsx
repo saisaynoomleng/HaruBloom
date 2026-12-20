@@ -8,7 +8,7 @@ import { authClient } from '@/lib/auth-client';
 import type {
   ChangeEmailFormInput,
   RequestChangeEmailFormInput,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 
 export const UserProfileChangeEmail = ({
   oldEmail,

@@ -14,7 +14,7 @@ import {
   ChangeEmailFormSchema,
   type RequestChangeEmailFormInput,
   RequestEmailChangeFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormOTPField } from '../../FormOTPField';
 import { FormTextField } from '../../FormTextField';
 

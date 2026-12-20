@@ -14,7 +14,7 @@ import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
 import {
   type VocabularyFormInput,
   VocabularyFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
 
 export const getAllVocabulary = async ({

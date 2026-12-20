@@ -54,3 +54,8 @@ export type ChatStyle = 'gentle' | 'detailed' | 'strict';
 export type ChatDifficulty = 'beginner' | 'intermediate' | 'advanced';
 
 export type CEFRLevel = 'a1' | 'a2' | 'b1' | 'b2' | 'c1' | 'c2';
+
+export type FormSelectList = {
+  label: string;
+  value: string;
+};

@@ -20,7 +20,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type EditBloomlistFormInput,
   EditBloomlistFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormTextField } from '../../FormTextField';
 
 type EditBloomlistFormProps = {

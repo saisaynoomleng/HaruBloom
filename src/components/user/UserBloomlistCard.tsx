@@ -4,7 +4,7 @@ import type React from 'react';
 import { MdOutlineFormatListBulleted } from 'react-icons/md';
 import { formatDateUS } from '@/lib/formatter';
 import type { ActionResponse } from '@/lib/types';
-import type { EditBloomlistFormInput } from '@/lib/zod-schema';
+import type { EditBloomlistFormInput } from '@/lib/validations.schema';
 import { DeleteEntry } from '../crud/DeleteEntry';
 import { EditBloomlistForm } from '../forms/user/bloomlist/EditBloomlistForm';
 import { Button } from '../ui/button';

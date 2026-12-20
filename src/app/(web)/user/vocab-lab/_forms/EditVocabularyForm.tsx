@@ -10,7 +10,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type VocabularyFormInput,
   VocabularyFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { VocabularyForm } from './VocabularyForm';
 
 type EditVocabularyFormProps = {
@@ -30,8 +30,6 @@ export const EditVocabularyForm = ({
     name: vocabulary.name ?? '',
     phoneticInEnglish: vocabulary.phoneticInEnglish ?? '',
     phoneticInBurmese: vocabulary.phoneticInBurmese ?? '',
-    definitionInBurmese: vocabulary.definitionInBurmese ?? '',
-    definitionInEnglish: vocabulary.definitionInEnglish ?? '',
     isFeatured: vocabulary.isFeatured ?? false,
     examples: [...vocabulary.examples],
   };
