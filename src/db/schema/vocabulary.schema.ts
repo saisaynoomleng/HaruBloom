@@ -52,7 +52,7 @@ const WordFamilySchema = z.object({
 type WordFamily = z.infer<typeof WordFamilySchema>;
 
 export const frequencyValues = ['common', 'uncommon', 'rare'] as const;
-const frequency = t.pgEnum('vocabulary_frequency', frequencyValues);
+export const frequency = t.pgEnum('vocabulary_frequency', frequencyValues);
 
 export const VocabularyTable = t.pgTable(
   'vocabulary',
