@@ -11,7 +11,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type TestimonialFormInput,
   TestimonialFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormTextField } from '@/components/forms/FormTextField';
 import { FormTextareaField } from '@/components/forms/FormTextareaField';
 

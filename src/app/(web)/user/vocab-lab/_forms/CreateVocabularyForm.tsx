@@ -11,7 +11,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type VocabularyFormInput,
   VocabularyFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { VocabularyForm } from './VocabularyForm';
 
 type CreateVocabularyFormProps = {

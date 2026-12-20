@@ -88,29 +88,38 @@ const VocabDetailPage = (): React.JSX.Element | null => {
 
         <div className="space-y-2">
           <p>{data.phoneticInEnglish}</p>
-          <p>{data.phoneticInBurmese}</p>
+          <p className="font-myanmar">{data.phoneticInBurmese}</p>
         </div>
 
         <ul className="flower-list flex flex-col gap-y-2">
           {data.contexts.map((context) => (
-            <li key={context}>{context}</li>
+            <li key={context} className="font-myanmar">
+              {context}
+            </li>
           ))}
         </ul>
 
         <div className="flex items-center gap-x-2">
           <p>
-            Learning Difficulty:{' '}
+            Difficulty:{' '}
             <span className="text-accent capitalize">{data.difficulty}</span>
           </p>
 
           <p>
-            Frequency of usage in real-world conversation:{' '}
+            Usage:{' '}
             <span className="text-accent capitalize">{data.frequency}</span>
           </p>
 
           <p>
-            CEFR Proficiency:{' '}
+            English Level:{' '}
             <span className="text-accent capitalize">{data.level}</span>
+          </p>
+
+          <p>
+            Added By:{' '}
+            <span className="text-accent capitalize">
+              {data.addedBy === 'haru' ? 'Haru' : 'You'}
+            </span>
           </p>
         </div>
       </div>
@@ -252,7 +261,7 @@ const VocabDetailPage = (): React.JSX.Element | null => {
         <Card className="dashboard-section text-fs-400">
           <CardHeader>
             <CardTitle className="capitalize">
-              <p>Synonyms</p>
+              <p>Antonyms</p>
             </CardTitle>
           </CardHeader>
 

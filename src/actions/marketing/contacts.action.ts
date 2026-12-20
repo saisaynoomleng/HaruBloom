@@ -6,7 +6,10 @@ import { ContactTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
 import { resend } from '@/lib/resend';
 import type { ActionResponse } from '@/lib/types';
-import { type ContactsFormInput, ContactsFormSchema } from '@/lib/zod-schema';
+import {
+  type ContactsFormInput,
+  ContactsFormSchema,
+} from '@/lib/validations.schema';
 
 export const createContactUs = async (
   data: ContactsFormInput,

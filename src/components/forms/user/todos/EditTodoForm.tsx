@@ -22,7 +22,7 @@ import {
   type EditTodoFormInput,
   type EditTodoFormOutput,
   EditTodoFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormDateField } from '../../FormDateField';
 import { FormSelectField } from '../../FormSelectField';
 import { FormTextareaField } from '../../FormTextareaField';

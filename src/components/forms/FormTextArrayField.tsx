@@ -48,8 +48,8 @@ export const FormTextArrayField = <T extends FieldValues>({
         };
 
         return (
-          <Field data-invalie={fieldState.invalid}>
-            <FieldLabel className="capitalize">{label}</FieldLabel>
+          <Field data-invalid={fieldState.invalid}>
+            <FieldLabel>{label}</FieldLabel>
             {description && <FieldDescription>{description}</FieldDescription>}
 
             <div className="flex flex-col gap-y-2">

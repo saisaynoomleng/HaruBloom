@@ -14,7 +14,7 @@ import {
   CreateBloomTagFormSchema,
   type EditBloomTagFormInput,
   EditBloomTagFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
 
 export const getUserTags = async () => {

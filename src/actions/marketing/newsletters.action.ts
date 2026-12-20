@@ -9,7 +9,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type NewsletterFormInput,
   NewsletterFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 
 export const createNewsletter = async (
   data: NewsletterFormInput,

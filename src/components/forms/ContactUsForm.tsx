@@ -6,7 +6,10 @@ import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import type { ActionResponse } from '@/lib/types';
-import { type ContactsFormInput, ContactsFormSchema } from '@/lib/zod-schema';
+import {
+  type ContactsFormInput,
+  ContactsFormSchema,
+} from '@/lib/validations.schema';
 import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,

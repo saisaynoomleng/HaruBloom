@@ -19,7 +19,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type EditBloomTagFormInput,
   EditBloomTagFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormColorField } from '../../FormColorField';
 import { FormTextField } from '../../FormTextField';
 

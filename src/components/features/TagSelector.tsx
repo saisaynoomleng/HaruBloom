@@ -56,7 +56,7 @@ const TagSelector = ({
         className="flex items-center gap-x-2 rounded-lg border pl-2"
         style={{ borderColor: currentTag?.colorCode }}
       >
-        <p>Bloom Tag: {currentTag?.name}</p>
+        <p>{currentTag?.name}</p>
         <Button
           variant="destructive"
           className={className}

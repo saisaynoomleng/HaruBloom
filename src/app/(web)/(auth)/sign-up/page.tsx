@@ -7,7 +7,7 @@ import { SignUpForm } from '@/components/forms/SignUpForm';
 import { Bounded } from '@/components/shared/Bounded';
 import { authClient } from '@/lib/auth-client';
 import type { SocialProviders } from '@/lib/types';
-import type { SignUpFormInput } from '@/lib/zod-schema';
+import type { SignUpFormInput } from '@/lib/validations.schema';
 
 const SignUpPage = (): React.JSX.Element => {
   const router = useRouter();

@@ -22,7 +22,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type CreateBloomlistFormInput,
   CreateBloomlistFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormTextField } from '../../FormTextField';
 
 type CreateBloomlistFormProps = {

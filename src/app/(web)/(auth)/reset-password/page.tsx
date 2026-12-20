@@ -10,7 +10,7 @@ import type {
   CheckVerificationFormInput,
   RequestPasswordResetFormInput,
   ResetPasswordFormInput,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 
 const ResetPasswordPage = (): React.JSX.Element => {
   const router = useRouter();

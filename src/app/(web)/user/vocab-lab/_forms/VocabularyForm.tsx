@@ -20,8 +20,10 @@ import {
 } from '@/components/ui/dialog';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import type { VocabularyFormInput } from '@/lib/zod-schema';
+import type { VocabularyFormInput } from '@/lib/validations.schema';
 import { FormTextArrayField } from '@/components/forms/FormTextArrayField';
+import { FormSelectField } from '@/components/forms/FormSelectField';
+import type { FormSelectList } from '@/lib/types';
 
 type VocabularyFormProps = {
   className?: string;
@@ -42,11 +44,31 @@ export const VocabularyForm = ({
 }: VocabularyFormProps) => {
   const { isSubmitting } = form.formState;
 
+  const PartOfSpeechList: FormSelectList[] = [
+    { label: 'Noun', value: 'noun' },
+    { label: 'Pronoun', value: 'pronoun' },
+    { label: 'Verb', value: 'verb' },
+    { label: 'Adjective', value: 'adjective' },
+    { label: 'Adverb', value: 'adverb' },
+    { label: 'Preposition', value: 'preposition' },
+    { label: 'Conjunction', value: 'conjunction' },
+    { label: 'Interjection', value: 'interjection' },
+  ];
+
+  const DifficultyList: FormSelectList[] = [
+    { label: 'Beginner', value: 'beginner' },
+    { label: 'Intermediate', value: 'intermediate' },
+    { label: 'Advanced', value: 'advanced' },
+  ];
+
   return (
     <DialogContent>
       <form
         noValidate
-        className={cn('generic-form', className)}
+        className={cn(
+          'generic-form h-[80vh] gap-y-6 overflow-y-auto',
+          className,
+        )}
         onSubmit={form.handleSubmit(onSubmit)}
       >
         <DialogHeader>
@@ -84,8 +106,24 @@ export const VocabularyForm = ({
           name="contexts"
           control={form.control}
           addLabel="Add new Definition"
-          description="Add definition in Burmese"
-          label="Definitions"
+          label="Burmese Definitions"
+        />
+
+        <FormSelectField
+          selectList={PartOfSpeechList}
+          label="Part of Speech"
+          description="a group of words that share the same grammatical function and properties in a sentence."
+          name="partOfSpeech"
+          control={form.control}
+          placeholder="Select Part Of Speech"
+        />
+
+        <FormSelectField
+          selectList={DifficultyList}
+          label="Difficulty Levels"
+          name="difficulty"
+          control={form.control}
+          placeholder="Select level of difficulty"
         />
 
         <Field orientation={'horizontal'}>

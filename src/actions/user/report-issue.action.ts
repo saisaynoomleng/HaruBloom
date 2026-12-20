@@ -9,7 +9,7 @@ import type { ActionResponse } from '@/lib/types';
 import {
   type ReportIssueFormInput,
   ReportIssueFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
 import { handleImageUpload } from '../image-upload.action';
 

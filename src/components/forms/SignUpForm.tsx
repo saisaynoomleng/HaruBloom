@@ -6,7 +6,10 @@ import Link from 'next/link';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import type { SocialProviders } from '@/lib/types';
-import { type SignUpFormInput, SignUpFormSchema } from '@/lib/zod-schema';
+import {
+  type SignUpFormInput,
+  SignUpFormSchema,
+} from '@/lib/validations.schema';
 import { SubmitButton } from '../shared/SubmitButton';
 import {
   Card,

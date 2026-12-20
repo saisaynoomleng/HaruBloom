@@ -17,7 +17,7 @@ import { Field } from '@/components/ui/field';
 import {
   type ChangePasswordFormInput,
   ChangePasswordFormSchema,
-} from '@/lib/zod-schema';
+} from '@/lib/validations.schema';
 import { FormTextField } from '../../FormTextField';
 
 type ChangePasswordFormProps = {
