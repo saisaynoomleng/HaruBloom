@@ -22,16 +22,16 @@ import {
   useAddTagToVocabulary,
   useRemoveTagFromVocabulary,
 } from '../_hooks/useVocabularyTagMutation';
+import type { ChatDifficulty } from '@/lib/types';
 
 type VocabularyCardProps = {
   className?: string;
   name: string;
   phoneticInEnglish: string;
   phoneticInBurmese: string;
-  definitionInEnglish: string;
-  definitionInBurmese: string;
+  contexts: string[];
   isFeatured?: boolean;
-  examples: string[];
+  difficulty: ChatDifficulty;
   addedBy?: 'haru' | 'user';
   id: string;
   tagId?: string | null;
@@ -42,11 +42,9 @@ export const VocabularyCard = ({
   name,
   phoneticInBurmese,
   phoneticInEnglish,
-  definitionInBurmese,
-  definitionInEnglish,
+  contexts,
   isFeatured,
   addedBy,
-  examples,
   id,
   tagId,
 }: VocabularyCardProps): React.JSX.Element => {
@@ -80,25 +78,18 @@ export const VocabularyCard = ({
       </CardHeader>
 
       <CardContent className="flex flex-col gap-y-2">
-        <div className="space-y-2">
-          <p>{definitionInEnglish}</p>
-          <p className="font-myanmar text-fs-300">{definitionInBurmese}</p>
-        </div>
-
-        <div className="space-y-2">
-          <p className="font-semibold">Examples</p>
-
-          <ul className="flower-list">
-            {examples.map((e, i) => (
-              <li key={i}>{e}</li>
-            ))}
-          </ul>
-        </div>
+        <ul className="flower-list">
+          {contexts.map((context) => (
+            <li key={context} className="font-myanmar">
+              {context}
+            </li>
+          ))}
+        </ul>
       </CardContent>
 
       <CardFooter className="flex flex-col gap-y-2">
         <div className="flex min-w-full justify-between gap-x-2">
-          <EditVocabularyForm
+          {/* <EditVocabularyForm
             action={async (data) =>
               await editAction.mutateAsync({ id, ...data })
             }
@@ -106,12 +97,11 @@ export const VocabularyCard = ({
               name,
               phoneticInBurmese,
               phoneticInEnglish,
-              definitionInBurmese,
-              definitionInEnglish,
+
               isFeatured,
               examples,
             }}
-          />
+          /> */}
 
           <TagSelector
             tagId={tagId}

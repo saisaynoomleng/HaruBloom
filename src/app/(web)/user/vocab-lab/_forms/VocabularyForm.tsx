@@ -21,6 +21,7 @@ import {
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import type { VocabularyFormInput } from '@/lib/zod-schema';
+import { FormTextArrayField } from '@/components/forms/FormTextArrayField';
 
 type VocabularyFormProps = {
   className?: string;
@@ -40,22 +41,6 @@ export const VocabularyForm = ({
   setOpen,
 }: VocabularyFormProps) => {
   const { isSubmitting } = form.formState;
-
-  const examples = useWatch({ control: form.control, name: 'examples' });
-
-  const addExample = () => {
-    form.setValue('examples', [...examples, ''], {
-      shouldDirty: true,
-    });
-  };
-
-  const removeExample = (index: number) => {
-    form.setValue(
-      'examples',
-      examples.filter((_, i) => i !== index),
-      { shouldDirty: true },
-    );
-  };
 
   return (
     <DialogContent>
@@ -89,58 +74,19 @@ export const VocabularyForm = ({
           control={form.control}
         />
 
-        <FormTextareaField
-          name="definitionInEnglish"
-          control={form.control}
-          label="Definition in English"
-          maxLength={5000}
-        />
-
-        <FormTextareaField
-          name="definitionInBurmese"
-          control={form.control}
-          label="Definition in Burmese"
-          maxLength={5000}
-        />
-
         <FormCheckboxField
           name="isFeatured"
           control={form.control}
           label="Add to Featured list"
         />
 
-        <Field>
-          <FieldLabel>Examples</FieldLabel>
-
-          {examples.map((example, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <Controller
-                name={`examples.${i}`}
-                control={form.control}
-                render={({ field, fieldState }) => (
-                  <Input
-                    {...field}
-                    value={field.value ?? ''}
-                    placeholder="Write an example sentence"
-                    aria-invalid={fieldState.invalid}
-                  />
-                )}
-              />
-
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() => removeExample(i)}
-              >
-                Remove
-              </Button>
-            </div>
-          ))}
-
-          <Button type="button" variant="outline" onClick={addExample}>
-            Add Example
-          </Button>
-        </Field>
+        <FormTextArrayField
+          name="contexts"
+          control={form.control}
+          addLabel="Add new Definition"
+          description="Add definition in Burmese"
+          label="Definitions"
+        />
 
         <Field orientation={'horizontal'}>
           <SubmitButton isPending={isSubmitting} onClick={() => setOpen(false)}>

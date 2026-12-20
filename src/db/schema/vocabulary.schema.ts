@@ -31,25 +31,25 @@ export const partOfSpeech = t.pgEnum(
   partOfSpeechValues,
 );
 
-const DefinitionSchema = z.object({
+export const VocabularyDefinitionSchema = z.object({
   context: z.string(),
   english: z.string(),
   burmese: z.string(),
   countability: z.enum(countabilityValues).nullable(),
 });
-type Definition = z.infer<typeof DefinitionSchema>;
+type Definition = z.infer<typeof VocabularyDefinitionSchema>;
 
-const ExampleSchema = z.object({
+export const VocabularyExampleSchema = z.object({
   english: z.string(),
   burmese: z.string(),
 });
-type Example = z.infer<typeof ExampleSchema>;
+type Example = z.infer<typeof VocabularyExampleSchema>;
 
-const WordFamilySchema = z.object({
+export const VocabularyWordFamilySchema = z.object({
   name: z.string(),
   partOfSpeech: z.enum(partOfSpeechValues),
 });
-type WordFamily = z.infer<typeof WordFamilySchema>;
+type WordFamily = z.infer<typeof VocabularyWordFamilySchema>;
 
 export const frequencyValues = ['common', 'uncommon', 'rare'] as const;
 export const frequency = t.pgEnum('vocabulary_frequency', frequencyValues);
@@ -105,20 +105,20 @@ export type InferInsertVocabularyTable = InferInsertModel<
 >;
 
 export const CreateVocabularySchema = createInsertSchema(VocabularyTable, {
-  definitions: z.array(DefinitionSchema),
+  definitions: z.array(VocabularyDefinitionSchema),
   usages: z.array(z.string()),
-  examples: z.array(ExampleSchema),
-  wordFamilies: z.array(WordFamilySchema),
+  examples: z.array(VocabularyExampleSchema),
+  wordFamilies: z.array(VocabularyWordFamilySchema),
   collocations: z.array(z.string()),
   synonyms: z.array(z.string()),
   antonyms: z.array(z.string()),
 });
 
 export const SelectVocabularySchema = createSelectSchema(VocabularyTable, {
-  definitions: z.array(DefinitionSchema),
+  definitions: z.array(VocabularyDefinitionSchema),
   usages: z.array(z.string()),
-  examples: z.array(ExampleSchema),
-  wordFamilies: z.array(WordFamilySchema),
+  examples: z.array(VocabularyExampleSchema),
+  wordFamilies: z.array(VocabularyWordFamilySchema),
   collocations: z.array(z.string()),
   synonyms: z.array(z.string()),
   antonyms: z.array(z.string()),
