@@ -31,10 +31,8 @@ export const CreateVocabularyForm = ({
       name: '',
       phoneticInBurmese: '',
       phoneticInEnglish: '',
-      definitionInBurmese: '',
-      definitionInEnglish: '',
       isFeatured: false,
-      examples: [],
+      contexts: [],
     },
   });
 

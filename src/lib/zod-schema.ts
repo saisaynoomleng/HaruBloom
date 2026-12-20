@@ -1,5 +1,15 @@
 import * as z from 'zod';
 import { passwordRules, usernameRules } from './helper';
+import {
+  cefrValues,
+  difficultyValues,
+  frequencyValues,
+  partOfSpeech,
+  partOfSpeechValues,
+  VocabularyDefinitionSchema,
+  VocabularyExampleSchema,
+  VocabularyWordFamilySchema,
+} from '@/db/schema';
 
 /* ============================ */
 /* ========== Helper ========== */
@@ -296,7 +306,7 @@ export const EditBloomTagFormSchema = CreateBloomTagFormSchema.extend({
 export type EditBloomTagFormInput = z.input<typeof EditBloomTagFormSchema>;
 
 /* ================================== */
-/* ====== User BloomTags Forms  ===== */
+/* ===== User Vocabulary Forms  ===== */
 /* ================================== */
 
 export const VocabularyFormSchema = z.object({
@@ -307,14 +317,31 @@ export const VocabularyFormSchema = z.object({
   phoneticInBurmese: z
     .string()
     .min(1, { error: 'Phonetic in Burmese is required.' }),
-  definitionInEnglish: z
-    .string()
-    .min(1, { error: 'definition in English is required' }),
-  definitionInBurmese: z
-    .string()
-    .min(1, { error: 'definition in Burmese is required' }),
+  contexts: z.array(
+    z
+      .string()
+      .min(1, { error: 'Definition in Burmese must have at least 1 entry.' }),
+  ),
+  partOfSpeech: z.enum(partOfSpeechValues),
+  level: z.enum(cefrValues),
+  difficulty: z.enum(difficultyValues),
+  definitions: z.array(VocabularyDefinitionSchema),
+  usages: z.array(
+    z.string().min(1, { error: 'Usage must have at least 1 entry.' }),
+  ),
+  examples: z.array(VocabularyExampleSchema),
+  wordFamilies: z.array(VocabularyWordFamilySchema),
+  collocations: z.array(
+    z.string().min(1, { error: 'Collocation must have at least 1 entry.' }),
+  ),
+  synonyms: z.array(
+    z.string().min(1, { error: 'Synonyms must have at least 1 entry.' }),
+  ),
+  antonyms: z.array(
+    z.string().min(1, { error: 'Antonyms must have at least 1 entry.' }),
+  ),
+  frequency: z.enum(frequencyValues),
   isFeatured: z.boolean().default(false),
-  examples: z.array(z.string()),
 });
 export type VocabularyFormInput = z.input<typeof VocabularyFormSchema>;
 export type VocabularyFormOutput = z.output<typeof VocabularyFormSchema>;
