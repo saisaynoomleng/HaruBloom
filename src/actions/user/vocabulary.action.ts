@@ -5,7 +5,9 @@ import db from '@/db';
 import {
   type GetAllVocabularyQueryProps,
   type GetAllVocabularyResult,
+  type GetVocabularyDetailResult,
   getAllVocabularyQuery,
+  getVocabularyDetailQuery,
 } from '@/db/query/vocabulary.query';
 import { VocabularyTable } from '@/db/schema';
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
@@ -325,37 +327,34 @@ export const createVocabulary = async (
       };
     }
 
-    const {
-      name,
-      phoneticInBurmese,
-      phoneticInEnglish,
-      definitionInBurmese,
-      definitionInEnglish,
-      isFeatured,
-      examples,
-    } = result.data;
+    // const {
+    //   name,
+    //   phoneticInBurmese,
+    //   phoneticInEnglish,
 
-    const [createVocab] = await db
-      .insert(VocabularyTable)
-      .values({
-        userId: user.id,
-        name,
-        phoneticInBurmese,
-        phoneticInEnglish,
-        definitionInBurmese,
-        definitionInEnglish,
-        isFeatured,
-        examples,
-        addedBy: 'user',
-      })
-      .returning({ id: VocabularyTable.id });
+    //   isFeatured,
+    //   examples,
+    // } = result.data;
 
-    if (!createVocab) {
-      return {
-        success: false,
-        errorMessage: 'Cannot create a vocabulary right now, try again later',
-      };
-    }
+    // const [createVocab] = await db
+    //   .insert(VocabularyTable)
+    //   .values({
+    //     userId: user.id,
+    //     name,
+    //     phoneticInBurmese,
+    //     phoneticInEnglish,
+    //     isFeatured,
+    //     examples,
+    //     addedBy: 'user',
+    //   })
+    //   .returning({ id: VocabularyTable.id });
+
+    // if (!createVocab) {
+    //   return {
+    //     success: false,
+    //     errorMessage: 'Cannot create a vocabulary right now, try again later',
+    //   };
+    // }
 
     return {
       success: true,
@@ -423,6 +422,44 @@ export const editVocabulary = async (
     };
   } catch (error) {
     console.error('editVocabulary error', error);
+
+    return {
+      success: false,
+      errorMessage: 'Something went wrong, try again later.',
+    };
+  }
+};
+
+export const getVocabularyDetail = async (
+  id: string,
+): Promise<ActionResponseWithData<GetVocabularyDetailResult>> => {
+  try {
+    const authData = await getUserAuth();
+
+    if (!authData) {
+      return {
+        success: false,
+        errorMessage: 'Unauthorized',
+      };
+    }
+
+    const { user } = authData;
+
+    const result = await getVocabularyDetailQuery({ id, userId: user.id });
+
+    if (!result) {
+      return {
+        success: false,
+        errorMessage: 'Vocabulary detail not found',
+      };
+    }
+
+    return {
+      success: true,
+      data: result,
+    };
+  } catch (error) {
+    console.error('getVocabularyDetail error', error);
 
     return {
       success: false,

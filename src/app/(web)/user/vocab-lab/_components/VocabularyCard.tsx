@@ -23,6 +23,8 @@ import {
   useRemoveTagFromVocabulary,
 } from '../_hooks/useVocabularyTagMutation';
 import type { ChatDifficulty } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 type VocabularyCardProps = {
   className?: string;
@@ -102,6 +104,10 @@ export const VocabularyCard = ({
               examples,
             }}
           /> */}
+
+          <Button asChild variant={'success'}>
+            <Link href={`/user/vocab-lab/${id}`}>Detail</Link>
+          </Button>
 
           <TagSelector
             tagId={tagId}
