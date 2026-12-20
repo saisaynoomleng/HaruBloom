@@ -113,9 +113,9 @@ export const queryKeys = {
     },
     vocabulary: {
       all: ['user', 'vocabulary'] as const,
-      byId: (id: string) => ['user', 'vocabulary', id] as const,
       list: (filters?: Omit<GetAllVocabularyQueryProps, 'userId'>) =>
-        ['user', 'vocabulary', filters] as const,
+        [...queryKeys.user.vocabulary.all, filters] as const,
+      byId: (id: string) => [...queryKeys.user.vocabulary.all, id] as const,
     },
   },
 };

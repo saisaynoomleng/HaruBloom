@@ -48,6 +48,7 @@ export const CreateBloomTagForm = ({
   const onSubmit: SubmitHandler<CreateBloomTagFormInput> = async (data) => {
     await action(data);
     form.reset();
+    setOpen(false);
   };
 
   return (
@@ -75,12 +76,7 @@ export const CreateBloomTagForm = ({
           <FormColorField name="colorCode" control={form.control} />
 
           <Field orientation={'horizontal'}>
-            <SubmitButton
-              isPending={isSubmitting}
-              onClick={() => setOpen(false)}
-            >
-              Create Tag
-            </SubmitButton>
+            <SubmitButton isPending={isSubmitting}>Create Tag</SubmitButton>
           </Field>
         </form>
       </DialogContent>

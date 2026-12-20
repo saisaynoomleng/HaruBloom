@@ -55,3 +55,23 @@ export const getAllVocabularyQuery = async ({
 export type GetAllVocabularyResult = Awaited<
   ReturnType<typeof getAllVocabularyQuery>
 >;
+
+export const getVocabularyDetailQuery = async ({
+  id,
+  userId,
+}: {
+  id: string;
+  userId: string;
+}) => {
+  const row = await db.query.VocabularyTable.findFirst({
+    columns: {
+      updatedAt: false,
+    },
+    where: { id, userId },
+  });
+
+  return row ?? null;
+};
+export type GetVocabularyDetailResult = Awaited<
+  ReturnType<typeof getVocabularyDetailQuery>
+>;
