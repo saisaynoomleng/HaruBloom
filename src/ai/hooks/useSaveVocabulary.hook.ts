@@ -22,7 +22,7 @@ export const useSaveVocabulary = () => {
     },
 
     onError: () => {
-      throw new Error('Something went wrong, try again later.');
+      toast.error('Something went wrong, try again later.');
     },
   });
 };
