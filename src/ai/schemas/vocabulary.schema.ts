@@ -196,4 +196,3 @@ export const generateVocabularyInput = z.object({
       'The word the learner want to generate the definition, phonetic, examples for',
     ),
 });
-('server-only');
