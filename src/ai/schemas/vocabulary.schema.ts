@@ -196,3 +196,44 @@ export const generateVocabularyInput = z.object({
       'The word the learner want to generate the definition, phonetic, examples for',
     ),
 });
+
+export const suggestVocabularyInput = z.object({
+  level: z
+    .enum(cefrValues)
+    .nullable()
+    .describe(
+      `User's CEFR level to suggest vocabulary. If non is provided, default to b2`,
+    ),
+});
+
+export const suggestVocabularyOutput = z.object({
+  vocabulary: z
+    .array(
+      z.object({
+        name: z.string().min(1).describe('The base vocabulary word'),
+        partOfSpeech: z
+          .enum(partOfSpeechValues)
+          .describe(
+            'a group of words that share the same grammatical function and properties in a sentence. For eg. noun, verbs, adjective, etc.',
+          ),
+        definitionInEnglish: z
+          .string()
+          .min(1)
+          .describe('A clear English definition for the vocabulary'),
+        definitionInBurmese: z
+          .string()
+          .min(1)
+          .describe('A clear Burmese definition for the vocabulary'),
+        examples: z
+          .array(z.string().describe('Example usage for the vocabulary'))
+          .min(1)
+          .max(3),
+      }),
+    )
+    .min(3)
+    .max(5)
+    .describe('Array of suggested vocabulary'),
+});
+export type SuggestVocabularyOutputResult = z.infer<
+  typeof suggestVocabularyOutput
+>;
