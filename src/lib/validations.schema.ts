@@ -168,8 +168,8 @@ export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;
 /* ======== User Info Forms  ======== */
 /* ================================== */
 export const UserInfoFormSchema = z.object({
-  name: z.string(),
-  username: z.string(),
+  name: z.string().min(1, { error: 'Name is required' }),
+  username: z.string().min(1, { error: 'Username is required' }),
   image: z.instanceof(File).optional().nullable(),
   imageUrl: z.string().nullable().optional(),
 });

@@ -15,6 +15,8 @@ import {
 import { FormTextField } from '@/components/forms/FormTextField';
 import { FormImageInputField } from '@/components/forms/FormImageInputField';
 import type { ActionResponse } from '@/lib/types';
+import { toast } from 'sonner';
+import { useRouter } from 'next/navigation';
 
 type UserInfoFormProps = {
   className?: string;
@@ -27,6 +29,8 @@ export const UserInfoForm = ({
   className,
   userInfo,
 }: UserInfoFormProps): React.JSX.Element => {
+  const router = useRouter();
+
   const defaults = useMemo(
     () => ({
       name: userInfo.name ?? '',
@@ -42,7 +46,14 @@ export const UserInfoForm = ({
   });
 
   const onSubmit: SubmitHandler<UserInfoFormInput> = async (data) => {
-    await action(data);
+    const result = await action(data);
+
+    if (!result.success) {
+      return toast.error(result.errorMessage);
+    }
+
+    router.replace('/user/profile');
+    return toast.success(result.message);
   };
 
   useEffect(() => {
@@ -59,7 +70,7 @@ export const UserInfoForm = ({
 
       <CardContent>
         <form
-          className="generic-form"
+          className="generic-form gap-y-6"
           encType="multipart/form-data"
           noValidate
           onSubmit={form.handleSubmit(onSubmit)}

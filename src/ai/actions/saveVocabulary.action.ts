@@ -36,43 +36,11 @@ export const SaveVocabulary = async (
       };
     }
 
-    const {
-      name,
-      contexts,
-      partOfSpeech,
-      phoneticInBurmese,
-      phoneticInEnglish,
-      level,
-      difficulty,
-      definitions,
-      usages,
-      examples,
-      wordFamilies,
-      collocations,
-      synonyms,
-      antonyms,
-      frequency,
-    } = result.data;
-
     const [saveVocab] = await db
       .insert(VocabularyTable)
       .values({
         userId: authData.user.id,
-        name,
-        contexts,
-        partOfSpeech,
-        phoneticInBurmese,
-        phoneticInEnglish,
-        level,
-        difficulty,
-        definitions,
-        usages,
-        examples,
-        wordFamilies,
-        collocations,
-        synonyms,
-        antonyms,
-        frequency,
+        ...result.data,
         addedBy: 'haru',
       })
       .returning({ id: VocabularyTable.id });
