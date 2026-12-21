@@ -11,9 +11,14 @@ export const TOOL_ACTIVITIES = {
     label: 'Checking weather',
     description: 'Getting the current weather ',
   },
+  // vocabulary
   generateVocabulary: {
     label: 'Looking up the dictionary',
     description: 'Getting the vocabulary definitions and examples.',
+  },
+  suggestVocabulary: {
+    label: 'Opening up a dictionary',
+    description: 'Searching for the suitable vocabulary for you.',
   },
 } as const satisfies Record<
   string,

@@ -172,6 +172,14 @@ const ChatWindow = ({
                                   );
                                 }
 
+                              case 'tool-suggestVocabulary':
+                                if (
+                                  part.state === 'output-available' &&
+                                  part.output
+                                ) {
+                                  return <p>{JSON.stringify(part.output)}</p>;
+                                }
+
                               default:
                                 return null;
                             }
