@@ -16,9 +16,10 @@ import {
 
 type ToolActivityProps = {
   parts: ChatUIMessage['parts'];
+  id: ChatUIMessage['id'];
 };
 
-export const ToolActivity = ({ parts }: ToolActivityProps) => {
+export const ToolActivity = ({ parts, id }: ToolActivityProps) => {
   const activities = parts.flatMap((part, i) => {
     if (!part.type.startsWith('tool-')) return [];
 
@@ -27,7 +28,7 @@ export const ToolActivity = ({ parts }: ToolActivityProps) => {
 
     return [
       {
-        id: `${part.type}-${i}`,
+        id,
         ...getToolActivity(toolName),
         status:
           state === 'output-available'
@@ -55,7 +56,9 @@ export const ToolActivity = ({ parts }: ToolActivityProps) => {
               className={cn(isRunning ? 'animate-wiggle' : '')}
             />
           </TraceIcon>
-          <TraceTitle>{isRunning ? 'Haru is working' : 'Finished!'}</TraceTitle>
+          <TraceTitle>
+            {isRunning ? 'Haru is working!' : 'Haru has finished working!'}
+          </TraceTitle>
         </TraceLine>
       </TraceCollapsibleTrigger>
 

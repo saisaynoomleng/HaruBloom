@@ -201,13 +201,37 @@ export const suggestVocabularyInput = z.object({
   level: z
     .enum(cefrValues)
     .nullable()
+    .default(null)
     .describe(
-      `User's CEFR level to suggest vocabulary. If non is provided, default to b2`,
+      'The learner’s current CEFR proficiency level. If null, use B2 as the default.',
     ),
+
   total: z
+    .number()
+    .int()
+    .positive()
+    .max(50)
+    .nullable()
+    .default(null)
+    .describe(
+      'The number of vocabulary words to suggest. If null, suggest 3–5 words.',
+    ),
+
+  topic: z
     .string()
     .nullable()
-    .describe('Total number of vocabulary. If non, default to 3-5.'),
+    .default(null)
+    .describe(
+      `The subject, theme, or domain the suggested vocabulary should relate to.
+
+      Examples:
+      - taxes: taxable income, deductible, tax return
+      - business: negotiation, revenue, stakeholder
+      - healthcare: diagnosis, prescription, symptoms
+      - technology: infrastructure, deployment, scalability
+
+      If null, suggest vocabulary from a variety of useful everyday topics.`,
+    ),
 });
 
 export const suggestVocabularyOutput = z.object({
