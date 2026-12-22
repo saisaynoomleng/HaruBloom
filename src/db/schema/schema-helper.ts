@@ -14,6 +14,7 @@ export const timestamps = {
 
 export const userRole = t.pgEnum('user_role', ['user', 'admin', 'superadmin']);
 
+// ---- Marketing -------//
 export const contactStatus = t.pgEnum('contact_status', [
   'new',
   'spam',
