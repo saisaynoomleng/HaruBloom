@@ -15,7 +15,7 @@ export const Haru = async ({ messages }: { messages: UIMessage[] }) => {
       includeWebSearchSources: true,
       reasoningEffort: 'medium',
     },
-    tools: HaruTools,
+    // tools: HaruTools,
   });
 
   return result;

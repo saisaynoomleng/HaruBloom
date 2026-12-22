@@ -46,6 +46,8 @@ const ChatHistoriesPage = (): React.JSX.Element => {
     { title: 'Oldest', searchParams: 'asc' },
   ];
 
+  return <div>Chat Histories</div>;
+
   return (
     <Bounded as="main" size="md" isCentered spacing="sm">
       <UserDashboardHero

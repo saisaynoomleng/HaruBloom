@@ -13,7 +13,7 @@ export * from './feature-requests.schema';
 export * from './chats.schema';
 export * from './chat-messages.schema';
 
-// export * from './cefr.schema';
+export * from './cefr.schema';
 
 // export * from './vocabulary.schema';
 // export * from './bloomlist.schema';
