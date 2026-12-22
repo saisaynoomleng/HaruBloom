@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/card';
 import {
   Table,
+  TableBody,
   TableCell,
   TableHead,
   TableHeader,
@@ -43,15 +44,18 @@ export const DisplayVocabularyComparison = ({
               <TableHead>Formailty</TableHead>
             </TableRow>
           </TableHeader>
-          {vocabulary.map((vocab) => (
-            <TableRow key={vocab.name}>
-              <TableCell className="capitalize">{vocab.name}</TableCell>
-              <TableCell className="wrap-break-word whitespace-normal">
-                {vocab.usage}
-              </TableCell>
-              <TableCell>{vocab.formality}</TableCell>
-            </TableRow>
-          ))}
+
+          <TableBody>
+            {vocabulary.map((vocab) => (
+              <TableRow key={vocab.name}>
+                <TableCell className="capitalize">{vocab.name}</TableCell>
+                <TableCell className="wrap-break-word whitespace-normal">
+                  {vocab.usage}
+                </TableCell>
+                <TableCell>{vocab.formality}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
         </Table>
 
         <div className="space-y-2">
