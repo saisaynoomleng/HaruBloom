@@ -3,7 +3,6 @@
 import { clsx, twMerge } from 'cn';
 import { VscPinned } from 'react-icons/vsc';
 import { usePinChat } from '@/hooks/user/chats.hook';
-import { Button } from '../ui/button';
 
 type PinChatProps = {
   chatId: string;

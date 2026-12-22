@@ -37,10 +37,13 @@ const myanmar_font = Noto_Serif_Myanmar({
 export const metadata: Metadata = {
   title: {
     template: '%s | HaruBloom',
-    default: 'HaruBloom: Learn English with Your AI Tutor',
+    default: 'HaruBloom: Learn English with Haru, your AI Tutor',
   },
   description:
     'Practice English by chatting with Haru, your AI tutor. Get instant corrections and explanations in English or Burmese, for every level from A1 to C2.',
+  openGraph: {
+    images: ['./bloom.svg'],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
