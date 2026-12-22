@@ -2,11 +2,24 @@ import type { UIMessage } from 'ai';
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
 import { ChatTable } from './chats.schema';
-import {
-  chatMessageRole,
-  chatMessageStatus,
-  timestamps,
-} from './schema-helper';
+import { timestamps } from './schema-helper';
+import * as z from 'zod';
+
+export const ChatMessageRoleValues = ['system', 'user', 'assistant'] as const;
+export const ChatMessageStatusValues = ['completed', 'streaming'] as const;
+
+export const ChatMessageRoleSchema = z.enum(ChatMessageRoleValues);
+
+export const ChatMessageStatus = z.enum(ChatMessageStatusValues);
+
+export const chatMessageRole = t.pgEnum(
+  'chat_message_role',
+  ChatMessageRoleValues,
+);
+export const chatMessageStatus = t.pgEnum(
+  'chat_message_status',
+  ChatMessageStatusValues,
+);
 
 export const ChatMessageTable = t.pgTable(
   'chat_messages',
@@ -38,3 +51,5 @@ export type InferSelectChatMessageTable = InferSelectModel<
 export type InferInsertChatMessageTable = InferInsertModel<
   typeof ChatMessageTable
 >;
+export type ChatMessageRole = z.infer<typeof ChatMessageRoleSchema>;
+export type ChatMessageStatus = z.infer<typeof ChatMessageStatus>;

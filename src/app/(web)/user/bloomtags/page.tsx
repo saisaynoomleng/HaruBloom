@@ -60,6 +60,8 @@ const BloomTagsPage = (): React.JSX.Element => {
     { title: 'Z to A', searchParams: 'desc' },
   ];
 
+  return <div>Bloomtags</div>;
+
   return (
     <Bounded as={'main'} size="md" spacing="lg">
       <UserDashboardHero

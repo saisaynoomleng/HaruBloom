@@ -51,6 +51,8 @@ const UserFlashCardsPage = (): React.JSX.Element => {
     { orderBy, tag, limit, difficulty, isFeatured },
   );
 
+  return <div>Flashcards</div>;
+
   return (
     <Bounded as={'main'} size="md" isCentered spacing="sm">
       <UserDashboardHero

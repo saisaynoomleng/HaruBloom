@@ -1,7 +1,17 @@
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
 import { BloomlistTable } from './bloomlist.schema';
-import { taskPriority, taskStatus, timestamps } from './schema-helper';
+import { timestamps } from './schema-helper';
+import * as z from 'zod';
+
+export const TodoStatusValues = ['complete', 'new'] as const;
+export const TodoPriorityValues = ['low', 'medium', 'high'] as const;
+
+export const TodoStatusSchema = z.enum(TodoStatusValues);
+export const TodoPrioritySchema = z.enum(TodoPriorityValues);
+
+export const status = t.pgEnum('todo_status', TodoStatusValues);
+export const priority = t.pgEnum('todo_priority', TodoPriorityValues);
 
 export const TodoTable = t.pgTable(
   'todos',
@@ -12,10 +22,10 @@ export const TodoTable = t.pgTable(
       .references(() => BloomlistTable.id, { onDelete: 'cascade' })
       .notNull(),
     name: t.varchar('name', { length: 255 }).notNull(),
-    priority: taskPriority('priority'),
+    priority: priority('priority'),
     body: t.text('body'),
     dueAt: t.timestamp('due_at', { withTimezone: true }),
-    status: taskStatus('status').notNull().default('new'),
+    status: status('status').notNull().default('new'),
     ...timestamps,
   },
   (table) => [

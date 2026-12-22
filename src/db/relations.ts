@@ -8,10 +8,10 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.AccountTable.userId,
     }),
 
-    bloomlists: r.many.BloomlistTable({
-      from: r.UserTable.id,
-      to: r.BloomlistTable.userId,
-    }),
+    // bloomlists: r.many.BloomlistTable({
+    //   from: r.UserTable.id,
+    //   to: r.BloomlistTable.userId,
+    // }),
 
     testimonials: r.many.TestimonialTable({
       from: r.UserTable.id,
@@ -23,24 +23,9 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.ReportIssueTable.userId,
     }),
 
-    chats: r.many.ChatTable({
+    featureRequests: r.many.FeatureRequestTable({
       from: r.UserTable.id,
-      to: r.ChatTable.userId,
-    }),
-
-    tags: r.many.TagTable({
-      from: r.UserTable.id,
-      to: r.TagTable.userId,
-    }),
-
-    vocabulary: r.many.VocabularyTable({
-      from: r.UserTable.id,
-      to: r.VocabularyTable.userId,
-    }),
-
-    summaries: r.many.SummaryTable({
-      from: r.UserTable.id,
-      to: r.SummaryTable.userId,
+      to: r.FeatureRequestTable.userId,
     }),
 
     cefr: r.one.CEFRTable({
@@ -48,43 +33,63 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.CEFRTable.userId,
     }),
 
-    learningProgress: r.one.UserLearningProgressTable({
-      from: r.UserTable.id,
-      to: r.UserLearningProgressTable.id,
-    }),
-  },
-
-  TagTable: {
-    user: r.one.UserTable({
-      from: r.TagTable.userId,
-      to: r.UserTable.id,
-    }),
-
-    flashcards: r.many.FlashcardTable({
-      from: r.TagTable.id,
-      to: r.FlashcardTable.tagId,
-    }),
-
     chats: r.many.ChatTable({
-      from: r.TagTable.id,
-      to: r.ChatTable.tagId,
+      from: r.UserTable.id,
+      to: r.ChatTable.userId,
     }),
 
-    bloomlists: r.many.BloomlistTable({
-      from: r.TagTable.id,
-      to: r.BloomlistTable.tagId,
-    }),
+    // tags: r.many.TagTable({
+    //   from: r.UserTable.id,
+    //   to: r.TagTable.userId,
+    // }),
 
-    vocabulary: r.many.VocabularyTable({
-      from: r.TagTable.id,
-      to: r.VocabularyTable.tagId,
-    }),
+    // vocabulary: r.many.VocabularyTable({
+    //   from: r.UserTable.id,
+    //   to: r.VocabularyTable.userId,
+    // }),
 
-    summaries: r.many.SummaryTable({
-      from: r.TagTable.id,
-      to: r.SummaryTable.tagId,
-    }),
+    // summaries: r.many.SummaryTable({
+    //   from: r.UserTable.id,
+    //   to: r.SummaryTable.userId,
+    // }),
+
+    // learningProgress: r.one.UserLearningProgressTable({
+    //   from: r.UserTable.id,
+    //   to: r.UserLearningProgressTable.id,
+    // }),
   },
+
+  // TagTable: {
+  //   user: r.one.UserTable({
+  //     from: r.TagTable.userId,
+  //     to: r.UserTable.id,
+  //   }),
+
+  //   flashcards: r.many.FlashcardTable({
+  //     from: r.TagTable.id,
+  //     to: r.FlashcardTable.tagId,
+  //   }),
+
+  //   chats: r.many.ChatTable({
+  //     from: r.TagTable.id,
+  //     to: r.ChatTable.tagId,
+  //   }),
+
+  //   bloomlists: r.many.BloomlistTable({
+  //     from: r.TagTable.id,
+  //     to: r.BloomlistTable.tagId,
+  //   }),
+
+  //   vocabulary: r.many.VocabularyTable({
+  //     from: r.TagTable.id,
+  //     to: r.VocabularyTable.tagId,
+  //   }),
+
+  //   summaries: r.many.SummaryTable({
+  //     from: r.TagTable.id,
+  //     to: r.SummaryTable.tagId,
+  //   }),
+  // },
 
   AccountTable: {
     user: r.one.UserTable({
@@ -99,20 +104,20 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.UserTable.id,
     }),
 
-    tag: r.one.TagTable({
-      from: r.ChatTable.tagId,
-      to: r.TagTable.id,
-    }),
-
     messages: r.many.ChatMessageTable({
       from: r.ChatTable.id,
       to: r.ChatMessageTable.chatId,
     }),
 
-    flashcards: r.many.FlashcardTable({
-      from: r.ChatTable.id,
-      to: r.FlashcardTable.sourceChatId,
-    }),
+    // tag: r.one.TagTable({
+    //   from: r.ChatTable.tagId,
+    //   to: r.TagTable.id,
+    // }),
+
+    // flashcards: r.many.FlashcardTable({
+    //   from: r.ChatTable.id,
+    //   to: r.FlashcardTable.sourceChatId,
+    // }),
   },
 
   ChatMessageTable: {
@@ -122,41 +127,41 @@ export const relations = defineRelations(schema, (r) => ({
     }),
   },
 
-  BloomlistTable: {
-    user: r.one.UserTable({
-      from: r.BloomlistTable.userId,
-      to: r.UserTable.id,
-    }),
+  // BloomlistTable: {
+  //   user: r.one.UserTable({
+  //     from: r.BloomlistTable.userId,
+  //     to: r.UserTable.id,
+  //   }),
 
-    tag: r.one.TagTable({
-      from: r.BloomlistTable.tagId,
-      to: r.TagTable.id,
-    }),
+  //   tag: r.one.TagTable({
+  //     from: r.BloomlistTable.tagId,
+  //     to: r.TagTable.id,
+  //   }),
 
-    todos: r.many.TodoTable({
-      from: r.BloomlistTable.id,
-      to: r.TodoTable.listId,
-    }),
-  },
+  //   todos: r.many.TodoTable({
+  //     from: r.BloomlistTable.id,
+  //     to: r.TodoTable.listId,
+  //   }),
+  // },
 
-  FlashcardTable: {
-    tag: r.one.TagTable({
-      from: r.FlashcardTable.tagId,
-      to: r.TagTable.id,
-    }),
-  },
+  // FlashcardTable: {
+  //   tag: r.one.TagTable({
+  //     from: r.FlashcardTable.tagId,
+  //     to: r.TagTable.id,
+  //   }),
+  // },
 
-  SummaryTable: {
-    user: r.one.UserTable({
-      from: r.SummaryTable.userId,
-      to: r.UserTable.id,
-    }),
-  },
+  // SummaryTable: {
+  //   user: r.one.UserTable({
+  //     from: r.SummaryTable.userId,
+  //     to: r.UserTable.id,
+  //   }),
+  // },
 
-  VocabularyTable: {
-    user: r.one.UserTable({
-      from: r.VocabularyTable.userId,
-      to: r.UserTable.id,
-    }),
-  },
+  // VocabularyTable: {
+  //   user: r.one.UserTable({
+  //     from: r.VocabularyTable.userId,
+  //     to: r.UserTable.id,
+  //   }),
+  // },
 }));

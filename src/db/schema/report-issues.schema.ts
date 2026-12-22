@@ -1,11 +1,38 @@
 import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import {
-  reportIssueCategory,
-  reportIssueStatus,
-  timestamps,
-} from './schema-helper';
+import { timestamps } from './schema-helper';
 import { UserTable } from './users.schema';
+import * as z from 'zod';
+
+export const ReportIssueCategoryValues = [
+  'ai_chat_and_conversation',
+  'account_and_authentication',
+  'subscription_and_billing',
+  'flashcards_and_learning_tools',
+  'ui_and_design',
+  'other',
+] as const;
+
+export const ReportIssueStatusValues = [
+  'new',
+  'in_progress',
+  'awaiting_approval',
+  'resolved',
+  'reopen',
+  'critical',
+] as const;
+
+export const ReportIssueCategorySchema = z.enum(ReportIssueCategoryValues);
+export const ReportIssueStatusSchema = z.enum(ReportIssueStatusValues);
+
+export const reportIssueCategory = t.pgEnum(
+  'report_issue_category',
+  ReportIssueCategoryValues,
+);
+export const reportIssueStatus = t.pgEnum(
+  'report_issue_status',
+  ReportIssueStatusValues,
+);
 
 export const ReportIssueTable = t.pgTable(
   'report_issues',
@@ -38,3 +65,5 @@ export type InferSelectReportIssueTable = InferSelectModel<
 export type InferInsertReportIssueTable = InferInsertModel<
   typeof ReportIssueTable
 >;
+export type ReportIssueCategory = z.infer<typeof ReportIssueCategorySchema>;
+export type ReportIssueStatus = z.infer<typeof ReportIssueStatusSchema>;

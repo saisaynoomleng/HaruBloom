@@ -6,6 +6,8 @@ import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import { Bloomlist } from './_artifacts/Bloomlist';
 
 const BloomlistPage = (): React.JSX.Element => {
+  return <div>Bloomlist</div>;
+
   return (
     <Bounded as={'main'} spacing="md">
       <UserDashboardHero

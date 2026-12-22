@@ -1,8 +1,15 @@
 import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { cefrLevel, chatMode, chatStyle, timestamps } from './schema-helper';
+import { timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
 import { UserTable } from './users.schema';
+import * as z from 'zod';
+import { cefrLevel } from './cefr.schema';
+
+export const ChatModeValues = ['free_conversation', 'role_play'] as const;
+export const ChatModeSchema = z.enum(ChatModeValues);
+
+export const chatModes = t.pgEnum('chat_mode', ChatModeValues);
 
 export const ChatTable = t.pgTable(
   'chats',
@@ -16,8 +23,7 @@ export const ChatTable = t.pgTable(
       .uuid('tag_id')
       .references(() => TagTable.id, { onDelete: 'set null' }),
     title: t.text('title').notNull(),
-    mode: chatMode('mode').notNull().default('free_conversation'),
-    style: chatStyle('style').notNull().default('gentle'),
+    mode: chatModes('mode').notNull().default('free_conversation'),
     level: cefrLevel('level').notNull().default('a1'),
     isPinned: t.boolean('is_pinned').notNull().default(false),
     isFeatured: t.boolean('is_featured').notNull().default(false),
@@ -35,3 +41,4 @@ export const ChatTable = t.pgTable(
 
 export type InferInsertChatTable = InferInsertModel<typeof ChatTable>;
 export type InferSelectChatTable = InferSelectModel<typeof ChatTable>;
+export type ChatMode = z.infer<typeof ChatModeSchema>;

@@ -1,11 +1,40 @@
 import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import {
-  featureRequestCategory,
-  featureRequestStatus,
-  timestamps,
-} from './schema-helper';
+import { timestamps } from './schema-helper';
 import { UserTable } from './users.schema';
+import * as z from 'zod';
+
+export const FeatureRequestCategoryValues = [
+  'ai_chat_and_conversation',
+  'grammar_and_vocabulary',
+  'speaking_and_pronunciation',
+  'flashcards_and_learning_tools',
+  'dashboard_and_progress',
+  'other',
+] as const;
+
+export const FeatureRequestStatusValues = [
+  'new',
+  'beta_testing',
+  'in_progress',
+  'under_reviewed',
+  'planned',
+  'declined',
+] as const;
+
+export const FeatureRequestCategorySchema = z.enum(
+  FeatureRequestCategoryValues,
+);
+export const FeatureRequestStatusSchema = z.enum(FeatureRequestStatusValues);
+
+export const featureRequestCategory = t.pgEnum(
+  'feature_request_category',
+  FeatureRequestCategoryValues,
+);
+export const featureRequestStatus = t.pgEnum(
+  'feature_request_status',
+  FeatureRequestStatusValues,
+);
 
 export const FeatureRequestTable = t.pgTable(
   'feature_requests',
@@ -37,3 +66,7 @@ export type InferSelectFeatrueRequestTable = InferSelectModel<
 export type InferInsertFeatureRequestTable = InferInsertModel<
   typeof FeatureRequestTable
 >;
+export type FeatureRequestCategory = z.infer<
+  typeof FeatureRequestCategorySchema
+>;
+export type FeatureRequestStatus = z.infer<typeof FeatureRequestStatusSchema>;

@@ -1,7 +1,21 @@
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { testimonialStatus, timestamps } from './schema-helper';
+import { timestamps } from './schema-helper';
 import { UserTable } from './users.schema';
+import * as z from 'zod';
+
+export const TestimonialStatusValues = [
+  'pending',
+  'rejected',
+  'approved',
+] as const;
+
+export const TestimonialStatusSchema = z.enum(TestimonialStatusValues);
+
+export const testimonialStatus = t.pgEnum(
+  'testimonial_status',
+  TestimonialStatusValues,
+);
 
 export const TestimonialTable = t.pgTable(
   'testimonials',
@@ -25,3 +39,4 @@ export type InferSelectTestimonialTable = InferSelectModel<
 export type InferInsertTestimonialTable = InferInsertModel<
   typeof TestimonialTable
 >;
+export type TestimonialStatus = z.infer<typeof TestimonialStatusSchema>;
