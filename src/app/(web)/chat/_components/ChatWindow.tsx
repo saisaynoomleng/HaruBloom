@@ -38,10 +38,12 @@ import { ToolActivity } from './ToolActivity';
 import UserBubble from './UserBubble';
 import { DisplayGeneratedVocabulary } from '@/ai/components/Vocabulary/DisplayGeneratedVocabulary';
 import type {
+  CompareVocabularyOutputResult,
   GenerateVocabularyResult,
   SuggestVocabularyOutputResult,
 } from '@/ai/schemas/vocabulary.schema';
 import { DisplaySuggestedVocabulary } from '@/ai/components/Vocabulary/DisplaySuggestedVocabulary';
+import { DisplayVocabularyComparison } from '@/ai/components/Vocabulary/DisplayVocabularyComparison';
 
 type ChatWindowProps = {
   className?: string;
@@ -185,6 +187,19 @@ const ChatWindow = ({
                                     <DisplaySuggestedVocabulary
                                       key={part.toolCallId}
                                       {...(part.output as SuggestVocabularyOutputResult)}
+                                    />
+                                  );
+                                }
+
+                              case 'tool-compareVocabulary':
+                                if (
+                                  part.state === 'output-available' &&
+                                  part.output
+                                ) {
+                                  return (
+                                    <DisplayVocabularyComparison
+                                      key={part.toolCallId}
+                                      {...(part.output as CompareVocabularyOutputResult)}
                                     />
                                   );
                                 }

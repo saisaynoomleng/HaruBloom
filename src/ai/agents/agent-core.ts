@@ -5,11 +5,13 @@ import {
 import {
   generateText,
   type ModelMessage,
+  Output,
   stepCountIs,
   streamText,
   type ToolSet,
 } from 'ai';
 import { env } from '../../lib/env/server';
+import * as z from 'zod';
 
 interface AgentArgs<TTools extends ToolSet = ToolSet> {
   instructions: string;
@@ -21,6 +23,17 @@ interface AgentArgs<TTools extends ToolSet = ToolSet> {
   };
   tools?: TTools;
   modelId: string;
+}
+
+interface RunToolGenerationArgs {
+  modelId?: string;
+  instructions: string;
+  prompt: string;
+  providerOptions?: OpenAILanguageModelResponsesOptions;
+  metadata?: {
+    temperature?: number;
+  };
+  output: z.ZodType;
 }
 
 export const openai = createOpenAI({ apiKey: env.OPENAI_API_KEY });
@@ -73,4 +86,31 @@ export const streamAgent = ({
     },
     temperature: metadata?.temperature ?? undefined,
   });
+};
+
+export const runToolGeneration = async ({
+  modelId = env.MODEL_TIER_2,
+  instructions,
+  prompt,
+  output,
+  providerOptions,
+}: RunToolGenerationArgs) => {
+  const result = await generateText({
+    model: openai(modelId),
+    instructions,
+    prompt,
+    output: Output.object({
+      schema: output,
+    }),
+    providerOptions: {
+      openai: {
+        strictJsonSchema: true,
+        reasoningEffort: 'low',
+        ...providerOptions,
+      } satisfies OpenAILanguageModelResponsesOptions,
+    },
+    stopWhen: stepCountIs(1),
+  });
+
+  return result.output;
 };
