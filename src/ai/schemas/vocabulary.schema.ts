@@ -204,6 +204,10 @@ export const suggestVocabularyInput = z.object({
     .describe(
       `User's CEFR level to suggest vocabulary. If non is provided, default to b2`,
     ),
+  total: z
+    .string()
+    .nullable()
+    .describe('Total number of vocabulary. If non, default to 3-5.'),
 });
 
 export const suggestVocabularyOutput = z.object({
@@ -231,9 +235,55 @@ export const suggestVocabularyOutput = z.object({
       }),
     )
     .min(3)
-    .max(5)
     .describe('Array of suggested vocabulary'),
 });
 export type SuggestVocabularyOutputResult = z.infer<
   typeof suggestVocabularyOutput
+>;
+
+export const compareVocabularyInput = z.object({
+  vocabulary: z
+    .array(z.string())
+    .describe('The vocabulary learner provide to compare'),
+});
+
+export const compareVocabularyOutput = z.object({
+  vocabulary: z.array(
+    z.object({
+      name: z.string().describe('The vocabulary word being compared.'),
+      usage: z
+        .string()
+        .describe(
+          'Explain when and how this word is used in real-world situations. Include natural conversational contexts.',
+        ),
+      definitionInEnglish: z
+        .string()
+        .describe('A clear and learner-friendly English definition.'),
+      definitionInBurmese: z
+        .string()
+        .describe(
+          'An accurate Burmese translation and explanation of the word, preserving its intended meaning.',
+        ),
+      example: z
+        .string()
+        .describe(
+          'A natural, grammatically correct example sentence demonstrating this particular usage.',
+        ),
+      formality: z
+        .enum(['formal', 'informal', 'neutral', 'mixed'])
+        .describe(
+          'Describe the overall formality of the vocabulary being compared. Use mixed when the words have different levels of formality.',
+        ),
+    }),
+  ),
+  comparison: z.array(
+    z
+      .string()
+      .describe(
+        'Explain the similarities and differences between the vocabulary words. Focus on meaning, context, nuance, and when one word is more appropriate than another. Give practical recommendations for choosing the right word.',
+      ),
+  ),
+});
+export type CompareVocabularyOutputResult = z.infer<
+  typeof compareVocabularyOutput
 >;

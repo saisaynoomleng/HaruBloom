@@ -1,6 +1,5 @@
-import { generateText, Output, tool } from 'ai';
-import { env } from '@/lib/env/server';
-import { openai } from '@/ai/agents/agent-core';
+import { tool } from 'ai';
+import { runToolGeneration } from '@/ai/agents/agent-core';
 import { generateVocabularyPrompt } from '@/ai/prompts/vocabulary.prompts';
 import {
   generateVocabularyInput,
@@ -9,29 +8,24 @@ import {
 
 export const generateVocabulary = tool({
   description: `
-   Generate a complete vocabulary learning resource for a single English word.
+   Generate complete educational vocabulary entries for English learners.
 
-  You MUST call this tool whenever the learner:
-  - Asks for the meaning or definition of an English word.
-  - Asks how to use a word.
-  - Asks for pronunciation or phonetics.
-  - Provides a word and wants to learn about it.
+  # Use this tool when:
+  - The learner wants to study specific vocabulary words.
+  - The learner wants detailed definitions and explanations.
+  - The learner wants examples, phonetics, translations, and usage information.
 
-  Do not generate vocabulary definitions yourself. Use this tool.
+  **This tool generates vocabulary learning content, not vocabulary recommendations.**
   `,
   inputSchema: generateVocabularyInput,
   execute: async ({ word }) => {
-    const result = await generateText({
-      model: openai(env.MODEL_TIER_2),
+    const result = await runToolGeneration({
       prompt: `Generate a comprehensive vocabulary learning resource
         for the following English word: ${word}`,
       instructions: generateVocabularyPrompt,
-      output: Output.object({
-        name: 'generate_vocabulary',
-        schema: GenerateVocabularyOutput,
-      }),
+      output: GenerateVocabularyOutput,
     });
 
-    return result.output;
+    return result;
   },
 });

@@ -74,7 +74,6 @@ export const ToolActivity = ({ parts }: ToolActivityProps) => {
             )}
 
             <div className="min-w-0">
-              <p className="text-fs-400">{activity.label}</p>
               <p className="text-muted-foreground text-fs-300">
                 {activity.description}
               </p>

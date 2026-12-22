@@ -16,6 +16,9 @@ export const TOOL_ACTIVITIES = {
   suggestVocabulary: {
     description: 'Searching for the suitable vocabulary for you.',
   },
+  compareVocabulary: {
+    description: 'Looking into each word carefully.',
+  },
 } as const satisfies Record<
   string,
   {
