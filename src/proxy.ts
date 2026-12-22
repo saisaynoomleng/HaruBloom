@@ -15,5 +15,13 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/user', '/admin', '/chat', '/api/chat'],
+  matcher: [
+    '/user',
+    '/admin',
+    '/chat',
+    '/api/chat',
+    '/weekly-quiz',
+    '/placement-test',
+    '/role-play',
+  ],
 };
