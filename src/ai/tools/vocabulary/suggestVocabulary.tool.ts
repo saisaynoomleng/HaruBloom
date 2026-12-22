@@ -14,14 +14,27 @@ export const suggestVocabulary = tool({
   - The user asks for vocabulary recommendations.
   - The user wants to discover new words.
   - The user wants vocabulary suitable for their CEFR level.
+  - The user wants vocabulary related to a particular topic or subject.
 
-  **This tool only suggests vocabulary words.
-  It does not generate detailed vocabulary definitions.**`,
+  # Important:
+  - This tool only suggests vocabulary words.
+  - It does not generate detailed definitions, explanations, or examples.
+  - Use generateVocabulary when the user requests detailed vocabulary information.`,
+
   inputSchema: suggestVocabularyInput,
-  execute: async ({ level }) => {
+
+  execute: async ({ level, topic, total }) => {
     const result = await runToolGeneration({
       instructions: suggestVocabularyPrompt,
-      prompt: `Generate vocabulary suggestion for the current CEFR level ${level}, if the level is null, default to b2.`,
+      prompt: `
+      Suggest vocabulary using the following requirements:
+
+      - CEFR Level: ${level ?? 'B2'}
+      - Number of words: ${total ?? '3–5'}
+      - Topic: ${topic ?? 'A variety of useful everyday topics'}
+
+      Follow the system instructions carefully.
+      `,
       output: suggestVocabularyOutput,
     });
 
