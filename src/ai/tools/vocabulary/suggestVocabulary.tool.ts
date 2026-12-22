@@ -9,7 +9,15 @@ import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
 import { generateText, Output, tool } from 'ai';
 
 export const suggestVocabulary = tool({
-  description: `Suggest vocabulary to the learner.`,
+  description: `Suggest vocabulary words that the user should learn.
+
+  Use this tool when:
+  - The user asks for vocabulary recommendations.
+  - The user wants to discover new words.
+  - The user wants vocabulary suitable for their CEFR level.
+
+  This tool only suggests vocabulary words.
+  It does not generate detailed vocabulary definitions.`,
   inputSchema: suggestVocabularyInput,
   execute: async ({ level }) => {
     const result = await generateText({

@@ -36,8 +36,12 @@ import ChatForm from './ChatForm';
 import EmptyChat from './EmptyChat';
 import { ToolActivity } from './ToolActivity';
 import UserBubble from './UserBubble';
-import { DisplayGeneratedVocabulary } from '@/ai/components/VocabularyCoach/DisplayGeneratedVocabulary';
-import type { GenerateVocabularyResult } from '@/ai/schemas/vocabulary.schema';
+import { DisplayGeneratedVocabulary } from '@/ai/components/Vocabulary/DisplayGeneratedVocabulary';
+import type {
+  GenerateVocabularyResult,
+  SuggestVocabularyOutputResult,
+} from '@/ai/schemas/vocabulary.schema';
+import { DisplaySuggestedVocabulary } from '@/ai/components/Vocabulary/DisplaySuggestedVocabulary';
 
 type ChatWindowProps = {
   className?: string;
@@ -177,7 +181,12 @@ const ChatWindow = ({
                                   part.state === 'output-available' &&
                                   part.output
                                 ) {
-                                  return <p>{JSON.stringify(part.output)}</p>;
+                                  return (
+                                    <DisplaySuggestedVocabulary
+                                      key={part.toolCallId}
+                                      {...(part.output as SuggestVocabularyOutputResult)}
+                                    />
+                                  );
                                 }
 
                               default:
