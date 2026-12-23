@@ -4,7 +4,10 @@ import { PlacementAttemptTable } from './placement-attempts.schema';
 import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
 import { cefrLevel } from './cefr.schema';
 import { PlacementPassageTable } from './placement-passages.schema';
-import type { CriteriaScores, Rubric } from '../rubric';
+import type {
+  CriteriaScores,
+  Rubric,
+} from '../../ai/schemas/placement/rubric.schema';
 
 export const PlacementQuestionSkillValues = [
   'grammar',
