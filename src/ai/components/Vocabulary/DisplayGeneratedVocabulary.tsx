@@ -1,5 +1,8 @@
 'use client';
 
+import { cn } from 'cn';
+import type React from 'react';
+import { IoMdFlower } from 'react-icons/io';
 import { useSaveVocabulary } from '@/ai/hooks/useSaveVocabulary.hook';
 import type { GenerateVocabularyResult } from '@/ai/schemas/vocabulary.schema';
 import { Button } from '@/components/ui/button';
@@ -12,9 +15,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { cn } from 'cn';
-import type React from 'react';
-import { IoMdFlower } from 'react-icons/io';
 
 export const DisplayGeneratedVocabulary = (
   data: GenerateVocabularyResult,

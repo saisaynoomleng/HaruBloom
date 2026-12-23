@@ -1,5 +1,5 @@
-import { PlacementQuestionMultipleChoiceSchema } from '@/db/schema/placement-questions.schema';
 import * as z from 'zod';
+import { PlacementQuestionMultipleChoiceSchema } from '@/db/schema/placement-questions.schema';
 
 const MultipleChoiceOptionKeySchema = z.enum(['a', 'b', 'c', 'd']);
 const PositionSchema = z

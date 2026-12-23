@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { TbPinnedOff } from 'react-icons/tb';
 import { useUnPinChat } from '@/hooks/user/chats.hook';
 
@@ -19,12 +19,10 @@ export const UnPinChat = ({
 
   return (
     <button
-      className={twMerge(
-        clsx(
-          withText &&
-            'bg-brand-success hover:bg-brand-success/80 flex cursor-pointer items-center gap-x-1 rounded-lg border-2 px-2',
-          className,
-        ),
+      className={cn(
+        withText &&
+          'bg-brand-success hover:bg-brand-success/80 flex cursor-pointer items-center gap-x-1 rounded-lg border-2 px-2',
+        className,
       )}
       onClick={async (e) => {
         e.stopPropagation();

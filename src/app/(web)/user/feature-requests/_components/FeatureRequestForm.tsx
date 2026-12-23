@@ -1,9 +1,12 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
+import { FormSelectField } from '@/components/forms/FormSelectField';
+import { FormTextareaField } from '@/components/forms/FormTextareaField';
+import { FormTextField } from '@/components/forms/FormTextField';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import {
   Card,
@@ -18,9 +21,6 @@ import {
   type FeatureRequestFormInput,
   FeatureRequestFormSchema,
 } from '@/lib/validations.schema';
-import { FormTextField } from '@/components/forms/FormTextField';
-import { FormSelectField } from '@/components/forms/FormSelectField';
-import { FormTextareaField } from '@/components/forms/FormTextareaField';
 
 type FeatureRequestFormProps = {
   className?: string;
@@ -65,7 +65,7 @@ export const FeatureRequestForm = ({
   ];
 
   return (
-    <Card className={twMerge(clsx('dashboard-section', className))}>
+    <Card className={cn('dashboard-section', className)}>
       <CardHeader>
         <CardTitle className="form-title">Tell us about it</CardTitle>
         <CardDescription>

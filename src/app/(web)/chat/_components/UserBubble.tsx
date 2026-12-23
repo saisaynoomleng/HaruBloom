@@ -57,9 +57,9 @@ const UserBubble = ({
         <MessageContent>
           <Bubble align="end" variant={'default'} className="rounded-lg">
             {parts.map(
-              (part, i) =>
+              (part) =>
                 part.type === 'text' && (
-                  <BubbleContent key={i}>{part.text}</BubbleContent>
+                  <BubbleContent key={part.text}>{part.text}</BubbleContent>
                 ),
             )}
           </Bubble>

@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 
@@ -50,15 +50,13 @@ export const Bounded = <T extends React.ElementType>({
 
   return (
     <Comp
-      className={twMerge(
-        clsx(
-          'py-4 max-md:px-4',
-          paddingVariant[padding],
-          sizeVariant[size],
-          spacingVariant[spacing],
-          isCentered && 'mx-auto',
-          className,
-        ),
+      className={cn(
+        'py-4 max-md:px-4',
+        paddingVariant[padding],
+        sizeVariant[size],
+        spacingVariant[spacing],
+        isCentered && 'mx-auto',
+        className,
       )}
       {...props}
     >

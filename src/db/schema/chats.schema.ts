@@ -1,10 +1,10 @@
 import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
+import * as z from 'zod';
+import { cefrLevel } from './cefr.schema';
 import { timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
 import { UserTable } from './users.schema';
-import * as z from 'zod';
-import { cefrLevel } from './cefr.schema';
 
 export const ChatModeValues = ['free_conversation', 'role_play'] as const;
 export const ChatModeSchema = z.enum(ChatModeValues);

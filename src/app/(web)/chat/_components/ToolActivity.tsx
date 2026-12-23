@@ -2,8 +2,8 @@ import { cn } from 'cn';
 import { CiCircleCheck } from 'react-icons/ci';
 import { GiEmptyHourglass } from 'react-icons/gi';
 import { MdOutlineErrorOutline } from 'react-icons/md';
-import { getToolActivity } from '@/ai/utils/toolActivity';
 import type { ChatUIMessage } from '@/ai/types';
+import { getToolActivity } from '@/ai/utils/toolActivity';
 import { Spinner } from '@/components/ui/spinner';
 import {
   TraceCollapsible,
@@ -16,10 +16,9 @@ import {
 
 type ToolActivityProps = {
   parts: ChatUIMessage['parts'];
-  id: ChatUIMessage['id'];
 };
 
-export const ToolActivity = ({ parts, id }: ToolActivityProps) => {
+export const ToolActivity = ({ parts }: ToolActivityProps) => {
   const activities = parts.flatMap((part, i) => {
     if (!part.type.startsWith('tool-')) return [];
 
@@ -28,7 +27,7 @@ export const ToolActivity = ({ parts, id }: ToolActivityProps) => {
 
     return [
       {
-        id,
+        id: `${toolName}-${i}`,
         ...getToolActivity(toolName),
         status:
           state === 'output-available'

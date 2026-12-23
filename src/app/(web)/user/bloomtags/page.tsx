@@ -12,6 +12,14 @@ import { OrderByFilter } from '@/components/shared/OrderByFilter';
 import { ResetFilterButton } from '@/components/shared/ResetFilterButton';
 import { BloomtagsSkeleton } from '@/components/shared/Skeletons';
 import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import {
   useCreateBloomtag,
@@ -21,14 +29,6 @@ import {
 } from '@/hooks/user/bloomtags.hook';
 import { formatDateUS } from '@/lib/formatter';
 import type { FilterList } from '@/lib/types';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 
 const BloomTagsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
@@ -52,7 +52,7 @@ const BloomTagsPage = (): React.JSX.Element => {
     setLimit(12);
   }, [sortBy, orderBy]);
 
-  const tags = data && data.rows;
+  const tags = data?.rows;
 
   const hasFilters = Boolean(sortBy || orderBy);
 
@@ -97,14 +97,14 @@ const BloomTagsPage = (): React.JSX.Element => {
           {isPending ? (
             <BloomtagsSkeleton />
           ) : isError ? (
-            <div className="col-span-full space-y-2 place-self-center text-center">
+            <div className="dashboard-empty-state col-span-full">
               <p>Error loading Bloomtags</p>
               <Button onClick={() => refetch()}>Try again</Button>
             </div>
           ) : tags?.length === 0 ? (
-            <p className="col-span-full text-center">
-              There are no tags yet, create one to track your progress!
-            </p>
+            <div className="dashboard-empty-state col-span-full">
+              <p>There are no tags yet, create one to track your progress!</p>
+            </div>
           ) : (
             tags?.map((tag) => (
               <Card

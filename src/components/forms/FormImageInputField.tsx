@@ -20,10 +20,9 @@ import { GoFileMedia } from 'react-icons/go';
 
 import { isImageTooLarge } from '@/lib/formatter';
 import { ALLOW_IMAGE_TYPES } from '@/lib/helper';
-
+import { Attachment, AttachmentGroup, AttachmentMedia } from '../ui/attachment';
 import { Field, FieldDescription, FieldLabel } from '../ui/field';
 import { Input } from '../ui/input';
-import { Attachment, AttachmentGroup, AttachmentMedia } from '../ui/attachment';
 
 type FormImageInputFieldProps<T extends FieldValues> = {
   className?: string;

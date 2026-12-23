@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
@@ -53,7 +53,7 @@ export const CreateBloomlistForm = ({
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger asChild className={twMerge(clsx('', className))}>
+      <DialogTrigger asChild className={cn('', className)}>
         <Button type="button" variant={'success'}>
           <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
             <FaPlus aria-hidden />

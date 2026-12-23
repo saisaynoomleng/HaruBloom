@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -40,14 +40,12 @@ export const DesktopNav = ({
 
   return (
     <div
-      className={twMerge(
-        clsx('text-fs-500 flex items-center justify-between', className),
-      )}
+      className={cn('text-fs-500 flex items-center justify-between', className)}
     >
       <nav
         role="navigation"
         aria-label="Main Menu"
-        className={twMerge(clsx('flex gap-x-4'))}
+        className={cn('flex gap-x-4')}
       >
         {menuLinks.map((menuLink) => {
           const isDropdown = menuLink._type === ('dropdown' as unknown);
@@ -71,7 +69,7 @@ export const DesktopNav = ({
                     <DropdownMenuItem key={link._key}>
                       <Link
                         href={link.href as string}
-                        className={clsx(
+                        className={cn(
                           'text-fs-500 block w-full',
                           pathname === link.href && 'text-brand-accent',
                         )}
@@ -90,9 +88,7 @@ export const DesktopNav = ({
             <Link
               href={menuLink.href as string}
               key={menuLink._key}
-              className={clsx(
-                pathname === menuLink.href && 'text-brand-accent',
-              )}
+              className={cn(pathname === menuLink.href && 'text-brand-accent')}
             >
               {menuLink.label}
             </Link>
@@ -128,9 +124,7 @@ export const MobileNav = ({
   if (!menuLinks) return null;
 
   return (
-    <div
-      className={twMerge(clsx('flex items-center justify-between', className))}
-    >
+    <div className={cn('flex items-center justify-between', className)}>
       <nav
         className="flex items-center gap-x-1"
         role="navigation"
@@ -163,7 +157,7 @@ export const MobileNav = ({
                         <DropdownMenuItem key={link._key}>
                           <Link
                             href={link.href as string}
-                            className={clsx(
+                            className={cn(
                               'text-fs-500 block w-full',
                               pathname === menuLink.href && 'text-accent',
                             )}
@@ -182,7 +176,7 @@ export const MobileNav = ({
                 <DropdownMenuItem key={menuLink._key}>
                   <Link
                     href={menuLink.href as string}
-                    className={clsx(
+                    className={cn(
                       'text-fs-500 block w-full',
                       pathname === menuLink.href && 'text-accent',
                     )}

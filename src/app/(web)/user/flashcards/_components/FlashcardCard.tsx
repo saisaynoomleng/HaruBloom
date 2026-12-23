@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { useState } from 'react';
@@ -49,12 +49,10 @@ export const FlashcardCard = ({
 
   return (
     <div
-      className={twMerge(
-        clsx(
-          'flex h-75 flex-col justify-between gap-y-2 rounded border p-2',
-          isFeatured ? 'accent-shadow' : 'primary-shadow',
-          className,
-        ),
+      className={cn(
+        'flex h-75 flex-col justify-between gap-y-2 rounded border p-2',
+        isFeatured ? 'accent-shadow' : 'primary-shadow',
+        className,
       )}
     >
       <div className="flex items-center justify-between">

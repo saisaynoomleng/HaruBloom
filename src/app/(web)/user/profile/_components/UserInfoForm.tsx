@@ -1,22 +1,21 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
+import { useRouter } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useMemo } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import { FormTextField } from '@/components/forms/FormTextField';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
+import type { ActionResponse } from '@/lib/types';
 import {
   type UserInfoFormInput,
   UserInfoFormSchema,
 } from '@/lib/validations.schema';
-import { FormTextField } from '@/components/forms/FormTextField';
-import { FormImageInputField } from '@/components/forms/FormImageInputField';
-import type { ActionResponse } from '@/lib/types';
-import { toast } from 'sonner';
-import { useRouter } from 'next/navigation';
 
 type UserInfoFormProps = {
   className?: string;
@@ -62,7 +61,7 @@ export const UserInfoForm = ({
   const { isSubmitting } = form.formState;
 
   return (
-    <Card className={twMerge(clsx('dashboard-section', className))}>
+    <Card className={cn('dashboard-section', className)}>
       <CardHeader>
         <CardTitle>Basic Info</CardTitle>
       </CardHeader>

@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { TbFlowerFilled } from 'react-icons/tb';
 import { toTitleCase } from '@/lib/formatter';
@@ -28,8 +28,9 @@ export const UserDashboardHero = ({
 }: UserDashboardHero): React.JSX.Element => {
   return (
     <Card
-      className={twMerge(
-        clsx('dashboard-section flex flex-col gap-y-2 md:gap-y-4', className),
+      className={cn(
+        'dashboard-section flex flex-col gap-y-2 md:gap-y-4',
+        className,
       )}
     >
       <CardHeader>

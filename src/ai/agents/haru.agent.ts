@@ -1,8 +1,8 @@
 import { convertToModelMessages, type UIMessage } from 'ai';
-import { env } from '@/lib/env/server';
-import { streamAgent } from './agent-core';
-import { prompt } from '../prompts/haru-agent.prompts';
 import { HaruTools } from '@/ai/tools';
+import { env } from '@/lib/env/server';
+import { prompt } from '../prompts/haru-agent.prompts';
+import { streamAgent } from './agent-core';
 
 export const Haru = async ({ messages }: { messages: UIMessage[] }) => {
   const result = streamAgent({
@@ -15,7 +15,7 @@ export const Haru = async ({ messages }: { messages: UIMessage[] }) => {
       includeWebSearchSources: true,
       reasoningEffort: 'medium',
     },
-    // tools: HaruTools,
+    tools: HaruTools,
   });
 
   return result;

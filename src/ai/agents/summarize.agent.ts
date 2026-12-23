@@ -7,11 +7,10 @@ import {
   Output,
   validateUIMessages,
 } from 'ai';
-import { and, eq, inArray } from 'drizzle-orm';
 import * as z from 'zod';
 import { openai } from '@/ai/agents/agent-core';
 import db from '@/db';
-import { SummaryTable, VocabularyTable } from '@/db/schema';
+import { SummaryTable } from '@/db/schema';
 import { env } from '@/lib/env/server';
 import type { ActionResponse } from '@/lib/types';
 import { getUserAuth } from '../../actions/auth.action';
@@ -29,38 +28,6 @@ const CreateSummaryOutputSchema = z.object({
   importantPoints: z
     .array(z.string().describe('important point'))
     .describe('Array of important points of the conversation'),
-  vocabulary: z
-    .array(
-      z.object({
-        name: z
-          .string()
-          .describe(
-            "The actual vocabulary, for eg. for 'apple' the name is 'apple'",
-          ),
-        definitionInEnglish: z
-          .string()
-          .describe('definition of the vocabulary in **plain** English'),
-        definitionInBurmese: z
-          .string()
-          .describe('definition of the vocabulary in Burmese.'),
-        phoneticInEnglish: z
-          .string()
-          .describe(
-            ` 'The standard IPA (International Phonetic Alphabet) transcription of the vocabulary pronunciation. Example: /ˈæp.əl/ for "apple", /ˈbjuː.tɪ.fəl/ for "beautiful".'`,
-          ),
-        phoneticInBurmese: z
-          .string()
-          .describe(
-            `A simplified pronunciation guide written using the learner’s native language script (Burmese for Burmese learners). It should approximate how the English word sounds, making it easy for non-English speakers to pronounce. Example: "apple" → "အဲပ်-ပလ်", "beautiful" → "ဗျူး-တီ-ဖုလ်".`,
-          ),
-        examples: z
-          .array(z.string())
-          .describe('Array of vocabulary example usage in real conversations')
-          .min(2)
-          .max(3),
-      }),
-    )
-    .describe('Array of important vocabulary in whole conversation'),
   learningTips: z
     .array(z.string())
     .describe('Array of learning tips for the user')
@@ -164,7 +131,7 @@ export const createSummary = async (
       mistakes: output.mistakes,
     };
 
-    const summaryQuery = db
+    const [summary] = await db
       .insert(SummaryTable)
       .values({
         userId: user.id,
@@ -180,67 +147,11 @@ export const createSummary = async (
       })
       .returning({ id: SummaryTable.id });
 
-    // const vocabularyQuery =
-    //   output.vocabulary.length > 0
-    //     ? db
-    //         .insert(VocabularyTable)
-    //         .values(
-    //           output.vocabulary.map((vocab) => ({
-    //             userId: user.id,
-    //             name: vocab.name,
-    //             phoneticInEnglish: vocab.phoneticInEnglish,
-    //             phoneticInBurmese: vocab.phoneticInBurmese,
-    //             definitionInEnglish: vocab.definitionInEnglish,
-    //             definitionInBurmese: vocab.definitionInBurmese,
-    //             examples: vocab.examples,
-    //             addedBy: 'haru' as const,
-    //           })),
-    //         )
-    //         .onConflictDoNothing()
-    //         .returning({ id: VocabularyTable.id })
-    //     : null;
-
-    // const [summaryResult] = await db.batch([
-    //   summaryQuery,
-    //   ...(vocabularyQuery ? [vocabularyQuery] : []),
-    // ]);
-
-    // const summary = summaryResult[0];
-
-    // if (!summary) {
-    //   return {
-    //     success: false,
-    //     errorMessage: 'Cannot save summary right now, try again later.',
-    //   };
-    // }
-
-    if (output.vocabulary.length > 0) {
-      const vocabulary = await db
-        .select({
-          id: VocabularyTable.id,
-        })
-        .from(VocabularyTable)
-        .where(
-          and(
-            eq(VocabularyTable.userId, user.id),
-            inArray(
-              VocabularyTable.name,
-              output.vocabulary.map((vocab) => vocab.name),
-            ),
-          ),
-        );
-
-      // if (vocabulary.length > 0) {
-      //   await db
-      //     .insert(SummaryVocabularyJoinTable)
-      //     .values(
-      //       vocabulary.map((vocab) => ({
-      //         summaryId: summary.id,
-      //         vocabularyId: vocab.id,
-      //       })),
-      //     )
-      //     .onConflictDoNothing();
-      // }
+    if (!summary) {
+      return {
+        success: false,
+        errorMessage: 'Cannot save summary right now, try again later.',
+      };
     }
 
     return {

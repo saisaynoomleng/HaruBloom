@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { MdOutlineFormatListBulleted } from 'react-icons/md';
@@ -30,11 +30,9 @@ export const UserBloomlistCard = ({
 }: UserBloomlistCardProps): React.JSX.Element => {
   return (
     <div
-      className={twMerge(
-        clsx(
-          'accent-shadow grid grid-cols-4 items-center rounded-md border p-2',
-          className,
-        ),
+      className={cn(
+        'accent-shadow grid grid-cols-4 items-center rounded-md border p-2',
+        className,
       )}
     >
       <div className="flex items-center gap-x-1">

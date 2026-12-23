@@ -1,6 +1,6 @@
 'use client';
 
-import { twMerge } from 'cn';
+import { cn } from 'cn';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { IoIosArrowDropdown } from 'react-icons/io';
 import { Button } from '@/components/ui/button';
@@ -26,7 +26,7 @@ export const SortFilter = ({ className }: { className?: string }) => {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild className={twMerge(className)}>
+      <DropdownMenuTrigger asChild className={cn(className)}>
         <Button variant="filter">
           <span>Sort By</span>
           <span>

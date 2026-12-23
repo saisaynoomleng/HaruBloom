@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 
-const UserBadgesPage = () => {
+const UserBadgesPage = (): React.JSX.Element => {
   return <div>UserBadgesPage</div>;
 };
 

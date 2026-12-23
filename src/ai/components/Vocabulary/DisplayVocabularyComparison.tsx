@@ -1,3 +1,4 @@
+import type React from 'react';
 import type { CompareVocabularyOutputResult } from '@/ai/schemas/vocabulary.schema';
 import {
   Card,
@@ -14,7 +15,6 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import type React from 'react';
 
 export const DisplayVocabularyComparison = ({
   vocabulary,

@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
@@ -52,7 +52,7 @@ export const SignInForm = ({
   };
 
   return (
-    <Card className={twMerge(clsx('form-card', className))}>
+    <Card className={cn('form-card', className)}>
       <CardHeader>
         <CardTitle className="form-title">Sign In</CardTitle>
         <CardDescription>

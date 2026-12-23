@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 
-const AdminUsersPage = () => {
+const AdminUsersPage = (): React.JSX.Element => {
   return <div>AdminUsersPage</div>;
 };
 

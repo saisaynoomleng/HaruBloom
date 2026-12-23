@@ -9,6 +9,8 @@ import {
   useWatch,
 } from 'react-hook-form';
 import { FormCheckboxField } from '@/components/forms/FormCheckboxField';
+import { FormSelectField } from '@/components/forms/FormSelectField';
+import { FormTextArrayField } from '@/components/forms/FormTextArrayField';
 import { FormTextareaField } from '@/components/forms/FormTextareaField';
 import { FormTextField } from '@/components/forms/FormTextField';
 import { SubmitButton } from '@/components/shared/SubmitButton';
@@ -20,10 +22,8 @@ import {
 } from '@/components/ui/dialog';
 import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import type { VocabularyFormInput } from '@/lib/validations.schema';
-import { FormTextArrayField } from '@/components/forms/FormTextArrayField';
-import { FormSelectField } from '@/components/forms/FormSelectField';
 import type { FormSelectList } from '@/lib/types';
+import type { VocabularyFormInput } from '@/lib/validations.schema';
 
 type VocabularyFormProps = {
   className?: string;

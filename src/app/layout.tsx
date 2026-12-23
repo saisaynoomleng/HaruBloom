@@ -7,9 +7,9 @@ import {
 } from 'next/font/google';
 import './globals.css';
 import { Toaster } from 'sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
 import { SanityLive } from '@/sanity/lib/live';
-import { TooltipProvider } from '@/components/ui/tooltip';
 
 const archivo = Archivo({
   subsets: ['latin'],

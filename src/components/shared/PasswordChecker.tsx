@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { IoCheckmark, IoClose } from 'react-icons/io5';
 import { passwordRules } from '@/lib/helper';
@@ -13,9 +13,7 @@ export const PasswordChecker = ({
   password,
 }: PasswordCheckerProps): React.JSX.Element => {
   return (
-    <ul
-      className={twMerge(clsx('flex flex-col gap-y-2 md:gap-y-4', className))}
-    >
+    <ul className={cn('flex flex-col gap-y-2 md:gap-y-4', className))}>
       {passwordRules.map((rule) => {
         const passed = rule.test(password);
 

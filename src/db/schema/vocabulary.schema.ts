@@ -1,11 +1,11 @@
 import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
+import { createInsertSchema, createSelectSchema } from 'drizzle-orm/zod';
+import * as z from 'zod';
+import { cefrLevel } from './cefr.schema';
 import { difficulty, timestamps } from './schema-helper';
 import { TagTable } from './tags.schema';
 import { UserTable } from './users.schema';
-import * as z from 'zod';
-import { createInsertSchema, createSelectSchema } from 'drizzle-orm/zod';
-import { cefrLevel } from './cefr.schema';
 
 export const addedBy = t.pgEnum('vocabulary_added_by', ['haru', 'user']);
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -54,7 +54,7 @@ export const AccountLinkingForm = ({ className }: { className?: string }) => {
     accounts?.find((acc) => acc.providerId === provider);
 
   return (
-    <Card className={twMerge(clsx('dashboard-section', className))}>
+    <Card className={cn('dashboard-section', className)}>
       <CardHeader>
         <CardTitle className="form-title"> Account linking </CardTitle>{' '}
       </CardHeader>

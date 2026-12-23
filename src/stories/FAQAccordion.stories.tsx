@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect } from 'storybook/test';
 import { FAQAccordion } from '@/components/shared/FAQAccordion';
-import { mockBlogCard, mockFAQAccordion } from '@/lib/data/storybookMockData';
+import { mockFAQAccordion } from '@/lib/data/storybookMockData';
 
 const meta: Meta<typeof FAQAccordion> = {
   title: 'Components/Shared/FAQAccordion',

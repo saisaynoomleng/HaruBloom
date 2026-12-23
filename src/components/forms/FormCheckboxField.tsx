@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { type ComponentPropsWithoutRef, useId } from 'react';
 import type { Control, FieldValues, Path } from 'react-hook-form';
@@ -42,7 +42,7 @@ export const FormCheckboxField = <T extends FieldValues>({
         <Field
           orientation="horizontal"
           data-invalid={fieldState.invalid}
-          className={twMerge(clsx('max-w-fit', className))}
+          className={cn('max-w-fit', className)}
         >
           <Checkbox
             name={field.name}

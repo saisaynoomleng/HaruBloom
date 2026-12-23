@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { handleAdjustCookieConsent } from '@/actions/handleConsentCookie';
@@ -28,11 +28,9 @@ export const Footer = async ({
 
   return (
     <footer
-      className={twMerge(
-        clsx(
-          'bg-brand-neutral-800 text-background px-2 py-4 md:py-6 lg:px-0',
-          className,
-        ),
+      className={cn(
+        'bg-brand-neutral-800 text-background px-2 py-4 md:py-6 lg:px-0',
+        className,
       )}
     >
       <div className="mx-auto max-w-7xl space-y-4 md:space-y-6">

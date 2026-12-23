@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import type { SocialProviders } from '@/lib/types';
 import { Button } from '../ui/button';
@@ -10,18 +10,14 @@ type SocialSignInProps = {
   action: (strategy: SocialProviders) => Promise<void>;
 };
 
-const STRATEGIES = [
-  { name: 'Google', value: 'google' },
-  // { name: 'Facebook', value: 'facebook' },
-  // { name: 'LinkedIn', value: 'linkedin' },
-] as const;
+const STRATEGIES = [{ name: 'Google', value: 'google' }] as const;
 
 export const SocialSignIn = ({
   action,
   className,
 }: SocialSignInProps): React.JSX.Element => {
   return (
-    <div className={twMerge(clsx('flex flex-col gap-y-4', className))}>
+    <div className={cn('flex flex-col gap-y-4', className)}>
       {STRATEGIES.map((s) => (
         <Button
           key={s.name}

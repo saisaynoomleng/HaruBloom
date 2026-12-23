@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { Button } from 'react-email';
 import type { CallToAction } from '@/lib/types';
 
@@ -9,11 +9,9 @@ export const EmailLinkButton = ({
 }: CallToAction & { className?: string }) => {
   return (
     <Button
-      className={twMerge(
-        clsx(
-          'bg-accent text-fs-400 block rounded-[3px] p-2.5 text-center font-bold text-black no-underline',
-          className,
-        ),
+      className={cn(
+        'bg-accent text-fs-400 block rounded-[3px] p-2.5 text-center font-bold text-black no-underline',
+        className,
       )}
       href={href}
     >

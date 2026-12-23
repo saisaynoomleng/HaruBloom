@@ -1,3 +1,10 @@
+import { cn } from 'cn';
+import Link from 'next/link';
+import type React from 'react';
+import { IoChatbubblesOutline } from 'react-icons/io5';
+import { LuBookOpenCheck } from 'react-icons/lu';
+import { MdQuiz } from 'react-icons/md';
+import { PiUserSoundFill } from 'react-icons/pi';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import {
   Card,
@@ -6,13 +13,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { cn } from 'cn';
-import Link from 'next/link';
-import React from 'react';
-import { IoChatbubblesOutline } from 'react-icons/io5';
-import { LuBookOpenCheck } from 'react-icons/lu';
-import { MdQuiz } from 'react-icons/md';
-import { PiUserSoundFill } from 'react-icons/pi';
 
 const CTA_LISTS = [
   {

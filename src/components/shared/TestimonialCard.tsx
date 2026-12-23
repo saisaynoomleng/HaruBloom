@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import type React from 'react';
 import { toTitleCase } from '@/lib/formatter';
@@ -23,11 +23,9 @@ export const TestimonialCard = ({
 }: TestimonialCardProps): React.JSX.Element => {
   return (
     <div
-      className={twMerge(
-        clsx(
-          'primary-shadow flex w-125 flex-col gap-y-4 rounded-lg border-2 px-4 py-4 md:px-6',
-          className,
-        ),
+      className={cn(
+        'primary-shadow flex w-125 flex-col gap-y-4 rounded-lg border-2 px-4 py-4 md:px-6',
+        className,
       )}
     >
       <div className="relative aspect-square h-15 w-15">

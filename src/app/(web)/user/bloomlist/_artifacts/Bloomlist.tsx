@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { useSearchParams } from 'next/navigation';
 import type React from 'react';
 import { CreateBloomlistForm } from '@/components/forms/user/bloomlist/CreateBloomlistForm';
@@ -44,10 +44,8 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
   const deleteAction = useDeleteBloomlist();
 
   return (
-    <Bounded
-      spacing="sm"
-      className={twMerge(clsx('dashboard-section px-8! md:px-6', className))}
-    >
+    <Bounded spacing="sm" className={cn(className)}>
+      <OrderByFilter orderList={orderLists} />
       <div className="flex items-center justify-between">
         <SectionTitle as="h2" size="sm">
           Lists
@@ -58,19 +56,19 @@ export const Bloomlist = ({ className }: BloomlistProps): React.JSX.Element => {
         />
       </div>
 
-      <OrderByFilter orderList={orderLists} />
-
       {isPending ? (
         <BloomlistSkeleton />
       ) : isError ? (
-        <div className="flex flex-col items-center justify-center text-center">
+        <div className="dashboard-empty-state">
           <p>Error getting the Bloomlists</p>
           <Button type="button" onClick={() => refetch()}>
             Reload
           </Button>
         </div>
       ) : bloomlists.length === 0 ? (
-        <p>There are no Bloomlists yet, create one!</p>
+        <div className="dashboard-empty-state">
+          <p>There are no Bloomlists yet, create one!</p>
+        </div>
       ) : (
         <ScrollArea className="flex h-95 flex-col gap-y-4">
           <ul className="flex flex-col gap-y-4 py-4 pr-8">

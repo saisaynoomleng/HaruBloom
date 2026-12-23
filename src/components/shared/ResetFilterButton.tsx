@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { Button } from '../ui/button';
 
@@ -19,7 +19,7 @@ export const ResetFilterButton = ({ className }: { className?: string }) => {
     <Button
       variant={'destructive'}
       onClick={handleReset}
-      className={twMerge(clsx(hasSearchParams ? 'block' : 'hidden', className))}
+      className={cn(hasSearchParams ? 'block' : 'hidden', className)}
     >
       Reset Filters
     </Button>

@@ -1,6 +1,6 @@
-import { toTitleCase } from '@/lib/formatter';
 import { cn } from 'cn';
 import type React from 'react';
+import { toTitleCase } from '@/lib/formatter';
 
 export type ClockProps = {
   name: string;

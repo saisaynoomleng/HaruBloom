@@ -10,7 +10,7 @@ const FlashcardDetail = (): React.JSX.Element => {
   const params = useParams<{ id: string }>();
   const { id } = params;
 
-  const { data, isPending, isError, refetch } = useGetFlashcardDetail(id);
+  const { data, isPending, isError } = useGetFlashcardDetail(id);
 
   if (isPending) return <p>loading...</p>;
   if (isError) return <p>error</p>;

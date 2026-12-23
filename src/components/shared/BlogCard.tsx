@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
@@ -31,7 +31,7 @@ export const BlogCard = ({
   } = blog;
 
   return (
-    <div className={twMerge(clsx('flex flex-col gap-y-2', className))}>
+    <div className={cn('flex flex-col gap-y-2', className)}>
       <div className="relative">
         {imageUrl && (
           <Image

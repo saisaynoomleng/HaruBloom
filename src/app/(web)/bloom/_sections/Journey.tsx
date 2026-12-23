@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { IoInformationCircle } from 'react-icons/io5';
 import { Bounded } from '@/components/shared/Bounded';
@@ -25,11 +25,9 @@ export const Journey = ({
 
   return (
     <Bounded
-      className={twMerge(
-        clsx(
-          'flex flex-col items-center justify-center rounded-lg border-4 p-4 md:p-6',
-          className,
-        ),
+      className={cn(
+        'flex flex-col items-center justify-center rounded-lg border-4 p-4 md:p-6',
+        className,
       )}
       spacing="md"
     >

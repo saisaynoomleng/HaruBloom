@@ -1,6 +1,5 @@
 'use client';
 
-import Link from 'next/link';
 import { notFound, useParams } from 'next/navigation';
 import type React from 'react';
 import { FeatureMarker } from '@/components/features/FeatureMarker';
@@ -65,11 +64,7 @@ const SummaryDetailPage = (): React.JSX.Element => {
     learningTips,
     mistakes,
     isFeatured,
-    isArchived,
-    nextReviewAt,
-    lastReviewAt,
     createdAt,
-    vocabulary,
   } = summary;
 
   return (
@@ -143,43 +138,6 @@ const SummaryDetailPage = (): React.JSX.Element => {
           </CardContent>
         </Card>
       )}
-
-      <Card className="dashboard-section text-fs-400">
-        <CardContent className="space-y-4">
-          <SectionTitle as="h2">Important Vocabulary</SectionTitle>
-
-          <div className="grid gap-2 md:grid-cols-2">
-            {vocabulary.map((vocabulary) => (
-              <div
-                key={vocabulary.id}
-                className="dashboard-section space-y-2 px-4 py-2"
-              >
-                <div className="flex items-baseline gap-x-2">
-                  <p className="font-header font-semibold">{vocabulary.name}</p>
-                  <p>{vocabulary.phoneticInEnglish}</p>
-                  <p className="font-myanmar text-fs-300">
-                    {vocabulary.phoneticInBurmese}
-                  </p>
-                </div>
-
-                <p>{vocabulary.definitionInEnglish}</p>
-                <p className="font-myanmar text-fs-300">
-                  {vocabulary.definitionInBurmese}
-                </p>
-
-                <div className="space-y-2">
-                  <p>Examples</p>
-                  <ul className="flower-list">
-                    {vocabulary.examples.map((e, i) => (
-                      <li key={i}>{e}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
 
       <Card className="dashboard-section">
         <CardContent className="space-y-4">

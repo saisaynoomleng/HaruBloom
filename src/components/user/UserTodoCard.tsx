@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { BsCalendar2Check } from 'react-icons/bs';
 import { PiNotepad } from 'react-icons/pi';
@@ -53,17 +53,15 @@ export const UserTodoCard = ({
 
   return (
     <div
-      className={twMerge(
-        clsx(
-          'flex flex-col gap-y-2 rounded-md border p-2',
-          isCompleted ? 'success-shadow' : 'accent-shadow',
-          className,
-        ),
+      className={cn(
+        'flex flex-col gap-y-2 rounded-md border p-2',
+        isCompleted ? 'success-shadow' : 'accent-shadow',
+        className,
       )}
       data-testid="todo-card"
     >
       <div className="flex items-center justify-between">
-        <p className={clsx('capitalize', isCompleted && 'line-through')}>
+        <p className={cn('capitalize', isCompleted && 'line-through')}>
           {name}
         </p>
 
@@ -126,7 +124,7 @@ export const UserTodoCard = ({
 
         {dueDate && (
           <p
-            className={clsx(
+            className={cn(
               'flex items-center gap-x-1',
               overdue ? 'text-brand-error' : '',
             )}

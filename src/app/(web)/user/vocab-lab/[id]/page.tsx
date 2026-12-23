@@ -1,30 +1,24 @@
 'use client';
 
-import { Bounded } from '@/components/shared/Bounded';
 import { notFound, useParams } from 'next/navigation';
-import React from 'react';
-import { useGetVocabDetail } from '../_hooks/useGetVocabDetail.hook';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import VocabularyDetailSkeleton from '../_components/VocabularyDetailSkeleton';
-import { Button } from '@/components/ui/button';
-import { SectionTitle } from '@/components/shared/SectionTitle';
+import type React from 'react';
 import { IoMdFlower } from 'react-icons/io';
-import {
-  useAddTagToVocabulary,
-  useRemoveTagFromVocabulary,
-} from '../_hooks/useVocabularyTagMutation';
+import { FeatureMarker } from '@/components/features/FeatureMarker';
+import TagSelector from '@/components/features/TagSelector';
+import { Bounded } from '@/components/shared/Bounded';
+import { SectionTitle } from '@/components/shared/SectionTitle';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import VocabularyDetailSkeleton from '../_components/VocabularyDetailSkeleton';
+import { useGetVocabDetail } from '../_hooks/useGetVocabDetail.hook';
 import {
   useRemoveFeaturedVocabulary,
   useSetFeaturedVocabulary,
 } from '../_hooks/useVocabularyFeaturedMutation';
-import { FeatureMarker } from '@/components/features/FeatureMarker';
-import TagSelector from '@/components/features/TagSelector';
+import {
+  useAddTagToVocabulary,
+  useRemoveTagFromVocabulary,
+} from '../_hooks/useVocabularyTagMutation';
 
 const VocabDetailPage = (): React.JSX.Element | null => {
   const params = useParams<{ id: string }>();

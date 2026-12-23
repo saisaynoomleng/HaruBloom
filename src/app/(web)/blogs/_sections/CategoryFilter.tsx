@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type React from 'react';
 import { IoIosArrowDropdown } from 'react-icons/io';
@@ -39,7 +39,7 @@ export const CategoryFilter = ({
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className={twMerge(clsx(className))} asChild>
+      <DropdownMenuTrigger className={cn(className)} asChild>
         <Button variant="filter">
           <span>Filter By</span>
           <span>

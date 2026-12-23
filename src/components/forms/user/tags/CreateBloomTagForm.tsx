@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
@@ -58,7 +58,7 @@ export const CreateBloomTagForm = ({
       <DialogContent>
         <form
           noValidate
-          className={twMerge(clsx('generic-form', className))}
+          className={cn('generic-form', className)}
           onSubmit={form.handleSubmit(onSubmit)}
         >
           <DialogHeader>

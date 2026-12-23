@@ -1,7 +1,7 @@
 'use client';
 
 import { useGSAP } from '@gsap/react';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/all';
 import type React from 'react';
@@ -55,7 +55,7 @@ export const AnimateSlideIn = ({
   );
 
   return (
-    <div ref={containerRef} className={twMerge(clsx(className))}>
+    <div ref={containerRef} className={cn(className)}>
       {children}
     </div>
   );
@@ -109,7 +109,7 @@ export const AnimateSlideInGroup = ({
       ref={
         containerRef as React.Ref<HTMLDivElement> & React.Ref<HTMLUListElement>
       }
-      className={twMerge(clsx(className))}
+      className={cn(className)}
     >
       {children}
     </Component>

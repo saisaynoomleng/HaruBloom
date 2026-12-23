@@ -1,6 +1,6 @@
 'use client';
 
-import { twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { type ComponentPropsWithoutRef, useId } from 'react';
 import {
@@ -47,7 +47,7 @@ export const FormColorField = <T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Field data-invalid={fieldState.invalid} className={twMerge(className)}>
+        <Field data-invalid={fieldState.invalid} className={cn(className)}>
           <FieldLabel htmlFor={id}>Select Color</FieldLabel>
           {description && <FieldDescription>{description}</FieldDescription>}
 

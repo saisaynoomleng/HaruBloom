@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import React from 'react';
@@ -23,7 +23,7 @@ export const BloomHero = ({
   const { steps: chatSteps } = steps;
 
   return (
-    <Bounded className={twMerge(clsx('max-md:p-0!', className))} spacing="md">
+    <Bounded className={cn('max-md:p-0!', className)} spacing="md">
       <div className="space-y-4 text-center md:space-y-6">
         <SectionTitle as="h1" size="md">
           How Does it work?

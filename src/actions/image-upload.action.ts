@@ -1,9 +1,9 @@
 'use server';
 
+import { put } from '@vercel/blob';
 import { isImageTooLarge } from '@/lib/formatter';
 import { ALLOW_IMAGE_TYPES } from '@/lib/helper';
 import type { ImageUploadResult } from '@/lib/types';
-import { put } from '@vercel/blob';
 
 export const handleImageUpload = async (
   file: File,

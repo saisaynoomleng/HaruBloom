@@ -1,5 +1,5 @@
+import type React from 'react';
 import { ComingSoon } from '@/components/shared/ComingSoon';
-import React from 'react';
 
 const CheckoutPage = (): React.JSX.Element => {
   return <ComingSoon />;

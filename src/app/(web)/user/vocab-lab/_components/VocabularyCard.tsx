@@ -1,8 +1,10 @@
 import { cn } from 'cn';
+import Link from 'next/link';
 import type React from 'react';
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { FeatureMarker } from '@/components/features/FeatureMarker';
 import TagSelector from '@/components/features/TagSelector';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -11,7 +13,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { EditVocabularyForm } from '../_forms/EditVocabularyForm';
+import type { ChatDifficulty } from '@/lib/types';
 import { useDeleteVocabulary } from '../_hooks/useDeleteVocabulary';
 import { useEditVocabulary } from '../_hooks/useEditVocabulary';
 import {
@@ -22,9 +24,6 @@ import {
   useAddTagToVocabulary,
   useRemoveTagFromVocabulary,
 } from '../_hooks/useVocabularyTagMutation';
-import type { ChatDifficulty } from '@/lib/types';
-import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 
 type VocabularyCardProps = {
   className?: string;
@@ -55,7 +54,6 @@ export const VocabularyCard = ({
   const removeTagAction = useRemoveTagFromVocabulary();
   const setFeaturedAction = useSetFeaturedVocabulary();
   const removeFeaturedAction = useRemoveFeaturedVocabulary();
-  const editAction = useEditVocabulary();
 
   return (
     <Card

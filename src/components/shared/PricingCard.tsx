@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { formatPriceInUSD, toTitleCase } from '@/lib/formatter';
@@ -31,12 +31,10 @@ export const PricingCard = ({
 
   return (
     <Card
-      className={twMerge(
-        clsx(
-          'accent-shadow min-w-75 rounded-lg border-4 md:min-w-100',
-          isFeatured && 'border-secondary primary-shadow',
-          className,
-        ),
+      className={cn(
+        'accent-shadow min-w-75 rounded-lg border-4 md:min-w-100',
+        isFeatured && 'border-secondary primary-shadow',
+        className,
       )}
     >
       <CardHeader>

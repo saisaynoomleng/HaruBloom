@@ -1,3 +1,5 @@
+import { cn } from 'cn';
+import type React from 'react';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import {
   Card,
@@ -6,8 +8,6 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { cn } from 'cn';
-import React from 'react';
 
 const Challenges = ({
   className,

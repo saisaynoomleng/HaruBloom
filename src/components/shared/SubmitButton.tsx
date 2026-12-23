@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 import { Button } from '../ui/button';
@@ -19,14 +19,12 @@ export const SubmitButton = ({
   return (
     <Button
       type="submit"
-      className={twMerge(
-        clsx(
-          'self-start',
-          isPending
-            ? 'pointer-events-none cursor-not-allowed'
-            : 'pointer-events-auto cursor-pointer',
-          className,
-        ),
+      className={cn(
+        'self-start',
+        isPending
+          ? 'pointer-events-none cursor-not-allowed'
+          : 'pointer-events-auto cursor-pointer',
+        className,
       )}
       {...props}
       disabled={isPending}

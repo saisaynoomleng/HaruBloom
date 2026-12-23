@@ -1,9 +1,13 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
+import { FormImageInputField } from '@/components/forms/FormImageInputField';
+import { FormSelectField } from '@/components/forms/FormSelectField';
+import { FormTextareaField } from '@/components/forms/FormTextareaField';
+import { FormTextField } from '@/components/forms/FormTextField';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field } from '@/components/ui/field';
@@ -12,10 +16,6 @@ import {
   type ReportIssueFormInput,
   ReportIssueFormSchema,
 } from '@/lib/validations.schema';
-import { FormTextField } from '@/components/forms/FormTextField';
-import { FormSelectField } from '@/components/forms/FormSelectField';
-import { FormTextareaField } from '@/components/forms/FormTextareaField';
-import { FormImageInputField } from '@/components/forms/FormImageInputField';
 
 type ReportIssueFormProps = {
   className?: string;
@@ -61,7 +61,7 @@ export const ReportIssueForm = ({
   ];
 
   return (
-    <Card className={twMerge(clsx('dashboard-section', className))}>
+    <Card className={cn('dashboard-section', className))}>
       <CardHeader>
         <CardTitle className="form-title">Something not working?</CardTitle>
       </CardHeader>

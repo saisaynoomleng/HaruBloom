@@ -25,10 +25,12 @@ export type ActionResponseWithData<T> =
   | { success: false; errorMessage: string; field?: keyof T; data?: T };
 
 export type ActionResponse =
-  { success: true; message: string } | { success: false; errorMessage: string };
+  | { success: true; message: string }
+  | { success: false; errorMessage: string };
 
 export type ImageUploadResult =
-  { success: true; url: string } | { success: false; errorMessage: string };
+  | { success: true; url: string }
+  | { success: false; errorMessage: string };
 
 export type SocialProviders = 'google' | 'facebook' | 'linkedin';
 
@@ -47,7 +49,11 @@ export type FilterList = {
 export type FilterByFilterList = FilterList;
 
 export type ChatMode =
-  'free_conversation' | 'grammar' | 'role_play' | 'test_prep' | 'vocabulary';
+  | 'free_conversation'
+  | 'grammar'
+  | 'role_play'
+  | 'test_prep'
+  | 'vocabulary';
 
 export type ChatStyle = 'gentle' | 'detailed' | 'strict';
 

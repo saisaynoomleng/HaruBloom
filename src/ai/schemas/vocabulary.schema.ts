@@ -1,3 +1,4 @@
+import * as z from 'zod';
 import {
   cefrValues,
   countabilityValues,
@@ -5,7 +6,6 @@ import {
   frequencyValues,
   partOfSpeechValues,
 } from '@/db/schema';
-import * as z from 'zod';
 
 export const GenerateVocabularyOutput = z.object({
   name: z
@@ -55,12 +55,14 @@ export const GenerateVocabularyOutput = z.object({
               Vocabulary: implication
               context: Possible future effect`,
         ),
-        english: z.string()
+        english: z
+          .string()
           .describe(`A clear English definition of this particular meaning.
             For eg:
               Vocabulary: implication
               english: a possible future effect or result of an action, event, decision etc`),
-        burmese: z.string()
+        burmese: z
+          .string()
           .describe(`An accurate Burmese translation or explanation of this meaning.
           For eg:
             Vocabulary: implication

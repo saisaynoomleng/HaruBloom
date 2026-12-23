@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 
@@ -29,12 +29,10 @@ export const SectionTitle = <T extends Heading>({
 
   return (
     <Comp
-      className={twMerge(
-        clsx(
-          'font-header leading-none font-bold',
-          sizeVariants[size],
-          className,
-        ),
+      className={cn(
+        'font-header leading-none font-bold',
+        sizeVariants[size],
+        className,
       )}
       {...props}
     >
