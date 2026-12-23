@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import {
   Archivo,
-  Noto_Serif_Myanmar,
+  Padauk,
   Patrick_Hand,
   Patrick_Hand_SC,
 } from 'next/font/google';
@@ -28,9 +28,9 @@ const partick_hand_sc = Patrick_Hand_SC({
   variable: '--font-body-cap',
 });
 
-const myanmar_font = Noto_Serif_Myanmar({
+const myanmar_font = Padauk({
   subsets: ['myanmar'],
-  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  weight: ['400', '700'],
   variable: '--font-myanmar',
 });
 

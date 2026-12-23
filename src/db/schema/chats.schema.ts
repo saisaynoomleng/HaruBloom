@@ -24,7 +24,7 @@ export const ChatTable = t.pgTable(
       .references(() => TagTable.id, { onDelete: 'set null' }),
     title: t.text('title').notNull(),
     mode: chatModes('mode').notNull().default('free_conversation'),
-    level: cefrLevel('level').notNull().default('a1'),
+    cefrLevel: cefrLevel('cefr_level').notNull().default('a1'),
     isPinned: t.boolean('is_pinned').notNull().default(false),
     isFeatured: t.boolean('is_featured').notNull().default(false),
     ...timestamps,
