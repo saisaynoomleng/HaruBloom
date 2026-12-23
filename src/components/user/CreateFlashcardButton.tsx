@@ -31,7 +31,7 @@ export const CreateFlashCardButton = ({
     <Button
       size={'sm'}
       variant={'outline'}
-      className={cn('', className))}
+      className={cn('', className)}
       onClick={handleCreate}
       disabled={isPending}
     >

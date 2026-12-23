@@ -1,7 +1,5 @@
 import { cn } from 'cn';
-import { CiCircleCheck } from 'react-icons/ci';
 import { GiEmptyHourglass } from 'react-icons/gi';
-import { MdOutlineErrorOutline } from 'react-icons/md';
 import type { ChatUIMessage } from '@/ai/types';
 import { getToolActivity } from '@/ai/utils/toolActivity';
 import { Spinner } from '@/components/ui/spinner';
@@ -64,16 +62,9 @@ export const ToolActivity = ({ parts }: ToolActivityProps) => {
       <TraceCollapsibleContent>
         {activities.map((activity) => (
           <div key={activity.id} className="flex items-center gap-x-2">
-            {activity.status === 'done' ? (
-              <CiCircleCheck
-                aria-hidden
-                className="text-brand-success size-5"
-              />
-            ) : activity.status === 'error' ? (
-              <MdOutlineErrorOutline aria-hidden className="text-destructive" />
-            ) : (
+            {activity.status !== 'done' ? (
               <Spinner className="mt-0.5 size-3.5 animate-spin" />
-            )}
+            ) : null}
 
             <div className="min-w-0">
               <p className="text-muted-foreground text-fs-300">
