@@ -1,6 +1,6 @@
 import * as z from 'zod';
 import {
-  cefrValues,
+  CEFRLevelValues,
   countabilityValues,
   difficultyValues,
   frequencyValues,
@@ -55,14 +55,12 @@ export const GenerateVocabularyOutput = z.object({
               Vocabulary: implication
               context: Possible future effect`,
         ),
-        english: z
-          .string()
+        english: z.string()
           .describe(`A clear English definition of this particular meaning.
             For eg:
               Vocabulary: implication
               english: a possible future effect or result of an action, event, decision etc`),
-        burmese: z
-          .string()
+        burmese: z.string()
           .describe(`An accurate Burmese translation or explanation of this meaning.
           For eg:
             Vocabulary: implication
@@ -174,7 +172,7 @@ export const GenerateVocabularyOutput = z.object({
           synonyms: explicit`,
     ),
   level: z
-    .enum(cefrValues)
+    .enum(CEFRLevelValues)
     .describe(
       'The CEFR proficiency level (A1–C2) most appropriate for learning and using this vocabulary.',
     ),
@@ -201,7 +199,7 @@ export const generateVocabularyInput = z.object({
 
 export const suggestVocabularyInput = z.object({
   level: z
-    .enum(cefrValues)
+    .enum(CEFRLevelValues)
     .nullable()
     .default(null)
     .describe(

@@ -32,7 +32,7 @@ export const PinChat = ({
       <span>
         <VscPinned aria-hidden />
       </span>
-      <span className={clsx(withText ? '' : 'sr-only')}>
+      <span className={cn(withText ? '' : 'sr-only')}>
         {withText ? 'Pin Chat' : 'Pin this chat'}
       </span>
     </button>
