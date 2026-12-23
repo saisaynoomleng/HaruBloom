@@ -7,7 +7,11 @@ import { UserProfileChangeEmail } from './_section/ChangeEmail';
 import { UserProfileChangePassword } from './_section/ChangePassword';
 import { UserProfileDeleteUser } from './_section/DeleteUser';
 import { UserInfoForm } from './_components/UserInfoForm';
-import { updateUserInfo } from '@/actions/user/update-info.action';
+import {
+  updateUserImage,
+  updateUserInfo,
+} from '@/actions/user/update-info.action';
+import { ProfileImageForm } from './_components/ProfileImageForm';
 
 const UserProfilePage = () => {
   const { session } = useUserSessionContext();
@@ -16,11 +20,15 @@ const UserProfilePage = () => {
 
   return (
     <Bounded as={'main'} spacing="lg">
+      <ProfileImageForm
+        imageUrl={user.image ?? ''}
+        action={async (data) => await updateUserImage(data)}
+      />
+
       <UserInfoForm
         userInfo={{
           username: user.username ?? '',
           name: user.name,
-          imageUrl: user.image,
         }}
         action={async (data) => await updateUserInfo(data)}
       />

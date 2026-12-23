@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import { passwordRules, usernameRules } from './helper';
 import {
-  cefrValues,
+  CEFRLevelValues,
   difficultyValues,
   // frequencyValues,
   // partOfSpeech,
@@ -170,10 +170,16 @@ export type SessionSummaryContent = z.infer<typeof SessionSummaryContentSchema>;
 export const UserInfoFormSchema = z.object({
   name: z.string().min(1, { error: 'Name is required' }),
   username: z.string().min(1, { error: 'Username is required' }),
+});
+export type UserInfoFormInput = z.input<typeof UserInfoFormSchema>;
+
+export const UserProfileImageFormSchema = z.object({
   image: z.instanceof(File).optional().nullable(),
   imageUrl: z.string().nullable().optional(),
 });
-export type UserInfoFormInput = z.input<typeof UserInfoFormSchema>;
+export type UserProfileImageFormInput = z.input<
+  typeof UserProfileImageFormSchema
+>;
 
 export const RequestEmailChangeFormSchema = z
   .object({

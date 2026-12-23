@@ -35,9 +35,8 @@ export const UserInfoForm = ({
     () => ({
       name: userInfo.name ?? '',
       username: userInfo.username ?? '',
-      imageUrl: userInfo.imageUrl,
     }),
-    [userInfo.name, userInfo.username, userInfo.imageUrl],
+    [userInfo.name, userInfo.username],
   );
 
   const form = useForm<UserInfoFormInput>({
@@ -75,29 +74,19 @@ export const UserInfoForm = ({
           noValidate
           onSubmit={form.handleSubmit(onSubmit)}
         >
-          <FormImageInputField
-            name="image"
+          <FormTextField
+            name="name"
+            type="text"
             control={form.control}
-            label="Update Profile"
-            defaultPreview={userInfo.imageUrl ?? ''}
-            useAs="profile"
+            label="Full Name"
           />
 
-          <div className="flex flex-col gap-y-4 md:gap-y-6">
-            <FormTextField
-              name="name"
-              type="text"
-              control={form.control}
-              label="Full Name"
-            />
-
-            <FormTextField
-              name="username"
-              label="Username"
-              type="text"
-              control={form.control}
-            />
-          </div>
+          <FormTextField
+            name="username"
+            label="Username"
+            type="text"
+            control={form.control}
+          />
 
           <Field orientation={'horizontal'}>
             <SubmitButton isPending={isSubmitting}>Save Changes</SubmitButton>

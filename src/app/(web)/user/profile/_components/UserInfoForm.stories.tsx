@@ -12,7 +12,7 @@ const meta: Meta<typeof UserInfoForm> = {
     docs: {
       description: {
         component:
-          'A form to update user basic info such as image, username, and full name.',
+          'A form to update user basic info such as username, and full name.',
       },
     },
   },
@@ -23,7 +23,6 @@ const meta: Meta<typeof UserInfoForm> = {
     userInfo: {
       name: 'Sai',
       username: 'saileng',
-      imageUrl: mockImageUrl,
     },
   },
   argTypes: {
@@ -66,7 +65,6 @@ export const Default: Story = {
     await expect(args.action).toHaveBeenCalledWith({
       name: 'john doe',
       username: 'superjohn',
-      imageUrl: mockImageUrl,
     });
   },
 };
