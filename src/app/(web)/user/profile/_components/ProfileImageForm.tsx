@@ -49,14 +49,14 @@ export const ProfileImageForm = ({
   };
 
   return (
-    <Card className={cn('', className)}>
+    <Card className={cn('dashboard-section', className)}>
       <CardHeader>
         <CardTitle>Update profile image</CardTitle>
       </CardHeader>
 
       <CardContent>
         <form
-          className="generic-form gap-y-6"
+          className="generic-form gap-y-8 md:gap-y-10"
           onSubmit={form.handleSubmit(onSubmit)}
         >
           <FormImageInputField

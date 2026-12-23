@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 
 export const Hero = (): React.JSX.Element => {
   return (
-    <Bounded className="grid gap-y-4 md:grid-cols-2 md:gap-x-6">
+    <Bounded className="grid gap-y-4 md:grid-cols-2 md:items-end md:gap-x-6">
       <div className="flex flex-col gap-y-4">
         <SectionTitle as="h1">
           Our <span className="text-secondary text-fs-700">Vision</span>
