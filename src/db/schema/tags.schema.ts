@@ -12,10 +12,7 @@ export const TagTable = t.pgTable(
       .references(() => UserTable.id, { onDelete: 'cascade' })
       .notNull(),
     name: t.varchar('name', { length: 255 }).notNull(),
-    colorCode: t
-      .varchar('color_code', { length: 7 })
-      .notNull()
-      .default('#1a1a1a'),
+    colorCode: t.char('color_code', { length: 7 }).notNull().default('#1a1a1a'),
     ...timestamps,
   },
   (table) => [t.index('tag_userId_idx').on(table.userId)],

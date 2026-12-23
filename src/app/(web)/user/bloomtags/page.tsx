@@ -3,7 +3,6 @@
 import { useSearchParams } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useState } from 'react';
-import { FaTrashAlt } from 'react-icons/fa';
 import { DeleteEntry } from '@/components/crud/DeleteEntry';
 import { CreateBloomTagForm } from '@/components/forms/user/tags/CreateBloomTagForm';
 import { EditBloomTagForm } from '@/components/forms/user/tags/EditBloomTagForm';
@@ -20,9 +19,16 @@ import {
   useEditBloomtag,
   useGetAllBloomtags,
 } from '@/hooks/user/bloomtags.hook';
-import { env } from '@/lib/env/client';
 import { formatDateUS } from '@/lib/formatter';
 import type { FilterList } from '@/lib/types';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 const BloomTagsPage = (): React.JSX.Element => {
   const searchParams = useSearchParams();
@@ -59,8 +65,6 @@ const BloomTagsPage = (): React.JSX.Element => {
     { title: 'A to Z', searchParams: 'asc' },
     { title: 'Z to A', searchParams: 'desc' },
   ];
-
-  return <div>Bloomtags</div>;
 
   return (
     <Bounded as={'main'} size="md" spacing="lg">
@@ -103,28 +107,33 @@ const BloomTagsPage = (): React.JSX.Element => {
             </p>
           ) : (
             tags?.map((tag) => (
-              <div
+              <Card
                 key={tag.id}
                 style={{ borderColor: tag.colorCode }}
-                className="p flex flex-col gap-y-2 rounded-lg border-2 p-2"
+                className="rounded-lg border-2"
               >
-                <p>{tag.name}</p>
+                <CardHeader>
+                  <CardTitle>
+                    <p>{tag.name}</p>
+                  </CardTitle>
+                  <CardDescription className="flex items-center gap-x-2">
+                    <p>Color Tag: </p>
+                    <div className="rounded-full border p-1">
+                      <div
+                        className="h-5 w-5 rounded-full"
+                        style={{ backgroundColor: tag.colorCode }}
+                      />
+                    </div>
+                  </CardDescription>
+                </CardHeader>
 
-                <div className="flex items-center gap-x-2">
-                  <p>Color Tag: </p>
-                  <div className="rounded-full border p-1">
-                    <div
-                      className="h-5 w-5 rounded-full"
-                      style={{ backgroundColor: tag.colorCode }}
-                    />
-                  </div>
-                </div>
+                <CardContent>
+                  <p>
+                    Created On: <span>{formatDateUS(tag.createdAt)}</span>
+                  </p>
+                </CardContent>
 
-                <p>
-                  Created On: <span>{formatDateUS(tag.createdAt)}</span>
-                </p>
-
-                <div className="flex items-center justify-end gap-x-2">
+                <CardFooter className="flex items-center justify-end gap-x-2">
                   <EditBloomTagForm
                     action={async (data) => eidtAction.mutateAsync(data)}
                     tag={{
@@ -137,8 +146,8 @@ const BloomTagsPage = (): React.JSX.Element => {
                   <DeleteEntry
                     action={async () => deleteAction.mutateAsync(tag.id)}
                   />
-                </div>
-              </div>
+                </CardFooter>
+              </Card>
             ))
           )}
 
