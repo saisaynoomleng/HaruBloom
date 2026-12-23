@@ -33,6 +33,11 @@ export const PASSAGE_LEVELS = {
   passage_02: 'b2',
 } as const;
 
+export const WRITING_LEVELS = {
+  writing_01: 'b1',
+  writing_02: 'c1',
+} as const;
+
 const PlacementBlueprintSlotSchema = z.object({
   part: PlacementBlueprintPartSchema,
   position: z.number().int().min(1).max(20),
