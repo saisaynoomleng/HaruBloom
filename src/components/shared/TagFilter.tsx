@@ -1,6 +1,6 @@
 'use client';
 
-import { twMerge } from 'cn';
+import { cn } from 'cn';
 import Link from 'next/link';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import type React from 'react';
@@ -38,7 +38,7 @@ export const TagFilter = ({ className }: TagFilterProps): React.JSX.Element => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant={'filter'} className={twMerge(className)}>
+        <Button variant={'filter'} className={cn(className)}>
           <span>Bloom Tags</span>
           <span>
             <IoIosArrowDropdown aria-hidden />

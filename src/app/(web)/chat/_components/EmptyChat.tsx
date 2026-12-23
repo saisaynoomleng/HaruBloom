@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { IoMdChatbubbles } from 'react-icons/io';
 import {
@@ -15,7 +15,7 @@ type EmptyChatProps = {
 
 const EmptyChat = ({ className }: EmptyChatProps): React.JSX.Element => {
   return (
-    <Empty className={twMerge(clsx('h-full', className))}>
+    <Empty className={cn('h-full', className)}>
       <EmptyHeader>
         <EmptyMedia variant="icon" className="bg-accent size-10 rounded-lg">
           <IoMdChatbubbles aria-hidden />

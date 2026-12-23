@@ -1,11 +1,10 @@
+import { tool } from 'ai';
 import { runToolGeneration } from '@/ai/agents/agent-core';
 import { suggestVocabularyPrompt } from '@/ai/prompts/vocabulary.prompts';
 import {
   suggestVocabularyInput,
   suggestVocabularyOutput,
 } from '@/ai/schemas/vocabulary.schema';
-
-import { tool } from 'ai';
 
 export const suggestVocabulary = tool({
   description: `Suggest vocabulary words that the user should learn.

@@ -1,9 +1,9 @@
+import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
 import * as z from 'zod';
-import { UserTable } from './users.schema';
-import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
-import { cefrLevel, CEFRLevelSchema } from './cefr.schema';
+import { CEFRLevelSchema, cefrLevel } from './cefr.schema';
 import { timestamps } from './schema-helper';
+import { UserTable } from './users.schema';
 
 export const PlacementAttemptStatusValues = [
   'generating',

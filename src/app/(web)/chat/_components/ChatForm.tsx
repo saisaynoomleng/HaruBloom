@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { useRef } from 'react';
 import { IoSend, IoStop } from 'react-icons/io5';
@@ -39,7 +39,7 @@ const ChatForm = ({
     <form
       noValidate
       ref={formRef}
-      className={twMerge(clsx('mt-auto w-full shrink-0 pt-4', className))}
+      className={cn('mt-auto w-full shrink-0 pt-4', className)}
       onSubmit={onSubmit}
     >
       <InputGroup>

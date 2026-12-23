@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
 import {
@@ -26,11 +26,9 @@ export const DeleteUserForm = ({
 }: DeleteUserFormProps): React.JSX.Element => {
   return (
     <Card
-      className={twMerge(
-        clsx(
-          'dashboard-section shadow-destructive text-destructive',
-          className,
-        ),
+      className={cn(
+        'dashboard-section shadow-destructive text-destructive',
+        className,
       )}
     >
       <CardHeader>

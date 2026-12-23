@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
@@ -29,8 +29,10 @@ export const StepCard = ({
 }: StepCardProps): React.JSX.Element => {
   return (
     <Card
-      className={twMerge(
-        clsx('rounded-lg', hasShadow && 'accent-shadow border-2', className),
+      className={cn(
+        'rounded-lg',
+        hasShadow && 'accent-shadow border-2',
+        className,
       )}
     >
       <CardContent>

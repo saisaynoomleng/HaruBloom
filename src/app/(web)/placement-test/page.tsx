@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 
-const PlacementTest = () => {
+const PlacementTest = (): React.JSX.Element => {
   return <div>PlacementTest</div>;
 };
 

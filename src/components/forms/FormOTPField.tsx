@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import type React from 'react';
 import { useId } from 'react';
@@ -39,7 +39,7 @@ export const FormOTPField = <T extends FieldValues>({
       render={({ field, fieldState }) => (
         <Field
           data-invalid={fieldState.invalid}
-          className={twMerge(clsx('w-fit', className))}
+          className={cn('w-fit', className)}
         >
           <FieldLabel htmlFor={id}>{label}</FieldLabel>
           {description && <FieldDescription>{description}</FieldDescription>}

@@ -80,106 +80,102 @@ const TodoListsPage = (): React.JSX.Element => {
   ];
 
   const total = todos && todos.length > 0 && todos.length;
-  const completed =
-    todos && todos.filter((todo) => todo.status === 'complete').length;
-  const inProgress =
-    todos && todos.filter((todo) => todo.status !== 'complete').length;
+  const completed = todos?.filter((todo) => todo.status === 'complete').length;
+  const inProgress = todos?.filter((todo) => todo.status !== 'complete').length;
 
-  return <div>Todolist</div>;
+  return (
+    <Bounded as={'main'} spacing="sm">
+      <BackToButton href="/user/bloomlist" label="Bloomlist" />
 
-  // return (
-  //   <Bounded as={'main'} spacing="sm">
-  //     <BackToButton href="/user/bloomlist" label="Bloomlist" />
+      <Card className="dashboard-section">
+        <CardContent className="space-y-4">
+          {titlePending ? (
+            <BloomlistTitleSkeleton />
+          ) : titleError ? (
+            <p>error title</p>
+          ) : typeof title === 'string' ? (
+            <SectionTitle as="h2">{title}</SectionTitle>
+          ) : null}
 
-  //     <Card className="dashboard-section">
-  //       <CardContent className="space-y-4">
-  //         {titlePending ? (
-  //           <BloomlistTitleSkeleton />
-  //         ) : titleError ? (
-  //           <p>error title</p>
-  //         ) : typeof title === 'string' ? (
-  //           <SectionTitle as="h2">{title}</SectionTitle>
-  //         ) : null}
+          <div className="grid gap-y-4 text-center md:grid-cols-3 md:gap-x-4">
+            <div className="accent-shadow rounded-md border-2 p-4">
+              Total Todos: {total}
+            </div>
 
-  //         <div className="grid gap-y-4 text-center md:grid-cols-3 md:gap-x-4">
-  //           <div className="accent-shadow rounded-md border-2 p-4">
-  //             Total Todos: {total}
-  //           </div>
+            <div className="accent-shadow rounded-md border-2 p-4">
+              Completed Todos: {completed}
+            </div>
 
-  //           <div className="accent-shadow rounded-md border-2 p-4">
-  //             Completed Todos: {completed}
-  //           </div>
+            <div className="accent-shadow rounded-md border-2 p-4">
+              In Progress Todos: {inProgress}
+            </div>
+          </div>
+        </CardContent>
+      </Card>
 
-  //           <div className="accent-shadow rounded-md border-2 p-4">
-  //             In Progress Todos: {inProgress}
-  //           </div>
-  //         </div>
-  //       </CardContent>
-  //     </Card>
+      <div className="flex items-center justify-between">
+        <div className="flex gap-x-1">
+          <FilterByFilter filterList={filterList} name="filter by priority" />
+          <OrderByFilter orderList={orderList} />
+          <ResetFilterButton />
+        </div>
 
-  //     <div className="flex items-center justify-between">
-  //       <div className="flex gap-x-1">
-  //         <FilterByFilter filterList={filterList} name="filter by priority" />
-  //         <OrderByFilter orderList={orderList} />
-  //         <ResetFilterButton />
-  //       </div>
+        <CreateTodoForm
+          action={async (data) => await createAction.mutateAsync(data)}
+          listId={bloomlistId}
+        />
+      </div>
 
-  //       <CreateTodoForm
-  //         action={async (data) => await createAction.mutateAsync(data)}
-  //         listId={bloomlistId}
-  //       />
-  //     </div>
-
-  //     <div className="dashboard-section h-[calc(100vh-22.5rem)] px-8! py-4 md:px-12">
-  //       {isPending ? (
-  //         <TodoListSkeleton />
-  //       ) : isError ? (
-  //         <div className="flex flex-col items-center justify-center text-center">
-  //           <p className="text-center">Error getting the Todo lists</p>
-  //           <Button type="button" onClick={() => refetch()}>
-  //             Reload
-  //           </Button>
-  //         </div>
-  //       ) : todos.length === 0 ? (
-  //         <p className="text-center">
-  //           There are no Todo lists yet, create one!
-  //         </p>
-  //       ) : (
-  //         <ScrollArea className="h-full gap-y-4">
-  //           <ul className="flex flex-col gap-y-4 py-4 pr-8">
-  //             {todos.map((list) => (
-  //               <li key={list.id}>
-  //                 <UserTodoCard
-  //                   bloomlistId={bloomlistId}
-  //                   status={list.status}
-  //                   className="flex-1 self-start"
-  //                   name={list.name}
-  //                   id={list.id}
-  //                   dueDate={list.dueAt ?? ''}
-  //                   priority={list.priority ?? undefined}
-  //                   note={list.note ?? ''}
-  //                   isCompleted={list.status === 'complete'}
-  //                   deleteAction={async (data) =>
-  //                     await deleteAction.mutateAsync(data)
-  //                   }
-  //                   completeAction={async (data) =>
-  //                     await completeAction.mutateAsync(data)
-  //                   }
-  //                   uncompleteAction={async (data) =>
-  //                     await uncompleteAction.mutateAsync(data)
-  //                   }
-  //                   editAction={async (data) =>
-  //                     await editAction.mutateAsync(data)
-  //                   }
-  //                 />
-  //               </li>
-  //             ))}
-  //           </ul>
-  //         </ScrollArea>
-  //       )}
-  //     </div>
-  //   </Bounded>
-  // );
+      <div className="dashboard-section h-[calc(100vh-22.5rem)] px-8! py-4 md:px-12">
+        {isPending ? (
+          <TodoListSkeleton />
+        ) : isError ? (
+          <div className="flex flex-col items-center justify-center text-center">
+            <p className="text-center">Error getting the Todo lists</p>
+            <Button type="button" onClick={() => refetch()}>
+              Reload
+            </Button>
+          </div>
+        ) : todos.length === 0 ? (
+          <p className="text-center">
+            There are no Todo lists yet, create one!
+          </p>
+        ) : (
+          <ScrollArea className="h-full gap-y-4">
+            <ul className="flex flex-col gap-y-4 py-4 pr-8">
+              {todos.map((list) => (
+                <li key={list.id}>
+                  <UserTodoCard
+                    bloomlistId={bloomlistId}
+                    status={list.status}
+                    className="flex-1 self-start"
+                    name={list.name}
+                    id={list.id}
+                    dueDate={list.dueAt ?? ''}
+                    priority={list.priority ?? undefined}
+                    note={list.note ?? ''}
+                    isCompleted={list.status === 'complete'}
+                    deleteAction={async (data) =>
+                      await deleteAction.mutateAsync(data)
+                    }
+                    completeAction={async (data) =>
+                      await completeAction.mutateAsync(data)
+                    }
+                    uncompleteAction={async (data) =>
+                      await uncompleteAction.mutateAsync(data)
+                    }
+                    editAction={async (data) =>
+                      await editAction.mutateAsync(data)
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+          </ScrollArea>
+        )}
+      </div>
+    </Bounded>
+  );
 };
 
 export default TodoListsPage;

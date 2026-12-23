@@ -2,8 +2,8 @@
 
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { useCreateFeatureRequest } from './_hooks/userCreateFeatureRequest.hook';
 import { FeatureRequestForm } from './_components/FeatureRequestForm';
+import { useCreateFeatureRequest } from './_hooks/userCreateFeatureRequest.hook';
 
 const UserFeatureRequestsPage = () => {
   const createAction = useCreateFeatureRequest();

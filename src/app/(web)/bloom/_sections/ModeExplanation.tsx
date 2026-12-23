@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { ModeCard } from '@/components/shared/ModeCard';
@@ -22,7 +22,7 @@ export const ModeExplanation = ({
   const { learningModes, correctionStyles } = data;
 
   return (
-    <Bounded className={twMerge(clsx('max-md:px-0!', className))} spacing="lg">
+    <Bounded className={cn('max-md:px-0!', className)} spacing="lg">
       <div className="space-y-4 md:space-y-6" id="modes">
         <div className="space-y-4 text-center md:space-y-6">
           <SectionTitle as="h2">Choose How You Want To Grow</SectionTitle>

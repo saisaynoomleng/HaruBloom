@@ -4,10 +4,11 @@ import { nextCookies } from 'better-auth/next-js';
 import {
   admin as adminPlugin,
   emailOTP,
-  username,
   haveIBeenPwned,
+  username,
 } from 'better-auth/plugins';
 import { activationEmail } from '@/actions/user/activation-email.action';
+import { deleteUserVerificationEmail } from '@/actions/user/delete-verification-email.action';
 import { validateUserEmail } from '@/actions/user/validate-user-email.action';
 import db from '@/db';
 import { AccountTable, UserTable } from '@/db/schema';
@@ -15,7 +16,6 @@ import { VerificationTable } from '@/db/schema/verification.schema';
 import { accessControl, admin, superadmin, user } from './access-control';
 import { env } from './env/server';
 import { redisSecondaryStorage } from './redis';
-import { deleteUserVerificationEmail } from '@/actions/user/delete-verification-email.action';
 
 export const auth = betterAuth({
   plugins: [

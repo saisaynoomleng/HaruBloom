@@ -1,8 +1,8 @@
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
+import * as z from 'zod';
 import { timestamps } from './schema-helper';
 import { UserTable } from './users.schema';
-import * as z from 'zod';
 
 export const CEFRLevelValues = ['a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const;
 export const CEFRLevelSourceValues = [

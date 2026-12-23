@@ -1,10 +1,10 @@
+import { tool } from 'ai';
 import { runToolGeneration } from '@/ai/agents/agent-core';
 import { compareVocabularyPrompt } from '@/ai/prompts/vocabulary.prompts';
 import {
   compareVocabularyInput,
   compareVocabularyOutput,
 } from '@/ai/schemas/vocabulary.schema';
-import { tool } from 'ai';
 
 export const compareVocabulary = tool({
   description: `

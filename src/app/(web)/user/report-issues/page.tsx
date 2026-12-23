@@ -3,8 +3,8 @@
 import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded';
 import { UserDashboardHero } from '@/components/user/UserDashboardHero';
-import { useCreateReportIssue } from './_hooks/useCreateReportIssue.hook';
 import { ReportIssueForm } from './_components/ReportIssueForm';
+import { useCreateReportIssue } from './_hooks/useCreateReportIssue.hook';
 
 const UserReportIssuesPage = (): React.JSX.Element => {
   const createAction = useCreateReportIssue();

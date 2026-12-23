@@ -10,8 +10,8 @@ import {
   streamText,
   type ToolSet,
 } from 'ai';
+import type * as z from 'zod';
 import { env } from '../../lib/env/server';
-import * as z from 'zod';
 
 interface AgentArgs<TTools extends ToolSet = ToolSet> {
   instructions: string;

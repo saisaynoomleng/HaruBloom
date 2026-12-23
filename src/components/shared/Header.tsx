@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { sanityFetch } from '@/sanity/lib/live';
 import { HEADER_QUERY } from '@/sanity/lib/queries';
@@ -24,11 +24,9 @@ export const Header = async ({
 
   return (
     <header
-      className={twMerge(
-        clsx(
-          'primary-shadow mx-auto my-3 max-w-7xl rounded-lg border p-4 max-md:mx-2 md:my-6',
-          className,
-        ),
+      className={cn(
+        'primary-shadow mx-auto my-3 max-w-7xl rounded-lg border p-4 max-md:mx-2 md:my-6',
+        className,
       )}
     >
       <DesktopNav

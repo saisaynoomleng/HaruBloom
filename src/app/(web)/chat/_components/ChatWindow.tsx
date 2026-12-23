@@ -3,7 +3,7 @@
 import { useChat } from '@ai-sdk/react';
 import { useQueryClient } from '@tanstack/react-query';
 import { DefaultChatTransport } from 'ai';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import { useSearchParams } from 'next/navigation';
 import type React from 'react';
 import { useState } from 'react';
@@ -11,6 +11,14 @@ import { BsArrowClockwise } from 'react-icons/bs';
 import { IoStop } from 'react-icons/io5';
 import { Streamdown } from 'streamdown';
 import { Clock, type ClockProps } from '@/ai/components/Clock';
+import { DisplayGeneratedVocabulary } from '@/ai/components/Vocabulary/DisplayGeneratedVocabulary';
+import { DisplaySuggestedVocabulary } from '@/ai/components/Vocabulary/DisplaySuggestedVocabulary';
+import { DisplayVocabularyComparison } from '@/ai/components/Vocabulary/DisplayVocabularyComparison';
+import type {
+  CompareVocabularyOutputResult,
+  GenerateVocabularyResult,
+  SuggestVocabularyOutputResult,
+} from '@/ai/schemas/vocabulary.schema';
 import type { ChatUIMessage } from '@/ai/types';
 import { Loading } from '@/components/shared/Loading';
 import { StreamdownComponents } from '@/components/shared/StreamdownComponents';
@@ -36,14 +44,6 @@ import ChatForm from './ChatForm';
 import EmptyChat from './EmptyChat';
 import { ToolActivity } from './ToolActivity';
 import UserBubble from './UserBubble';
-import { DisplayGeneratedVocabulary } from '@/ai/components/Vocabulary/DisplayGeneratedVocabulary';
-import type {
-  CompareVocabularyOutputResult,
-  GenerateVocabularyResult,
-  SuggestVocabularyOutputResult,
-} from '@/ai/schemas/vocabulary.schema';
-import { DisplaySuggestedVocabulary } from '@/ai/components/Vocabulary/DisplaySuggestedVocabulary';
-import { DisplayVocabularyComparison } from '@/ai/components/Vocabulary/DisplayVocabularyComparison';
 
 type ChatWindowProps = {
   className?: string;
@@ -95,8 +95,9 @@ const ChatWindow = ({
   return (
     <MessageScrollerProvider autoScroll>
       <div
-        className={twMerge(
-          clsx('relative flex h-full min-h-0 flex-col gap-y-2', className),
+        className={cn(
+          'relative flex h-full min-h-0 flex-col gap-y-2',
+          className,
         )}
       >
         {messages.length === 0 ? (
@@ -164,6 +165,7 @@ const ChatWindow = ({
                                     />
                                   );
                                 }
+                                return null;
 
                               case 'tool-generateVocabulary':
                                 if (
@@ -178,6 +180,8 @@ const ChatWindow = ({
                                   );
                                 }
 
+                                return null;
+
                               case 'tool-suggestVocabulary':
                                 if (
                                   part.state === 'output-available' &&
@@ -190,6 +194,7 @@ const ChatWindow = ({
                                     />
                                   );
                                 }
+                                return null;
 
                               case 'tool-compareVocabulary':
                                 if (
@@ -203,6 +208,8 @@ const ChatWindow = ({
                                     />
                                   );
                                 }
+
+                                return null;
 
                               default:
                                 return null;
@@ -222,7 +229,7 @@ const ChatWindow = ({
                               type="button"
                               disabled={haruThinking}
                               onClick={() => regenerate()}
-                              className={clsx(haruThinking && 'hidden')}
+                              className={cn(haruThinking && 'hidden')}
                             >
                               <BsArrowClockwise />
                               <span>Retry</span>

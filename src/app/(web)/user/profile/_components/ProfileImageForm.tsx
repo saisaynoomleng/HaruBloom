@@ -1,18 +1,19 @@
 'use client';
 
+import { zodResolver } from '@hookform/resolvers/zod';
+import { cn } from 'cn';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+import { type SubmitHandler, useForm } from 'react-hook-form';
+import { toast } from 'sonner';
 import { FormImageInputField } from '@/components/forms/FormImageInputField';
 import { SubmitButton } from '@/components/shared/SubmitButton';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import type { ActionResponse } from '@/lib/types';
 import {
-  UserProfileImageFormSchema,
   type UserProfileImageFormInput,
+  UserProfileImageFormSchema,
 } from '@/lib/validations.schema';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { cn } from 'cn';
-import { useEffect } from 'react';
-import { useForm, type SubmitHandler } from 'react-hook-form';
-import { toast } from 'sonner';
 
 type ProfileImageFormProps = {
   imageUrl?: string;
@@ -25,6 +26,8 @@ export const ProfileImageForm = ({
   className,
   action,
 }: ProfileImageFormProps) => {
+  const router = useRouter();
+
   const form = useForm<UserProfileImageFormInput>({
     resolver: zodResolver(UserProfileImageFormSchema),
     defaultValues: {
@@ -45,6 +48,7 @@ export const ProfileImageForm = ({
       return;
     }
 
+    router.refresh();
     return toast.success(result.message);
   };
 

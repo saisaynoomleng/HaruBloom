@@ -80,7 +80,7 @@ const UserSessionSummariesPage = (): React.JSX.Element => {
         ) : data.rows.length === 0 ? (
           <div className="dashboard-empty-state">
             <p>You have no summary yet, create one?</p>
-            <Button asChild variant={'link'} className="w-fit">
+            <Button asChild className="w-fit">
               <Link href={'/chat'}>Go to chat</Link>
             </Button>
           </div>

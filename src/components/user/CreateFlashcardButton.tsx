@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import type { FlashcardInputType } from '@/ai/agents/flashcard.agent';
 import { useCreateFlashcard } from '@/hooks/user/flashcard.hook';
@@ -31,7 +31,7 @@ export const CreateFlashCardButton = ({
     <Button
       size={'sm'}
       variant={'outline'}
-      className={twMerge(clsx('', className))}
+      className={cn('', className))}
       onClick={handleCreate}
       disabled={isPending}
     >

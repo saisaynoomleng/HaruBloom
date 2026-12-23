@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import type React from 'react';
 import { urlFor } from '@/sanity/lib/image';
@@ -21,11 +21,9 @@ export const ModeCard = ({
 
   return type === 'image' ? (
     <div
-      className={twMerge(
-        clsx(
-          'accent-shadow flex items-center gap-x-2 rounded-lg border-2 p-4',
-          className,
-        ),
+      className={cn(
+        'accent-shadow flex items-center gap-x-2 rounded-lg border-2 p-4',
+        className,
       )}
     >
       <div>
@@ -51,11 +49,9 @@ export const ModeCard = ({
     </div>
   ) : (
     <div
-      className={twMerge(
-        clsx(
-          'accent-shadow flex flex-col gap-y-2 rounded-lg border-2 p-4',
-          className,
-        ),
+      className={cn(
+        'accent-shadow flex flex-col gap-y-2 rounded-lg border-2 p-4',
+        className,
       )}
     >
       <p className="font-header text-fs-500 font-semibold uppercase">{title}</p>

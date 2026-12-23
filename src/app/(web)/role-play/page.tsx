@@ -1,6 +1,6 @@
-import React from 'react';
+import type React from 'react';
 
-const RolePlay = () => {
+const RolePlay = (): React.JSX.Element => {
   return <div>RolePlay</div>;
 };
 

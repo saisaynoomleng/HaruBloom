@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, fn } from 'storybook/test';
+import { expect } from 'storybook/test';
 import { NewsletterForm } from '@/components/forms/NewsletterForm';
 import { mockFormAction } from '@/lib/data/storybookMockData';
 

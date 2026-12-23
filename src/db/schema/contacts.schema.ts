@@ -1,7 +1,7 @@
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
-import { timestamps } from './schema-helper';
 import * as z from 'zod';
+import { timestamps } from './schema-helper';
 
 export const ContactStatusValues = [
   'new',

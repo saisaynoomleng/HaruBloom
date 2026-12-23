@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -51,7 +51,7 @@ export const NewsletterForm = ({
   };
 
   return (
-    <Card className={twMerge(clsx('form-card', className))}>
+    <Card className={cn('form-card', className)}>
       <CardHeader>
         <CardTitle className="form-title">
           A little English in your inbox
@@ -65,7 +65,7 @@ export const NewsletterForm = ({
       <CardContent>
         <form
           noValidate
-          className={clsx('generic-form')}
+          className={cn('generic-form')}
           onSubmit={form.handleSubmit(onSubmit)}
         >
           <FormTextField

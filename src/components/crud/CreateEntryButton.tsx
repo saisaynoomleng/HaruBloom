@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { FaPlus } from 'react-icons/fa';
 import { Button } from '../ui/button';
@@ -15,7 +15,7 @@ const CreateEntryButton = ({
 }: CreateEntryButtonProps): React.JSX.Element => {
   return (
     <DialogTrigger asChild>
-      <Button variant={'success'} className={twMerge(clsx('group', className))}>
+      <Button variant={'success'} className={cn('group', className)}>
         <span className="transition-transform duration-200 ease-in-out group-hover:rotate-360">
           <FaPlus aria-hidden />
         </span>

@@ -1,8 +1,8 @@
+import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
 import { generateText, Output, stepCountIs } from 'ai';
-import { openai } from './agent-core';
 import { env } from '@/lib/env/server';
 import { PlacementBlueprintSchema } from '../schemas/placement/blueprint.schema';
-import type { OpenAILanguageModelResponsesOptions } from '@ai-sdk/openai';
+import { openai } from './agent-core';
 
 export const PlacementAgent = async () => {
   const result = await generateText({

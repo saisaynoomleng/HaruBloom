@@ -1,16 +1,16 @@
 'use server';
 
+import { headers } from 'next/headers';
+import { auth } from '@/lib/auth';
 import type { ActionResponse } from '@/lib/types';
 import {
-  UserInfoFormSchema,
-  UserProfileImageFormSchema,
   type UserInfoFormInput,
+  UserInfoFormSchema,
   type UserProfileImageFormInput,
+  UserProfileImageFormSchema,
 } from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
-import { auth } from '@/lib/auth';
 import { handleImageUpload } from '../image-upload.action';
-import { headers } from 'next/headers';
 
 export const updateUserInfo = async (
   data: UserInfoFormInput,

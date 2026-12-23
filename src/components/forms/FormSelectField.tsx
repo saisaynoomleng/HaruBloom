@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { useId } from 'react';
 import {
@@ -48,10 +48,7 @@ export const FormSelectField = <T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Field
-          data-invalid={fieldState.invalid}
-          className={twMerge(clsx(className))}
-        >
+        <Field data-invalid={fieldState.invalid} className={cn(className)}>
           <FieldLabel htmlFor={id}>{label}</FieldLabel>
           {description && <FieldDescription>{description}</FieldDescription>}
 

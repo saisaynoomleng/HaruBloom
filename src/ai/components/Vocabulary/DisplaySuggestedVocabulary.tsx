@@ -1,13 +1,6 @@
-import type { SuggestVocabularyOutputResult } from '@/ai/schemas/vocabulary.schema';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
 import { cn } from 'cn';
 import type React from 'react';
+import type { SuggestVocabularyOutputResult } from '@/ai/schemas/vocabulary.schema';
 
 export const DisplaySuggestedVocabulary = ({
   vocabulary,

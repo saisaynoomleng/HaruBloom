@@ -2,8 +2,8 @@ import { tool } from 'ai';
 import { runToolGeneration } from '@/ai/agents/agent-core';
 import { generateVocabularyPrompt } from '@/ai/prompts/vocabulary.prompts';
 import {
-  generateVocabularyInput,
   GenerateVocabularyOutput,
+  generateVocabularyInput,
 } from '@/ai/schemas/vocabulary.schema';
 
 export const generateVocabulary = tool({

@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { FaRegTrashCan } from 'react-icons/fa6';
 import { env } from '@/lib/env/client';
@@ -27,7 +27,7 @@ export const DeleteEntry = ({
 }: DeleteEntryProps): React.JSX.Element => {
   return (
     <AlertDialog>
-      <AlertDialogTrigger asChild className={twMerge(clsx(className))}>
+      <AlertDialogTrigger asChild className={cn(className)}>
         <Button variant={'destructive'}>
           <span>
             <FaRegTrashCan aria-hidden />

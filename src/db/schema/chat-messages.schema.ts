@@ -1,9 +1,9 @@
 import type { UIMessage } from 'ai';
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
+import * as z from 'zod';
 import { ChatTable } from './chats.schema';
 import { timestamps } from './schema-helper';
-import * as z from 'zod';
 
 export const ChatMessageRoleValues = ['system', 'user', 'assistant'] as const;
 export const ChatMessageStatusValues = ['completed', 'streaming'] as const;

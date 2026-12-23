@@ -16,7 +16,7 @@ import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import { useGetAllFlashcards } from '@/hooks/user/flashcard.hook';
 import { parseBoolean } from '@/lib/helper';
 import type { ChatDifficulty, FilterList } from '@/lib/types';
-import { FlashcardCard } from './_artifacts/FlashcardCard';
+import { FlashcardCard } from './_components/FlashcardCard';
 
 const DIFFICULTY_LIST: FilterList[] = [
   { title: 'Beginner', searchParams: 'beginner' },
@@ -51,8 +51,6 @@ const UserFlashCardsPage = (): React.JSX.Element => {
     { orderBy, tag, limit, difficulty, isFeatured },
   );
 
-  return <div>Flashcards</div>;
-
   return (
     <Bounded as={'main'} size="md" isCentered spacing="sm">
       <UserDashboardHero
@@ -85,12 +83,12 @@ const UserFlashCardsPage = (): React.JSX.Element => {
         {isPending ? (
           <FlashcardsSkeleton />
         ) : isError ? (
-          <div className="col-span-full">
+          <div className="dashboard-empty-state col-span-full">
             <p>Error loading flashcards.</p>
             <Button onClick={() => refetch()}>Try again</Button>
           </div>
         ) : data.rows && data.rows.length === 0 ? (
-          <div className="col-span-full">
+          <div className="dashboard-empty-state col-span-full">
             <p className="col-span-full">
               There are no flashcards yet, create one!
             </p>

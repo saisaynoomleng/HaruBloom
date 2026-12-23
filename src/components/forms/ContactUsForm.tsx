@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
 import { toast } from 'sonner';
@@ -64,7 +64,7 @@ export const ContactUsForm = ({
   };
 
   return (
-    <Card className={twMerge(clsx('form-card', className))}>
+    <Card className={cn('form-card', className)}>
       <CardHeader>
         <CardTitle className="form-title">Send us a message</CardTitle>
         <CardDescription>

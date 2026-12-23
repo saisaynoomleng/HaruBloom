@@ -1,5 +1,4 @@
 import * as z from 'zod';
-import { passwordRules, usernameRules } from './helper';
 import {
   CEFRLevelValues,
   difficultyValues,
@@ -10,6 +9,7 @@ import {
   // VocabularyExampleSchema,
   // VocabularyWordFamilySchema,
 } from '@/db/schema';
+import { passwordRules, usernameRules } from './helper';
 
 /* ============================ */
 /* ========== Helper ========== */

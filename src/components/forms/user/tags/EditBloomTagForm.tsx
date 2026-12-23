@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
@@ -66,7 +66,7 @@ export const EditBloomTagForm = ({
         <form
           noValidate
           onSubmit={form.handleSubmit(onSubmit)}
-          className={twMerge(clsx('generic-form', className))}
+          className={cn('generic-form', className)}
         >
           <DialogHeader>
             Edit <span className="text-accent">{tag.name}</span>

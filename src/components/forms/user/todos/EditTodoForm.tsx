@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
@@ -20,7 +20,6 @@ import type { InferSelectTodoTable } from '@/db/schema';
 import type { ActionResponse } from '@/lib/types';
 import {
   type EditTodoFormInput,
-  type EditTodoFormOutput,
   EditTodoFormSchema,
 } from '@/lib/validations.schema';
 import { FormDateField } from '../../FormDateField';
@@ -88,7 +87,7 @@ export const EditTodoForm = ({
         <Button className="shadow-none!">Edit</Button>
       </DialogTrigger>
 
-      <DialogContent className={twMerge(className)}>
+      <DialogContent className={cn(className)}>
         <form
           noValidate
           className="generic-form"

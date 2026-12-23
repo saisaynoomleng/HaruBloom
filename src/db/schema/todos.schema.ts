@@ -1,8 +1,8 @@
 import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
+import * as z from 'zod';
 import { BloomlistTable } from './bloomlist.schema';
 import { timestamps } from './schema-helper';
-import * as z from 'zod';
 
 export const TodoStatusValues = ['complete', 'new'] as const;
 export const TodoPriorityValues = ['low', 'medium', 'high'] as const;

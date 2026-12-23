@@ -46,8 +46,6 @@ const ChatHistoriesPage = (): React.JSX.Element => {
     { title: 'Oldest', searchParams: 'asc' },
   ];
 
-  return <div>Chat Histories</div>;
-
   return (
     <Bounded as="main" size="md" isCentered spacing="sm">
       <UserDashboardHero
@@ -66,12 +64,12 @@ const ChatHistoriesPage = (): React.JSX.Element => {
         {isPending ? (
           <ChatHistorySkeleton />
         ) : isError ? (
-          <div className="space-y-4">
+          <div className="dashboard-empty-state">
             <p>Error loading chat history.</p>
             <Button onClick={() => refetch()}>Try again</Button>
           </div>
         ) : chats.length === 0 ? (
-          <div className="flex min-h-full flex-col items-center justify-center space-y-4 gap-y-4">
+          <div className="dashbaord-empty-state text-center">
             <p>There is no chat in the history yet, start a new Chat</p>
             <Button asChild>
               <Link href={`/chat`}>Start a new chat!</Link>

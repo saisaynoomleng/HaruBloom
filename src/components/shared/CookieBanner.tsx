@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { FaInfoCircle } from 'react-icons/fa';
@@ -27,11 +27,9 @@ export const CookieBanner = ({
 }: CookieBannerProps): React.JSX.Element => {
   return (
     <Card
-      className={twMerge(
-        clsx(
-          'secondary-shadow fixed bottom-10 left-10 z-20 w-75 rounded-lg border-2 md:w-100',
-          className,
-        ),
+      className={cn(
+        'secondary-shadow fixed bottom-10 left-10 z-20 w-75 rounded-lg border-2 md:w-100',
+        className,
       )}
     >
       <CardHeader>

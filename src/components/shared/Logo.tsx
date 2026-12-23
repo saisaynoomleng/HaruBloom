@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
@@ -19,7 +19,7 @@ export const Logo = ({
   return (
     <Link
       href="/"
-      className={twMerge(clsx('relative block', className))}
+      className={cn('relative block', className)}
       style={{
         height: size === 'sm' ? '15px' : '32px',
         width: size === 'sm' ? '100px' : '200px',

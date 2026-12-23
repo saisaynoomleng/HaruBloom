@@ -1,6 +1,6 @@
 import type React from 'react';
-import { loadValidatedChatMessages } from '@/ai/utils/chat-store';
 import type { ChatUIMessage } from '@/ai/types';
+import { loadValidatedChatMessages } from '@/ai/utils/chat-store';
 import { Bounded } from '@/components/shared/Bounded';
 import { isUUID } from '@/lib/helper';
 import ChatWindow from '../_components/ChatWindow';

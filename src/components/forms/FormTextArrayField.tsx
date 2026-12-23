@@ -2,15 +2,15 @@
 
 import type React from 'react';
 import {
-  Controller,
   type Control,
+  Controller,
   type FieldPathByValue,
   type FieldValues,
 } from 'react-hook-form';
+import { IoCloseCircle } from 'react-icons/io5';
+import { Button } from '../ui/button';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field';
 import { Input } from '../ui/input';
-import { Button } from '../ui/button';
-import { IoCloseCircle } from 'react-icons/io5';
 
 export type FormTextArrayFieldProps<T extends FieldValues> = {
   name: FieldPathByValue<T, string[]>;

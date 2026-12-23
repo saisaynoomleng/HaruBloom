@@ -1,13 +1,13 @@
+import { type InferInsertModel, type InferSelectModel, sql } from 'drizzle-orm';
 import * as t from 'drizzle-orm/pg-core';
 import * as z from 'zod';
-import { PlacementAttemptTable } from './placement-attempts.schema';
-import { sql, type InferInsertModel, type InferSelectModel } from 'drizzle-orm';
-import { cefrLevel } from './cefr.schema';
-import { PlacementPassageTable } from './placement-passages.schema';
 import type {
   CriteriaScores,
   Rubric,
 } from '../../ai/schemas/placement/rubric.schema';
+import { cefrLevel } from './cefr.schema';
+import { PlacementAttemptTable } from './placement-attempts.schema';
+import { PlacementPassageTable } from './placement-passages.schema';
 
 export const PlacementQuestionSkillValues = [
   'grammar',

@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import type { ALL_FAQS_QUERY_RESULT } from '@/sanity/lib/types';
 import {
@@ -22,7 +22,7 @@ export const FAQAccordion = ({
   const { faqs } = faq;
 
   return (
-    <div className={twMerge(clsx(className))}>
+    <div className={cn(className)}>
       <Accordion type="single" collapsible>
         {faqs?.map((faq) => (
           <AccordionItem key={faq._key} value={faq._key}>

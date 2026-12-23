@@ -314,8 +314,6 @@ export const createVocabulary = async (
       };
     }
 
-    const { user } = authData;
-
     const result = VocabularyFormSchema.safeParse(data);
 
     if (!result.success) {

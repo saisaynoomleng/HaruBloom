@@ -1,7 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { type SubmitHandler, useForm } from 'react-hook-form';
@@ -93,7 +93,7 @@ export const ChangeEmailForm = ({
   };
 
   return (
-    <Card className={twMerge(clsx('dashboard-section', className))}>
+    <Card className={cn('dashboard-section', className)}>
       <CardHeader>
         <CardTitle>{isRequestSent ? 'Verify OTP' : 'Change Email'}</CardTitle>
       </CardHeader>
@@ -130,7 +130,7 @@ export const ChangeEmailForm = ({
 
             <div className="flex flex-col gap-y-2">
               <button
-                className={clsx(
+                className={cn(
                   'flex items-center gap-x-1 underline',
                   hasCooldown && 'text-muted',
                 )}

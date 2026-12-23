@@ -1,4 +1,4 @@
-import { clsx, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { BlogCard } from '@/components/shared/BlogCard';
 import { Bounded } from '@/components/shared/Bounded';
@@ -17,11 +17,9 @@ const BlogContainer = ({
 
   return (
     <Bounded
-      className={twMerge(
-        clsx(
-          'grid gap-6 max-md:px-0! md:grid-cols-2 lg:grid-cols-3',
-          className,
-        ),
+      className={cn(
+        'grid gap-6 max-md:px-0! md:grid-cols-2 lg:grid-cols-3',
+        className,
       )}
     >
       {blogs.map((blog) => (

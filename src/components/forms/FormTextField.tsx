@@ -1,6 +1,6 @@
 'use client';
 
-import { clsx, cn, twMerge } from 'cn';
+import { cn } from 'cn';
 import type React from 'react';
 import { type ComponentPropsWithoutRef, useId } from 'react';
 import {
@@ -9,11 +9,11 @@ import {
   type FieldValues,
   type Path,
 } from 'react-hook-form';
+import { IoMdInformationCircle } from 'react-icons/io';
+import { passwordRules } from '@/lib/helper';
 import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field';
 import { Input } from '../ui/input';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../ui/tooltip';
-import { IoMdInformationCircle } from 'react-icons/io';
-import { passwordRules } from '@/lib/helper';
 
 type FormTextFieldProps<T extends FieldValues> = {
   name: Path<T>;
@@ -57,10 +57,7 @@ export const FormTextField = <T extends FieldValues>({
       name={name}
       control={control}
       render={({ field, fieldState }) => (
-        <Field
-          data-invalid={fieldState.invalid}
-          className={twMerge(clsx(className))}
-        >
+        <Field data-invalid={fieldState.invalid} className={cn(className)}>
           <div
             className={cn(
               name === 'password' ||
