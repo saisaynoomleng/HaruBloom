@@ -31,6 +31,7 @@ export const CEFRTable = t.pgTable('cefr', {
   writing: cefrLevel('writing').notNull().default('a2'),
   speaking: cefrLevel('speaking').notNull().default('a2'),
   grammar: cefrLevel('grammar').notNull().default('a2'),
+  vocabulary: cefrLevel('vocabulary').notNull().default('a2'),
   levelSource: cefrLevelSource('level_source')
     .notNull()
     .default('self_selected'),

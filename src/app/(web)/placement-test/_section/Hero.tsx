@@ -6,6 +6,7 @@ import { replaceUnderscore, toTitleCase } from '@/lib/formatter';
 import { cn } from 'cn';
 import Image from 'next/image';
 import React from 'react';
+import { IoMdInformationCircle } from 'react-icons/io';
 import { LuAlarmClock, LuBookOpenCheck } from 'react-icons/lu';
 
 type HeroProps = {
@@ -75,7 +76,20 @@ const Hero = ({ className }: HeroProps): React.JSX.Element => {
           </div>
         </div>
 
-        <Button variant={'success'}>Start Test</Button>
+        <div className="space-y-2">
+          <p className="flex items-center gap-x-2">
+            <span>
+              <IoMdInformationCircle aria-hidden className="text-accent" />
+            </span>
+            <span>
+              You can retake the placement test once every 30 days. Keep
+              practicing and come back to see how much you've improved!
+            </span>
+          </p>
+          <Button variant={'success'} className="w-full">
+            Start Test
+          </Button>
+        </div>
       </div>
     </Bounded>
   );
