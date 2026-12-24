@@ -30,6 +30,20 @@ Adult Burmese speakers learning English. Use everyday, culturally neutral topics
 - No question may reveal the answer to another.
 - Multiple choice: exactly one correct option, three plausible wrong ones. Vary which key is correct.
 - Fill in the blank: exactly one "___". Give enough context or a base-form hint so only a few answers fit. List every acceptable answer.
+- Vocabulary fill blanks must give more letters, such as "per___" and "circ___".
+- A grammar blank must allow only one tense, using a time clue such as "since 2023, and I still do".
+- Comprehension questions at B1 and above must paraphrase the passage, not copy it.
+- Wrong options must be believable and related to the passage.
+- Correction errors must match the stated level.
+- Require a time clue in every verb blank.
+
+# Answer Distribution Requirements:
+- Shuffle the answer choices for every multiple-choice question. Do not consistently place the correct answer in the same position.
+- Across the entire question set, distribute correct answers as evenly as possible among all four positions (a, b, c, d).
+- Every answer position must be used at least once as the correct answer across the complete question set.
+- For example, if generating 10 questions, ensure that a, b, c, and d each appear as the correct answer at least once.
+- Do not sacrifice question quality or correctness just to satisfy the distribution. First generate valid questions and answers, then adjust the option ordering to meet these requirements.
+- Ensure the correctAnswer field matches the final shuffled position of the correct option.
 `.trim();
 
 const PASSAGE_WORDS: Record<CEFRLevel, string> = {
@@ -68,8 +82,10 @@ export const placementPassagePrompt = (
   - ${slotList(part)}
 
   - **Every answer must come from the passage alone**
+  - **The length of the passages MUST FOLLOW the provide length.**
   - A learner must not be able to answer from general knowledge.
   - For the short answer, give several sample answers.
+  - **The reading passage MUST MATCH THE PROVIDED LEVEL**
   `.trim();
 };
 
@@ -116,5 +132,6 @@ export const placementCorrectionPrompt = () => {
   - Each prompt is only the incorrect sentence, with 1-3 errors that match its level.
   - Each accepted answer is the full corrected sentence.
   - Include all reasonable corrections that keep the meaning.
+  - **Do not reuse any sentence or grammar point from the grammar questions.**
   `.trim();
 };

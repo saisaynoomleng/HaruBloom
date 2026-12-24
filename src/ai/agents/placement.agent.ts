@@ -64,7 +64,6 @@ export const PlacementAgent = async () => {
         reasoningEffort: 'medium',
       } satisfies OpenAILanguageModelResponsesOptions,
     },
-    maxRetries: 2,
   });
 
   const { reading, writing, grammar, vocabulary, sentenceCorrection } =

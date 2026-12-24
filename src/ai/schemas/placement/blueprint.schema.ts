@@ -250,8 +250,8 @@ export const Blueprint: PlacementBlueprint = [
     level: 'b1',
     maxPoints: 6,
     wordRange: {
-      min: 50,
-      max: 100,
+      min: 40,
+      max: 60,
     },
   },
   {
@@ -262,8 +262,8 @@ export const Blueprint: PlacementBlueprint = [
     level: 'c1',
     maxPoints: 15,
     wordRange: {
-      min: 100,
-      max: 300,
+      min: 120,
+      max: 150,
     },
   },
 ];
