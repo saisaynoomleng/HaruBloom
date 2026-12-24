@@ -8,7 +8,14 @@ import TagSelector from '@/components/features/TagSelector';
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 import VocabularyDetailSkeleton from '../_components/VocabularyDetailSkeleton';
 import { useGetVocabDetail } from '../_hooks/useGetVocabDetail.hook';
 import {
@@ -19,6 +26,7 @@ import {
   useAddTagToVocabulary,
   useRemoveTagFromVocabulary,
 } from '../_hooks/useVocabularyTagMutation';
+import BackToButton from '@/components/shared/BackToButton';
 
 const VocabDetailPage = (): React.JSX.Element | null => {
   const params = useParams<{ id: string }>();
@@ -51,74 +59,82 @@ const VocabDetailPage = (): React.JSX.Element | null => {
 
   return (
     <Bounded as={'main'} spacing="sm">
-      <div className="flex flex-col gap-y-4">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-x-2">
+      <div className="flex items-center justify-between">
+        <BackToButton href="/user/vocab-lab" label="all vocabulary" />
+
+        <div className="flex items-center gap-x-2">
+          <FeatureMarker
+            isFav={data.isFeatured}
+            addAction={() => addFeaturedAction.mutateAsync(data.id)}
+            removeAction={() => removeFeaturedAction.mutateAsync(data.id)}
+          />
+
+          <TagSelector
+            tagId={data.tagId}
+            addAction={async (tagId) =>
+              addTagAction.mutateAsync({
+                tagId: tagId,
+                id,
+              })
+            }
+            removeAction={async () => removeTagAction.mutateAsync(id)}
+          />
+        </div>
+      </div>
+
+      <Card className="dashboard-section">
+        <CardHeader>
+          <CardTitle className="flex items-baseline gap-x-2">
             <SectionTitle className="text-fs-500 font-semibold capitalize">
               {data.name}
             </SectionTitle>
-            <p>[{data.partOfSpeech}]</p>
-          </div>
+            <p className="text-fs-300">[{data.partOfSpeech}]</p>
+          </CardTitle>
 
-          <div className="flex items-center gap-x-2">
-            <FeatureMarker
-              isFav={data.isFeatured}
-              addAction={() => addFeaturedAction.mutateAsync(data.id)}
-              removeAction={() => removeFeaturedAction.mutateAsync(data.id)}
-            />
+          <CardDescription>
+            <div className="flex items-baseline gap-x-2">
+              <p>{data.phoneticInEnglish}</p>
+              <p className="font-myanmar">{data.phoneticInBurmese}</p>
+            </div>
+          </CardDescription>
+        </CardHeader>
 
-            <TagSelector
-              tagId={data.tagId}
-              addAction={async (tagId) =>
-                addTagAction.mutateAsync({
-                  tagId: tagId,
-                  id,
-                })
-              }
-              removeAction={async () => removeTagAction.mutateAsync(id)}
-            />
-          </div>
-        </div>
+        <CardContent>
+          <ul className="flower-list flex flex-col gap-y-2">
+            {data.contexts.map((context) => (
+              <li key={context} className="font-myanmar">
+                {context}
+              </li>
+            ))}
+          </ul>
+        </CardContent>
 
-        <div className="space-y-2">
-          <p>{data.phoneticInEnglish}</p>
-          <p className="font-myanmar">{data.phoneticInBurmese}</p>
-        </div>
-
-        <ul className="flower-list flex flex-col gap-y-2">
-          {data.contexts.map((context) => (
-            <li key={context} className="font-myanmar">
-              {context}
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-x-2">
+        <CardFooter className="flex items-center gap-x-2">
           <p>
-            Difficulty:{' '}
+            <span>Difficulty: </span>
             <span className="text-accent capitalize">{data.difficulty}</span>
           </p>
 
           <p>
-            Usage:{' '}
+            <span>Usage: </span>
             <span className="text-accent capitalize">{data.frequency}</span>
           </p>
 
           <p>
-            English Level:{' '}
+            <span>English Level: </span>
             <span className="text-accent capitalize">{data.level}</span>
           </p>
 
           <p>
-            Added By:{' '}
+            <span>Added By: </span>
             <span className="text-accent capitalize">
               {data.addedBy === 'haru' ? 'Haru' : 'You'}
             </span>
           </p>
-        </div>
-      </div>
+        </CardFooter>
+      </Card>
 
-      <Card className="dashboard-section text-fs-400">
+      <Card className="dashboard-section">
         <CardHeader>
           <CardTitle className="capitalize">
             <p>Definitions</p>
@@ -133,9 +149,10 @@ const VocabDetailPage = (): React.JSX.Element | null => {
                   <IoMdFlower aria-hidden className="text-accent" />
                 </span>
                 <span>{def.context}</span>
-                <span>
-                  {def.countability !== 'not_applicable' && def.countability}
-                </span>
+
+                {def.countability !== 'not_applicable' && (
+                  <span className="font-normal">[{def.countability}]</span>
+                )}
               </p>
 
               <ul className="border-accent ml-2 flex flex-col gap-y-2 border-l pl-4">
@@ -147,7 +164,7 @@ const VocabDetailPage = (): React.JSX.Element | null => {
         </CardContent>
       </Card>
 
-      <Card className="dashboard-section text-fs-400">
+      <Card className="dashboard-section">
         <CardHeader>
           <CardTitle className="capitalize">
             <p>Examples</p>
@@ -170,7 +187,7 @@ const VocabDetailPage = (): React.JSX.Element | null => {
         </CardContent>
       </Card>
 
-      <Card className="dashboard-section text-fs-400">
+      <Card className="dashboard-section">
         <CardHeader>
           <CardTitle className="capitalize">
             <p>Usages</p>
@@ -189,7 +206,7 @@ const VocabDetailPage = (): React.JSX.Element | null => {
       </Card>
 
       {data.collocations && (
-        <Card className="dashboard-section text-fs-400">
+        <Card className="dashboard-section">
           <CardHeader>
             <CardTitle className="capitalize">
               <p>Collocations</p>
@@ -209,7 +226,7 @@ const VocabDetailPage = (): React.JSX.Element | null => {
       )}
 
       {data.wordFamilies && (
-        <Card className="dashboard-section text-fs-400">
+        <Card className="dashboard-section">
           <CardHeader>
             <CardTitle className="capitalize">
               <p>Word Families</p>
@@ -232,7 +249,7 @@ const VocabDetailPage = (): React.JSX.Element | null => {
       )}
 
       {data.synonyms && (
-        <Card className="dashboard-section text-fs-400">
+        <Card className="dashboard-section">
           <CardHeader>
             <CardTitle className="capitalize">
               <p>Synonyms</p>
@@ -252,7 +269,7 @@ const VocabDetailPage = (): React.JSX.Element | null => {
       )}
 
       {data.antonyms && (
-        <Card className="dashboard-section text-fs-400">
+        <Card className="dashboard-section">
           <CardHeader>
             <CardTitle className="capitalize">
               <p>Antonyms</p>

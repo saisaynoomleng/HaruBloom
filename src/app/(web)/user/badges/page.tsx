@@ -1,7 +1,8 @@
+import { ComingSoon } from '@/components/shared/ComingSoon';
 import type React from 'react';
 
 const UserBadgesPage = (): React.JSX.Element => {
-  return <div>UserBadgesPage</div>;
+  return <ComingSoon />;
 };
 
 export default UserBadgesPage;
