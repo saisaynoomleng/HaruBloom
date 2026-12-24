@@ -61,7 +61,6 @@ const ChatWindow = ({
   const queryClient = useQueryClient();
 
   const mode = searchParams.get('mode') ?? 'free_conversation';
-  const style = searchParams.get('style') ?? 'gentle';
 
   const { messages, sendMessage, status, regenerate, error } =
     useChat<ChatUIMessage>({
@@ -70,7 +69,7 @@ const ChatWindow = ({
       transport: new DefaultChatTransport({
         api: '/api/chat',
         prepareSendMessagesRequest({ id, messages }) {
-          return { body: { id, message: messages.at(-1), mode, style } };
+          return { body: { id, message: messages.at(-1), mode } };
         },
       }),
       onFinish: async () => {

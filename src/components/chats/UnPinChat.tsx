@@ -32,7 +32,7 @@ export const UnPinChat = ({
       <span>
         <TbPinnedOff aria-hidden />
       </span>
-      <span className={clsx(withText ? '' : 'sr-only')}>
+      <span className={cn(withText ? '' : 'sr-only')}>
         {withText ? 'Un-Pin Chat' : 'un-Pin this chat'}
       </span>
     </button>
