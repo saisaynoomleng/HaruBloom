@@ -1,3 +1,5 @@
+'use client';
+
 import { Bounded } from '@/components/shared/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle';
 import { Button } from '@/components/ui/button';
@@ -8,12 +10,16 @@ import Image from 'next/image';
 import React from 'react';
 import { IoMdInformationCircle } from 'react-icons/io';
 import { LuAlarmClock, LuBookOpenCheck } from 'react-icons/lu';
+import { useGeneratePlacementQuestion } from '../_hook/userGeneratePlacementQuestion';
+import { Loading } from '@/components/shared/Loading';
 
 type HeroProps = {
   className?: string;
 };
 
 const Hero = ({ className }: HeroProps): React.JSX.Element => {
+  const generateAction = useGeneratePlacementQuestion();
+
   return (
     <Bounded
       as={'section'}
@@ -86,8 +92,27 @@ const Hero = ({ className }: HeroProps): React.JSX.Element => {
               practicing and come back to see how much you've improved!
             </span>
           </p>
-          <Button variant={'success'} className="w-full">
-            Start Test
+
+          {generateAction.isPending && (
+            <p>
+              Haru is generating your question. This can take a couple minutes.
+            </p>
+          )}
+
+          <Button
+            variant={'success'}
+            className="w-full"
+            disabled={generateAction.isPending}
+            onClick={async () => generateAction.mutateAsync()}
+          >
+            {generateAction.isPending ? (
+              <span className="flex gap-x-2">
+                <Loading />
+                Generating questions
+              </span>
+            ) : (
+              <span>Start Test</span>
+            )}
           </Button>
         </div>
       </div>

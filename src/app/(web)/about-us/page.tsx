@@ -9,6 +9,7 @@ import { sanityFetch } from '@/sanity/lib/live';
 import { ABOUT_PAGE_QUERY } from '@/sanity/lib/queries';
 import { Features } from './_sections/Features';
 import { Hero } from './_sections/Hero';
+import { IoMdHeart } from 'react-icons/io';
 
 const getData = async () => {
   const { data } = await sanityFetch({
@@ -46,7 +47,10 @@ const AboutUsPage = async (): Promise<React.JSX.Element> => {
         className="mx-auto flex max-w-[90%] flex-col items-center justify-center gap-y-4 text-center md:max-w-[50%] md:gap-y-6"
         id="story"
       >
-        <SectionTitle as="h2">Why HaruBloom?</SectionTitle>
+        <SectionTitle as="h2">
+          Why
+          <span className="text-accent"> HaruBloom</span>?
+        </SectionTitle>
 
         <p>
           HaruBloom is named after Haru, a dentist who wanted to improve her
@@ -67,12 +71,16 @@ const AboutUsPage = async (): Promise<React.JSX.Element> => {
       </div>
 
       <div className="mx-auto flex max-w-[70%] flex-col items-center justify-center gap-y-4 text-center md:max-w-[50%] md:gap-y-6">
-        <SectionTitle as="h2">Built By One Person, for many</SectionTitle>
+        <SectionTitle as="h2" className="capitalize">
+          Built By One Person, for many
+        </SectionTitle>
 
         <p>
-          Sai Say Noom Leng is an AI & DevOps Engineer who built & maintaining
-          HaruBloom on his own. It started with a simple wish: to help someone
-          he cares the most about <span className="text-accent">[Haru]</span>{' '}
+          Sai Say Noom Leng is an AI & DevOps Engineer who built
+          <span className="text-accent"> HaruBloom </span>
+          on his own. It started with a simple wish: to help someone he cares
+          the most about
+          <span className="text-accent"> &hearts;Haru&hearts; </span>
           learn English with less stress. It&apos;s grown into an app for every
           Burmese learner who wants the same thing.
         </p>

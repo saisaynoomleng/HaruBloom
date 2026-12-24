@@ -97,7 +97,7 @@ export const DashboardWelcome = ({ username, className }: WelcomeProps) => {
       <CardHeader>
         <CardTitle className="capitalize">
           <SectionTitle as="h2" size="sm">
-            Welcome back {toTitleCase(username)}!
+            Welcome back {username}!
           </SectionTitle>
         </CardTitle>
         <CardDescription>
