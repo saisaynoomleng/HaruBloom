@@ -11,11 +11,11 @@ import {
 } from '@/db/query/vocabulary.query';
 import { VocabularyTable } from '@/db/schema';
 import type { ActionResponse, ActionResponseWithData } from '@/lib/types';
-import {
-  type VocabularyFormInput,
-  VocabularyFormSchema,
-} from '@/lib/validations.schema';
 import { getUserAuth } from '../auth.action';
+import {
+  VocabularyFormSchema,
+  type VocabularyFormInput,
+} from '@/lib/validations.schema';
 
 export const getAllVocabulary = async ({
   limit,

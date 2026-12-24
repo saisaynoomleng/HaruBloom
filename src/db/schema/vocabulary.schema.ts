@@ -38,7 +38,7 @@ export const VocabularyDefinitionSchema = z.object({
   burmese: z.string(),
   countability: z.enum(countabilityValues).nullable(),
 });
-type Definition = z.infer<typeof VocabularyDefinitionSchema>;
+export type VocabularyDefinition = z.infer<typeof VocabularyDefinitionSchema>;
 
 export const VocabularyExampleSchema = z.object({
   english: z.string(),
@@ -75,7 +75,7 @@ export const VocabularyTable = t.pgTable(
     difficulty: difficulty('difficulty').notNull().default('beginner'),
     definitions: t
       .jsonb('definitions')
-      .$type<Definition[]>()
+      .$type<VocabularyDefinition[]>()
       .notNull()
       .default(sql`'[]'::jsonb`),
     usages: t.jsonb('usages').$type<string[]>().notNull(),
