@@ -3,7 +3,7 @@ import type React from 'react';
 import Hero from './_section/Hero';
 import Detail from './_section/Detail';
 
-const PlacementTest = async (): Promise<React.JSX.Element> => {
+const PlacementTestInfo = async (): Promise<React.JSX.Element> => {
   return (
     <Bounded as={'main'} size="md" isCentered>
       <Hero />
@@ -12,4 +12,4 @@ const PlacementTest = async (): Promise<React.JSX.Element> => {
   );
 };
 
-export default PlacementTest;
+export default PlacementTestInfo;

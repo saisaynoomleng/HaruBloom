@@ -48,7 +48,7 @@ const prompt = [
   p.placementCorrectionPrompt(),
 ].join('\n\n---\n\n');
 
-export const PlacementAgent = async () => {
+export const PlacementQuestionAgent = async () => {
   const result = await generateText({
     model: openai(env.MODEL_TIER_2),
     instructions: p.placementSystemPrompt,
@@ -82,8 +82,10 @@ export const PlacementAgent = async () => {
   const valid =
     new Set(positions).size === 20 && positions.every((n) => n >= 1 && n <= 20);
 
-  console.dir(result.output, { depth: null });
-
-  if (valid) return result.output;
+  if (valid)
+    return {
+      output: result.output,
+      modelId: result.finalStep.response.modelId,
+    };
   else throw new Error('Could not generate the placement test');
 };

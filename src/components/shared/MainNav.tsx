@@ -1,6 +1,6 @@
 'use client';
 
-import { cn } from 'cn';
+import { clsx, cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -69,7 +69,7 @@ export const DesktopNav = ({
                     <DropdownMenuItem key={link._key}>
                       <Link
                         href={link.href as string}
-                        className={cn(
+                        className={clsx(
                           'text-fs-500 block w-full',
                           pathname === link.href && 'text-brand-accent',
                         )}

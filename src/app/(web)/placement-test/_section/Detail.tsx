@@ -19,8 +19,12 @@ const GUIDELINE_LIST = [
 ];
 
 const NOTE_LIST = [
-  'Your timer starts when you begin the test.',
+  'Your timer starts when you begin the test. It does not pause, even if you close the page.',
+  'Answer each question to move to the next one.',
   'Your test progress is saved as you work.',
+  'You cannot go back to change an answer.',
+  'When time runs out, your test is submitted automatically. Unanswered questions score zero.',
+  'You can take the test once every 30 days, counted from when your result is ready.',
   'Once submitted, you cannot change your answers.',
   'Your results will include an estimated CEFR English proficiency level.',
 ];

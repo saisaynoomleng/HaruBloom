@@ -1,5 +1,5 @@
 import type { GetAllVocabularyQueryProps } from '@/db/query/vocabulary.query';
-import type { InferSelectFlashcardTable } from '@/db/schema';
+import type { cefrLevel, InferSelectFlashcardTable } from '@/db/schema';
 
 export const queryKeys = {
   user: {
@@ -68,6 +68,9 @@ export const queryKeys = {
       list: (filters?: Omit<GetAllVocabularyQueryProps, 'userId'>) =>
         [...queryKeys.user.vocabulary.all, filters] as const,
       byId: (id: string) => [...queryKeys.user.vocabulary.all, id] as const,
+    },
+    cefrLevel: {
+      all: ['user', 'cefrLevel'] as const,
     },
   },
 };
