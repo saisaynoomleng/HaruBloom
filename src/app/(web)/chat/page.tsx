@@ -1,16 +1,19 @@
-import { redirect } from 'next/navigation';
 import { connection } from 'next/server';
-import type { ChatMode, ChatStyle } from '@/lib/types';
+import type { ChatMode } from '@/lib/types';
+import { redirect, RedirectType } from 'next/navigation';
 
 const ChatPage = async ({
   searchParams,
 }: {
-  searchParams: Promise<{ mode?: ChatMode; style?: ChatStyle }>;
+  searchParams: Promise<{ mode?: ChatMode }>;
 }) => {
-  const { mode = 'free_conversation', style = 'gentle' } = await searchParams;
+  const { mode = 'free_conversation' } = await searchParams;
 
   await connection();
-  return redirect(`/chat/${crypto.randomUUID()}?mode=${mode}&style=${style}`);
+  return redirect(
+    `/chat/${crypto.randomUUID()}?mode=${mode}`,
+    RedirectType.push,
+  );
 };
 
 export default ChatPage;

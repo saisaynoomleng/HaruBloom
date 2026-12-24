@@ -6,6 +6,7 @@ import db from '@/db';
 import {
   ChatMessageTable,
   ChatTable,
+  type CEFRLevel,
   type InferInsertChatTable,
 } from '@/db/schema';
 import type { ChatUIMessage } from '../types';
@@ -14,16 +15,14 @@ type EnsureChatForUserProps = {
   chatId: string;
   userId: string;
   mode?: InferInsertChatTable['mode'];
-  level?: InferInsertChatTable['level'];
-  style?: InferInsertChatTable['style'];
+  cefrLevel?: CEFRLevel;
 };
 
 export const ensureChatForUser = async ({
   chatId,
   userId,
   mode,
-  level,
-  style,
+  cefrLevel,
 }: EnsureChatForUserProps) => {
   await db
     .insert(ChatTable)
@@ -32,8 +31,7 @@ export const ensureChatForUser = async ({
       userId,
       title: '',
       mode: mode ?? 'free_conversation',
-      level: level ?? 'a1',
-      style: style ?? 'gentle',
+      cefrLevel: cefrLevel ?? 'a1',
     })
     .onConflictDoNothing({ target: ChatTable.id });
 

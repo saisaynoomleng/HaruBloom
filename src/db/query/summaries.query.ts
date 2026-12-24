@@ -70,19 +70,6 @@ export const getSummaryDetailQuery = async ({
       lastReviewAt: true,
       createdAt: true,
     },
-    with: {
-      vocabulary: {
-        columns: {
-          id: true,
-          name: true,
-          phoneticInBurmese: true,
-          phoneticInEnglish: true,
-          definitionInBurmese: true,
-          definitionInEnglish: true,
-          examples: true,
-        },
-      },
-    },
     where: { userId, id: summaryId },
   });
 

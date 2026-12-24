@@ -40,10 +40,9 @@ export async function POST(req: NextRequest) {
       id: string;
       message: UIMessage;
       mode?: InferInsertChatTable['mode'];
-      style?: InferInsertChatTable['style'];
     } = await req.json();
 
-    const { id: chatId, message, mode, style } = body;
+    const { id: chatId, message, mode } = body;
 
     if (!isUUID(chatId) || !message) {
       return NextResponse.json(
@@ -64,7 +63,6 @@ export async function POST(req: NextRequest) {
       userId: user.id,
       chatId,
       mode,
-      style,
     });
 
     if (!chat) {
