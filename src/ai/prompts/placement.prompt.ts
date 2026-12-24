@@ -1,3 +1,10 @@
+import type { CEFRLevel } from '@/db/schema';
+import {
+  Blueprint,
+  PASSAGE_LEVELS,
+  WRITING_LEVELS,
+} from '../schemas/placement/blueprint.schema';
+
 export const PLACEMENT_PROMPT_VERSION = 'v1';
 
 export const PlacementSystemPrompt = `
@@ -48,11 +55,89 @@ export function pickTopics(count: number): string[] {
   );
 }
 
-// const PASSAGE_WORDS: Record<CEFRLevel, string> = {
-//   a1: '60-100',
-//   a2: '100-160',
-//   b1: '150-200',
-//   b2: '220-300',
-//   c1: '400-550',
-//   c2: '600-800',
-// };
+const PASSAGE_WORDS: Record<CEFRLevel, string> = {
+  a1: '60-100',
+  a2: '100-160',
+  b1: '150-200',
+  b2: '220-300',
+  c1: '400-550',
+  c2: '600-800',
+};
+
+type Part = (typeof Blueprint)[number]['part'];
+
+const slotFor = (part: Part) => Blueprint.filter((b) => b.part === part);
+
+const slotList = (part: Part) =>
+  slotFor(part)
+    .map(
+      (s) =>
+        `- position ${s.position}: ${s.format}, level ${s.level.toUpperCase()}`,
+    )
+    .join('\n');
+
+export const placementPassagePrompt = (
+  part: keyof typeof PASSAGE_LEVELS,
+  topic: string,
+) => {
+  const level = PASSAGE_LEVELS[part];
+
+  return `
+  - Write one reading passage about ${topic}.
+  - Passage Level: ${level.toUpperCase()}.
+  - Length: ${PASSAGE_WORDS[level]} words.
+
+  Then write these questions about it:
+  - ${slotList(part)}
+
+  - **Every answer must come from the passage alone**
+  - A learner must not be able to answer from general knowledge.
+  - For the short answer, give several sample answers.
+  `.trim();
+};
+
+export const placementWritingPrompt = (
+  part: keyof typeof WRITING_LEVELS,
+  topic: string,
+) => {
+  const [slot] = slotFor(part);
+  if (!slot?.wordRange) throw new Error(`Missing word range for ${part}`);
+
+  const level = WRITING_LEVELS[part];
+
+  return `
+  - Write one writing task about ${topic}: ${slotList(part)}
+  - Task Level: ${level.toUpperCase()}
+  - Tell the learner to write ${slot.wordRange.min}-${slot.wordRange.max} words.
+  - State clearly what they must include.
+  - No specialist knowledge may be needed, and lower-level learner should still be able to attempt it.
+  `.trim();
+};
+
+export const placementGrammarPrompt = () => {
+  return `
+  - Write these grammar questions:
+  ${slotList('grammar')}
+  - **Each question must test a different grammar point.**
+  `.trim();
+};
+
+export const placementVocabularyPrompt = () => {
+  return `
+  - Write these vocabulary questions:
+  ${slotList('vocabulary')}
+  - Test words in context, not dictionary definitions.
+  - Use a different target word in each question.
+  `.trim();
+};
+
+export const placementCorrectionPrompt = () => {
+  return `
+  - Write these senetence correction questions:
+    - ${slotList('correction')}
+
+  - Each prompt is only the incorrect sentence, with 1-3 errors that match its level.
+  - Each accepted answer is the full corrected sentence.
+  - Include all reasonable corrections that keep the meaning.
+  `.trim();
+};
