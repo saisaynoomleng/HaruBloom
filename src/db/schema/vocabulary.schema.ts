@@ -25,7 +25,7 @@ export const countabilityValues = [
   'uncountable',
   'both',
   'not_applicable',
-];
+] as const;
 
 export const partOfSpeech = t.pgEnum(
   'vocabulary_part_of_speech',

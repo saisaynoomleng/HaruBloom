@@ -1,7 +1,8 @@
+import { ComingSoon } from '@/components/shared/ComingSoon';
 import type React from 'react';
 
 const RolePlay = (): React.JSX.Element => {
-  return <div>RolePlay</div>;
+  return <ComingSoon />;
 };
 
 export default RolePlay;
