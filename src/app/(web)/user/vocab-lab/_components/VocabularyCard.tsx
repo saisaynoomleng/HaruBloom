@@ -15,7 +15,6 @@ import {
 } from '@/components/ui/card';
 import type { ChatDifficulty } from '@/lib/types';
 import { useDeleteVocabulary } from '../_hooks/useDeleteVocabulary';
-import { useEditVocabulary } from '../_hooks/useEditVocabulary';
 import {
   useRemoveFeaturedVocabulary,
   useSetFeaturedVocabulary,
@@ -89,20 +88,6 @@ export const VocabularyCard = ({
 
       <CardFooter className="flex flex-col gap-y-2">
         <div className="flex min-w-full justify-between gap-x-2">
-          {/* <EditVocabularyForm
-            action={async (data) =>
-              await editAction.mutateAsync({ id, ...data })
-            }
-            vocabulary={{
-              name,
-              phoneticInBurmese,
-              phoneticInEnglish,
-
-              isFeatured,
-            examples,
-            }}
-          /> */}
-
           <Button asChild variant={'success'}>
             <Link href={`/user/vocab-lab/${id}`}>Detail</Link>
           </Button>

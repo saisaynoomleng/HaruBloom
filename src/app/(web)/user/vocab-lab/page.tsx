@@ -15,8 +15,6 @@ import { UserDashboardHero } from '@/components/user/UserDashboardHero';
 import { parseBoolean } from '@/lib/helper';
 import type { FilterList } from '@/lib/types';
 import { VocabularyCard } from './_components/VocabularyCard';
-import { CreateVocabularyForm } from './_forms/CreateVocabularyForm';
-import { useCreateVocabulary } from './_hooks/useCreateVocabulary';
 import { useGetAllVocabulary } from './_hooks/useGetAllVocabulary';
 
 const SORT_LIST: FilterList[] = [
@@ -42,8 +40,6 @@ const VocabLab = (): React.JSX.Element => {
   const sortDate = searchParams.get('sortDate') as 'asc' | 'desc';
   const isFeatured = parseBoolean(searchParams.get('isFeatured'));
   const tag = searchParams.get('tag') ?? '';
-
-  const createAction = useCreateVocabulary();
 
   useEffect(() => {
     setLimit(6);
@@ -96,25 +92,17 @@ const VocabLab = (): React.JSX.Element => {
         </div>
       </div>
 
-      {/* <CreateVocabularyForm
-        action={async (data) => createAction.mutateAsync(data)}
-      /> */}
-
       {isPending ? (
         <VocabularySkeleton />
       ) : isError ? (
-        <Card>
-          <CardContent>
-            <div className="flex flex-col items-center justify-center gap-y-4">
-              <p>Erorr loading Vocabulary.</p>
-              <Button onClick={() => refetch()}>Try again.</Button>
-            </div>
-          </CardContent>
-        </Card>
+        <div className="dashboard-empty-state">
+          <p>Erorr loading Vocabulary.</p>
+          <Button onClick={() => refetch()}>Try again.</Button>
+        </div>
       ) : vocabulary.rows.length === 0 ? (
-        <CardContent className="text-center">
+        <div className="dashboard-empty-state">
           <p>You don't have any vocabulary yet, create one.</p>
-        </CardContent>
+        </div>
       ) : (
         <div className="grid gap-4 md:grid-cols-3">
           {vocabulary.rows.map((row) => (

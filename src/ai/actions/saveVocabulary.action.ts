@@ -8,6 +8,7 @@ import {
   GenerateVocabularyOutput,
   type GenerateVocabularyResult,
 } from '../schemas/vocabulary.schema';
+import * as z from 'zod';
 
 export const SaveVocabulary = async (
   data: GenerateVocabularyResult,
@@ -25,10 +26,7 @@ export const SaveVocabulary = async (
     const result = GenerateVocabularyOutput.safeParse(data);
 
     if (!result.success) {
-      console.error(
-        'Save Vocabualry data error',
-        result.error.issues[0].message,
-      );
+      console.error('Validation error:', z.flattenError(result.error));
 
       return {
         success: false,
@@ -43,12 +41,13 @@ export const SaveVocabulary = async (
         ...result.data,
         addedBy: 'haru',
       })
+      .onConflictDoNothing()
       .returning({ id: VocabularyTable.id });
 
     if (!saveVocab) {
       return {
-        success: false,
-        errorMessage: 'Cannot save vocabulary right now, try again later.',
+        success: true,
+        message: 'You already saved this word.',
       };
     }
 

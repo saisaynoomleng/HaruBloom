@@ -236,7 +236,10 @@ const VocabDetailPage = (): React.JSX.Element | null => {
           <CardContent>
             <ul className="flower-list flex flex-col gap-y-2">
               {data.wordFamilies.map((wordFamily) => (
-                <li key={wordFamily.name} className="flex items-center gap-x-2">
+                <li
+                  key={`${wordFamily.name}-${wordFamily.partOfSpeech}`}
+                  className="flex items-center gap-x-2"
+                >
                   <span className="first-letter:uppercase">
                     {wordFamily.name}
                   </span>

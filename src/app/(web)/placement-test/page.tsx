@@ -1,7 +1,8 @@
+import { ComingSoon } from '@/components/shared/ComingSoon';
 import type React from 'react';
 
 const PlacementTest = (): React.JSX.Element => {
-  return <div>PlacementTest</div>;
+  return <ComingSoon />;
 };
 
 export default PlacementTest;

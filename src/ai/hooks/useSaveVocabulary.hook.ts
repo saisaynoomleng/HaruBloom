@@ -12,7 +12,9 @@ export const useSaveVocabulary = () => {
     mutationFn: SaveVocabulary,
 
     onSuccess: async (result) => {
-      if (!result.success) throw new Error(result.errorMessage);
+      if (!result.success) {
+        throw new Error(result.errorMessage);
+      }
 
       await queryClient.invalidateQueries({
         queryKey: queryKeys.user.vocabulary.all,
