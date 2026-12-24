@@ -1,6 +1,6 @@
 import * as t from 'drizzle-orm/pg-core';
-import * as z from 'zod';
 import { PlacementAttemptTable } from './placement-attempts.schema';
+import type { InferInsertModel, InferSelectModel } from 'drizzle-orm';
 
 export const PlacementPassageTable = t.pgTable('placement_passages', {
   id: t.uuid('id').notNull().primaryKey().defaultRandom(),
@@ -10,3 +10,10 @@ export const PlacementPassageTable = t.pgTable('placement_passages', {
     .notNull(),
   content: t.text('content').notNull(),
 });
+
+export type InferSelectPlacementPassageTable = InferSelectModel<
+  typeof PlacementPassageTable
+>;
+export type InferInsertPlacementPassageTable = InferInsertModel<
+  typeof PlacementPassageTable
+>;

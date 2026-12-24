@@ -82,3 +82,14 @@ export const PlacementCorrectionSchema = z.object({
 export const PlacementWritingSchema = z.object({
   question: WritingQuestionSchema,
 });
+
+export const PlacementTestSchema = z.object({
+  reading: z
+    .array(PlacementPassageSchema)
+    .length(2)
+    .describe('Passage 1 first, then passage 2'),
+  writing: z.array(PlacementWritingSchema).length(2),
+  grammar: PlacementGrammarSchema,
+  vocabulary: PlacementVocabularySchema,
+  sentenceCorrection: PlacementCorrectionSchema,
+});

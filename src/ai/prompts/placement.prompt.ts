@@ -7,7 +7,7 @@ import {
 
 export const PLACEMENT_PROMPT_VERSION = 'v1';
 
-export const PlacementSystemPrompt = `
+export const placementSystemPrompt = `
 # Role
 You are an experienced English examiner who writes CEFR placement tests.
 
@@ -31,29 +31,6 @@ Adult Burmese speakers learning English. Use everyday, culturally neutral topics
 - Multiple choice: exactly one correct option, three plausible wrong ones. Vary which key is correct.
 - Fill in the blank: exactly one "___". Give enough context or a base-form hint so only a few answers fit. List every acceptable answer.
 `.trim();
-
-const TOPICS = [
-  'daily routines',
-  'food and cooking',
-  'travel',
-  'work and careers',
-  'health and exercise',
-  'technology',
-  'the environment',
-  'hobbies',
-  'education',
-  'shopping',
-  'city and country life',
-  'friendship',
-] as const;
-
-export function pickTopics(count: number): string[] {
-  const pool: string[] = [...TOPICS];
-  return Array.from(
-    { length: count },
-    () => pool.splice(Math.floor(Math.random() * pool.length), 1)[0],
-  );
-}
 
 const PASSAGE_WORDS: Record<CEFRLevel, string> = {
   a1: '60-100',
