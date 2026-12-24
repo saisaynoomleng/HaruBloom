@@ -249,6 +249,10 @@ export const Blueprint: PlacementBlueprint = [
     format: 'writing',
     level: 'b1',
     maxPoints: 6,
+    wordRange: {
+      min: 50,
+      max: 100,
+    },
   },
   {
     part: 'writing_02',
@@ -257,5 +261,9 @@ export const Blueprint: PlacementBlueprint = [
     format: 'writing',
     level: 'c1',
     maxPoints: 15,
+    wordRange: {
+      min: 100,
+      max: 300,
+    },
   },
 ];

@@ -1,8 +1,9 @@
-import { ComingSoon } from '@/components/shared/ComingSoon';
+import { PlacementAgent } from '@/ai/agents/placement.agent';
+import { Bounded } from '@/components/shared/Bounded';
 import type React from 'react';
 
-const PlacementTest = (): React.JSX.Element => {
-  return <ComingSoon />;
+const PlacementTest = async (): Promise<React.JSX.Element> => {
+  return <Bounded as={'main'}></Bounded>;
 };
 
 export default PlacementTest;
