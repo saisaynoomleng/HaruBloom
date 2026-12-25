@@ -21,3 +21,30 @@ export const getUserAuth = async (): Promise<AuthContext | null> => {
     session: session.session,
   };
 };
+
+export const requireUserAuth = async () => {
+  const authData = await getUserAuth();
+
+  if (!authData) throw new Error('Unauthorized');
+
+  return authData;
+};
+
+export const getAdminAuth = async (): Promise<AuthContext | null> => {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) return null;
+
+  const { user } = session;
+
+  const isAdmin = user.role === 'superadmin' || user.role === 'admin';
+
+  if (!isAdmin) return null;
+
+  return {
+    user,
+    session: session.session,
+  };
+};

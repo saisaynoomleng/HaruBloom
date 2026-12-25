@@ -164,4 +164,16 @@ export const relations = defineRelations(schema, (r) => ({
       to: r.UserTable.id,
     }),
   },
+
+  PlacementQuestionTable: {
+    attempt: r.one.PlacementAttemptTable({
+      from: r.PlacementQuestionTable.attemptId,
+      to: r.PlacementAttemptTable.id,
+    }),
+
+    passage: r.one.PlacementPassageTable({
+      from: r.PlacementQuestionTable.passageId,
+      to: r.PlacementPassageTable.id,
+    }),
+  },
 }));

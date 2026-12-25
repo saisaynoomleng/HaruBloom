@@ -3,7 +3,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { queryKeys } from '@/lib/queryKeys';
-import { SaveVocabulary } from '../actions/saveVocabulary.action';
+import { SaveVocabulary } from '../../actions/ai/saveVocabulary.action';
 
 export const useSaveVocabulary = () => {
   const queryClient = useQueryClient();
