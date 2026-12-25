@@ -8,10 +8,10 @@ import {
   PlacementPassageTable,
   PlacementQuestionTable,
 } from '@/db/schema';
-import { PlacementQuestionAgent } from '../agents/placement.agent';
-import { PLACEMENT_PROMPT_VERSION } from '../prompts/placement.prompt';
-import { Blueprint } from '../schemas/placement/blueprint.schema';
-import { RUBRICS } from '../schemas/placement/rubric.schema';
+import { PlacementQuestionAgent } from '../../../ai/agents/placement.agent';
+import { PLACEMENT_PROMPT_VERSION } from '../../../ai/prompts/placement.prompt';
+import { Blueprint } from '../../../ai/schemas/placement/blueprint.schema';
+import { RUBRICS } from '../../../ai/schemas/placement/rubric.schema';
 
 type GenerateResult =
   | { success: true; attemptId: string }

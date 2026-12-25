@@ -1,13 +1,14 @@
 'use server';
 
 import { getUserAuth } from '@/actions/auth.action';
-import db from '@/db';
-import { VocabularyTable } from '@/db/schema';
-import type { ActionResponse } from '@/lib/types';
 import {
   GenerateVocabularyOutput,
   type GenerateVocabularyResult,
-} from '../schemas/vocabulary.schema';
+} from '@/ai/schemas/vocabulary.schema';
+import db from '@/db';
+import { VocabularyTable } from '@/db/schema';
+import type { ActionResponse } from '@/lib/types';
+
 import * as z from 'zod';
 
 export const SaveVocabulary = async (
